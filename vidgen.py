@@ -39,6 +39,22 @@ def log(*a, **k):
 
 
 # --------------------------------------------------------------------------- parsing
+EMPHASIS = re.compile(r"\*\*([^*\n]+)\*\*")
+
+
+def script_tokens(text, *, keep_emphasis=False):
+    if not keep_emphasis:
+        text = EMPHASIS.sub(r"\1", text)
+    tokens = []
+    for piece in re.split(r"(\[pause\s*[\d.]+\s*s?\])", text, flags=re.I):
+        marker = re.match(r"\[pause\s*([\d.]+)", piece, re.I)
+        if marker:
+            tokens.append(("p", float(marker.group(1))))
+        else:
+            tokens.extend(("w", word) for word in piece.split())
+    return tokens
+
+
 def parse_script(md_path: Path):
     """Return list of parts: {num, title, tokens:[('w', word)|('p', secs)]}."""
     text = md_path.read_text(encoding="utf-8")
@@ -47,14 +63,7 @@ def parse_script(md_path: Path):
         num, header, body = int(m.group(1)), m.group(2), m.group(3)
         title = re.sub(r"\s*\(.*$", "", header).strip()
         body = body.split("\n---")[0].strip()
-        tokens = []
-        for piece in re.split(r"(\[pause\s*[\d.]+\s*s?\])", body, flags=re.I):
-            pm = re.match(r"\[pause\s*([\d.]+)", piece, re.I)
-            if pm:
-                tokens.append(("p", float(pm.group(1))))
-            else:
-                tokens += [("w", w) for w in piece.split()]
-        parts.append({"num": num, "title": title, "tokens": tokens})
+        parts.append({"num": num, "title": title, "tokens": script_tokens(body), "voice_text": body})
     if not parts:
         raise RuntimeError(f"No '## Part NN.' sections found in {md_path}")
     return parts

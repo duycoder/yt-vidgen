@@ -1677,14 +1677,10 @@ def put_aspect(name: str, aspect: str = Body(..., embed=True)):
 def get_voice(name: str):
     p = proj_dir(name)
     md = next((p / "texts").glob("*.md"), None) if (p / "texts").exists() else None
-    first = ""
-    if md:
-        parts = vidgen.parse_script(md)
-        if parts:
-            ch = studio.chunks_of(parts[0])
-            first = ch[0][0] if ch else ""
+    parts = vidgen.parse_script(md) if md else []
+    first = studio.sample_text(parts[0]) if parts else ""
     return {"cfg": studio.voice_cfg(p), "voices": studio.VOICES, "defaults": studio.VOICE_DEFAULTS, "first": first,
-            "parts": len(vidgen.parse_script(md)) if md else 0}
+            "parts": len(parts)}
 
 
 @app.put("/api/projects/{name}/voice")
@@ -1717,10 +1713,11 @@ def gen_voices(name: str, opts: dict = Body(default={})):
             if a and "(done in)" in str(a[0]):
                 job["progress"] = min(0.95, job["progress"] + 1 / (len(parts) if parts else n))
         mix = f" + {cfg['voice2']} {cfg['mix']:.0%}" if cfg["voice2"] and cfg["mix"] > 0 else ""
-        emit(f"Giọng {cfg['voice']}{mix}, tốc độ {cfg['speed']}, pause x{cfg['pause_scale']}")
+        delivery = "kể chuyện" if cfg["delivery"] == "story" else "nhịp đều"
+        emit(f"Giọng {cfg['voice']}{mix}, {delivery}, tốc độ {cfg['speed']}, pause x{cfg['pause_scale']}")
         warn = studio.script_lint(next((p / "texts").glob("*.md")))
         if warn:
-            emit(f"⚠ Kịch bản còn {len(warn)} chỗ nghe như văn viết (vẫn tạo giọng; lần sau bấm ✨ AI sửa chỗ bị cảnh báo ở tab Kịch bản):\n  " + "\n  ".join(warn))
+            emit(f"⚠ Có {len(warn)} gợi ý để lời đọc có nhịp hơn. Xem nút ✨ AI sửa chỗ bị cảnh báo ở tab Kịch bản.\n  " + "\n  ".join(warn))
         studio.make_voices(p, cfg, parts, log=tracking)
         emit("Phân cảnh lại theo giọng mới…")
         vidgen.cmd_plan(p, SimpleNamespace(**PLAN_DEFAULTS))
@@ -1735,9 +1732,10 @@ def tts_sample(body: dict = Body(...)):
         cfg = studio.voice_cfg(None, body.get("cfg") or {})
     except ValueError as e:
         raise HTTPException(400, str(e))
-    text = (body.get("text") or "Imagine a fruit sweeter than sugar.").strip()[:400]
+    text = str(body.get("text") or "").strip()[:studio.VOICE_SAMPLE_LIMIT].rstrip()
+    text = text or "What does a ripe mango smell like? Sweet, with a hint of flowers."
     import hashlib
-    key = hashlib.sha1(json.dumps([cfg, text], sort_keys=True).encode()).hexdigest()[:16]
+    key = hashlib.sha1(json.dumps([studio.VOICE_SAMPLE_VERSION, cfg, text], sort_keys=True).encode()).hexdigest()[:16]
     f = studio.HERE / "data" / "samples" / f"{key}.wav"
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,10 @@
 """Step ⓪ of the pipeline: topic ideas -> voice-over script -> voices (Kokoro TTS, local & free)."""
 import json
+import math
 import re
 import subprocess
+import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -26,7 +29,10 @@ VOICES = {  # Kokoro English voices (b = British, a = American; f = female, m = 
     "am_echo": "🇺🇸 Echo — nam",
 }
 VOICE_DEFAULTS = dict(voice="bf_emma", voice2="", mix=0.3, lang="auto", speed=1.0, sentence_pause=0.25,
-                      clause_pause=0.1, pause_scale=1.0, pad_start=0.3, pad_end=0.6, loudness=-16, lexicon="")
+                      clause_pause=0.1, pause_scale=1.0, pad_start=0.3, pad_end=0.6, loudness=-16, lexicon="",
+                      delivery="story")
+VOICE_SAMPLE_LIMIT = 800
+VOICE_SAMPLE_VERSION = 4
 
 
 def voice_cfg(proj: Path = None, override=None):
@@ -39,6 +45,8 @@ def voice_cfg(proj: Path = None, override=None):
         cfg[k] = float(cfg[k])
     if cfg["voice"] not in VOICES or (cfg["voice2"] and cfg["voice2"] not in VOICES):
         raise ValueError("unknown voice")
+    if cfg["delivery"] not in ("story", "steady"):
+        raise ValueError("unknown delivery")
     cfg["speed"] = min(2.0, max(0.5, cfg["speed"]))
     return cfg
 
@@ -105,6 +113,11 @@ SOUND LIKE A PERSON TALKING TO A FRIEND, NOT AN ENCYCLOPEDIA (viewers call encyc
 - Use contractions (it's, didn't, you'd, that's) and talk to the viewer as "you".
 - Ask the viewer at least one question in every part ("Would you eat that?", "So where did it come from?").
 - React at least once per part, with a little warmth or humour ("Honestly? It looks dangerous.", "You can. Just maybe not twice.").
+- Make the question specific to the story and answer it soon after. Let a short reaction or reveal land on its own, \
+and place the key word near its end ("It was the seed."). Use longer, flowing sentences around those short beats.
+- Mark two to four key phrases per part using **bold**, such as "It travelled **thousands of kilometres**." \
+Each marked sentence will be read at a slightly slower pace. Put the surprising word where the sentence \
+naturally stresses it, often near the end, and keep the punctuation outside the bold text.
 - Use the senses: taste, smell, texture, colour, sound.
 - AVOID essay words: possesses, remarkable, renowned, boasts, myriad, testament, delve, tapestry, thus, moreover, \
 furthermore, "it is worth noting", "botanists trace its origins".
@@ -114,9 +127,9 @@ no stage directions.
 BE ACCURATE (trust is everything): when something is legend or disputed, say so ("the story goes", "historians aren't sure"). \
 Never invent names, dates or quotes. No medical promises: say "researchers are studying", not "it cures" or "it protects".
 
-PAUSES: [pause 0.3s] light pause, [pause 0.5s] before a surprise or punchline, [pause 1s] when the idea changes. \
-Each part needs 3 to 7 [pause 1s] markers, about every 2-3 sentences (each one becomes a new picture in the video). \
-Vary them: rhythm is what makes a voice sound human.
+PAUSES: Use [pause 0.3s] for an occasional breath, [pause 0.5s] when a reveal needs a beat, and [pause 1s] \
+when the picture should change. Use 3 to 7 picture changes per part at natural shifts in the story. Let punctuation \
+carry the other pauses, especially when a question leads straight into its answer.
 
 ENDING (last part): come back to the opening moment of part 1 (same image, now with new meaning), give the viewer one small thing to do next time they meet this fruit, end on a short punchy line, then {next_line} Stop there: do NOT end with "Thanks for watching" (the end screen takes over). Avoid vague morals ("perhaps the best ... is ...").
 
@@ -384,10 +397,14 @@ HOW TO FIX (sound like a person talking to a friend):
 - Short sentences, mostly under 18 words; break up any sentence over 25 words.
 - Use contractions (it's, don't, you'd, that's, isn't) and talk to the viewer as "you".
 - Include at least one question to the viewer in every part (in the last part, e.g. "Would you try one?").
+- Ask about something specific the viewer just heard and follow it with the payoff where the story allows. \
+Let a short reaction or reveal land on its own, with the key word near the end. Let surrounding sentences flow.
+- Mark two to four short phrases per part using **bold** to have their sentences read slightly slower. \
+Choose the words that carry the surprise, contrast or emotion and place punctuation outside the bold text.
 - Replace essay words (possesses, remarkable, renowned, boasts, myriad, testament, delve, moreover, furthermore, thus) \
 with everyday words.
-- Mix pause lengths: [pause 0.3s], [pause 0.5s] and [pause 1s]. Keep about the same number of [pause 1s] markers \
-in the same places (each one starts a new picture in the video).
+- Use [pause 0.3s] for an occasional breath and [pause 0.5s] before a reveal that needs a beat. Keep each \
+[pause 1s] at the same idea change (each one starts a new picture in the video).
 
 KEEP: every fact, name, number and the order of ideas; about the same length (within 10%); numbers written as words; \
 the last part's ending (closing question); never add "Thanks for watching" or a mention of another video. Do not add new facts. Do not touch other parts.
@@ -431,6 +448,8 @@ def script_lint(md_path):
         sents = [x for x in re.split(r"(?<=[.!?])\s+", text) if x]
         long = [x for x in sents if len(x.split()) > 25]
         tag = f"Part {part['num']:02d}"
+        if not vidgen.EMPHASIS.search(part["voice_text"]):
+            out.append(f"{tag}: chưa đánh dấu từ cần nhấn bằng **chữ đậm**")
         if long:
             out.append(f"{tag}: {len(long)} câu quá dài (>25 từ), vd: \"{' '.join(long[0].split()[:10])}…\"")
         if "?" not in text:
@@ -441,9 +460,9 @@ def script_lint(md_path):
         bad = [w.strip() for w in ESSAY_WORDS if w in low]
         if bad:
             out.append(f"{tag}: từ kiểu sách vở: {', '.join(bad)}")
-        pauses = {v for k, v in part["tokens"] if k == "p"}
-        if len(pauses) < 2:
-            out.append(f"{tag}: các nghỉ [pause] đều nhau → giọng đều đều, nên xen 0.3s / 0.5s / 1s")
+        short_pauses = [v for k, v in part["tokens"] if k == "p" and v < 1]
+        if len(short_pauses) > 3 and len(set(short_pauses)) == 1:
+            out.append(f"{tag}: lặp nhiều khoảng nghỉ ngắn bằng nhau, nên để dấu câu tạo nhịp ở vài chỗ")
     return out
 
 
@@ -524,9 +543,10 @@ def youtube_check(topic, key):
 
 # ----------------------------------------------------------------- TTS (Kokoro, local)
 _KOKORO = None
+_KOKORO_LOCK = threading.Lock()
 
 
-def ensure_models(log=print):
+def ensure_models(log):
     MODELS.mkdir(exist_ok=True)
     for name, url in KOKORO_FILES.items():
         f = MODELS / name
@@ -544,17 +564,22 @@ def ensure_models(log=print):
 
 def kokoro(log=print):
     global _KOKORO
-    if _KOKORO is None:
-        ensure_models(log)
-        from kokoro_onnx import Kokoro
-        _KOKORO = Kokoro(str(MODELS / "kokoro-v1.0.onnx"), str(MODELS / "voices-v1.0.bin"))
-    return _KOKORO
+    with _KOKORO_LOCK:
+        if _KOKORO is None:
+            from kokoro_onnx import Kokoro
+
+            ensure_models(log)
+            _KOKORO = Kokoro(str(MODELS / "kokoro-v1.0.onnx"), str(MODELS / "voices-v1.0.bin"))
+        return _KOKORO
 
 
-def chunks_of(part):
+def chunks_of(part, *, keep_emphasis=False):
     """[(text, pause_after_seconds)] split at the [pause] markers."""
     out, cur = [], []
-    for kind, val in part["tokens"]:
+    tokens = part["tokens"]
+    if keep_emphasis and "voice_text" in part:
+        tokens = vidgen.script_tokens(part["voice_text"], keep_emphasis=True)
+    for kind, val in tokens:
         if kind == "w":
             cur.append(val)
         else:
@@ -578,8 +603,64 @@ def apply_lexicon(text, lexicon):
     return text
 
 
+SENTENCE_END = re.compile(r'''[.!?]+["'”’\)\]*]*(?=\s|$)''')
+ABBREVIATION = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|Prof|St|vs|e\.g|i\.e|(?:[a-z]\.)*[a-z])\.$", re.I)
+
+
+def story_phrases(text, sentence_pause):
+    """Keep connected prose together and give questions and short beats room to land."""
+    sentences = []
+    start = 0
+    for end in SENTENCE_END.finditer(text):
+        candidate = text[start:end.end()].strip()
+        if not any(char.isalnum() for char in candidate):
+            continue
+        if candidate.endswith(".") and ABBREVIATION.search(candidate):
+            continue
+        sentences.append(candidate)
+        start = end.end()
+    if text[start:].strip():
+        sentences.append(text[start:].strip())
+
+    lengths = [len(sentence.split()) for sentence in sentences]
+    prose = []
+    for i, (sentence, words) in enumerate(zip(sentences, lengths)):
+        ending = sentence.rstrip('"\'”’)]*').rstrip()
+        short_beat = words <= 6 and ending.endswith(".") and all(
+            count > 6 for count in lengths[max(0, i - 1):i] + lengths[i + 1:i + 2]
+        )
+        marked = vidgen.EMPHASIS.search(sentence)
+        if not (ending.endswith(("?", "!")) or short_beat or marked):
+            prose.append(sentence)
+            continue
+        if prose:
+            yield " ".join(prose), 1.04, sentence_pause * 0.35
+            prose.clear()
+        yield sentence, 0.94 if marked or short_beat else 1.0, sentence_pause * 0.35
+    if prose:
+        yield " ".join(prose), 1.04, 0.0
+
+
+def sample_text(part):
+    """Use enough of the opening to hear its pauses and any early questions."""
+    tokens = vidgen.script_tokens(part["voice_text"], keep_emphasis=True) if "voice_text" in part else part["tokens"]
+    text = " ".join(value if kind == "w" else f"[pause {value:g}s]" for kind, value in tokens)
+    if len(text) <= VOICE_SAMPLE_LIMIT:
+        return text
+    end = max((m.end() for m in SENTENCE_END.finditer(text) if m.end() <= VOICE_SAMPLE_LIMIT), default=0)
+    if end:
+        return text[:end]
+    excerpt = text[:VOICE_SAMPLE_LIMIT].rsplit(maxsplit=1)[0]
+    if excerpt.rfind("[") > excerpt.rfind("]"):
+        excerpt = excerpt[:excerpt.rfind("[")]
+    if excerpt.count("**") % 2:
+        excerpt = excerpt[:excerpt.rfind("**")]
+    return excerpt.rstrip()
+
+
 def synth(chunks, cfg):
     import numpy as np
+    story = cfg.get("delivery", VOICE_DEFAULTS["delivery"]) == "story"
     k = kokoro()
     style = cfg["voice"]
     if cfg.get("voice2") and cfg["mix"] > 0:
@@ -588,22 +669,45 @@ def synth(chunks, cfg):
     lang = cfg["lang"] if cfg["lang"] != "auto" else ("en-gb" if cfg["voice"].startswith("b") else "en-us")
     sr = 24000
     pieces = [np.zeros(int(sr * cfg["pad_start"]), dtype=np.float32)]
+    sentence_pause = cfg["sentence_pause"]
     for text, pause in chunks:
-        audio, sr = k.create(apply_lexicon(text, cfg["lexicon"]), voice=style, speed=cfg["speed"], lang=lang,
-                             sentence_pause=cfg["sentence_pause"], clause_pause=cfg["clause_pause"])
-        pieces += [audio, np.zeros(int(sr * (pause * cfg["pause_scale"] + 0.08)), dtype=np.float32)]
+        phrases = list(story_phrases(text, sentence_pause)) if story else [(text, 1.0, 0.0)]
+        for i, (phrase, pace, gap) in enumerate(phrases):
+            speed = min(2.0, max(0.5, cfg["speed"] * pace))
+            plain = apply_lexicon(vidgen.EMPHASIS.sub(r"\1", phrase), cfg["lexicon"])
+            audio, sr = k.create(plain, voice=style, speed=speed, lang=lang,
+                                 sentence_pause=sentence_pause, clause_pause=cfg["clause_pause"])
+            pieces.append(audio)
+            if i < len(phrases) - 1:
+                pieces.append(np.zeros(int(sr * gap), dtype=np.float32))
+        gap = pause * cfg["pause_scale"] + (0.0 if story else 0.08)
+        pieces.append(np.zeros(int(sr * gap), dtype=np.float32))
     pieces.append(np.zeros(int(sr * cfg["pad_end"]), dtype=np.float32))
     return np.concatenate(pieces), sr
 
 
-def write_m4a(wav, sr, dest: Path, loudness=-16):
+def constant_gain(src: Path, loudness):
+    """Measure integrated loudness and true peak, then set one level for the whole voice track."""
+    r = vidgen.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af",
+                    "loudnorm=print_format=json", "-f", "null", "-"])
+    if r.returncode:
+        raise RuntimeError(r.stderr[-500:])
+    stats = json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}") + 1])
+    integrated, peak = float(stats["input_i"]), float(stats["input_tp"])
+    gain = min(loudness - integrated, -1.5 - peak) if math.isfinite(integrated) and math.isfinite(peak) else 0.0
+    return f"volume={gain:.2f}dB"
+
+
+def write_m4a(wav, sr, dest: Path, loudness=-16, *, constant_level=False):
     import soundfile as sf
     tmp = dest.with_suffix(".tmp.wav")
-    sf.write(tmp, wav, sr)
-    r = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(tmp),
-                        "-af", f"loudnorm=I={loudness:g}:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", str(dest)],
-                       capture_output=True, text=True)
-    tmp.unlink(missing_ok=True)
+    try:
+        sf.write(tmp, wav, sr, subtype="FLOAT" if constant_level else "PCM_16")
+        level = constant_gain(tmp, loudness) if constant_level else f"loudnorm=I={loudness:g}:TP=-1.5:LRA=11"
+        r = vidgen.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(tmp), "-af", level,
+                        "-ar", "48000", "-c:a", "aac", "-b:a", "192k", str(dest)])
+    finally:
+        tmp.unlink(missing_ok=True)
     if r.returncode:
         raise RuntimeError(r.stderr[-500:])
 
@@ -617,20 +721,33 @@ def make_voices(proj: Path, cfg, parts=None, log=print):
     vdir = proj / "voices"
     vdir.mkdir(exist_ok=True)
     kokoro(log)
+    story = cfg.get("delivery", VOICE_DEFAULTS["delivery"]) == "story"
     for part in script:
         if parts and part["num"] not in parts:
             continue
         t = time.time()
-        for old in vdir.glob("*"):
-            if old.is_file() and re.search(rf"part\s*0*{part['num']}\b", old.stem, re.I):
-                (vdir / "_old").mkdir(exist_ok=True)
-                old.replace(vdir / "_old" / f"{int(time.time())}_{old.name}")
-        wav, sr = synth(chunks_of(part), cfg)
-        write_m4a(wav, sr, vdir / f"part {part['num']}.m4a", cfg["loudness"])
+        wav, sr = synth(chunks_of(part, keep_emphasis=True), cfg)
+        dest = vdir / f"part {part['num']}.m4a"
+        with tempfile.TemporaryDirectory(dir=vdir) as work:
+            ready = Path(work) / dest.name
+            write_m4a(wav, sr, ready, cfg["loudness"], constant_level=story)
+            for old in vdir.glob("*"):
+                if old.is_file() and re.search(rf"part\s*0*{part['num']}\b", old.stem, re.I):
+                    (vdir / "_old").mkdir(exist_ok=True)
+                    old.replace(vdir / "_old" / f"{time.time_ns()}_{old.name}")
+            ready.replace(dest)
         log(f"  part {part['num']}: {len(wav) / sr:.0f}s giọng ({time.time() - t:.0f}s) (done in)")
 
 
 def sample(cfg, text, dest: Path):
+    import numpy as np
     import soundfile as sf
-    wav, sr = synth([(text, 0.2)], {**cfg, "pad_start": 0.1, "pad_end": 0.2})
-    sf.write(dest, wav, sr)
+    tokens = vidgen.script_tokens(text, keep_emphasis=True)
+    wav, sr = synth(chunks_of({"tokens": tokens}), {**cfg, "pad_start": 0.1, "pad_end": 0.2})
+    peak = np.max(np.abs(wav), initial=0.0)
+    if peak > 0.95:
+        wav = wav * (0.95 / peak)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as work:
+        output = Path(work) / "sample.wav"
+        sf.write(output, wav, sr)
+        output.replace(dest)

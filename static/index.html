@@ -345,6 +345,7 @@ async function renderVoiceCard(hasScript) {
       <label>Tỉ lệ giọng trộn <span class="muted" id="v_mix_v">${Math.round(c.mix * 100)}%</span>
         <input id="v_mix" type="range" min="0" max="0.9" step="0.05" value="${c.mix}" ${c.voice2 ? '' : 'disabled'}></label>
       <label>Giọng / nhấn âm<select id="v_lang"><option value="auto">Tự theo giọng</option><option value="en-gb">Anh-Anh</option><option value="en-us">Anh-Mỹ</option></select></label>
+      <label>Cách đọc<select id="v_delivery"><option value="story">Kể chuyện</option><option value="steady">Nhịp đều (kiểu cũ)</option></select></label>
       ${VF.map(([id, l, , x]) => `<label>${l} <span class="muted" id="v_${id}_v">${x.fmt(+c[id])}</span>
         <input id="v_${id}" type="range" min="${x.min}" max="${x.max}" step="${x.step}" value="${c[id]}"></label>`).join('')}
       <label>Âm lượng chuẩn<select id="v_loudness"><option value="-14">−14 LUFS (chuẩn YouTube)</option><option value="-16">−16 LUFS (nhẹ hơn)</option><option value="-18">−18 LUFS</option></select></label>
@@ -352,22 +353,23 @@ async function renderVoiceCard(hasScript) {
     <label style="display:block;margin-top:10px">Từ điển phát âm <span class="muted" style="font-size:12px">— mỗi dòng: <code>từ = cách đọc</code>, ví dụ <code>açaí = ah-sah-EE</code>, <code>Guilin = gway-lin</code></span>
       <textarea id="v_lexicon" rows="3" style="font-family:ui-monospace,monospace;font-size:13px" placeholder="baobab = BAY-oh-bab">${esc(c.lexicon)}</textarea></label>
     <div class="row" style="margin-top:8px;flex-wrap:nowrap">
-      <input id="v_text" style="flex:1;min-width:0" value="${esc(d.first || 'Imagine a fruit sweeter than sugar.')}" title="Câu dùng để nghe thử">
+      <textarea id="v_text" rows="3" maxlength="800" style="flex:1;min-width:0" aria-label="Đoạn dùng để nghe thử">${esc(d.first || 'What does a ripe mango smell like? Sweet, with a hint of flowers.')}</textarea>
       <button onclick="playSample()">▶ Nghe thử</button><button onclick="resetVoice()" title="Về mặc định">↺</button></div>
+    <p class="muted" style="font-size:12px">Chế độ Kể chuyện đọc chậm hơn ở câu có cụm đánh dấu như <code>It was **the seed**.</code></p>
     <div class="row" style="margin-top:12px">
       <button class="primary" onclick="genVoices()" ${hasScript ? '' : 'disabled'}>🎙 Tạo giọng đọc cho ${esc(S.project)}</button>
       <label class="row" style="gap:4px">Chỉ part <input id="v_parts" placeholder="trống = tất cả ${d.parts}" style="width:150px"></label>
       <span class="muted" style="font-size:12px">Bản cũ cất vào voices/_old · ~30–50s mỗi phút giọng · xong tự phân cảnh</span></div>
     <div id="voiceJob"></div>`;
-  $('#v_lang').value = c.lang; $('#v_loudness').value = String(Math.round(c.loudness));
+  $('#v_lang').value = c.lang; $('#v_loudness').value = String(Math.round(c.loudness)); $('#v_delivery').value = c.delivery;
   VF.forEach(([id, , , x]) => $('#v_' + id).addEventListener('input', e => $(`#v_${id}_v`).textContent = x.fmt(+e.target.value)));
   $('#v_mix').addEventListener('input', e => $('#v_mix_v').textContent = Math.round(e.target.value * 100) + '%');
   $('#v_voice2').addEventListener('change', e => { $('#v_mix').disabled = !e.target.value; });
-  box.querySelectorAll('select,input[type=range],textarea').forEach(el => el.addEventListener('change', saveVoice));
+  box.querySelectorAll('select,input[type=range],#v_lexicon').forEach(el => el.addEventListener('change', saveVoice));
 }
 function voiceForm() {
   const o = {voice: $('#v_voice').value, voice2: $('#v_voice2').value, mix: +$('#v_mix').value, lang: $('#v_lang').value,
-             loudness: +$('#v_loudness').value, lexicon: $('#v_lexicon').value};
+             loudness: +$('#v_loudness').value, lexicon: $('#v_lexicon').value, delivery: $('#v_delivery').value};
   VF.forEach(([id]) => o[id] = +$('#v_' + id).value);
   return o;
 }

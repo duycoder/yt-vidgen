@@ -9,6 +9,8 @@ Copy `settings.example.json` thành `settings.json` (hoặc nhập key trong tab
 
 Chạy `start.bat` (hoặc `python app.py`) rồi mở http://127.0.0.1:8765
 
+Trong **Giọng đọc**, chế độ **Kể chuyện** đọc chậm hơn ở câu có cụm đánh dấu như `**the seed**`. **Nghe thử** phát WAV trực tiếp từ Kokoro. Khi lưu M4A, app dùng một mức âm lượng cho cả phần. Tạo giọng cần `kokoro-onnx` và `soundfile`.
+
 1. **① Dữ liệu**: tạo project, kéo thả file kịch bản `.md` + các file voice → kiểm tra bảng ghép part ↔ voice → **Phân cảnh**.
 2. **② Cảnh & Ảnh**: mỗi cảnh có lời thoại, nút ▶ nghe đúng đoạn voice, từ khoá tìm ảnh, prompt AI.
    - **⚡ Auto-fill**: tự lấy ảnh ngang đầu tiên, chưa trùng, cho mọi cảnh còn thiếu, thử lần lượt các nguồn đã tick.
