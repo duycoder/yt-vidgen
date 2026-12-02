@@ -1,0 +1,129 @@
+{
+  "sid": "p08_s01",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:52",
+  "segments": [
+    {
+      "text": "Now we reach the supermarket mystery. Why do so many countries sell the same mango? Meet Tommy Atkins. It's one of the world's most widely traded commercial mango varieties.",
+      "title": "Bí ẩn xoài Tommy Atkins",
+      "desc": "Một siêu thị hiện đại với những quả xoài Tommy Atkins vỏ đỏ vàng được xếp ngay ngắn trên quầy trái cây, gợi lên sự phổ biến của giống xoài này trên thị trường quốc tế.",
+      "queries": [
+        "supermarket mango display",
+        "Tommy Atkins mango",
+        "mango export market"
+      ],
+      "query": "supermarket Tommy Atkins mango commercial trade",
+      "short": "Tommy Atkins mango",
+      "prompt": "A realistic documentary photograph of a modern international supermarket produce section in the early 21st century, featuring a neatly arranged display of Tommy Atkins mangoes as the unmistakable central subject. Show medium to large oval mangoes with distinctive deep red blushes, green patches and yellow-orange areas on their skins, arranged naturally in shallow wooden produce crates. A few shoppers in ordinary contemporary clothing browse the fruit section in the softly blurred background. Bright clean supermarket lighting, eye-level medium close-up camera angle focused on the mango display, realistic fruit textures and accurate commercial supermarket surroundings. The scene communicates how one commercial mango variety became widely available across many countries.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Shelf_with_many_varieties_of_energy_drink_%27Monster%27_%28cropped_to_Monster%29.jpg/1920px-Shelf_with_many_varieties_of_energy_drink_%27Monster%27_%28cropped_to_Monster%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Shelf_with_many_varieties_of_energy_drink_%27Monster%27_%28cropped_to_Monster%29.jpg/500px-Shelf_with_many_varieties_of_energy_drink_%27Monster%27_%28cropped_to_Monster%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2139,
+          "height": 2191,
+          "title": "Shelf with many varieties of energy drink 'Monster' (cropped to Monster).jpg",
+          "author": "Pittigrilli",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Shelf_with_many_varieties_of_energy_drink_%27Monster%27_(cropped_to_Monster).jpg",
+          "source": "wikimedia",
+          "fit": 0.864,
+          "q": "supermarket mango display"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Mango_display_in_a_supermarket.jpg/1920px-Mango_display_in_a_supermarket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Mango_display_in_a_supermarket.jpg/500px-Mango_display_in_a_supermarket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3144,
+          "height": 4192,
+          "title": "Mango display in a supermarket.jpg",
+          "author": "AmyAbroad",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_display_in_a_supermarket.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "supermarket mango display"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Supermarket_Digital_Displays_%282927051130%29.jpg/1920px-Supermarket_Digital_Displays_%282927051130%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Supermarket_Digital_Displays_%282927051130%29.jpg/500px-Supermarket_Digital_Displays_%282927051130%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2112,
+          "height": 2816,
+          "title": "Supermarket Digital Displays (2927051130).jpg",
+          "author": "yuensolee",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Supermarket_Digital_Displays_(2927051130).jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "supermarket mango display"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Shelf_with_many_varieties_of_energy_drink_%27Monster%27_%28and_some_other_brands_at_top%29.jpg/1920px-Shelf_with_many_varieties_of_energy_drink_%27Monster%27_%28and_some_other_brands_at_top%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Shelf_with_many_varieties_of_energy_drink_%27Monster%27_%28and_some_other_brands_at_top%29.jpg/500px-Shelf_with_many_varieties_of_energy_drink_%27Monster%27_%28and_some_other_brands_at_top%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2300,
+          "height": 3400,
+          "title": "Shelf with many varieties of energy drink 'Monster' (and some other brands at top).jpg",
+          "author": "Pittigrilli",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Shelf_with_many_varieties_of_energy_drink_%27Monster%27_(and_some_other_brands_at_top).jpg",
+          "source": "wikimedia",
+          "fit": 0.798,
+          "q": "supermarket mango display"
+        },
+        {
+          "url": "https://live.staticflickr.com/7249/7795429150_1d1ef58def_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/5ff5229b-3dde-4762-a075-8dc6125f8cb6/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Bananen und Mangos",
+          "author": "chris_freiburg",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/10419171@N02/7795429150",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "supermarket mango display"
+        },
+        {
+          "url": "https://live.staticflickr.com/937/42804464614_d756e677cd_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/41d0fbab-d935-4167-9c64-9d8b2c897352/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Exotic tropical fruit mang on the night market of Bali island.",
+          "author": "Artem Beliaikin",
+          "license": "CC CC0 1.0",
+          "page": "https://www.flickr.com/photos/157635012@N07/42804464614",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "supermarket mango display"
+        },
+        {
+          "url": "https://live.staticflickr.com/3260/2520685346_fe730d4362.jpg",
+          "thumb": "https://api.openverse.org/v1/images/c4e62c46-3fa1-477f-a5eb-45dfd8a8e47f/thumb/",
+          "width": 500,
+          "height": 375,
+          "title": "Mango display",
+          "author": "paulancheta",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/53493424@N00/2520685346",
+          "source": "openverse",
+          "fit": 0.4,
+          "q": "supermarket mango display"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Mango_TommyAtkins02_Asit.jpg/1920px-Mango_TommyAtkins02_Asit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Mango_TommyAtkins02_Asit.jpg/500px-Mango_TommyAtkins02_Asit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3264,
+          "height": 2448,
+          "title": "Mango TommyAtkins02 Asit.jpg",
+          "author": "Asit K. Ghosh  Thaumaturgist",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_TommyAtkins02_Asit.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Tommy Atkins mango"
+        }
+      ],
+      "slot": "p08_s01",
+      "t0": 0.0,
+      "t1": 11.02
+    }
+  ]
+}

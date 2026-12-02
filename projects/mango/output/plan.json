@@ -1,0 +1,253 @@
+{
+  "script": "script.md",
+  "parts": [
+    {
+      "num": 1,
+      "title": "The Mango That Took Over the World",
+      "voice": "part 1.m4a",
+      "duration": 40.6,
+      "scenes": [
+        {
+          "id": "p01_s01",
+          "start": 0.0,
+          "end": 15.346,
+          "text": "You cut into a perfectly ripe mango. The knife slips through golden flesh, and sweet juice runs down your fingers. The smell is almost impossible to ignore. It's floral, sweet, and a little tropical. You take a bite. Soft, buttery, and just slightly tangy."
+        },
+        {
+          "id": "p01_s02",
+          "start": 15.346,
+          "end": 33.732,
+          "text": "But here's something strange. Walk into a supermarket in New York, London, or Singapore, and you'll often find the same kind of mango. Same golden skin. Same smooth texture. Same familiar taste. How did one variety become so popular across the planet? And what happened to all the others?"
+        },
+        {
+          "id": "p01_s03",
+          "start": 33.732,
+          "end": 40.6,
+          "text": "The answer involves ancient kingdoms, ocean voyages, and a fruit that people couldn't stop growing."
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "title": "Where Mangoes First Grew",
+      "voice": "part 2.m4a",
+      "duration": 46.7,
+      "scenes": [
+        {
+          "id": "p02_s01",
+          "start": 0.0,
+          "end": 10.889,
+          "text": "Long before supermarkets existed, mango trees were growing across South Asia. Their wild ancestors came from the region around northeastern India, Bangladesh, and Myanmar."
+        },
+        {
+          "id": "p02_s02",
+          "start": 10.889,
+          "end": 31.669,
+          "text": "People began cultivating mangoes thousands of years ago. Over generations, they selected trees with sweeter flesh, less fibre, and better fruit. Slowly, the mango became something special. It wasn't just food. It became part of everyday life, culture, and agriculture. India became one of its most important centres of cultivation."
+        },
+        {
+          "id": "p02_s03",
+          "start": 31.669,
+          "end": 46.7,
+          "text": "And here's the interesting part. Mango trees can live for generations. Some become enormous, spreading wide branches and producing fruit year after year. Imagine planting a tree that your grandchildren might still harvest. Pretty incredible, right?"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "title": "The Many Names of One Fruit",
+      "voice": "part 3.m4a",
+      "duration": 47.8,
+      "scenes": [
+        {
+          "id": "p03_s01",
+          "start": 0.0,
+          "end": 8.74,
+          "text": "Even the word mango has travelled a long way. In English, it came through Portuguese traders, who borrowed it from words used in southern India."
+        },
+        {
+          "id": "p03_s02",
+          "start": 8.74,
+          "end": 30.401,
+          "text": "As the fruit crossed languages and oceans, its name changed too. But mangoes had stories long before Europeans arrived. In Indian traditions, they're linked with love, prosperity, and new beginnings. Some legends connect mango trees with gods and sacred places. Historical stories also tell us that rulers enjoyed mangoes as prized gifts."
+        },
+        {
+          "id": "p03_s03",
+          "start": 30.401,
+          "end": 47.8,
+          "text": "But are all these stories historically true? Not necessarily. Legends and historical records don't always agree. Still, one thing's clear. Mangoes became deeply connected to life in South Asia. Honestly, can you think of many fruits with such a colourful cultural history?"
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "title": "More Than Something Sweet to Eat",
+      "voice": "part 4.m4a",
+      "duration": 43.6,
+      "scenes": [
+        {
+          "id": "p04_s01",
+          "start": 0.0,
+          "end": 9.24,
+          "text": "For centuries, mangoes were used in far more ways than dessert. In South Asia, people ate ripe mangoes fresh and used unripe ones in cooking."
+        },
+        {
+          "id": "p04_s02",
+          "start": 9.24,
+          "end": 27.472,
+          "text": "Green mangoes bring a sharp, sour taste. They're perfect for chutneys, pickles, and spicy dishes. In some places, dried mango powder adds a tangy kick to everyday meals. Mango leaves also have cultural importance. They're used in traditional decorations during festivals and celebrations."
+        },
+        {
+          "id": "p04_s03",
+          "start": 27.472,
+          "end": 43.6,
+          "text": "The fruit itself was preserved when fresh mangoes weren't available. People dried slices in the sun or turned them into preserves. Would you rather eat a juicy ripe mango or a sour green one? Both have their fans. And both deserve a place at the table."
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "title": "How a Mango Tree Makes Its Fruit",
+      "voice": "part 5.m4a",
+      "duration": 45.9,
+      "scenes": [
+        {
+          "id": "p05_s01",
+          "start": 0.0,
+          "end": 24.731,
+          "text": "A mango tree doesn't rush anything. It can take several years to produce its first proper harvest. When the season arrives, tiny flowers appear in large clusters. Some are male. Others contain both male and female parts. Insects help move pollen between flowers. Not every flower becomes a mango. In fact, most don't. The successful ones slowly develop into small green fruits."
+        },
+        {
+          "id": "p05_s02",
+          "start": 24.731,
+          "end": 45.9,
+          "text": "Over time, the flesh grows around one large, flat seed. The skin changes colour depending on the variety. Some mangoes turn yellow or red. Others stay mostly green when ripe. And that huge seed inside? It's why mangoes belong to the same broad fruit family as cashews and pistachios. Nature loves surprising connections."
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "title": "The Science Behind That Incredible Taste",
+      "voice": "part 6.m4a",
+      "duration": 47.7,
+      "scenes": [
+        {
+          "id": "p06_s01",
+          "start": 0.0,
+          "end": 10.333,
+          "text": "Why does a ripe mango taste so sweet? The answer is chemistry. As mangoes mature, starches break down into sugars. That's when the flesh becomes softer and sweeter."
+        },
+        {
+          "id": "p06_s02",
+          "start": 10.333,
+          "end": 34.806,
+          "text": "The fruit also develops aromatic compounds. These create its distinctive smell. Depending on the variety, you might notice floral, citrus, honey, or even slightly pine-like notes. There's another interesting detail. Mango flesh contains natural fibres, but some varieties have much more than others. That's why one mango feels smooth and buttery, while another leaves strings between your teeth."
+        },
+        {
+          "id": "p06_s03",
+          "start": 34.806,
+          "end": 47.7,
+          "text": "And the bright orange colour? It's partly linked to carotenoids, natural pigments also found in carrots. So next time you eat one, you're enjoying a surprisingly complex little chemical factory."
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "title": "How Mangoes Conquered the Tropics",
+      "voice": "part 7.m4a",
+      "duration": 50.0,
+      "scenes": [
+        {
+          "id": "p07_s01",
+          "start": 0.0,
+          "end": 6.775,
+          "text": "Mangoes didn't stay in South Asia. Traders, travellers, and sailors carried them across the Indian Ocean."
+        },
+        {
+          "id": "p07_s02",
+          "start": 6.775,
+          "end": 31.761,
+          "text": "They reached Southeast Asia, where local farmers developed their own varieties and growing traditions. Later, Portuguese traders helped spread mango cultivation to parts of Africa and Brazil. From there, the fruit travelled further across tropical regions. Spanish traders also helped introduce mangoes to the Philippines and other parts of the Americas. Each region adapted the fruit to local conditions."
+        },
+        {
+          "id": "p07_s03",
+          "start": 31.761,
+          "end": 50.0,
+          "text": "Thailand developed famous varieties like Nam Dok Mai. The Philippines became known for Carabao mangoes. India continued producing many traditional favourites. Isn't that amazing? One fruit travelled thousands of kilometres and became part of completely different food cultures."
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "title": "The Mystery of the One Mango Clone",
+      "voice": "part 8.m4a",
+      "duration": 46.4,
+      "scenes": [
+        {
+          "id": "p08_s01",
+          "start": 0.0,
+          "end": 11.043,
+          "text": "Now we reach the supermarket mystery. Why do so many countries sell the same mango? Meet Tommy Atkins. It's one of the world's most widely traded commercial mango varieties."
+        },
+        {
+          "id": "p08_s02",
+          "start": 11.043,
+          "end": 28.251,
+          "text": "It became popular because it travels well. Its skin is relatively tough, it handles shipping, and it has a long shelf life. Its bright red colour also looks attractive in stores. But here's the twist. Tommy Atkins isn't the only mango worth growing. Not even close."
+        },
+        {
+          "id": "p08_s03",
+          "start": 28.251,
+          "end": 46.4,
+          "text": "There are hundreds of named mango varieties, with different colours, flavours, textures, and shapes. Some are sweeter. Some are more aromatic. Some have almost no annoying fibres. The supermarket didn't choose the world's most delicious mango. It chose a variety that works well for global business."
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "title": "How to Choose and Enjoy a Better Mango",
+      "voice": "part 9.m4a",
+      "duration": 42.3,
+      "scenes": [
+        {
+          "id": "p09_s01",
+          "start": 0.0,
+          "end": 18.478,
+          "text": "So how do you pick a good mango? First, don't trust colour alone. Some ripe mangoes stay green. Instead, gently press near the stem. A ripe fruit should give slightly, like a soft peach. Smell the top near the stem, too. A sweet, fruity smell is usually a good sign. No smell? It might need more time."
+        },
+        {
+          "id": "p09_s02",
+          "start": 18.478,
+          "end": 42.3,
+          "text": "Leave firm mangoes at room temperature until they soften. Once ripe, put them in the refrigerator to slow further ripening. You can find them in supermarkets, Asian grocery stores, and farmers' markets. Want an easy way to eat one? Slice both sides around the flat seed, score the flesh, and push the skin outward. Messy fingers are part of the experience. Honestly, that's half the fun."
+        }
+      ]
+    },
+    {
+      "num": 10,
+      "title": "The Mango Is Bigger Than the Supermarket",
+      "voice": "part 10.m4a",
+      "duration": 58.5,
+      "scenes": [
+        {
+          "id": "p10_s01",
+          "start": 0.0,
+          "end": 12.768,
+          "text": "Today, mangoes grow across tropical and subtropical regions. India remains the world's largest producer. Countries like China, Thailand, Indonesia, and Mexico also grow huge quantities."
+        },
+        {
+          "id": "p10_s02",
+          "start": 12.768,
+          "end": 36.982,
+          "text": "But global trade only tells part of the story. Every region has its own favourite mango. A supermarket in America might offer Tommy Atkins. Meanwhile, a market in Vietnam might sell fragrant local varieties. Next time you buy a mango, remember what you're tasting. It's thousands of years of human history. Farmers selected it. Traders carried it. Different cultures made it their own."
+        },
+        {
+          "id": "p10_s03",
+          "start": 36.982,
+          "end": 58.5,
+          "text": ". So next time that juice runs down your fingers, remember: this fruit took thousands of years to reach your kitchen. And if you ever spot a mango you don't recognise at the market? Buy it. It might be the best one you've ever had. Which mango did you grow up with? Tell me in the comments. Thanks for watching."
+        }
+      ]
+    }
+  ]
+}

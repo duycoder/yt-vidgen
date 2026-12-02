@@ -1,0 +1,251 @@
+{
+  "sid": "p08_s03",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:54",
+  "segments": [
+    {
+      "text": "There are hundreds of named mango varieties, with different colours, flavours, textures, and shapes. Some are sweeter. Some are more aromatic.",
+      "title": "Thế giới đa dạng của xoài",
+      "desc": "Một người nông dân tại chợ trái cây nhiệt đới trưng bày nhiều giống xoài với hình dáng, màu sắc và kích thước khác nhau.",
+      "queries": [
+        "mango market",
+        "mango varieties",
+        "tropical mangoes"
+      ],
+      "query": "mango market mango varieties tropical fruit",
+      "short": "mango varieties",
+      "prompt": "A real tropical fruit market in South Asia in the present day, displaying a remarkable selection of different mango varieties. A wooden market table holds several distinct mango types with naturally varying shapes, sizes, skin colours ranging from green and yellow to golden and reddish, and different textures. A local South Asian farmer in simple contemporary everyday clothing carefully examines and compares the fruits. Individual mangoes are clearly visible and recognizable as mangoes. Warm natural morning sunlight, authentic rural market surroundings, eye-level medium close-up camera angle, realistic fruit details.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Mango_fruits.JPG/1920px-Mango_fruits.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Mango_fruits.JPG/500px-Mango_fruits.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2592,
+          "height": 1944,
+          "title": "Mango fruits.JPG",
+          "author": "Bhaskaranaidu",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_fruits.JPG",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Mango_market_along_the_Powerpet_station_road%2C_Eluru.jpg/1920px-Mango_market_along_the_Powerpet_station_road%2C_Eluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Mango_market_along_the_Powerpet_station_road%2C_Eluru.jpg/500px-Mango_market_along_the_Powerpet_station_road%2C_Eluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6000,
+          "height": 4000,
+          "title": "Mango market along the Powerpet station road, Eluru.jpg",
+          "author": "iMahesh",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_market_along_the_Powerpet_station_road,_Eluru.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Mango_hawker_inside_market.jpg/1920px-Mango_hawker_inside_market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Mango_hawker_inside_market.jpg/500px-Mango_hawker_inside_market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2256,
+          "height": 1496,
+          "title": "Mango hawker inside market.jpg",
+          "author": "Bembety",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_hawker_inside_market.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango market"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Mango_Market.jpg",
+          "thumb": "https://api.openverse.org/v1/images/852999c4-730e-40b3-8697-53a1f5ff73b1/thumb/",
+          "width": 2701,
+          "height": 1390,
+          "title": "Mango Market",
+          "author": "కాసుబాబు",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=130167935",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "mango market"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Mango_market_along_the_Powerpet_station_road%2C_Eluru.jpg",
+          "thumb": "https://api.openverse.org/v1/images/a69cf847-58aa-4f79-905f-61c607939276/thumb/",
+          "width": 6000,
+          "height": 4000,
+          "title": "Mango market along the Powerpet station road, Eluru",
+          "author": "iMahesh",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=165752742",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "mango market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Mangoes_waiting_for_customers%2C_at_a_market_in_morning.jpg/1920px-Mangoes_waiting_for_customers%2C_at_a_market_in_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Mangoes_waiting_for_customers%2C_at_a_market_in_morning.jpg/500px-Mangoes_waiting_for_customers%2C_at_a_market_in_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3120,
+          "height": 4160,
+          "title": "Mangoes waiting for customers, at a market in morning.jpg",
+          "author": "Billjones94",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mangoes_waiting_for_customers,_at_a_market_in_morning.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "mango market"
+        },
+        {
+          "url": "https://live.staticflickr.com/893/41449544005_1080186dd0_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/70873ba9-969c-403f-b2a0-3d9365267ab8/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Mango Market",
+          "author": "joegoauk73",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/95914901@N08/41449544005",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "mango market"
+        },
+        {
+          "url": "https://live.staticflickr.com/3216/2794167298_d39edde514_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/bbf89037-9628-470b-b849-e072a6a1004f/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Indian mango market stall",
+          "author": "Kaustav Bhattacharya",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/21378578@N00/2794167298",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "mango market"
+        }
+      ],
+      "slot": "p08_s03",
+      "t0": 28.07,
+      "t1": 36.59
+    },
+    {
+      "text": "Some have almost no annoying fibres. The supermarket didn't choose the world's most delicious mango. It chose a variety that works well for global business.",
+      "title": "Kinh doanh thay vì hương vị",
+      "desc": "Những quả xoài đồng đều được phân loại và đóng hộp trên dây chuyền xuất khẩu hiện đại để phục vụ các siêu thị quốc tế.",
+      "queries": [
+        "mango packing",
+        "mango export",
+        "mango sorting"
+      ],
+      "query": "mango packing export supermarket commercial agriculture",
+      "short": "mango packing",
+      "prompt": "A modern commercial mango packing facility in Brazil in the present day, illustrating the global mango export industry. Workers wearing practical clean factory uniforms, hair coverings and gloves carefully sort uniform red-and-green mangoes along a conveyor belt. The fruits are selected for consistent size, attractive appearance, durability and suitability for long-distance shipping rather than exceptional flavour. Neatly arranged cardboard export boxes and clean industrial packing equipment are visible in the background, without readable labels or commercial logos. Bright overhead factory lighting, documentary photography, slightly elevated three-quarter camera angle, one clear focal subject showing the commercial selection process.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/The_Cuba_review_%281907-1931%29_%2820183700363%29.jpg/1920px-The_Cuba_review_%281907-1931%29_%2820183700363%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/The_Cuba_review_%281907-1931%29_%2820183700363%29.jpg/500px-The_Cuba_review_%281907-1931%29_%2820183700363%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1956,
+          "height": 1270,
+          "title": "The Cuba review (1907-1931) (20183700363).jpg",
+          "author": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Cuba_review_(1907-1931)_(20183700363).jpg",
+          "source": "wikimedia",
+          "fit": 0.995,
+          "q": "mango packing"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/2023-05-25_Agriculture_Secretary_Wahida_Akter_inaugurates_mango_export_program_at_central_packing_house_Shyampur_Dhaka_%28PID-0015803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c1/2023-05-25_Agriculture_Secretary_Wahida_Akter_inaugurates_mango_export_program_at_central_packing_house_Shyampur_Dhaka_%28PID-0015803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1890,
+          "height": 1404,
+          "title": "2023-05-25 Agriculture Secretary Wahida Akter inaugurates mango export program at central packing house Shyampur Dhaka (PID-0015803).jpg",
+          "author": "Press Information Department",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:2023-05-25_Agriculture_Secretary_Wahida_Akter_inaugurates_mango_export_program_at_central_packing_house_Shyampur_Dhaka_(PID-0015803).jpg",
+          "source": "wikimedia",
+          "fit": 0.99,
+          "q": "mango packing"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/The_Cuba_review_%281907-1931.%29_%2820182859733%29.jpg/1920px-The_Cuba_review_%281907-1931.%29_%2820182859733%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/The_Cuba_review_%281907-1931.%29_%2820182859733%29.jpg/500px-The_Cuba_review_%281907-1931.%29_%2820182859733%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1946,
+          "height": 1610,
+          "title": "The Cuba review (1907-1931.) (20182859733).jpg",
+          "author": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Cuba_review_(1907-1931.)_(20182859733).jpg",
+          "source": "wikimedia",
+          "fit": 0.914,
+          "q": "mango packing"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Packing_a_cut_mangoe.jpg/1920px-Packing_a_cut_mangoe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Packing_a_cut_mangoe.jpg/500px-Packing_a_cut_mangoe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2868,
+          "height": 3312,
+          "title": "Packing a cut mangoe.jpg",
+          "author": "Ssemmanda will",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Packing_a_cut_mangoe.jpg",
+          "source": "wikimedia",
+          "fit": 0.839,
+          "q": "mango packing"
+        },
+        {
+          "url": "https://live.staticflickr.com/175/461267748_dcccc7ff12_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/840c40dd-11e6-4aeb-aecd-ba6a2b00ded5/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Bento #18 & 19",
+          "author": "chispita_666",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/12477719@N00/461267748",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "mango packing"
+        },
+        {
+          "url": "https://live.staticflickr.com/8752/29086223662_69e6a85793_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/c2b6ccd7-c9b0-44c4-8def-8a9b9a6144be/thumb/",
+          "width": 1024,
+          "height": 606,
+          "title": "What's in my pack?",
+          "author": "brewbooks",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/93452909@N00/29086223662",
+          "source": "openverse",
+          "fit": 0.514,
+          "q": "mango packing"
+        },
+        {
+          "url": "https://live.staticflickr.com/6046/6396202027_468d422801_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/e9d59ada-38d8-492e-aa9a-c5a7fdbbac2d/thumb/",
+          "width": 1024,
+          "height": 575,
+          "title": "Pimp My Desktop Part 12",
+          "author": "joergermeister",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/61928961@N00/6396202027",
+          "source": "openverse",
+          "fit": 0.506,
+          "q": "mango packing"
+        },
+        {
+          "url": "https://live.staticflickr.com/1706/24877109522_4da7f3bc23_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/30fd69b7-6b78-4aa4-96d7-77a18ce8bec9/thumb/",
+          "width": 1024,
+          "height": 684,
+          "title": "Ka, high on ice, beer and Red Bull",
+          "author": "Jonathan van Smit",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/37482335@N00/24877109522",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "mango packing"
+        }
+      ],
+      "slot": "p08_s03_2",
+      "t0": 36.59,
+      "t1": 46.5
+    }
+  ]
+}

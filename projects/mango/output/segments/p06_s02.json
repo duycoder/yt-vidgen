@@ -1,0 +1,251 @@
+{
+  "sid": "p06_s02",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:49",
+  "segments": [
+    {
+      "text": "The fruit also develops aromatic compounds. These create its distinctive smell. Depending on the variety, you might notice floral, citrus, honey, or even slightly pine-like notes.",
+      "title": "Hương thơm đặc trưng của xoài",
+      "desc": "Cận cảnh một quả xoài chín vừa được bổ đôi, bên cạnh là người đang ngửi hương thơm tự nhiên của phần thịt vàng óng trong một khung cảnh vườn xoài nhiệt đới.",
+      "queries": [
+        "smelling ripe mango",
+        "mango varieties",
+        "mango blossoms"
+      ],
+      "query": "ripe mango aroma tropical mango varieties",
+      "short": "mango aroma",
+      "prompt": "A close-up documentary photograph of a freshly cut ripe mango with golden yellow flesh, resting beside whole ripe mangoes on a rustic wooden table in a tropical South Asian fruit orchard, present day. A local fruit grower in simple lightweight cotton clothing gently smells a freshly cut mango, appreciating its fragrance. Several different mango varieties with subtly different skin colours are visible nearby. Natural tropical daylight, warm morning atmosphere, shallow depth of field, eye-level close-up camera angle, realistic fruit textures and botanical details.",
+      "cands": [
+        {
+          "url": "https://live.staticflickr.com/3292/2753704656_7854c61ddb_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2113b8b3-c6c5-4314-8a31-bc423e912ba2/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Hibiscis",
+          "author": "tara marie",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/12765264@N00/2753704656",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "smelling ripe mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/47/165163606_c09b7ecd69.jpg",
+          "thumb": "https://api.openverse.org/v1/images/7b71e302-9883-48be-bdbf-e12fdc112748/thumb/",
+          "width": 500,
+          "height": 401,
+          "title": "If you stood on a cloud and looked out over the Great Southern Sea, there you would find the little jewel of an island where I live, Bijouti.",
+          "author": "yaxchibonam",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/58146028@N00/165163606",
+          "source": "openverse",
+          "fit": 0.326,
+          "q": "smelling ripe mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/0401jfPico_mango_Bulacanfvf_13.jpg/1920px-0401jfPico_mango_Bulacanfvf_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/0401jfPico_mango_Bulacanfvf_13.jpg/500px-0401jfPico_mango_Bulacanfvf_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "title": "0401jfPico mango Bulacanfvf 13.jpg",
+          "author": "Judgefloro",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:0401jfPico_mango_Bulacanfvf_13.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango varieties"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/0401jfPico_mango_Bulacanfvf_14.jpg/1920px-0401jfPico_mango_Bulacanfvf_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/0401jfPico_mango_Bulacanfvf_14.jpg/500px-0401jfPico_mango_Bulacanfvf_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "title": "0401jfPico mango Bulacanfvf 14.jpg",
+          "author": "Judgefloro",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:0401jfPico_mango_Bulacanfvf_14.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango varieties"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/0401jfPico_mango_Bulacanfvf_19.jpg/1920px-0401jfPico_mango_Bulacanfvf_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/0401jfPico_mango_Bulacanfvf_19.jpg/500px-0401jfPico_mango_Bulacanfvf_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "title": "0401jfPico mango Bulacanfvf 19.jpg",
+          "author": "Judgefloro",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:0401jfPico_mango_Bulacanfvf_19.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango varieties"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Mango_tree_%28Keo_sovai_mango_tree%29.jpg/1920px-Mango_tree_%28Keo_sovai_mango_tree%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Mango_tree_%28Keo_sovai_mango_tree%29.jpg/500px-Mango_tree_%28Keo_sovai_mango_tree%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3216,
+          "height": 4288,
+          "title": "Mango tree (Keo sovai mango tree).jpg",
+          "author": "Anish nellickal",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_tree_(Keo_sovai_mango_tree).jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "mango varieties"
+        },
+        {
+          "url": "https://live.staticflickr.com/7649/16739956666_904bde1cc1_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/1317fb6a-333d-4139-b0ec-38834859bed0/thumb/",
+          "width": 1024,
+          "height": 577,
+          "title": "Local mango variety, northern littoral of Bahia, Brazil",
+          "author": "Alex Popovkin, Bahia, Brazil",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/12589168@N00/16739956666",
+          "source": "openverse",
+          "fit": 0.506,
+          "q": "mango varieties"
+        },
+        {
+          "url": "https://live.staticflickr.com/8579/16143533244_57e3bc9a96_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/4eb49555-5f1c-46b3-9453-8df93d9c065f/thumb/",
+          "width": 1024,
+          "height": 577,
+          "title": "Local mango variety, northern littoral of Bahia, Brazil",
+          "author": "Alex Popovkin, Bahia, Brazil",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/12589168@N00/16143533244",
+          "source": "openverse",
+          "fit": 0.506,
+          "q": "mango varieties"
+        }
+      ],
+      "slot": "p06_s02",
+      "t0": 10.14,
+      "t1": 21.67
+    },
+    {
+      "text": "There's another interesting detail. Mango flesh contains natural fibres, but some varieties have much more than others. That's why one mango feels smooth and buttery, while another leaves strings between your teeth.",
+      "title": "Bí mật về những sợi xơ trong xoài",
+      "desc": "Hai phần xoài được bổ đôi đặt cạnh nhau, một loại có thịt vàng mịn màng và loại còn lại lộ rõ những sợi xơ dài kéo ra từ phần thịt quả.",
+      "queries": [
+        "mango flesh closeup",
+        "fibrous mango",
+        "smooth mango"
+      ],
+      "query": "mango flesh fibrous smooth varieties texture",
+      "short": "mango fibres",
+      "prompt": "A highly detailed natural food photography scene showing two freshly cut mango halves side by side on a simple wooden cutting board in a traditional South Asian kitchen, present day. The first mango has smooth, creamy, buttery golden-yellow flesh with a clean cut surface. The second mango clearly reveals numerous long, thin natural fibres stretching from its golden flesh as a small piece is gently pulled apart by a person's hand. Both fruits are ripe and botanically realistic. Soft natural window light, warm neutral surroundings, macro close-up camera angle, sharp focus on the contrasting flesh textures, authentic natural colours.",
+      "cands": [
+        {
+          "url": "https://live.staticflickr.com/3607/3320773767_7660c56a7d_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d2528c04-6a19-4328-b1a6-5b183055a02c/thumb/",
+          "width": 1024,
+          "height": 931,
+          "title": "Jambo - Rose Apple hemarfrodite flowers (Syzygium jambos) parque ceret sao paulo Brazil. A Southest Asia native tree. second floration this year",
+          "author": "mauro halpern",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/41597043@N00/3320773767",
+          "source": "openverse",
+          "fit": 0.493,
+          "q": "mango flesh closeup"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Gulab_Khas_Mango_02.jpg/1920px-Gulab_Khas_Mango_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Gulab_Khas_Mango_02.jpg/500px-Gulab_Khas_Mango_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3648,
+          "height": 2736,
+          "title": "Gulab Khas Mango 02.jpg",
+          "author": "Salil Kumar Mukherjee",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Gulab_Khas_Mango_02.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "fibrous mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Gulab_Khas_Mango_01.jpg/1920px-Gulab_Khas_Mango_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Gulab_Khas_Mango_01.jpg/500px-Gulab_Khas_Mango_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3648,
+          "height": 2736,
+          "title": "Gulab Khas Mango 01.jpg",
+          "author": "Salil Kumar Mukherjee",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Gulab_Khas_Mango_01.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "fibrous mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Gulab_Khas_Mango.jpg/1920px-Gulab_Khas_Mango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Gulab_Khas_Mango.jpg/500px-Gulab_Khas_Mango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2796,
+          "height": 2416,
+          "title": "Gulab Khas Mango.jpg",
+          "author": "Salil Kumar Mukherjee",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Gulab_Khas_Mango.jpg",
+          "source": "wikimedia",
+          "fit": 0.903,
+          "q": "fibrous mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Gulab_Khas_Mango_03.jpg/1920px-Gulab_Khas_Mango_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Gulab_Khas_Mango_03.jpg/500px-Gulab_Khas_Mango_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2736,
+          "height": 3648,
+          "title": "Gulab Khas Mango 03.jpg",
+          "author": "Salil Kumar Mukherjee",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Gulab_Khas_Mango_03.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "fibrous mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/7139/7455635376_4c3e90880e_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/7445b88e-e2cb-41b5-bc66-032a0dbbe363/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "juicy-juice / fibrous mango on the hoof",
+          "author": "Rusty Clark ~ 100K Photos",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/23206546@N04/7455635376",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "fibrous mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/1378/560811714_7996d847a1_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/cd6132cd-61f3-46a0-9909-069d408d2150/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Fresh Indian Mangos",
+          "author": "@superamit",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/48600091327@N01/560811714",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "fibrous mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/3837/14413528726_a66271acc0_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/108b0591-d1ac-45e3-a56b-72aae57d72a0/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Jack fruit at Naschmarkt in Vienna, Austria",
+          "author": "corsi photo",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/11211909@N00/14413528726",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "fibrous mango"
+        }
+      ],
+      "slot": "p06_s02_2",
+      "t0": 21.67,
+      "t1": 34.4
+    }
+  ]
+}

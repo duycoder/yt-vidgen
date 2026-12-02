@@ -1,0 +1,129 @@
+{
+  "sid": "p07_s02",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:51",
+  "segments": [
+    {
+      "text": "Spanish traders also helped introduce mangoes to the Philippines and other parts of the Americas. Each region adapted the fruit to local conditions.",
+      "title": "Xoài vượt đại dương",
+      "desc": "Một thương cảng Manila thời Tây Ban Nha thế kỷ XVII, nơi thủy thủ Tây Ban Nha vận chuyển xoài trên những con tàu buôn xuyên Thái Bình Dương.",
+      "queries": [
+        "Manila galleon",
+        "Spanish colonial Manila",
+        "mango fruit"
+      ],
+      "query": "Spanish traders Manila galleon mango Philippines colonial trade",
+      "short": "Manila galleon, mango",
+      "prompt": "A historically accurate 17th-century Spanish colonial trading port in Manila, Philippines, during the Manila Galleon trade. Spanish sailors wearing authentic 17th-century Spanish maritime clothing unload wooden crates and woven baskets containing fresh mangoes from a large Spanish sailing galleon. Filipino local merchants and farmers in historically appropriate lightweight woven garments observe and handle the unfamiliar fruit at the busy tropical waterfront. Traditional wooden buildings, wooden sailing ships, tropical vegetation and warm humid coastal atmosphere. Late afternoon sunlight, natural golden light, eye-level cinematic documentary photography, medium-wide composition focused on the mangoes being exchanged between Spanish sailors and Filipino merchants. Historically accurate architecture, ships, clothing and trade setting.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Mapa_de_Filippinas_Formosa_y_costa_de_China_para_el_Galeon_de_Manila.JPG/1920px-Mapa_de_Filippinas_Formosa_y_costa_de_China_para_el_Galeon_de_Manila.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Mapa_de_Filippinas_Formosa_y_costa_de_China_para_el_Galeon_de_Manila.JPG/500px-Mapa_de_Filippinas_Formosa_y_costa_de_China_para_el_Galeon_de_Manila.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3508,
+          "height": 2552,
+          "title": "Mapa de Filippinas Formosa y costa de China para el Galeon de Manila.JPG",
+          "author": "Arapaima",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mapa_de_Filippinas_Formosa_y_costa_de_China_para_el_Galeon_de_Manila.JPG",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Manila galleon"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Scale_model_of_a_Spanish_galleon.jpg/1920px-Scale_model_of_a_Spanish_galleon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Scale_model_of_a_Spanish_galleon.jpg/500px-Scale_model_of_a_Spanish_galleon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2576,
+          "height": 1932,
+          "title": "Scale model of a Spanish galleon.jpg",
+          "author": "EyeTrick",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Scale_model_of_a_Spanish_galleon.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Manila galleon"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/GoodsManilaGalleonSanDiego.JPG/1920px-GoodsManilaGalleonSanDiego.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/GoodsManilaGalleonSanDiego.JPG/500px-GoodsManilaGalleonSanDiego.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3872,
+          "height": 2592,
+          "title": "GoodsManilaGalleonSanDiego.JPG",
+          "author": "AlejandroLinaresGarcia",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:GoodsManilaGalleonSanDiego.JPG",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Manila galleon"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Saint_John_the_Evangelist_-_San_Juan_Evangelista_%22Manila_Galleon_From_Asia_to_the_Americas%22_%2C_Asian_Civilisations_Museum%2C_7752_%28Direct_JPG_unprocessed%29.jpg",
+          "thumb": "https://api.openverse.org/v1/images/db6c2487-5d74-4521-9f84-1fae34c3a032/thumb/",
+          "width": 8256,
+          "height": 5504,
+          "title": "Saint John the Evangelist - San Juan Evangelista 'Manila Galleon From Asia to the Americas' , Asian Civilisations Museum, 7752 (Direct JPG unprocessed)",
+          "author": "David Ash",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=175183056",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "Manila galleon"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Manila-Acapulco_Galleon_Trade.JPG/1920px-Manila-Acapulco_Galleon_Trade.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Manila-Acapulco_Galleon_Trade.JPG/500px-Manila-Acapulco_Galleon_Trade.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2848,
+          "height": 4272,
+          "title": "Manila-Acapulco Galleon Trade.JPG",
+          "author": "Elmer B. Domingo",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Manila-Acapulco_Galleon_Trade.JPG",
+          "source": "wikimedia",
+          "fit": 0.796,
+          "q": "Manila galleon"
+        },
+        {
+          "url": "https://live.staticflickr.com/3059/2334603971_47b9a6d706_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2e1259fb-5e6f-4a79-83e7-ac9a5f9c7ce2/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Philippines March 2005 055",
+          "author": "Trishhhh",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/10876923@N06/2334603971",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Manila galleon"
+        },
+        {
+          "url": "https://live.staticflickr.com/4011/4502213126_b628c7c449_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d849ad25-d01c-4d76-bbc1-15b3d3156966/thumb/",
+          "width": 1024,
+          "height": 591,
+          "title": "Lighthouse at the mouth of Pasig River, Salambaos fishing rafts to the right",
+          "author": "J. Tewell",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/9406236@N02/4502213126",
+          "source": "openverse",
+          "fit": 0.51,
+          "q": "Manila galleon"
+        },
+        {
+          "url": "https://live.staticflickr.com/22/26041779_f995dae08f_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/1ad79445-d971-4959-b275-a59a6966cd85/thumb/",
+          "width": 1024,
+          "height": 692,
+          "title": "Shooting at Fort Santiago",
+          "author": "Stitch",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/44681455@N00/26041779",
+          "source": "openverse",
+          "fit": 0.537,
+          "q": "Manila galleon"
+        }
+      ],
+      "slot": "p07_s02",
+      "t0": 22.58,
+      "t1": 31.94
+    }
+  ]
+}

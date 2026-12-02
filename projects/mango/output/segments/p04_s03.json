@@ -1,0 +1,251 @@
+{
+  "sid": "p04_s03",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:45",
+  "segments": [
+    {
+      "text": "The fruit itself was preserved when fresh mangoes weren't available. People dried slices in the sun or turned them into preserves.",
+      "title": "Bảo quản xoài qua mùa",
+      "desc": "Người dân Nam Á thời xưa phơi những lát xoài dưới ánh nắng trên khay tre và chuẩn bị xoài ngâm bảo quản trong những chiếc bình truyền thống.",
+      "queries": [
+        "mango drying sun",
+        "dried mango slices",
+        "traditional mango preserve"
+      ],
+      "query": "traditional mango preservation sun drying South Asia",
+      "short": "mango drying",
+      "prompt": "Historical rural South Asia, approximately 18th–19th century, showing local villagers preserving mangoes during the harvest season. Close view of freshly sliced mango pieces carefully arranged on large woven bamboo trays under the strong tropical sun, with a traditional South Asian village courtyard in the background. A local woman wearing historically appropriate simple cotton sari clothing gently arranges the slices while traditional clay jars containing preserved mangoes sit nearby. Warm natural afternoon sunlight, authentic agricultural surroundings, realistic historical details, eye-level documentary photography, focus on the sun-drying mango slices.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/India_-_Sights_%26_Culture_-_mango_sun-drying_for_pickle_making_2_%283975868257%29.jpg/1920px-India_-_Sights_%26_Culture_-_mango_sun-drying_for_pickle_making_2_%283975868257%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/India_-_Sights_%26_Culture_-_mango_sun-drying_for_pickle_making_2_%283975868257%29.jpg/500px-India_-_Sights_%26_Culture_-_mango_sun-drying_for_pickle_making_2_%283975868257%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3264,
+          "height": 2448,
+          "title": "India - Sights & Culture - mango sun-drying for pickle making 2 (3975868257).jpg",
+          "author": "McKay Savage from London, UK",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:India_-_Sights_%26_Culture_-_mango_sun-drying_for_pickle_making_2_(3975868257).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango drying sun"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Drying_rice_29.jpg/1920px-Drying_rice_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Drying_rice_29.jpg/500px-Drying_rice_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5272,
+          "height": 3948,
+          "title": "Drying rice 29.jpg",
+          "author": "Azimronnie",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Drying_rice_29.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango drying sun"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Amba_vadi%2C_a_term_in_Marathi_denotes_this_foodstuff_made_up_of_mango_juice.jpg/1920px-Amba_vadi%2C_a_term_in_Marathi_denotes_this_foodstuff_made_up_of_mango_juice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Amba_vadi%2C_a_term_in_Marathi_denotes_this_foodstuff_made_up_of_mango_juice.jpg/500px-Amba_vadi%2C_a_term_in_Marathi_denotes_this_foodstuff_made_up_of_mango_juice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3264,
+          "height": 2448,
+          "title": "Amba vadi, a term in Marathi denotes this foodstuff made up of mango juice.jpg",
+          "author": "Sarangbombatkar",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Amba_vadi,_a_term_in_Marathi_denotes_this_foodstuff_made_up_of_mango_juice.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango drying sun"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mangoes_for_pickle.jpg/1920px-Mangoes_for_pickle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mangoes_for_pickle.jpg/500px-Mangoes_for_pickle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3024,
+          "height": 4032,
+          "title": "Mangoes for pickle.jpg",
+          "author": "Gaurav_Dhwaj_Khadka",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mangoes_for_pickle.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "mango drying sun"
+        },
+        {
+          "url": "https://live.staticflickr.com/2603/3975868257_e69f1feef1_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/5efe3888-bd6b-4c5a-9e4e-50d275a80f8a/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "India - Sights & Culture - mango sun-drying for pickle making 2",
+          "author": "mckaysavage",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/56796376@N00/3975868257",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "mango drying sun"
+        },
+        {
+          "url": "https://live.staticflickr.com/246/454600235_005ed9a2ae_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/254a7f88-f40e-4263-b448-a5f9b385b7e5/thumb/",
+          "width": 1024,
+          "height": 675,
+          "title": "Diallo compound, Ibel, southeast Senegal (West Africa)",
+          "author": "gbaku",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/72105154@N00/454600235",
+          "source": "openverse",
+          "fit": 0.533,
+          "q": "mango drying sun"
+        },
+        {
+          "url": "https://live.staticflickr.com/5140/5393720852_b06fe561a9_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/77751c13-2ed6-4b7e-a235-36ccbce6e8cb/thumb/",
+          "width": 1000,
+          "height": 667,
+          "title": "Slum kids",
+          "author": "hannanik",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/76653802@N00/5393720852",
+          "source": "openverse",
+          "fit": 0.526,
+          "q": "mango drying sun"
+        },
+        {
+          "url": "https://live.staticflickr.com/4075/5437559550_62d38937e4.jpg",
+          "thumb": "https://api.openverse.org/v1/images/206142b1-b533-4fdb-bcb9-0c565ea4387f/thumb/",
+          "width": 500,
+          "height": 375,
+          "title": "Spathodea campanulata",
+          "author": "wallygrom",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/33037982@N04/5437559550",
+          "source": "openverse",
+          "fit": 0.4,
+          "q": "mango drying sun"
+        }
+      ],
+      "slot": "p04_s03",
+      "t0": 27.63,
+      "t1": 35.41
+    },
+    {
+      "text": "Would you rather eat a juicy ripe mango or a sour green one? Both have their fans. And both deserve a place at the table.",
+      "title": "Hai hương vị xoài",
+      "desc": "Một bàn ăn truyền thống Nam Á bày những quả xoài chín vàng mọng nước bên cạnh xoài xanh được cắt đôi, thể hiện hai cách thưởng thức đối lập.",
+      "queries": [
+        "ripe mango green",
+        "mango varieties",
+        "mango fruit sliced"
+      ],
+      "query": "ripe yellow mangoes sour green mangoes table",
+      "short": "ripe green mangoes",
+      "prompt": "Traditional South Asian dining setting, approximately late 19th century, featuring two contrasting types of mango prepared for a family meal. A beautiful arrangement of golden-yellow fully ripe mangoes with juicy orange flesh sliced open sits beside fresh firm green unripe mangoes cut into halves, revealing their pale sour flesh. A simple wooden dining table in a traditional Indian household, with subtle brass serving dishes and woven natural materials. The fruit is the unmistakable main subject, clearly showing the contrast between ripe sweet mangoes and sour green mangoes. Soft natural daylight entering from the side, intimate close-up three-quarter camera angle, authentic South Asian domestic environment.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Mango_%28Egypt%29%2C_green_tangerine_%28Turkey%29.jpg/1920px-Mango_%28Egypt%29%2C_green_tangerine_%28Turkey%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Mango_%28Egypt%29%2C_green_tangerine_%28Turkey%29.jpg/500px-Mango_%28Egypt%29%2C_green_tangerine_%28Turkey%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3797,
+          "height": 2848,
+          "title": "Mango (Egypt), green tangerine (Turkey).jpg",
+          "author": "Retired electrician",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_(Egypt),_green_tangerine_(Turkey).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "ripe mango green"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Alphonso_Mango_In_a_non-ripe_state.jpg/1920px-Alphonso_Mango_In_a_non-ripe_state.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Alphonso_Mango_In_a_non-ripe_state.jpg/500px-Alphonso_Mango_In_a_non-ripe_state.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2448,
+          "height": 3264,
+          "title": "Alphonso Mango In a non-ripe state.jpg",
+          "author": "Ankit Main",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Alphonso_Mango_In_a_non-ripe_state.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "ripe mango green"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/A_mango_when_ripe.jpg/1920px-A_mango_when_ripe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/A_mango_when_ripe.jpg/500px-A_mango_when_ripe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2322,
+          "height": 4128,
+          "title": "A mango when ripe.jpg",
+          "author": "Vijay Soren",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:A_mango_when_ripe.jpg",
+          "source": "wikimedia",
+          "fit": 0.773,
+          "q": "ripe mango green"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Red_Mangos_on_trees%2C_not_harvested_yet.jpg/1920px-Red_Mangos_on_trees%2C_not_harvested_yet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Red_Mangos_on_trees%2C_not_harvested_yet.jpg/500px-Red_Mangos_on_trees%2C_not_harvested_yet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3279,
+          "height": 4249,
+          "title": "Red Mangos on trees, not harvested yet.jpg",
+          "author": "Younis",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Red_Mangos_on_trees,_not_harvested_yet.jpg",
+          "source": "wikimedia",
+          "fit": 0.819,
+          "q": "ripe mango green"
+        },
+        {
+          "url": "https://live.staticflickr.com/181/433741790_3e0183a147_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/8c3ef144-207e-4a30-9dbe-addda7cb1d93/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Manilkara zapota",
+          "author": "Dinesh Valke",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/91314344@N00/433741790",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "ripe mango green"
+        },
+        {
+          "url": "https://live.staticflickr.com/3121/2341870688_bd5c8eb61f_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2a5d75e3-731d-4164-a11c-21bafb173c02/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Mango Watch Update",
+          "author": "submarginals",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/26362110@N00/2341870688",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "ripe mango green"
+        },
+        {
+          "url": "https://live.staticflickr.com/2886/9252701345_e3f5b238d4_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/c07cace3-61bf-4c5c-8806-4c3b18bcc185/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Alphonso Mangoes",
+          "author": "ramnath bhat",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/31341155@N07/9252701345",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "ripe mango green"
+        },
+        {
+          "url": "https://live.staticflickr.com/4064/4435121872_72463dfcb9_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/227edbbb-0a24-4871-a943-83e8cf0f9684/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Happy Ugadi :) [Explored]",
+          "author": "NJ..",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/10209031@N08/4435121872",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "ripe mango green"
+        }
+      ],
+      "slot": "p04_s03_2",
+      "t0": 35.41,
+      "t1": 43.6
+    }
+  ]
+}

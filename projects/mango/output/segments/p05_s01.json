@@ -1,0 +1,251 @@
+{
+  "sid": "p05_s01",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:46",
+  "segments": [
+    {
+      "text": "A mango tree doesn't rush anything. It can take several years to produce its first proper harvest. When the season arrives, tiny flowers appear in large clusters. Some are male. Others contain both male and female parts.",
+      "title": "Mùa hoa xoài",
+      "desc": "Một cây xoài trưởng thành trong vườn nhiệt đới Nam Á với những chùm hoa nhỏ màu vàng nhạt nở dày trên các cành cây.",
+      "queries": [
+        "mango tree flowering",
+        "mango flower clusters",
+        "mango orchard"
+      ],
+      "query": "mature mango tree flowering season tropical orchard",
+      "short": "mango tree, flower clusters",
+      "prompt": "A mature mango tree in a traditional South Asian orchard during flowering season, with broad spreading branches covered in large clusters of tiny pale yellow-green mango flowers. The tree represents several years of growth before its first substantial harvest. Show the delicate branching flower panicles clearly, with individual tiny blossoms visible. Rural agricultural setting in the Indian subcontinent, natural tropical vegetation, warm early morning sunlight filtering through the canopy, realistic botanical details, medium-wide camera angle looking slightly upward into the flowering branches.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Starr_060928-0437_Barringtonia_asiatica.jpg/1920px-Starr_060928-0437_Barringtonia_asiatica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Starr_060928-0437_Barringtonia_asiatica.jpg/500px-Starr_060928-0437_Barringtonia_asiatica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2816,
+          "height": 2112,
+          "title": "Starr 060928-0437 Barringtonia asiatica.jpg",
+          "author": "Forest & Kim Starr",
+          "license": "CC BY 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Starr_060928-0437_Barringtonia_asiatica.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango tree flowering"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Starr_060928-0438_Barringtonia_asiatica.jpg/1920px-Starr_060928-0438_Barringtonia_asiatica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Starr_060928-0438_Barringtonia_asiatica.jpg/500px-Starr_060928-0438_Barringtonia_asiatica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2816,
+          "height": 2112,
+          "title": "Starr 060928-0438 Barringtonia asiatica.jpg",
+          "author": "Forest & Kim Starr",
+          "license": "CC BY 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Starr_060928-0438_Barringtonia_asiatica.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango tree flowering"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Barringtonia_asiatica_fruits_Beqa_Fiji.jpg/1920px-Barringtonia_asiatica_fruits_Beqa_Fiji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Barringtonia_asiatica_fruits_Beqa_Fiji.jpg/500px-Barringtonia_asiatica_fruits_Beqa_Fiji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2592,
+          "height": 1936,
+          "title": "Barringtonia asiatica fruits Beqa Fiji.jpg",
+          "author": "MurielBendel",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Barringtonia_asiatica_fruits_Beqa_Fiji.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango tree flowering"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Barringtonia_asiatica._Flower_2._Patong_Beach.jpg/1920px-Barringtonia_asiatica._Flower_2._Patong_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Barringtonia_asiatica._Flower_2._Patong_Beach.jpg/500px-Barringtonia_asiatica._Flower_2._Patong_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3024,
+          "height": 4032,
+          "title": "Barringtonia asiatica. Flower 2. Patong Beach.jpg",
+          "author": "Afanasovich",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Barringtonia_asiatica._Flower_2._Patong_Beach.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "mango tree flowering"
+        },
+        {
+          "url": "https://live.staticflickr.com/7401/9721253253_cbfc7b06c7_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/91c4727f-d6f9-4a88-b21d-0cea2ca24739/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Mango Tree flowers",
+          "author": "joegoauk73",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/95914901@N08/9721253253",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "mango tree flowering"
+        },
+        {
+          "url": "https://live.staticflickr.com/5740/21975699211_eda191c991.jpg",
+          "thumb": "https://api.openverse.org/v1/images/c064c1d7-0430-4233-9539-48aad40202f3/thumb/",
+          "width": 500,
+          "height": 371,
+          "title": "mango tree flowers...",
+          "author": "digitearte",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/46849036@N02/21975699211",
+          "source": "openverse",
+          "fit": 0.399,
+          "q": "mango tree flowering"
+        },
+        {
+          "url": "https://live.staticflickr.com/5794/21975698061_897f9bf02a.jpg",
+          "thumb": "https://api.openverse.org/v1/images/6cd7d6bb-d7b9-4355-9f4e-2b1132d355a0/thumb/",
+          "width": 500,
+          "height": 264,
+          "title": "mango tree flowers...",
+          "author": "digitearte",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/46849036@N02/21975698061",
+          "source": "openverse",
+          "fit": 0.385,
+          "q": "mango tree flowering"
+        },
+        {
+          "url": "https://live.staticflickr.com/5799/21975697651_297b4167e3.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d57042df-eedf-4903-9909-26a1018e5466/thumb/",
+          "width": 500,
+          "height": 327,
+          "title": "mango tree flowers...",
+          "author": "digitearte",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/46849036@N02/21975697651",
+          "source": "openverse",
+          "fit": 0.393,
+          "q": "mango tree flowering"
+        }
+      ],
+      "slot": "p05_s01",
+      "t0": 0.0,
+      "t1": 14.35
+    },
+    {
+      "text": "Insects help move pollen between flowers. Not every flower becomes a mango. In fact, most don't. The successful ones slowly develop into small green fruits.",
+      "title": "Từ hoa thành quả",
+      "desc": "Một con ong đang thụ phấn trên chùm hoa xoài, bên cạnh những quả xoài non màu xanh vừa hình thành.",
+      "queries": [
+        "bee mango flowers",
+        "young green mangoes",
+        "mango fruit development"
+      ],
+      "query": "bee pollinating mango flowers young green mango fruits",
+      "short": "bee, mango flowers, green mangoes",
+      "prompt": "A close-up botanical scene in a traditional mango orchard in South Asia during the natural flowering and fruit-setting season. A small honeybee lands on a delicate cluster of pale yellow mango blossoms, collecting nectar and transferring pollen between flowers. Nearby on the same mango branch, a few successfully fertilized flowers have developed into tiny oval green mango fruits, while most blossoms remain small flowers. Show the natural transition from flowering to early fruit development without exaggerating the number of fruits. Warm tropical daylight, lush green foliage softly blurred in the background, realistic insect anatomy and mango flower structure, close-up photographic camera angle.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bilimbi_%28Hindi-_%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A4%BF%E0%A4%82%E0%A4%AC%E0%A5%80%29_%28473156262%29.jpg/1920px-Bilimbi_%28Hindi-_%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A4%BF%E0%A4%82%E0%A4%AC%E0%A5%80%29_%28473156262%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bilimbi_%28Hindi-_%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A4%BF%E0%A4%82%E0%A4%AC%E0%A5%80%29_%28473156262%29.jpg/500px-Bilimbi_%28Hindi-_%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A4%BF%E0%A4%82%E0%A4%AC%E0%A5%80%29_%28473156262%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2816,
+          "height": 2112,
+          "title": "Bilimbi (Hindi- बिलिंबी) (473156262).jpg",
+          "author": "Dinesh Valke from Thane, India",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Bilimbi_(Hindi-_%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A4%BF%E0%A4%82%E0%A4%AC%E0%A5%80)_(473156262).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "bee mango flowers"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Cornichon_des_Indes_%28505612189%29.jpg/1920px-Cornichon_des_Indes_%28505612189%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Cornichon_des_Indes_%28505612189%29.jpg/500px-Cornichon_des_Indes_%28505612189%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2816,
+          "height": 2112,
+          "title": "Cornichon des Indes (505612189).jpg",
+          "author": "Dinesh Valke from Thane, India",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Cornichon_des_Indes_(505612189).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "bee mango flowers"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/A_companion_to_Blackie%27s_tropical_readers%2C_books_I_and_II_-_containing_suggestions_for_experiemnts_and_practical_work_%281911%29_%2814586016389%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/00/A_companion_to_Blackie%27s_tropical_readers%2C_books_I_and_II_-_containing_suggestions_for_experiemnts_and_practical_work_%281911%29_%2814586016389%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1586,
+          "height": 1386,
+          "title": "A companion to Blackie's tropical readers, books I and II - containing suggestions for experiemnts and practical work (1911) (14586016389).jpg",
+          "author": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:A_companion_to_Blackie%27s_tropical_readers,_books_I_and_II_-_containing_suggestions_for_experiemnts_and_practical_work_(1911)_(14586016389).jpg",
+          "source": "wikimedia",
+          "fit": 0.787,
+          "q": "bee mango flowers"
+        },
+        {
+          "url": "https://live.staticflickr.com/4442/36377494662_03e4f0a62f_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/01e6119d-20d5-4d68-83bb-11be4e14824d/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Not sure about its name but in Thai we call (บัวสวรรค์) Bua Sa Whan , so Bua = Lotus, Sa Whan or (Swan) = Heaven, and together is Lotus from Heaven. This plant is mango tree like.",
+          "author": "NuCastiel",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/156097806@N07/36377494662",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "bee mango flowers"
+        },
+        {
+          "url": "https://live.staticflickr.com/220/505612189_1dc34be718_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/6703fc39-e8c5-4458-9b90-3bde70e713e1/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Cornichon des Indes",
+          "author": "Dinesh Valke",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/91314344@N00/505612189",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "bee mango flowers"
+        },
+        {
+          "url": "https://live.staticflickr.com/176/473156262_7c226f7a47_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/721cec25-ed9d-4650-97ef-4ac363d4d4a5/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Bilimbi (Hindi: बिलिंबी)",
+          "author": "Dinesh Valke",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/91314344@N00/473156262",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "bee mango flowers"
+        },
+        {
+          "url": "https://live.staticflickr.com/3662/3425295119_0758133139_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/9ae1c044-677a-47e5-bc1e-c50e21b179fa/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Rauvolfia caffra Sond. (APOCYNACEAE)",
+          "author": "Scamperdale",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/36517976@N06/3425295119",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "bee mango flowers"
+        },
+        {
+          "url": "https://pd.w.org/2026/07/7096a47b40853fa24.10905370-2048x1536.jpg",
+          "thumb": "https://api.openverse.org/v1/images/8e12ac91-850e-4be8-93c0-5152d729af6a/thumb/",
+          "width": 2048,
+          "height": 1536,
+          "title": "A bunch of young, green mangoes hanging from a tree branch with large leaves in the foreground.",
+          "author": "Tawhid Sadman",
+          "license": "CC CC0 1.0",
+          "page": "https://wordpress.org/photos/photo/7096a47b40/",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "young green mangoes"
+        }
+      ],
+      "slot": "p05_s01_2",
+      "t0": 14.35,
+      "t1": 24.7
+    }
+  ]
+}

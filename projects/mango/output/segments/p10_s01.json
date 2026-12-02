@@ -1,0 +1,129 @@
+{
+  "sid": "p10_s01",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:56",
+  "segments": [
+    {
+      "text": "Today, mangoes are grown across tropical and subtropical regions. India remains the world's largest producer, while countries like China, Thailand, Indonesia, and Mexico also grow huge quantities.",
+      "title": "Mango phủ khắp vùng nhiệt đới",
+      "desc": "Bản đồ thế giới hiện đại thể hiện vành đai trồng xoài nhiệt đới và cận nhiệt đới, nhấn mạnh Ấn Độ là quốc gia sản xuất lớn nhất cùng các vùng trồng lớn tại Trung Quốc, Thái Lan, Indonesia và Mexico.",
+      "queries": [
+        "mango farming",
+        "mango orchard",
+        "mango growing regions"
+      ],
+      "query": "mango cultivation tropical countries world map",
+      "short": "mango cultivation, tropical regions",
+      "prompt": "Create a historically and geographically accurate contemporary documentary scene showing global mango cultivation in the year 2026. The main subject is a detailed, realistic physical world map viewed from a slightly elevated overhead angle, showing the tropical and subtropical growing belt across South Asia, Southeast Asia, East Asia, and Central America. Clearly emphasize India's geographical position as the world's largest mango producer, with China, Thailand, Indonesia, and Mexico also visibly represented through subtle highlighted geographical regions. Include realistic green mango-growing landscapes integrated into the relevant geographical regions, with particular visual emphasis on extensive mango orchards in India. Natural daylight, realistic agricultural geography, accurate country boundaries and continental proportions, restrained green and earthy tones, professional documentary photography lighting, clean composition with one coherent geographical subject.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Mango_Plantation_from_the_air.jpg/1920px-Mango_Plantation_from_the_air.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Mango_Plantation_from_the_air.jpg/500px-Mango_Plantation_from_the_air.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2400,
+          "height": 1348,
+          "title": "Mango Plantation from the air.jpg",
+          "author": "Kradolferp",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_Plantation_from_the_air.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango farming"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Mango_%26_Pineapple.jpg/1920px-Mango_%26_Pineapple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Mango_%26_Pineapple.jpg/500px-Mango_%26_Pineapple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2500,
+          "height": 1533,
+          "title": "Mango & Pineapple.jpg",
+          "author": "Kuxanek",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_%26_Pineapple.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango farming"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Mangoes_from_Senegal_01.jpg/1920px-Mangoes_from_Senegal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Mangoes_from_Senegal_01.jpg/500px-Mangoes_from_Senegal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4032,
+          "height": 3024,
+          "title": "Mangoes from Senegal 01.jpg",
+          "author": "Wuzyprod",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mangoes_from_Senegal_01.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango farming"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Mangoes_from_Senegal_02.jpg/1920px-Mangoes_from_Senegal_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Mangoes_from_Senegal_02.jpg/500px-Mangoes_from_Senegal_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3800,
+          "height": 2850,
+          "title": "Mangoes from Senegal 02.jpg",
+          "author": "Wuzyprod",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mangoes_from_Senegal_02.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango farming"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Vikramshila_Agrovet_2_Langra_Mango_farm%2C_Mathurapur%2C_Bhagalpur_Bihar.JPG",
+          "thumb": "https://api.openverse.org/v1/images/1cf7669b-68b4-4789-9451-1e67d3d5f0f7/thumb/",
+          "width": 1602,
+          "height": 1202,
+          "title": "Vikramshila Agrovet 2 Langra Mango farm, Mathurapur, Bhagalpur Bihar",
+          "author": "Abhishek Priyadarshi",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=23792221",
+          "source": "openverse",
+          "fit": 0.859,
+          "q": "mango farming"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Langra_Mango_farm%2C_Mathurapur%2C_Bhagalpur_Bihar.JPG",
+          "thumb": "https://api.openverse.org/v1/images/5c4da052-369f-49c9-a7fd-278a912c60e9/thumb/",
+          "width": 1760,
+          "height": 1320,
+          "title": "Langra Mango farm, Mathurapur, Bhagalpur Bihar",
+          "author": "Abhishek Priyadarshi",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=23792171",
+          "source": "openverse",
+          "fit": 0.946,
+          "q": "mango farming"
+        },
+        {
+          "url": "https://live.staticflickr.com/144/321697863_c42d435457_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/debc1b43-cf1e-4779-ab7a-b2340347ebf0/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Mango farm",
+          "author": "robstephaustralia",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/59773274@N00/321697863",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "mango farming"
+        },
+        {
+          "url": "https://live.staticflickr.com/4078/4814889328_77be223edf_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2e40f19d-e4fe-499d-8522-339cb62051cc/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Our Mango farm",
+          "author": "Konkan Premi",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/14239565@N05/4814889328",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "mango farming"
+        }
+      ],
+      "slot": "p10_s01",
+      "t0": 0.0,
+      "t1": 13.03
+    }
+  ]
+}

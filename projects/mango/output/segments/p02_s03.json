@@ -1,0 +1,129 @@
+{
+  "sid": "p02_s03",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:41",
+  "segments": [
+    {
+      "text": "And here's the interesting part. Mango trees can live for generations. Some become enormous, spreading wide branches and producing fruit year after year. Imagine planting a tree that your grandchildren might still harvest. Pretty incredible, right?",
+      "title": "Cây xoài sống qua nhiều thế hệ",
+      "desc": "Một cây xoài cổ thụ khổng lồ trong khu vườn truyền thống ở Ấn Độ, với những cành rộng trĩu quả và nhiều thế hệ trong một gia đình cùng thu hoạch.",
+      "queries": [
+        "mango tree harvest",
+        "ancient mango tree",
+        "Indian mango orchard"
+      ],
+      "query": "giant mango tree family harvesting",
+      "short": "mango tree harvest",
+      "prompt": "A magnificent, enormous, centuries-old mango tree in a traditional rural orchard in the Indian subcontinent, historically grounded in an agricultural setting around the 18th century. The tree has a thick, weathered trunk, enormous spreading branches, dense green foliage, and clusters of ripe golden-yellow and green mangoes hanging naturally among the leaves. An Indian farming family in historically appropriate simple cotton dhotis, saris, and traditional rural clothing gently harvests mangoes using long bamboo poles and woven baskets. The massive tree dominates the composition, communicating its extraordinary longevity and the idea that multiple generations can enjoy its fruit. Warm late-afternoon sunlight filters through the canopy, casting natural shadows across the orchard floor. Wide-angle camera at slightly low eye level, emphasizing the enormous height and breadth of the tree. Authentic South Asian agricultural landscape, realistic mango tree anatomy, natural fruit proportions, historically plausible details.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Mango_Tree%21_%285902288235%29.jpg/1920px-Mango_Tree%21_%285902288235%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Mango_Tree%21_%285902288235%29.jpg/500px-Mango_Tree%21_%285902288235%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3072,
+          "height": 2304,
+          "title": "Mango Tree! (5902288235).jpg",
+          "author": "Can Pac Swire from Toronto, Canada",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_Tree!_(5902288235).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango tree harvest"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Lush_Mango_Foliage_and_Summer_Sky_in_Nazra_Village%2C_Bihar.jpg/1920px-Lush_Mango_Foliage_and_Summer_Sky_in_Nazra_Village%2C_Bihar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Lush_Mango_Foliage_and_Summer_Sky_in_Nazra_Village%2C_Bihar.jpg/500px-Lush_Mango_Foliage_and_Summer_Sky_in_Nazra_Village%2C_Bihar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4624,
+          "height": 3472,
+          "title": "Lush Mango Foliage and Summer Sky in Nazra Village, Bihar.jpg",
+          "author": "Mohammad Anees Qamar",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Lush_Mango_Foliage_and_Summer_Sky_in_Nazra_Village,_Bihar.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango tree harvest"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Red_Mangos_on_trees%2C_not_harvested_yet.jpg/1920px-Red_Mangos_on_trees%2C_not_harvested_yet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Red_Mangos_on_trees%2C_not_harvested_yet.jpg/500px-Red_Mangos_on_trees%2C_not_harvested_yet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3279,
+          "height": 4249,
+          "title": "Red Mangos on trees, not harvested yet.jpg",
+          "author": "Younis",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Red_Mangos_on_trees,_not_harvested_yet.jpg",
+          "source": "wikimedia",
+          "fit": 0.819,
+          "q": "mango tree harvest"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Me_with_red_Mango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/55/Me_with_red_Mango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1920,
+          "height": 2729,
+          "title": "Me with red Mango.jpg",
+          "author": "Younis",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Me_with_red_Mango.jpg",
+          "source": "wikimedia",
+          "fit": 0.804,
+          "q": "mango tree harvest"
+        },
+        {
+          "url": "https://live.staticflickr.com/3077/2810744352_19a860812d_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/54f63c87-27e4-4c2b-9b28-8030aaa2d9c8/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Mangos",
+          "author": "4nitsirk",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/26223114@N02/2810744352",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "mango tree harvest"
+        },
+        {
+          "url": "https://live.staticflickr.com/8073/8320004745_a6c713e0f7_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/5b87f5c7-da78-419d-89d3-27a8a395ee3f/thumb/",
+          "width": 1024,
+          "height": 767,
+          "title": "harvester",
+          "author": "Jeff Attaway",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/33398364@N08/8320004745",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "mango tree harvest"
+        },
+        {
+          "url": "https://live.staticflickr.com/2583/4044385426_270d65bec2_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/cc6e7043-60f9-408a-ac31-73756f5ba244/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "The Danforth Inn, Portland Maine",
+          "author": "Dana Moos",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/32870650@N08/4044385426",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "mango tree harvest"
+        },
+        {
+          "url": "https://live.staticflickr.com/4810/46664818594_a9ae5bebe9_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/ecf5bdad-f485-4a88-8082-24e0e97c8672/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "20181113-FPAC-LSC-0571",
+          "author": "USDAgov",
+          "license": "CC PDM 1.0",
+          "page": "https://www.flickr.com/photos/41284017@N08/46664818594",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "mango tree harvest"
+        }
+      ],
+      "slot": "p02_s03",
+      "t0": 31.64,
+      "t1": 46.6
+    }
+  ]
+}

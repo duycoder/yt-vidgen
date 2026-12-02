@@ -1,20 +1,4 @@
 {
-  "p01_s01": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p01_s02": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p01_s02_2": {
-    "source": "wikimedia",
-    "title": "Hongsi (Ripening persimmon of korea) 20201104 003.jpg",
-    "author": "Mobius6",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Hongsi_(Ripening_persimmon_of_korea)_20201104_003.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Hongsi_%28Ripening_persimmon_of_korea%29_20201104_003.jpg/1920px-Hongsi_%28Ripening_persimmon_of_korea%29_20201104_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-  },
   "p01_s03": {
     "source": "upload",
     "title": "pasted.png"
@@ -27,55 +11,11 @@
     "source": "upload",
     "title": "pasted.png"
   },
-  "p02_s02": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p02_s02_2": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p02_s03": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p02_s03_2": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
   "p03_s03": {
     "source": "upload",
     "title": "pasted.png"
   },
-  "p06_s02": {
-    "source": "wikimedia",
-    "title": "Hongsi (Ripening persimmon of korea) 20201104 005.jpg",
-    "author": "Mobius6",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Hongsi_(Ripening_persimmon_of_korea)_20201104_005.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Hongsi_%28Ripening_persimmon_of_korea%29_20201104_005.jpg/1920px-Hongsi_%28Ripening_persimmon_of_korea%29_20201104_005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-  },
-  "p06_s03": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p06_s03_2": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
   "p07_s03": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p08_s03": {
-    "source": "openverse",
-    "title": "Hoshigaki",
-    "author": "Vegan Feast Catering",
-    "license": "CC BY 2.0",
-    "page": "https://www.flickr.com/photos/25128194@N02/4501388693",
-    "url": "https://live.staticflickr.com/4011/4501388693_67a3d58e6f_b.jpg"
-  },
-  "p08_s03_2": {
     "source": "upload",
     "title": "pasted.png"
   },
@@ -91,35 +31,7 @@
     "source": "upload",
     "title": "pasted.png"
   },
-  "p01_s02_3": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
   "p01_s03_2": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p03_s01": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p03_s01_2": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p03_s01_3": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p03_s02": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p03_s02_2": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p03_s02_3": {
     "source": "upload",
     "title": "pasted.png"
   },
@@ -132,10 +44,6 @@
     "title": "pasted.png"
   },
   "p04_s01_3": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p04_s02": {
     "source": "upload",
     "title": "pasted.png"
   },
@@ -183,26 +91,6 @@
     "source": "upload",
     "title": "pasted.png"
   },
-  "p05_s03": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p05_s03_2": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p06_s01": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p06_s01_2": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p06_s01_3": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
   "p07_s01": {
     "source": "upload",
     "title": "pasted.png"
@@ -212,18 +100,6 @@
     "title": "pasted.png"
   },
   "p07_s01_3": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p07_s02": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p07_s02_2": {
-    "source": "upload",
-    "title": "pasted.png"
-  },
-  "p07_s02_3": {
     "source": "upload",
     "title": "pasted.png"
   },
@@ -251,15 +127,223 @@
     "source": "upload",
     "title": "pasted.png"
   },
+  "p01_s01": {
+    "source": "web_gemini",
+    "title": "AI generated",
+    "license": "AI generated"
+  },
+  "p01_s01_2": {
+    "source": "web_gemini",
+    "title": "AI generated",
+    "license": "AI generated"
+  },
+  "p01_s02": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p01_s02_2": {
+    "source": "wikimedia",
+    "title": "Hongsi (Ripening persimmon of korea) 20201104 003.jpg",
+    "author": "Mobius6",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hongsi_(Ripening_persimmon_of_korea)_20201104_003.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Hongsi_%28Ripening_persimmon_of_korea%29_20201104_003.jpg/1920px-Hongsi_%28Ripening_persimmon_of_korea%29_20201104_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "p02_s02": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p02_s02_2": {
+    "source": "wikimedia",
+    "title": "Fuyu persimmon fruits, one cut open.jpg",
+    "author": "Frank Schulenburg",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fuyu_persimmon_fruits,_one_cut_open.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Fuyu_persimmon_fruits%2C_one_cut_open.jpg/1920px-Fuyu_persimmon_fruits%2C_one_cut_open.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "p02_s02_3": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p02_s03": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p02_s03_2": {
+    "source": "wikimedia",
+    "title": "Persimmon (Diospyros virginiana) 20-10-08 021.jpg",
+    "author": "Chris Light",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Persimmon_(Diospyros_virginiana)_20-10-08_021.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Persimmon_%28Diospyros_virginiana%29_20-10-08_021.jpg/1920px-Persimmon_%28Diospyros_virginiana%29_20-10-08_021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "p02_s03_3": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p03_s01": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p03_s01_2": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p03_s01_3": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p03_s01_4": {
+    "source": "wikimedia",
+    "title": "Caucasian persimmon - Diospyros lotus 07.jpg",
+    "author": "Zeynel Cebeci",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Caucasian_persimmon_-_Diospyros_lotus_07.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Caucasian_persimmon_-_Diospyros_lotus_07.jpg/1920px-Caucasian_persimmon_-_Diospyros_lotus_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "p03_s02": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p03_s02_2": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p03_s02_3": {
+    "source": "wikimedia",
+    "title": "Vogel en kaki-Rijksmuseum RP-P-2004-508B-7.jpeg",
+    "author": "Matsumura Keibun; Matsumura Keibun died 1843; Aoki KôsaburôAoki Kôsaburô",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Vogel_en_kaki-Rijksmuseum_RP-P-2004-508B-7.jpeg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Vogel_en_kaki-Rijksmuseum_RP-P-2004-508B-7.jpeg/1920px-Vogel_en_kaki-Rijksmuseum_RP-P-2004-508B-7.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "p03_s02_4": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p04_s02": {
+    "source": "wikimedia",
+    "title": "2024-11-10 11 58 50 Asian persimmon leaves in autumn along Seven Oaks Lane in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+    "author": "Famartin",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2024-11-10_11_58_50_Asian_persimmon_leaves_in_autumn_along_Seven_Oaks_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/2024-11-10_11_58_50_Asian_persimmon_leaves_in_autumn_along_Seven_Oaks_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/1920px-2024-11-10_11_58_50_Asian_persimmon_leaves_in_autumn_along_Seven_Oaks_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "p04_s02_2": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p05_s03": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p05_s03_2": {
+    "source": "web_gemini",
+    "title": "AI generated",
+    "license": "AI generated"
+  },
+  "p05_s03_3": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p06_s01": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p06_s01_2": {
+    "source": "wikimedia",
+    "title": "Persimmon(non astringent & astringent).jpg",
+    "author": "No machine-readable author provided. Vineyard assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Persimmon(non_astringent_%26_astringent).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Persimmon%28non_astringent_%26_astringent%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  "p06_s01_3": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p06_s01_4": {
+    "source": "web_gemini",
+    "title": "AI generated",
+    "license": "AI generated"
+  },
+  "p06_s02": {
+    "source": "wikimedia",
+    "title": "Hongsi (Ripening persimmon of korea) 20201104 005.jpg",
+    "author": "Mobius6",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hongsi_(Ripening_persimmon_of_korea)_20201104_005.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Hongsi_%28Ripening_persimmon_of_korea%29_20201104_005.jpg/1920px-Hongsi_%28Ripening_persimmon_of_korea%29_20201104_005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "p06_s02_2": {
+    "source": "wikimedia",
+    "title": "Sharon fruit, cultivar derived from the Persimmon fruit (Diospyros kaki) - Slice.jpg",
+    "author": "yellowcloud from Germany",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sharon_fruit,_cultivar_derived_from_the_Persimmon_fruit_(Diospyros_kaki)_-_Slice.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Sharon_fruit%2C_cultivar_derived_from_the_Persimmon_fruit_%28Diospyros_kaki%29_-_Slice.jpg/1920px-Sharon_fruit%2C_cultivar_derived_from_the_Persimmon_fruit_%28Diospyros_kaki%29_-_Slice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  "p06_s03": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p06_s03_2": {
+    "source": "upload",
+    "title": "compare.jpg"
+  },
+  "p07_s02": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p07_s02_2": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p07_s02_3": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p07_s02_4": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p08_s03": {
+    "source": "openverse",
+    "title": "Hoshigaki",
+    "author": "Vegan Feast Catering",
+    "license": "CC BY 2.0",
+    "page": "https://www.flickr.com/photos/25128194@N02/4501388693",
+    "url": "https://live.staticflickr.com/4011/4501388693_67a3d58e6f_b.jpg"
+  },
+  "p08_s03_2": {
+    "source": "upload",
+    "title": "pasted.png"
+  },
+  "p08_s03_3": {
+    "source": "wikimedia",
+    "title": "Dried persimmon cakes (20241111).jpg",
+    "author": "Fumikas Sagisavas",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dried_persimmon_cakes_(20241111).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Dried_persimmon_cakes_%2820241111%29.jpg/1920px-Dried_persimmon_cakes_%2820241111%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
   "p09_s03": {
     "source": "upload",
     "title": "pasted.png"
+  },
+  "p09_s03_2": {
+    "source": "wikimedia",
+    "title": "Persimmon salad (6229861555).jpg",
+    "author": "pelican from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Persimmon_salad_(6229861555).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Persimmon_salad_%286229861555%29.jpg/1920px-Persimmon_salad_%286229861555%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "p09_s03_3": {
     "source": "upload",
     "title": "pasted.png"
   },
-  "p09_s03_2": {
+  "p09_s03_4": {
     "source": "upload",
     "title": "pasted.png"
   },
@@ -268,10 +352,14 @@
     "title": "pasted.png"
   },
   "p10_s01_2": {
-    "source": "upload",
-    "title": "pasted.png"
+    "source": "wikimedia",
+    "title": "Hanging Hachiya Persimmons to become Hoshigaki.jpg",
+    "author": "Tachikoma805",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hanging_Hachiya_Persimmons_to_become_Hoshigaki.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Hanging_Hachiya_Persimmons_to_become_Hoshigaki.jpg/1920px-Hanging_Hachiya_Persimmons_to_become_Hoshigaki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
-  "p10_s02_2": {
+  "p10_s01_3": {
     "source": "upload",
     "title": "pasted.png"
   },
@@ -279,7 +367,7 @@
     "source": "upload",
     "title": "pasted.png"
   },
-  "p10_s03": {
+  "p10_s02_2": {
     "source": "wikimedia",
     "title": "Still life with persimmon.jpg",
     "author": "Eranuhi Aslamazyan",
@@ -287,8 +375,13 @@
     "page": "https://commons.wikimedia.org/wiki/File:Still_life_with_persimmon.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Still_life_with_persimmon.jpg/1920px-Still_life_with_persimmon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
+  "p10_s03": {
+    "source": "web_gemini",
+    "title": "AI generated",
+    "license": "AI generated"
+  },
   "p10_s03_2": {
     "source": "upload",
-    "title": "pasted.png"
+    "title": "endcard.jpg"
   }
 }

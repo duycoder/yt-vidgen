@@ -1,0 +1,251 @@
+{
+  "sid": "p09_s01",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:55",
+  "segments": [
+    {
+      "text": "So how do you pick a good mango? First, don't trust colour alone. Some ripe mangoes stay green. Instead, gently press near the stem. A ripe fruit should give slightly, like a soft peach.",
+      "title": "Cách chọn xoài chín ngon",
+      "desc": "Một bàn tay nhẹ nhàng ấn gần cuống quả xoài xanh để kiểm tra độ mềm và độ chín thay vì chỉ nhìn màu sắc bên ngoài.",
+      "queries": [
+        "hand pressing fruit",
+        "green ripe mango",
+        "mango ripeness"
+      ],
+      "query": "hand pressing green mango ripeness",
+      "short": "pressing mango",
+      "prompt": "A realistic close-up documentary photograph of a person's hand gently pressing the area near the stem of a fresh green mango to test its ripeness. The mango is resting naturally in the person's palm, with the thumb applying gentle pressure to the skin. The fruit has a healthy green exterior, demonstrating that ripe mangoes do not always need to turn yellow or red. Present-day tropical fruit market in Southeast Asia, modern casual clothing, fresh natural produce in the softly blurred background. Soft daylight illuminating the mango's natural skin texture. Camera positioned at close eye-level macro angle, with the hand and mango filling the frame. Accurate real-world fruit anatomy and natural human hand proportions.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Soldier_Gambling_MOD_45148380.jpg/1920px-Soldier_Gambling_MOD_45148380.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Soldier_Gambling_MOD_45148380.jpg/500px-Soldier_Gambling_MOD_45148380.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3659,
+          "height": 2630,
+          "title": "Soldier Gambling MOD 45148380.jpg",
+          "author": "Graeme Main",
+          "license": "OGL v1.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Soldier_Gambling_MOD_45148380.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "hand pressing fruit"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Hand_Pressing_Flashlight_-1_%281272953239%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Hand_Pressing_Flashlight_-1_%281272953239%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 1200,
+          "title": "Hand Pressing Flashlight -1 (1272953239).jpg",
+          "author": "Mike W. from Vancouver, Canada",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Hand_Pressing_Flashlight_-1_(1272953239).jpg",
+          "source": "wikimedia",
+          "fit": 0.858,
+          "q": "hand pressing fruit"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/The_American_fruit_culturist_%281903%29_%2814763726971%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/98/The_American_fruit_culturist_%281903%29_%2814763726971%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1452,
+          "height": 1934,
+          "title": "The American fruit culturist (1903) (14763726971).jpg",
+          "author": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:The_American_fruit_culturist_(1903)_(14763726971).jpg",
+          "source": "wikimedia",
+          "fit": 0.656,
+          "q": "hand pressing fruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/3172/5868470365_3fc07b7d57_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/00013d6a-2ac0-4a5f-a0c0-2ff77a8f8729/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Back garden, spring 2008",
+          "author": "Darkroom Daze",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/25453448@N02/5868470365",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "hand pressing fruit"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/%22Maln%22_%28ro%C4%8Dni_mlin%29_za_sadje_mlet_pred_pre%C5%A1anjem._Sestavni_deli-_grod%2C_glavina_z_zobmi%2C_%C4%8Delust%2C_kri%C5%BE%C4%8D%3Fk_z_b%3Ftom%2C_%C5%A1tange_s_kljuko_za_vrtenje%2C_ploh_in_noge._Ko%C4%8Darija_1956.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/26/%22Maln%22_%28ro%C4%8Dni_mlin%29_za_sadje_mlet_pred_pre%C5%A1anjem._Sestavni_deli-_grod%2C_glavina_z_zobmi%2C_%C4%8Delust%2C_kri%C5%BE%C4%8D%3Fk_z_b%3Ftom%2C_%C5%A1tange_s_kljuko_za_vrtenje%2C_ploh_in_noge._Ko%C4%8Darija_1956.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1004,
+          "height": 1022,
+          "title": "\"Maln\" (ročni mlin) za sadje mlet pred prešanjem. Sestavni deli- grod, glavina z zobmi, čelust, križč?k z b?tom, štange s kljuko za vrtenje, ploh in noge. Kočarija 1956.jpg",
+          "author": "Boris Orel",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:%22Maln%22_(ro%C4%8Dni_mlin)_za_sadje_mlet_pred_pre%C5%A1anjem._Sestavni_deli-_grod,_glavina_z_zobmi,_%C4%8Delust,_kri%C5%BE%C4%8D%3Fk_z_b%3Ftom,_%C5%A1tange_s_kljuko_za_vrtenje,_ploh_in_noge._Ko%C4%8Darija_1956.jpg",
+          "source": "wikimedia",
+          "fit": 0.486,
+          "q": "hand pressing fruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/8532/8521060502_74756c319e_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/29916928-a964-49f3-9160-9bfefc05d8e9/thumb/",
+          "width": 1024,
+          "height": 558,
+          "title": "sour cherry and plum cheesecake-like thing",
+          "author": "postbear",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/91387326@N00/8521060502",
+          "source": "openverse",
+          "fit": 0.501,
+          "q": "hand pressing fruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/3648/3618049462_63b8c49d28_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/7a58c903-b639-451f-80c0-da897d7eecd5/thumb/",
+          "width": 1024,
+          "height": 810,
+          "title": "Back garden and surroundings, winter 2009",
+          "author": "Darkroom Daze",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/25453448@N02/3618049462",
+          "source": "openverse",
+          "fit": 0.496,
+          "q": "hand pressing fruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/4035/4371676024_bf3ba75150.jpg",
+          "thumb": "https://api.openverse.org/v1/images/6b65bebf-389d-4f44-ad3e-47055b76c9ec/thumb/",
+          "width": 500,
+          "height": 375,
+          "title": "Calotropis procera",
+          "author": "wallygrom",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/33037982@N04/4371676024",
+          "source": "openverse",
+          "fit": 0.4,
+          "q": "hand pressing fruit"
+        }
+      ],
+      "slot": "p09_s01",
+      "t0": 0.0,
+      "t1": 10.99
+    },
+    {
+      "text": "Smell the top near the stem, too. A sweet, fruity smell is usually a good sign. No smell? It might need more time.",
+      "title": "Kiểm tra mùi thơm của xoài",
+      "desc": "Một người đưa quả xoài lên gần mũi và ngửi phần cuống để nhận biết hương thơm đặc trưng của quả đã chín.",
+      "queries": [
+        "smelling mango",
+        "mango stem",
+        "ripe mango"
+      ],
+      "query": "person smelling ripe mango stem",
+      "short": "smelling mango",
+      "prompt": "A realistic documentary photograph showing a person carefully smelling a fresh mango near its stem to determine whether it is ripe. The person's nose is close to the upper end of the mango, with one hand holding the fruit naturally. The mango is a realistic mature tropical fruit with subtle yellow-green skin and a clearly visible stem area. Present-day Southeast Asian home kitchen or fresh fruit market, with simple everyday clothing and a few naturally arranged tropical fruits softly out of focus in the background. Warm natural window light highlights the mango's skin and the person's hand. Medium close-up camera angle focused on the interaction between the person's nose and the mango stem. Authentic contemporary setting, natural human expression, accurate mango anatomy.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Curcuma_amada-2-anna_park-yercaud-salem-India.jpg/1920px-Curcuma_amada-2-anna_park-yercaud-salem-India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Curcuma_amada-2-anna_park-yercaud-salem-India.jpg/500px-Curcuma_amada-2-anna_park-yercaud-salem-India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "title": "Curcuma amada-2-anna park-yercaud-salem-India.jpg",
+          "author": "Yercaud-elango",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Curcuma_amada-2-anna_park-yercaud-salem-India.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "smelling mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Curcuma_amada-1-anna_park-yercaud-salem-India.jpg/1920px-Curcuma_amada-1-anna_park-yercaud-salem-India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Curcuma_amada-1-anna_park-yercaud-salem-India.jpg/500px-Curcuma_amada-1-anna_park-yercaud-salem-India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "title": "Curcuma amada-1-anna park-yercaud-salem-India.jpg",
+          "author": "Yercaud-elango",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Curcuma_amada-1-anna_park-yercaud-salem-India.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "smelling mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Curcuma_amada-3-anna_park-yercaud-salem-India.jpg/1920px-Curcuma_amada-3-anna_park-yercaud-salem-India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Curcuma_amada-3-anna_park-yercaud-salem-India.jpg/500px-Curcuma_amada-3-anna_park-yercaud-salem-India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "title": "Curcuma amada-3-anna park-yercaud-salem-India.jpg",
+          "author": "Yercaud-elango",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Curcuma_amada-3-anna_park-yercaud-salem-India.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "smelling mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Dracontomelon_dao_2.JPG/1920px-Dracontomelon_dao_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Dracontomelon_dao_2.JPG/500px-Dracontomelon_dao_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "title": "Dracontomelon dao 2.JPG",
+          "author": "Akshay Surendra",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Dracontomelon_dao_2.JPG",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "smelling mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/2613/4111856971_0694df84b9_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/3cc5fbc9-90d1-4b5b-826f-6ebe7f112485/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Fruit Market - Santa Marta, Colombia",
+          "author": "whl.travel",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/40382540@N08/4111856971",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "smelling mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/4055/4247062952_aa90a0a9d3_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/75f817f0-650c-4507-84a5-217478e00d05/thumb/",
+          "width": 1024,
+          "height": 685,
+          "title": "Ginger Creme Caramel - Annie Smithers Bistrot AUD12.50",
+          "author": "avlxyz",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/10559879@N00/4247062952",
+          "source": "openverse",
+          "fit": 0.536,
+          "q": "smelling mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/4046/4246287939_788e5de5ce_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/fe35820a-4448-4bac-9611-58bcdd2e3cce/thumb/",
+          "width": 1024,
+          "height": 685,
+          "title": "Ginger Creme Caramel - close-up - Annie Smithers Bistrot AUD12.50 - photo by Julia",
+          "author": "avlxyz",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/10559879@N00/4246287939",
+          "source": "openverse",
+          "fit": 0.536,
+          "q": "smelling mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/4055/4247062726_80ef3ed7d3_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/bd7ab4a0-d410-42c7-9fd9-cf8699413810/thumb/",
+          "width": 1024,
+          "height": 685,
+          "title": "Ginger Creme Caramel - close-up - Annie Smithers Bistrot AUD12.50 - photo by Julia - dark",
+          "author": "avlxyz",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/10559879@N00/4247062726",
+          "source": "openverse",
+          "fit": 0.536,
+          "q": "smelling mango"
+        }
+      ],
+      "slot": "p09_s01_2",
+      "t0": 10.99,
+      "t1": 18.43
+    }
+  ]
+}

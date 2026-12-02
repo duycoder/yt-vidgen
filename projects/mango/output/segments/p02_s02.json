@@ -1,0 +1,251 @@
+{
+  "sid": "p02_s02",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:40",
+  "segments": [
+    {
+      "text": "People began cultivating mangoes thousands of years ago. Over generations, they selected trees with sweeter flesh, less fibre, and better fruit.",
+      "title": "Con người thuần hóa xoài",
+      "desc": "Nông dân Nam Á thời cổ đại chăm sóc những cây xoài và lựa chọn những quả ngon nhất để nhân giống qua nhiều thế hệ.",
+      "queries": [
+        "ancient farming",
+        "mango tree",
+        "traditional mango harvest"
+      ],
+      "query": "ancient farming mango cultivation South Asia",
+      "short": "ancient farming, mango tree",
+      "prompt": "A historically grounded scene in ancient South Asia, approximately 2000 BCE, showing local farmers cultivating mango trees in a fertile rural landscape. Indian farmers wearing simple historically appropriate cotton and woven garments carefully examine ripe mangoes, selecting the sweetest and most desirable fruits from mature trees for future planting. One farmer holds a freshly cut mango, revealing golden flesh, while another gathers healthy seeds. Traditional agricultural tools, simple mud-brick dwellings, tropical vegetation, and fertile cultivated soil surround them. Warm natural morning sunlight, realistic botanical details, medium-wide documentary camera angle at human eye level.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ancient_farming_from_afar_-_geograph.org.uk_-_6547390.jpg/1920px-Ancient_farming_from_afar_-_geograph.org.uk_-_6547390.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ancient_farming_from_afar_-_geograph.org.uk_-_6547390.jpg/500px-Ancient_farming_from_afar_-_geograph.org.uk_-_6547390.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3296,
+          "height": 2472,
+          "title": "Ancient farming from afar - geograph.org.uk - 6547390.jpg",
+          "author": "Neil Owen",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Ancient_farming_from_afar_-_geograph.org.uk_-_6547390.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "ancient farming"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Butser_Ancient_Farm_Saxon_Hall_with_re-enactor_.jpg",
+          "thumb": "https://api.openverse.org/v1/images/bfa33e77-5fa6-49b1-a313-5fc4e38e59bc/thumb/",
+          "width": 4477,
+          "height": 2985,
+          "title": "Butser Ancient Farm Saxon Hall with re-enactor",
+          "author": "RHB2002",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=106231064",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "ancient farming"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Gidan_Makama_Museum_ancient_farming_tools.jpg/1920px-Gidan_Makama_Museum_ancient_farming_tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Gidan_Makama_Museum_ancient_farming_tools.jpg/500px-Gidan_Makama_Museum_ancient_farming_tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3024,
+          "height": 4032,
+          "title": "Gidan Makama Museum ancient farming tools.jpg",
+          "author": "Olani Olabimpe",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Gidan_Makama_Museum_ancient_farming_tools.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "ancient farming"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gidan_Makama_Museum_portraits_of_ancient_farming_machines_23.jpg/1920px-Gidan_Makama_Museum_portraits_of_ancient_farming_machines_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gidan_Makama_Museum_portraits_of_ancient_farming_machines_23.jpg/500px-Gidan_Makama_Museum_portraits_of_ancient_farming_machines_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3024,
+          "height": 4032,
+          "title": "Gidan Makama Museum portraits of ancient farming machines 23.jpg",
+          "author": "Aliyu Shaba",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Gidan_Makama_Museum_portraits_of_ancient_farming_machines_23.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "ancient farming"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Farming_Baskets.jpg/1920px-Farming_Baskets.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Farming_Baskets.jpg/500px-Farming_Baskets.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3024,
+          "height": 4032,
+          "title": "Farming Baskets.jpg",
+          "author": "Adesolive",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Farming_Baskets.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "ancient farming"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Manx_Loaghtan_Butser_Ancient_Farm.JPG",
+          "thumb": "https://api.openverse.org/v1/images/88f881d5-adbd-4f32-932c-18ab3c17c8ac/thumb/",
+          "width": 1649,
+          "height": 1414,
+          "title": "Manx Loaghtan Butser Ancient Farm",
+          "author": "geni",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=15376798",
+          "source": "openverse",
+          "fit": 0.813,
+          "q": "ancient farming"
+        },
+        {
+          "url": "https://live.staticflickr.com/85/225234850_7e897cac37_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2b832551-29e0-4674-bc22-54a0c99106c6/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Butser Ancient Farm",
+          "author": "gordontour",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/29486666@N00/225234850",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "ancient farming"
+        },
+        {
+          "url": "https://live.staticflickr.com/8537/8708835683_724bbbe5e6_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2cadb53b-6975-411c-8bec-aa534c9d94b2/thumb/",
+          "width": 1024,
+          "height": 906,
+          "title": "The Spirits of Ishtar group dance around the 9m high Wicker Man at the 2013 Beltain Festival held at Butser Ancient Farm",
+          "author": "Anguskirk",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/27712868@N05/8708835683",
+          "source": "openverse",
+          "fit": 0.493,
+          "q": "ancient farming"
+        }
+      ],
+      "slot": "p02_s02",
+      "t0": 10.72,
+      "t1": 19.46
+    },
+    {
+      "text": "Slowly, the mango became something special. It wasn't just food. It became part of everyday life, culture, and agriculture. India became one of its most important centres of cultivation.",
+      "title": "Xoài trở thành một phần văn hóa Ấn Độ",
+      "desc": "Một khung cảnh nông thôn Ấn Độ cổ đại với người dân thu hoạch xoài, sử dụng trái cây trong sinh hoạt và buôn bán tại khu chợ địa phương.",
+      "queries": [
+        "Indian village market",
+        "India mango harvest",
+        "traditional Indian agriculture"
+      ],
+      "query": "ancient India village mango agriculture culture",
+      "short": "Indian village, mango harvest",
+      "prompt": "A historically grounded depiction of everyday life in ancient India, approximately 1000 BCE, illustrating how mango cultivation became deeply integrated into local agriculture and culture. In a traditional Indian village, farmers harvest ripe mangoes from established orchards and carry woven baskets filled with golden and green mangoes toward a small rural marketplace. Local villagers in historically appropriate ancient Indian cotton garments exchange fresh fruit and prepare mangoes for household consumption. Mature mango trees dominate the agricultural landscape, with mud-brick homes, simple wooden market structures, and cultivated fields in the background. The scene communicates the importance of mangoes to everyday life and farming in ancient India. Warm afternoon sunlight, natural earthy colors, authentic historical details, wide documentary camera angle.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Thrilling_adventures_among_the_Indians-_comprising_the_most_remarkable_personal_narratives_of_events_in_the_early_Indian_Wars%2C_as_well_as_of_incidents_in_the_recent_Indian_hostilities_in_Mexico_and_%2814763469504%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Thrilling_adventures_among_the_Indians-_comprising_the_most_remarkable_personal_narratives_of_events_in_the_early_Indian_Wars%2C_as_well_as_of_incidents_in_the_recent_Indian_hostilities_in_Mexico_and_%2814763469504%29.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3824,
+          "height": 2455,
+          "title": "Thrilling adventures among the Indians- comprising the most remarkable personal narratives of events in the early Indian Wars, as well as of incidents in the recent Indian hostilities in Mexico and (14763469504).jpg",
+          "author": "Frost, John, 1800-1859",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Thrilling_adventures_among_the_Indians-_comprising_the_most_remarkable_personal_narratives_of_events_in_the_early_Indian_Wars,_as_well_as_of_incidents_in_the_recent_Indian_hostilities_in_Mexico_and_(14763469504).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian village market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Thrilling_adventures_among_the_Indians-_comprising_the_most_remarkable_personal_narratives_of_events_in_the_early_Indian_wars%2C_as_well_as_of_incidents_in_the_recent_Indian_hostilities_in_Mexico_and_%2814596078308%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Thrilling_adventures_among_the_Indians-_comprising_the_most_remarkable_personal_narratives_of_events_in_the_early_Indian_wars%2C_as_well_as_of_incidents_in_the_recent_Indian_hostilities_in_Mexico_and_%2814596078308%29.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2832,
+          "height": 2020,
+          "title": "Thrilling adventures among the Indians- comprising the most remarkable personal narratives of events in the early Indian wars, as well as of incidents in the recent Indian hostilities in Mexico and (14596078308).jpg",
+          "author": "Frost, John, 1800-1859",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Thrilling_adventures_among_the_Indians-_comprising_the_most_remarkable_personal_narratives_of_events_in_the_early_Indian_wars,_as_well_as_of_incidents_in_the_recent_Indian_hostilities_in_Mexico_and_(14596078308).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian village market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Market_porter_pedals_jugaad_goods_carrier_tricycle_in_Thoothukudi%2C_Tamil_Nadu%2C_India.jpg/1920px-Market_porter_pedals_jugaad_goods_carrier_tricycle_in_Thoothukudi%2C_Tamil_Nadu%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Market_porter_pedals_jugaad_goods_carrier_tricycle_in_Thoothukudi%2C_Tamil_Nadu%2C_India.jpg/500px-Market_porter_pedals_jugaad_goods_carrier_tricycle_in_Thoothukudi%2C_Tamil_Nadu%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2272,
+          "height": 1704,
+          "title": "Market porter pedals jugaad goods carrier tricycle in Thoothukudi, Tamil Nadu, India.jpg",
+          "author": "Etan Doronne",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Market_porter_pedals_jugaad_goods_carrier_tricycle_in_Thoothukudi,_Tamil_Nadu,_India.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian village market"
+        },
+        {
+          "url": "https://pd.w.org/2024/02/465c5791b0fef66.63500271-2048x1365.jpg",
+          "thumb": "https://api.openverse.org/v1/images/c413cb1a-010c-4b12-9202-9f7fa4f40f6c/thumb/",
+          "width": 2048,
+          "height": 1365,
+          "title": "Decorative Matka or Matkia on its stand, a drinking water pot used to keep water cool in Indian villages. Market stalls clothing, beaded jewellery and two partial people can be seen.",
+          "author": "Hemant Kumar Chhapoliya",
+          "license": "CC CC0 1.0",
+          "page": "https://wordpress.org/photos/photo/465c5791b0/",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "Indian village market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Inde_bondo8658a.jpg/1920px-Inde_bondo8658a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Inde_bondo8658a.jpg/500px-Inde_bondo8658a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2336,
+          "height": 3504,
+          "title": "Inde bondo8658a.jpg",
+          "author": "Yves Picq\n\nhttp://veton.picq.fr/",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Inde_bondo8658a.jpg",
+          "source": "wikimedia",
+          "fit": 0.796,
+          "q": "Indian village market"
+        },
+        {
+          "url": "https://live.staticflickr.com/4154/4962604100_280e82ab6f_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/1a2fcff2-a211-4b94-a4d4-1315c3b56694/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Innisfil, Ontario",
+          "author": "MSVG",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/13907834@N00/4962604100",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Indian village market"
+        },
+        {
+          "url": "https://live.staticflickr.com/5063/5645156569_784dbb4272_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/3afd8867-5de5-453d-9b6f-1526136d2f52/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Lady with an yellow face",
+          "author": "VinothChandar",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/44345361@N06/5645156569",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "Indian village market"
+        },
+        {
+          "url": "https://live.staticflickr.com/2600/3693611933_be880537b5_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/85f47916-b69a-4cea-99ef-0fa5d4501588/thumb/",
+          "width": 1024,
+          "height": 845,
+          "title": "Rajkishuri, Nirmila, Chadana and Kamla",
+          "author": "Find Your Feet",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/31042566@N06/3693611933",
+          "source": "openverse",
+          "fit": 0.494,
+          "q": "Indian village market"
+        }
+      ],
+      "slot": "p02_s02_2",
+      "t0": 19.46,
+      "t1": 31.64
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "sid": "p06_s03",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:49",
+  "segments": [
+    {
+      "text": "And the bright orange colour? It's partly linked to carotenoids, natural pigments also found in carrots. So next time you eat one, you're enjoying a surprisingly complex little chemical factory.",
+      "title": "Bí mật sắc cam của quả xoài",
+      "desc": "Một quả xoài chín được bổ đôi để lộ phần thịt màu cam rực rỡ bên cạnh củ cà rốt, minh họa các sắc tố carotenoid tự nhiên tạo nên màu sắc của chúng.",
+      "queries": [
+        "sliced mango",
+        "orange carrots",
+        "mango flesh"
+      ],
+      "query": "ripe mango carotenoids orange flesh carrots natural pigments",
+      "short": "ripe mango, carotenoids",
+      "prompt": "A scientifically accurate close-up photograph of a freshly cut ripe mango with brilliant golden-orange flesh, its large flat seed partially visible, accompanied by a few fresh orange carrots as a visual comparison of naturally occurring carotenoid pigments. Set in a contemporary food science laboratory in the present day, with a clean neutral work surface and subtle scientific research surroundings. The mango flesh should be the unmistakable main subject, showing its juicy texture, rich orange colour and natural fibres. Soft directional daylight illuminates the fruit, revealing the vibrant pigments and realistic surface details. Three-quarter close-up camera angle, shallow depth of field, realistic proportions and botanical accuracy. One coherent composition focused on the connection between carotenoids, mango colour and carrots.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Mangos_-_single_and_halved.jpg/1920px-Mangos_-_single_and_halved.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Mangos_-_single_and_halved.jpg/500px-Mangos_-_single_and_halved.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 8256,
+          "height": 5504,
+          "title": "Mangos - single and halved.jpg",
+          "author": "Ivar Leidus",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "sliced mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%27Chaunsa%27_mango_%28sliced%29.jpg/1920px-%27Chaunsa%27_mango_%28sliced%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%27Chaunsa%27_mango_%28sliced%29.jpg/500px-%27Chaunsa%27_mango_%28sliced%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2403,
+          "height": 2379,
+          "title": "'Chaunsa' mango (sliced).jpg",
+          "author": "Salil Kumar Mukherjee",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%27Chaunsa%27_mango_(sliced).jpg",
+          "source": "wikimedia",
+          "fit": 0.871,
+          "q": "sliced mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%27Himsagar%27_mango_%28sliced%29.jpg/1920px-%27Himsagar%27_mango_%28sliced%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%27Himsagar%27_mango_%28sliced%29.jpg/500px-%27Himsagar%27_mango_%28sliced%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2551,
+          "height": 2495,
+          "title": "'Himsagar' mango (sliced).jpg",
+          "author": "Salil Kumar Mukherjee",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%27Himsagar%27_mango_(sliced).jpg",
+          "source": "wikimedia",
+          "fit": 0.874,
+          "q": "sliced mango"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Yellow_Mango_slices.jpg/1920px-Yellow_Mango_slices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Yellow_Mango_slices.jpg/500px-Yellow_Mango_slices.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2448,
+          "height": 3264,
+          "title": "Yellow Mango slices.jpg",
+          "author": "Zenyrgarden",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Yellow_Mango_slices.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "sliced mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/4123/4944463553_bbe2fe016c_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/501aeed6-ff00-4bbe-9e54-8f4bde0bad1f/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "2: Open the sliced mango",
+          "author": "fra-NCIS",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/94837166@N00/4944463553",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "sliced mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/3580/5789002543_eca855c928_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/47bfbf6b-9ae6-4dd9-8c37-e41035f29077/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Mango Float - Sliced Mangoes",
+          "author": "czczcz",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/41625112@N02/5789002543",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "sliced mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/6106/6315279866_a104e51f68_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/e5c75fb6-0556-4072-b4fd-0521816a4a41/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Sliced Mango",
+          "author": "Veganbaking.net",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/31104779@N02/6315279866",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "sliced mango"
+        },
+        {
+          "url": "https://live.staticflickr.com/3153/2948905273_dc7fcf0862_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/854f2092-611e-4edf-a398-bd8bf7c23b74/thumb/",
+          "width": 1024,
+          "height": 677,
+          "title": "sliced mango for a mango kale smoothie",
+          "author": "sweetbeetandgreenbean",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/29285241@N03/2948905273",
+          "source": "openverse",
+          "fit": 0.533,
+          "q": "sliced mango"
+        }
+      ],
+      "slot": "p06_s03",
+      "t0": 34.4,
+      "t1": 47.0
+    }
+  ]
+}

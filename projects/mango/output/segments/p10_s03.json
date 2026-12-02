@@ -1,0 +1,129 @@
+{
+  "sid": "p10_s03",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:58",
+  "segments": [
+    {
+      "text": "And perhaps the best mango isn't the one travelling across the world. It's the one growing close to home. Next, watch our story of sea buckthorn, the bright orange berry that can survive freezing winters and harsh coastal conditions. Thanks for watching.",
+      "title": "Hương Vị Quê Nhà",
+      "desc": "Một cây xoài sai quả trong khu vườn nhiệt đới Việt Nam, ánh nắng chiều chiếu qua tán lá, gợi lên thông điệp về giá trị của những loại trái cây địa phương và khép lại bộ phim.",
+      "queries": [
+        "Vietnam mango orchard",
+        "ripe mango tree",
+        "sea buckthorn berries"
+      ],
+      "query": "Vietnam mango garden ripe fruit",
+      "short": "mango tree, Vietnam",
+      "prompt": "A documentary closing shot of a mature mango tree growing in a traditional Vietnamese home garden in rural Vietnam, early 21st century. Several ripe golden-yellow and green mangoes hang naturally from leafy branches. A modest Vietnamese countryside home is softly visible in the background, with lush tropical vegetation surrounding the garden. Warm late-afternoon sunlight filters through the canopy, creating a peaceful and nostalgic atmosphere. Eye-level medium-wide camera angle, focusing on the naturally growing mangoes and the connection between local fruit and everyday life. Historically and botanically accurate Vietnamese mango tree, authentic tropical garden environment.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Mango_tree_Crooked_Tree_garden.jpg/1920px-Mango_tree_Crooked_Tree_garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Mango_tree_Crooked_Tree_garden.jpg/500px-Mango_tree_Crooked_Tree_garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3888,
+          "height": 2592,
+          "title": "Mango tree Crooked Tree garden.jpg",
+          "author": "Bernt Rostad",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_tree_Crooked_Tree_garden.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "ripe mango tree"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/A_tree_full_of_ripe_mangoes.jpg/1920px-A_tree_full_of_ripe_mangoes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/A_tree_full_of_ripe_mangoes.jpg/500px-A_tree_full_of_ripe_mangoes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2196,
+          "height": 2117,
+          "title": "A tree full of ripe mangoes.jpg",
+          "author": "Sumasa",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:A_tree_full_of_ripe_mangoes.jpg",
+          "source": "wikimedia",
+          "fit": 0.877,
+          "q": "ripe mango tree"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/A_mango_tree_with_a_ripe_mango_%F0%9F%A5%AD.jpg/1920px-A_mango_tree_with_a_ripe_mango_%F0%9F%A5%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/A_mango_tree_with_a_ripe_mango_%F0%9F%A5%AD.jpg/500px-A_mango_tree_with_a_ripe_mango_%F0%9F%A5%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3048,
+          "height": 4064,
+          "title": "A mango tree with a ripe mango 🥭.jpg",
+          "author": "Awudu Ramatu",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:A_mango_tree_with_a_ripe_mango_%F0%9F%A5%AD.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "ripe mango tree"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Red_Mangos_on_trees%2C_not_harvested_yet.jpg/1920px-Red_Mangos_on_trees%2C_not_harvested_yet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Red_Mangos_on_trees%2C_not_harvested_yet.jpg/500px-Red_Mangos_on_trees%2C_not_harvested_yet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3279,
+          "height": 4249,
+          "title": "Red Mangos on trees, not harvested yet.jpg",
+          "author": "Younis",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Red_Mangos_on_trees,_not_harvested_yet.jpg",
+          "source": "wikimedia",
+          "fit": 0.819,
+          "q": "ripe mango tree"
+        },
+        {
+          "url": "https://live.staticflickr.com/3611/4559852611_a301aecfd5_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/9c506748-2979-4534-b101-9648b9f32bfb/thumb/",
+          "width": 1024,
+          "height": 770,
+          "title": "Burdekin plum tree - fruit, seeds, leaves, trunk (3 photos)",
+          "author": "Tatters ✾",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/62938898@N00/4559852611",
+          "source": "openverse",
+          "fit": 0.559,
+          "q": "ripe mango tree"
+        },
+        {
+          "url": "https://live.staticflickr.com/4137/4945049292_84d7368095_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/8a4af6f9-a06c-4907-bad3-209cf1af8539/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "6: Cut mango all ready to be eaten",
+          "author": "fra-NCIS",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/94837166@N00/4945049292",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "ripe mango tree"
+        },
+        {
+          "url": "https://live.staticflickr.com/181/433741790_3e0183a147_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/8c3ef144-207e-4a30-9dbe-addda7cb1d93/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Manilkara zapota",
+          "author": "Dinesh Valke",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/91314344@N00/433741790",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "ripe mango tree"
+        },
+        {
+          "url": "https://live.staticflickr.com/1253/4729955628_e58d8c1059_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/4f061ed8-0d8b-4eb4-888d-128d8bd0f37b/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Mango tree",
+          "author": "Bernt Rostad",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/67975030@N00/4729955628",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "ripe mango tree"
+        }
+      ],
+      "slot": "p10_s03",
+      "t0": 36.34,
+      "t1": 51.9
+    }
+  ]
+}

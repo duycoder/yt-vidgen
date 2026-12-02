@@ -1,0 +1,251 @@
+{
+  "sid": "p10_s02",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:57",
+  "segments": [
+    {
+      "text": "But global trade only tells part of the story. Every region has its own favourite mango. A supermarket in America might offer Tommy Atkins, while a market in Vietnam might sell fragrant local varieties.",
+      "title": "Mỗi vùng đất, một giống xoài",
+      "desc": "Một khu chợ truyền thống ở Việt Nam với những sạp hàng bày bán nhiều giống xoài địa phương tươi ngon, thể hiện sự khác biệt trong văn hóa tiêu thụ xoài giữa các quốc gia.",
+      "queries": [
+        "Vietnam fruit market",
+        "Vietnamese mango varieties",
+        "Tommy Atkins mango"
+      ],
+      "query": "Vietnam fruit market mango varieties tropical produce",
+      "short": "Vietnam fruit market",
+      "prompt": "A realistic documentary photograph of a traditional fresh fruit market in southern Vietnam in the present day, featuring a vendor displaying abundant fragrant local mango varieties in carefully arranged baskets. Several naturally shaped green, yellow and golden ripe mangoes fill the foreground, with Vietnamese market vendors wearing everyday clothing in the background. Authentic Vietnamese open-air market architecture, tropical surroundings, natural morning daylight, eye-level medium camera angle, detailed realistic fruit textures, genuine everyday market atmosphere.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_%283187498170%29.jpg/1920px-Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_%283187498170%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_%283187498170%29.jpg/500px-Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_%283187498170%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3264,
+          "height": 2448,
+          "title": "Vietnam 08 - 163 - oranges and fruit at the market (3187498170).jpg",
+          "author": "McKay Savage from London, UK",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vietnam_08_-_163_-_oranges_and_fruit_at_the_market_(3187498170).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Vietnam fruit market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Vietnam_08_-_164_-_rambutam_and_fruit_at_the_market_%283186660549%29.jpg/1920px-Vietnam_08_-_164_-_rambutam_and_fruit_at_the_market_%283186660549%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Vietnam_08_-_164_-_rambutam_and_fruit_at_the_market_%283186660549%29.jpg/500px-Vietnam_08_-_164_-_rambutam_and_fruit_at_the_market_%283186660549%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3264,
+          "height": 2448,
+          "title": "Vietnam 08 - 164 - rambutam and fruit at the market (3186660549).jpg",
+          "author": "McKay Savage from London, UK",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vietnam_08_-_164_-_rambutam_and_fruit_at_the_market_(3186660549).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Vietnam fruit market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Vietnam_08_-_45_-_Halong_Bay_fruit_saleswoman_%283170196515%29.jpg/1920px-Vietnam_08_-_45_-_Halong_Bay_fruit_saleswoman_%283170196515%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Vietnam_08_-_45_-_Halong_Bay_fruit_saleswoman_%283170196515%29.jpg/500px-Vietnam_08_-_45_-_Halong_Bay_fruit_saleswoman_%283170196515%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3264,
+          "height": 2448,
+          "title": "Vietnam 08 - 45 - Halong Bay fruit saleswoman (3170196515).jpg",
+          "author": "McKay Savage from London, UK",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vietnam_08_-_45_-_Halong_Bay_fruit_saleswoman_(3170196515).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Vietnam fruit market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Vietnam_08_-_69_-_Saigon_fruit_vendor_%283171353168%29.jpg/1920px-Vietnam_08_-_69_-_Saigon_fruit_vendor_%283171353168%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Vietnam_08_-_69_-_Saigon_fruit_vendor_%283171353168%29.jpg/500px-Vietnam_08_-_69_-_Saigon_fruit_vendor_%283171353168%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3264,
+          "height": 2448,
+          "title": "Vietnam 08 - 69 - Saigon fruit vendor (3171353168).jpg",
+          "author": "McKay Savage from London, UK",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vietnam_08_-_69_-_Saigon_fruit_vendor_(3171353168).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Vietnam fruit market"
+        },
+        {
+          "url": "https://live.staticflickr.com/3117/3186660549_8721a60cec_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d35f55e1-914c-40b9-aa6c-a7b7fc68315b/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Vietnam '08 - 164 - rambutam and fruit at the market",
+          "author": "mckaysavage",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/56796376@N00/3186660549",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Vietnam fruit market"
+        },
+        {
+          "url": "https://live.staticflickr.com/3038/2899013306_9454d14eb2_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/0da216f1-4c31-4901-baa5-d7082b7fb305/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Trái Sầu riêng (Durian) Durio zibethinus L Bombacaceae",
+          "author": "Duy-Thuong",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/28101451@N02/2899013306",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Vietnam fruit market"
+        },
+        {
+          "url": "https://live.staticflickr.com/1066/3170515045_d28497615e_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/c2064c1b-958a-4e76-85e3-5ea2c1d0dd6c/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Vietnam '08 - 67 - Saigon fruit vendor",
+          "author": "mckaysavage",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/56796376@N00/3170515045",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Vietnam fruit market"
+        },
+        {
+          "url": "https://live.staticflickr.com/3002/2514686029_3267044b3a_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/36ffb2a3-0d97-489b-acaf-437ddf8ad5df/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Huế Market",
+          "author": "Jaako",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/56944727@N00/2514686029",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "Vietnam fruit market"
+        }
+      ],
+      "slot": "p10_s02",
+      "t0": 13.03,
+      "t1": 26.03
+    },
+    {
+      "text": "The next time you buy a mango, remember that you're tasting thousands of years of human history. Farmers selected it. Traders carried it. Different cultures made it their own.",
+      "title": "Hành trình hàng nghìn năm của quả xoài",
+      "desc": "Những người nông dân Nam Á thời cổ đại thu hoạch xoài trong vườn, gợi lại hành trình con người thuần hóa, lựa chọn và lan truyền loại quả này qua nhiều nền văn hóa.",
+      "queries": [
+        "ancient mango farming",
+        "Indian mango orchard",
+        "traditional fruit harvesting"
+      ],
+      "query": "ancient India mango cultivation farmers harvesting",
+      "short": "ancient mango farming",
+      "prompt": "A historically grounded reconstruction of traditional mango cultivation in the Indian subcontinent around 1000 BCE, showing local farmers carefully harvesting ripe mangoes from mature mango trees. Farmers wear historically plausible simple cotton and handwoven garments appropriate to ancient South Asia, with traditional woven baskets used to collect the fruit. A lush tropical orchard, large spreading mango trees, ripe golden and green mangoes hanging among dense leaves, warm early morning sunlight filtering through the canopy, natural earthy atmosphere, eye-level cinematic documentary composition, historically plausible agricultural tools and rural surroundings.",
+      "cands": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Al_Ain_Oasis_Desert_Paradise_-_Al_Ain_Oasis_Timeless_Beauty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/48/Al_Ain_Oasis_Desert_Paradise_-_Al_Ain_Oasis_Timeless_Beauty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 736,
+          "height": 1104,
+          "title": "Al Ain Oasis Desert Paradise - Al Ain Oasis Timeless Beauty.jpg",
+          "author": "Littlemissboring",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Al_Ain_Oasis_Desert_Paradise_-_Al_Ain_Oasis_Timeless_Beauty.jpg",
+          "source": "wikimedia",
+          "fit": 0.361,
+          "q": "ancient mango farming"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/0051823_3rd_century_CE_Ashwamedha_Yajna_archaeological_sites%2C_Jagatgram_Uttarakhand_122.jpg/1920px-0051823_3rd_century_CE_Ashwamedha_Yajna_archaeological_sites%2C_Jagatgram_Uttarakhand_122.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/0051823_3rd_century_CE_Ashwamedha_Yajna_archaeological_sites%2C_Jagatgram_Uttarakhand_122.jpg/500px-0051823_3rd_century_CE_Ashwamedha_Yajna_archaeological_sites%2C_Jagatgram_Uttarakhand_122.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "title": "0051823 3rd century CE Ashwamedha Yajna archaeological sites, Jagatgram Uttarakhand 122.jpg",
+          "author": "Ms Sarah Welch",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:0051823_3rd_century_CE_Ashwamedha_Yajna_archaeological_sites,_Jagatgram_Uttarakhand_122.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian mango orchard"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Indian_forest_insects_of_economic_importance._Coleoptera_%281914%29_%2814802848363%29.jpg/1920px-Indian_forest_insects_of_economic_importance._Coleoptera_%281914%29_%2814802848363%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Indian_forest_insects_of_economic_importance._Coleoptera_%281914%29_%2814802848363%29.jpg/500px-Indian_forest_insects_of_economic_importance._Coleoptera_%281914%29_%2814802848363%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1952,
+          "height": 1774,
+          "title": "Indian forest insects of economic importance. Coleoptera (1914) (14802848363).jpg",
+          "author": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Indian_forest_insects_of_economic_importance._Coleoptera_(1914)_(14802848363).jpg",
+          "source": "wikimedia",
+          "fit": 0.891,
+          "q": "Indian mango orchard"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Rattan_fruit_with_salt_or_%22_Uway%22.jpg/1920px-Rattan_fruit_with_salt_or_%22_Uway%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Rattan_fruit_with_salt_or_%22_Uway%22.jpg/500px-Rattan_fruit_with_salt_or_%22_Uway%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2014,
+          "height": 1457,
+          "title": "Rattan fruit with salt or \" Uway\".jpg",
+          "author": "Bim24",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Rattan_fruit_with_salt_or_%22_Uway%22.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "traditional fruit harvesting"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Palestinian_farmers_harvesting_olives%2C_November_2015.jpg/1920px-Palestinian_farmers_harvesting_olives%2C_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Palestinian_farmers_harvesting_olives%2C_November_2015.jpg/500px-Palestinian_farmers_harvesting_olives%2C_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5184,
+          "height": 3456,
+          "title": "Palestinian farmers harvesting olives, November 2015.jpg",
+          "author": "TrickyH",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Palestinian_farmers_harvesting_olives,_November_2015.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "traditional fruit harvesting"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/02017_0508_Markowa%2C_Erntedankdekoration%2C_Ost_Beskiden.jpg/1920px-02017_0508_Markowa%2C_Erntedankdekoration%2C_Ost_Beskiden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/02017_0508_Markowa%2C_Erntedankdekoration%2C_Ost_Beskiden.jpg/500px-02017_0508_Markowa%2C_Erntedankdekoration%2C_Ost_Beskiden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4751,
+          "height": 3172,
+          "title": "02017 0508 Markowa, Erntedankdekoration, Ost Beskiden.jpg",
+          "author": "Silar",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:02017_0508_Markowa,_Erntedankdekoration,_Ost_Beskiden.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "traditional fruit harvesting"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Calabash_%E2%80%93_Traditional_Gourd.jpg/1920px-Calabash_%E2%80%93_Traditional_Gourd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Calabash_%E2%80%93_Traditional_Gourd.jpg/500px-Calabash_%E2%80%93_Traditional_Gourd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2296,
+          "height": 4080,
+          "title": "Calabash – Traditional Gourd.jpg",
+          "author": "Nabunje Leticia",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Calabash_%E2%80%93_Traditional_Gourd.jpg",
+          "source": "wikimedia",
+          "fit": 0.773,
+          "q": "traditional fruit harvesting"
+        },
+        {
+          "url": "https://live.staticflickr.com/3217/2647878654_7fdc884523_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/0b8a0d9c-2baa-4d1c-9077-b36f64e94ed3/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "DSC20498, Rutherford Hill Vineyards, Napa Valley, California",
+          "author": "jimg944",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/21203533@N00/2647878654",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "traditional fruit harvesting"
+        }
+      ],
+      "slot": "p10_s02_2",
+      "t0": 26.03,
+      "t1": 36.34
+    }
+  ]
+}

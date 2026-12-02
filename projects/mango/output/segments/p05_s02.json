@@ -1,0 +1,251 @@
+{
+  "sid": "p05_s02",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:47",
+  "segments": [
+    {
+      "text": "Over time, the flesh grows around one large, flat seed. The skin changes colour depending on the variety. Some mangoes turn yellow or red. Others stay mostly green when ripe.",
+      "title": "Quả Xoài Dần Hình Thành",
+      "desc": "Cận cảnh những quả xoài ở các giai đoạn trưởng thành, với phần thịt phát triển quanh hạt lớn và lớp vỏ có màu sắc khác nhau tùy giống.",
+      "queries": [
+        "mango cross section",
+        "mango varieties",
+        "ripe mango fruit"
+      ],
+      "query": "mango fruit development seed colourful varieties",
+      "short": "mango fruit seed",
+      "prompt": "A scientifically accurate botanical close-up of several mature mango fruits from different varieties growing on a mango tree in a tropical orchard in South Asia, present day. One freshly cut mango in the foreground reveals its golden yellow flesh growing around a single large, flat, fibrous seed. Nearby mangoes show natural differences in skin colour: golden yellow, reddish blush, and predominantly green even when fully ripe. Realistic tropical mango leaves and branches, natural daylight filtering through the canopy, warm afternoon lighting, close-up camera angle at fruit level, detailed natural textures, botanically accurate mango anatomy.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mango_fruit_Nam_Dok_Mai_-_cross_section.jpg/1920px-Mango_fruit_Nam_Dok_Mai_-_cross_section.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mango_fruit_Nam_Dok_Mai_-_cross_section.jpg/500px-Mango_fruit_Nam_Dok_Mai_-_cross_section.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 8256,
+          "height": 5504,
+          "title": "Mango fruit Nam Dok Mai - cross section.jpg",
+          "author": "Ivar Leidus",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mango_fruit_Nam_Dok_Mai_-_cross_section.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango cross section"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_cross_section_of_a_fruit_market_in_Makurdi.jpg/1920px-A_cross_section_of_a_fruit_market_in_Makurdi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_cross_section_of_a_fruit_market_in_Makurdi.jpg/500px-A_cross_section_of_a_fruit_market_in_Makurdi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3840,
+          "height": 2160,
+          "title": "A cross section of a fruit market in Makurdi.jpg",
+          "author": "HarunaSylvester",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:A_cross_section_of_a_fruit_market_in_Makurdi.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango cross section"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/A_cross_section_of_a_fruit_market.jpg/1920px-A_cross_section_of_a_fruit_market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/A_cross_section_of_a_fruit_market.jpg/500px-A_cross_section_of_a_fruit_market.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3840,
+          "height": 2160,
+          "title": "A cross section of a fruit market.jpg",
+          "author": "HarunaSylvester",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:A_cross_section_of_a_fruit_market.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango cross section"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Exposed_mango_tree_roots.jpg/1920px-Exposed_mango_tree_roots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Exposed_mango_tree_roots.jpg/500px-Exposed_mango_tree_roots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2000,
+          "height": 1477,
+          "title": "Exposed mango tree roots.jpg",
+          "author": "Aaron Escobar",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Exposed_mango_tree_roots.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango cross section"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Mango_fruit_Nam_Dok_Mai_-_cross_section.jpg",
+          "thumb": "https://api.openverse.org/v1/images/5cf9f58c-4ea5-4693-9e0c-96556db536ec/thumb/",
+          "width": 8256,
+          "height": 5504,
+          "title": "Mango fruit Nam Dok Mai - cross section",
+          "author": "Ivar Leidus",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=140044568",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "mango cross section"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Mango_%28Mangifera_indica_L.%29%3B_branch_with_flowers%2C_fruit_and_Wellcome_V0042598.jpg",
+          "thumb": "https://api.openverse.org/v1/images/11e14564-f7df-4104-8f17-46ceed492513/thumb/",
+          "width": 3000,
+          "height": 2338,
+          "title": "<div class='fn'> Mango (Mangifera indica L.): branch with flowers, fruit and</div>",
+          "author": "",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=36649122",
+          "source": "openverse",
+          "fit": 0.931,
+          "q": "mango cross section"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Mango_%28Mangifera_indica_L.%29%3B_fruiting_tree%2C_leaves%2C_fruit%2C_f_Wellcome_V0042597.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2183d0d8-cf05-4db8-8e1f-976506f726fd/thumb/",
+          "width": 3000,
+          "height": 2348,
+          "title": "<div class='fn'> Mango (Mangifera indica L.): fruiting tree, leaves, fruit, f</div>",
+          "author": "",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=36649121",
+          "source": "openverse",
+          "fit": 0.929,
+          "q": "mango cross section"
+        },
+        {
+          "url": "https://live.staticflickr.com/3676/14121557548_ab707ba930.jpg",
+          "thumb": "https://api.openverse.org/v1/images/0425fe98-f8fe-4d78-9652-69282f1d1c97/thumb/",
+          "width": 500,
+          "height": 372,
+          "title": "Curso Profissional de Técnico de Multimédia",
+          "author": "Agrupamento de Escolas do Forte da Casa",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/92284926@N04/14121557548",
+          "source": "openverse",
+          "fit": 0.399,
+          "q": "mango cross section"
+        }
+      ],
+      "slot": "p05_s02",
+      "t0": 24.7,
+      "t1": 36.19
+    },
+    {
+      "text": "And that huge seed inside? It's why mangoes belong to the same broad fruit family as cashews and pistachios. Nature loves surprising connections.",
+      "title": "Mối Liên Hệ Bất Ngờ",
+      "desc": "Một quả xoài bổ đôi để lộ hạt lớn được đặt cạnh quả điều và quả hồ trăn, minh họa mối quan hệ thực vật học giữa chúng.",
+      "queries": [
+        "mango cashew pistachio",
+        "mango large seed",
+        "cashew fruit tree"
+      ],
+      "query": "mango cashew pistachio botanical family seed",
+      "short": "mango cashew pistachio",
+      "prompt": "A scientifically accurate botanical still life illustrating the surprising relationship between mangoes, cashews and pistachios, all belonging to the Anacardiaceae plant family. In the foreground, a freshly sliced ripe mango reveals its enormous flat central seed. Beside it are natural cashew fruits with their distinctive curved cashew nuts attached, and several pistachio nuts in their shells. All specimens are authentic and botanically recognizable. Set on a simple rustic wooden table in a tropical South Asian botanical research garden, present day. Soft natural window light, realistic fruit textures, slightly elevated close-up camera angle, carefully arranged subjects with the mango seed as the main focal point.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Aamras_with_dryfruits.jpg/1920px-Aamras_with_dryfruits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Aamras_with_dryfruits.jpg/500px-Aamras_with_dryfruits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2448,
+          "height": 3264,
+          "title": "Aamras with dryfruits.jpg",
+          "author": "Varun Wadhwani",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Aamras_with_dryfruits.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "mango cashew pistachio"
+        },
+        {
+          "url": "https://live.staticflickr.com/121/301630867_ce62e24fdd_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/3f8b10bd-9807-40bd-a7ef-0fe587e2dedf/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "contraband snacks",
+          "author": "stu_spivack",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/35034346243@N01/301630867",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "mango cashew pistachio"
+        },
+        {
+          "url": "https://live.staticflickr.com/60/156952661_f42f555933_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/bf466127-9f0b-4cbc-bf74-835dda3f4a63/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Vij's",
+          "author": "su-lin",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/15157510@N00/156952661",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "mango cashew pistachio"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Indigenous_fruits.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/14/Indigenous_fruits.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1425,
+          "height": 625,
+          "title": "Indigenous fruits.png",
+          "author": "KVDP",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Indigenous_fruits.png",
+          "source": "wikimedia",
+          "fit": 0.437,
+          "q": "mango cashew pistachio"
+        },
+        {
+          "url": "https://live.staticflickr.com/65535/50708054501_e9ddd1467b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/f27a3271-faf4-436d-969c-db0bb0862787/thumb/",
+          "width": 500,
+          "height": 370,
+          "title": "Prep: Oatmeal Cookies",
+          "author": "Baha'i Views / Flitzy Phoebie",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/85934826@N00/50708054501",
+          "source": "openverse",
+          "fit": 0.399,
+          "q": "mango cashew pistachio"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Mangoes_Stall_Unguja_South_Zanzibar_Oct26_A7R_06982.jpg/1920px-Mangoes_Stall_Unguja_South_Zanzibar_Oct26_A7R_06982.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Mangoes_Stall_Unguja_South_Zanzibar_Oct26_A7R_06982.jpg/500px-Mangoes_Stall_Unguja_South_Zanzibar_Oct26_A7R_06982.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5651,
+          "height": 3769,
+          "title": "Mangoes Stall Unguja South Zanzibar Oct26 A7R 06982.jpg",
+          "author": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but please mention me as the author.  I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page, for my information.  Please contact me before commercial use.\n\n\n\nPlease do not upload an edited image here without consulting me.  I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved.Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract.",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mangoes_Stall_Unguja_South_Zanzibar_Oct26_A7R_06982.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "mango large seed"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Annual_descriptive_catalogue_-_seed_%26c._%281902%29_%2820375849960%29.jpg/1920px-Annual_descriptive_catalogue_-_seed_%26c._%281902%29_%2820375849960%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Annual_descriptive_catalogue_-_seed_%26c._%281902%29_%2820375849960%29.jpg/500px-Annual_descriptive_catalogue_-_seed_%26c._%281902%29_%2820375849960%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2912,
+          "height": 1360,
+          "title": "Annual descriptive catalogue - seed &c. (1902) (20375849960).jpg",
+          "author": "Joseph Breck & Sons;\nNew England Agricultural Warehouse;\n\nHenry G. Gilbert Nursery and Seed Trade Catalog Collection",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Annual_descriptive_catalogue_-_seed_%26c._(1902)_(20375849960).jpg",
+          "source": "wikimedia",
+          "fit": 0.882,
+          "q": "mango large seed"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Moore_and_Simon%27s_seed_buyers_guide_and_wholesale_price_list_-_market_gardeners%2C_florists_and_other_large_buyers_%281902%29_%2820379845088%29.jpg/1920px-Moore_and_Simon%27s_seed_buyers_guide_and_wholesale_price_list_-_market_gardeners%2C_florists_and_other_large_buyers_%281902%29_%2820379845088%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Moore_and_Simon%27s_seed_buyers_guide_and_wholesale_price_list_-_market_gardeners%2C_florists_and_other_large_buyers_%281902%29_%2820379845088%29.jpg/500px-Moore_and_Simon%27s_seed_buyers_guide_and_wholesale_price_list_-_market_gardeners%2C_florists_and_other_large_buyers_%281902%29_%2820379845088%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2088,
+          "height": 4200,
+          "title": "Moore and Simon's seed buyers guide and wholesale price list - market gardeners, florists and other large buyers (1902) (20379845088).jpg",
+          "author": "Moore & Simon (Philadelphia, Pa.);\n\nHenry G. Gilbert Nursery and Seed Trade Catalog Collection",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Moore_and_Simon%27s_seed_buyers_guide_and_wholesale_price_list_-_market_gardeners,_florists_and_other_large_buyers_(1902)_(20379845088).jpg",
+          "source": "wikimedia",
+          "fit": 0.759,
+          "q": "mango large seed"
+        }
+      ],
+      "slot": "p05_s02_2",
+      "t0": 36.19,
+      "t1": 46.0
+    }
+  ]
+}

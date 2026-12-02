@@ -3,261 +3,249 @@
   "parts": [
     {
       "num": 1,
-      "title": "The Fruit That Bites Back",
+      "title": "The Fruit That Punishes You for Eating It Too Soon",
       "voice": "part 1.m4a",
-      "duration": 50.4,
+      "duration": 38.2,
       "scenes": [
         {
           "id": "p01_s01",
           "start": 0.0,
-          "end": 13.386,
-          "text": "Imagine biting into a glossy, bright orange fruit that looks like a ripe tomato. You expect a burst of honeyed sweetness. Instead, your mouth instantly dries out, as if you have just chewed on a piece of raw chalk."
+          "end": 15.018,
+          "text": "Imagine biting into a bright orange fruit on a cold autumn morning. It looks soft, sweet, and absolutely delicious. You take one big bite. Then your mouth suddenly feels like it's full of dry cotton. Your tongue sticks to your teeth. What just happened?"
         },
         {
           "id": "p01_s02",
-          "start": 13.386,
-          "end": 37.688,
-          "text": "This is the strange paradox of the persimmon. For centuries, this autumnal fruit has puzzled travellers, delighted emperors, and baffled botanists. In its unripe state, it is nearly inedible, armed with a chemical defence that makes the human tongue revolt. Yet given a little time, or a touch of winter frost, that same harsh fruit transforms into something resembling spiced apricot jam."
-        },
-        {
-          "id": "p01_s03",
-          "start": 37.688,
-          "end": 50.4,
-          "text": "Ancient Greeks called it the fruit of the gods. East Asian poets wrote verses in its honour. So how did a botanical contradiction become one of the world’s most treasured winter delicacies?"
+          "start": 15.018,
+          "end": 38.2,
+          "text": "You've probably met a persimmon. And if you picked the wrong one, you'll never forget that first bite. But here's the strange part. This fruit has been loved for thousands of years. People even gave it a name connected to the gods. So how did something that can make your mouth miserable become one of Asia's most treasured autumn fruits? Honestly, its story is sweeter than you might expect."
         }
       ]
     },
     {
       "num": 2,
-      "title": "Roots in the Ancient East",
+      "title": "An Ancient Fruit From China",
       "voice": "part 2.m4a",
-      "duration": 55.4,
+      "duration": 49.0,
       "scenes": [
         {
           "id": "p02_s01",
           "start": 0.0,
-          "end": 17.229,
-          "text": "To find the true home of the persimmon, we must travel back more than two thousand years to the river valleys of ancient China. Archaeological remains show that early farmers were cultivating the oriental persimmon along the Yangtze River long before the rise of the great imperial dynasties."
+          "end": 14.819,
+          "text": "Long before supermarkets filled their shelves with perfect orange fruit, persimmons were growing across East Asia. Their story begins in China, where the Asian persimmon, known scientifically as Diospyros kaki, was cultivated for centuries."
         },
         {
           "id": "p02_s02",
-          "start": 17.229,
-          "end": 36.768,
-          "text": "By the time of the Han Dynasty, around two hundred B C, orchards of persimmon trees were already a familiar sight across northern and central China. Chinese scholars recorded dozens of distinct varieties, praising the fruit not only for its sweetness, but for its remarkable ability to thrive in poor, rocky soil."
+          "start": 14.819,
+          "end": 29.217,
+          "text": "People didn't need fancy farming equipment. They learned which trees produced good fruit, saved seeds, and gradually selected better varieties. Over generations, persimmons became part of everyday life, especially in autumn."
         },
         {
           "id": "p02_s03",
-          "start": 36.768,
-          "end": 55.4,
-          "text": "From China, the tree travelled east into the Korean peninsula and across the sea to Japan during the seventh and eighth centuries. Meanwhile, thousands of miles away in North America, an entirely separate species was growing wild in the forests, waiting to be discovered by Indigenous peoples."
+          "start": 29.217,
+          "end": 49.0,
+          "text": "And there's something beautiful about that. Imagine walking through an old Chinese village, seeing orange fruit hanging against dark green leaves. Wouldn't that be a wonderful sight? The fruit eventually became important in neighboring countries too. But China wasn't the only place with its own fascinating persimmon story."
         }
       ]
     },
     {
       "num": 3,
-      "title": "Names and Legends",
+      "title": "Why Is It Called the Fruit of the Gods?",
       "voice": "part 3.m4a",
-      "duration": 54.3,
+      "duration": 47.9,
       "scenes": [
         {
           "id": "p03_s01",
           "start": 0.0,
-          "end": 23.393,
-          "text": "The persimmon carries two very different names, each revealing a distinct chapter of its past. Its scientific genus name, Diospyros, comes from ancient Greek, translating roughly to divine fruit, or wheat of Zeus. Some classical scholars even speculated that the persimmon was the mysterious lotus fruit described in Homer’s Odyssey, though historians remain divided on the matter."
+          "end": 22.979,
+          "text": "The scientific name Diospyros sounds almost like something from mythology. It comes from Greek roots commonly interpreted as meaning food of the gods. Pretty impressive for a fruit that can make your mouth feel like sandpaper, right? Its English name has a different story. Persimmon comes through an Indigenous North American language, commonly linked to the Powhatan word pasimenan."
         },
         {
           "id": "p03_s02",
-          "start": 23.393,
-          "end": 45.805,
-          "text": "The common English word persimmon, however, has far earthier roots. It comes from the Algonquian language of the Powhatan people in Virginia, where the word putchamin meant a dried fruit. In East Asian folklore, the persimmon is steeped in symbolism. Tradition holds that hanging dried persimmons outside a home brings good fortune and wards off winter illness."
-        },
-        {
-          "id": "p03_s03",
-          "start": 45.805,
-          "end": 54.3,
-          "text": "In Japan, old tales tell of monkeys and crabs fighting over a single persimmon seed, a story still told to children today."
+          "start": 22.979,
+          "end": 47.9,
+          "text": "And there's another interesting detail. The Asian persimmon isn't the only member of its family. North America has its own native species, Diospyros virginiana. Indigenous communities used its fruit as food long before European settlers arrived. Two continents, different species, and one shared love for sweet autumn fruit. Isn't that a surprisingly big story for something growing on a tree?"
         }
       ]
     },
     {
       "num": 4,
-      "title": "More Than Just a Meal",
+      "title": "The Fruit People Learned to Preserve",
       "voice": "part 4.m4a",
       "duration": 50.5,
       "scenes": [
         {
           "id": "p04_s01",
           "start": 0.0,
-          "end": 21.815,
-          "text": "Throughout history, people found ingenious ways to use almost every part of the persimmon tree. In Japan, the juice of unripe green persimmons was fermented to create kakishibu, a dark, pungent liquid rich in natural tannins. Artisans brushed this liquid onto paper umbrellas, fishing nets, and wooden buildings to make them waterproof and resistant to rot."
+          "end": 10.906,
+          "text": "Fresh persimmons don't stay perfect forever. Once they're ripe, some varieties become incredibly soft. So people developed clever ways to enjoy them long after harvest."
         },
         {
           "id": "p04_s02",
-          "start": 21.815,
-          "end": 33.925,
-          "text": "Traditional herbalists across China and Korea brewed dried persimmon leaves into a soothing tea, believed to support circulation and calm the stomach. Even the tree itself proved valuable."
+          "start": 10.906,
+          "end": 28.89,
+          "text": "In Japan, one traditional method produces something called hoshigaki. Workers peel the fruit, hang it to dry, and gently massage it during the process. Over time, the outside develops a beautiful, sugary coating. Inside, the fruit becomes dense, chewy, and intensely sweet."
         },
         {
           "id": "p04_s03",
-          "start": 33.925,
+          "start": 28.89,
           "end": 50.5,
-          "text": "The persimmon belongs to the ebony family, and its dense, dark heartwood was prized by craftsmen. In nineteenth-century America and Europe, this heavy timber was shaped into weaving shuttles, billiard cues, and the heads of wooden golf clubs, known simply as persimmon woods."
+          "text": "Korea has its own dried persimmon tradition, known as gotgam. China also has traditional dried persimmon products. Think about that. Before refrigerators and modern food packaging, people turned seasonal fruit into something that could last longer. Would you choose fresh and juicy, or dried and chewy? Honestly, both sound delicious."
         }
       ]
     },
     {
       "num": 5,
-      "title": "The Patience of the Orchard",
+      "title": "A Tree That Paints Autumn Orange",
       "voice": "part 5.m4a",
-      "duration": 51.6,
+      "duration": 49.2,
       "scenes": [
         {
           "id": "p05_s01",
           "start": 0.0,
-          "end": 15.923,
-          "text": "Growing persimmons is an exercise in patience. The deciduous trees start slowly, often taking up to seven years before bearing a substantial harvest. In spring, they produce small, cream-coloured bell-shaped flowers hidden beneath glossy dark green leaves."
+          "end": 10.744,
+          "text": "Persimmon trees have their own little seasonal performance. During warmer months, they grow green leaves and develop small flowers. Then autumn arrives, and everything starts changing."
         },
         {
           "id": "p05_s02",
-          "start": 15.923,
-          "end": 38.3,
-          "text": "As summer fades into autumn, the fruit swells and turns from green to yellow, and finally to a deep, glowing orange. Then comes one of the most striking sights in the agricultural world. By late November, the leaves wither and fall away completely, leaving the bright orange fruits hanging like glowing lanterns on bare, twisted branches against the grey winter sky."
+          "start": 10.744,
+          "end": 29.91,
+          "text": "The leaves turn yellow, orange, or red. Meanwhile, the fruit becomes brighter, hanging from branches like little lanterns. Some trees even lose most of their leaves while the fruit remains attached. Imagine seeing bright orange persimmons against completely bare branches. It's almost too beautiful to look real."
         },
         {
           "id": "p05_s03",
-          "start": 38.3,
-          "end": 51.6,
-          "text": "Farmers often leave the very highest fruits untouched on the tree. In rural Japan, these are called ki-mamori, or tree guardians, left behind as a thank-you to the birds and a wish for a generous harvest next year."
+          "start": 29.91,
+          "end": 49.2,
+          "text": "Most Asian persimmons grow on deciduous trees, and many varieties can live for decades. They generally prefer warm summers and can handle cooler winters, depending on the variety. Would you plant one in your garden? Just remember, you'll need patience. Trees don't produce a full harvest overnight."
         }
       ]
     },
     {
       "num": 6,
-      "title": "The Chemistry of Astringency",
+      "title": "The Science Behind That Terrible First Bite",
       "voice": "part 6.m4a",
-      "duration": 56.1,
+      "duration": 48.3,
       "scenes": [
         {
           "id": "p06_s01",
           "start": 0.0,
-          "end": 24.766,
-          "text": "Why does an unripe persimmon feel like sandpaper in your mouth? The answer lies in tiny cellular sacs packed with soluble tannins. When you bite into an unripe astringent persimmon, these sacs rupture, releasing tannins that immediately bind to the proteins in your saliva. This causes your mouth to pucker violently, a clever evolutionary trick that stops animals from eating the fruit before its seeds are ready."
+          "end": 19.109,
+          "text": "Now let's solve the mystery of the mouth-drying persimmon. The culprit is something called tannins. These natural compounds are also found in tea, wine, and other plants. In certain persimmons, soluble tannins interact with proteins in your saliva. This creates that rough, dry feeling inside your mouth."
         },
         {
           "id": "p06_s02",
-          "start": 24.766,
-          "end": 37.136,
-          "text": "Once the fruit fully ripens, however, a natural chemical shift occurs. The tree produces acetaldehyde, which causes those soluble tannins to link together into large, insoluble chains."
+          "start": 19.109,
+          "end": 38.071,
+          "text": "That's why an unripe Hachiya persimmon can taste unbelievably unpleasant. But wait. As the fruit ripens, its texture changes, and the astringency usually disappears. Some varieties, like Fuyu, are different. They're naturally non-astringent when mature, so you can enjoy them while they're still firm."
         },
         {
           "id": "p06_s03",
-          "start": 37.136,
-          "end": 56.1,
-          "text": "Because these new chains can no longer bind to your saliva, the bitterness vanishes overnight, leaving behind pure, jelly-like sweetness. Interestingly, modern growers also cultivate non-astringent varieties, such as the Fuyu, which lose their tannins early and can be eaten crisp like an apple."
+          "start": 38.071,
+          "end": 48.3,
+          "text": "Isn't nature strange? Two fruits can look almost identical, yet one needs to become completely soft before eating. The other is ready while still crunchy."
         }
       ]
     },
     {
       "num": 7,
-      "title": "Crossing Oceans and Continents",
+      "title": "How Persimmons Traveled Around the World",
       "voice": "part 7.m4a",
-      "duration": 54.4,
+      "duration": 52.8,
       "scenes": [
         {
           "id": "p07_s01",
           "start": 0.0,
-          "end": 24.498,
-          "text": "For centuries, the Asian persimmon remained largely unknown in the West, save for scattered reports from Portuguese and Jesuit missionaries in the sixteenth century. Everything changed in eighteen fifty-five, when Commodore Matthew Perry returned to the United States from his famous naval expedition to Japan. Alongside diplomatic treaties, Perry brought back persimmon seeds, planting them near Washington, D C."
+          "end": 12.999,
+          "text": "For centuries, persimmons were familiar across East Asia. But eventually, their journey reached much farther. Japanese persimmon varieties attracted attention beyond Asia, particularly during the nineteenth century."
         },
         {
           "id": "p07_s02",
-          "start": 24.498,
-          "end": 47.526,
-          "text": "Though those first trees struggled in the harsh East Coast winters, agriculturalists soon realized the fruit would thrive in the warmer climates of California and the American South. By the eighteen seventies, grafted Japanese persimmon trees were arriving in San Francisco by the thousands. Around the same time, botanists introduced the fruit to southern France, Italy, and Spain."
+          "start": 12.999,
+          "end": 29.654,
+          "text": "They were introduced to other regions, including the United States, where growers began experimenting with the trees. Today, Asian persimmons grow in countries with suitable climates across Asia, Europe, and the Americas. China remains the world's major producer."
         },
         {
           "id": "p07_s03",
-          "start": 47.526,
-          "end": 54.4,
-          "text": "Within a few decades, the ancient Asian crop had taken root across the Mediterranean and the Americas."
+          "start": 29.654,
+          "end": 52.8,
+          "text": "Meanwhile, the native American persimmon has a separate history. It grew naturally across parts of eastern North America, where Indigenous communities already knew its value. Isn't it fascinating? A fruit that once belonged mainly to local autumn traditions now appears in supermarkets thousands of miles away. And yet, many people still don't know how to eat it."
         }
       ]
     },
     {
       "num": 8,
-      "title": "Drying in the Winter Wind",
+      "title": "How to Choose, Eat, and Store One",
       "voice": "part 8.m4a",
-      "duration": 53.5,
+      "duration": 46.7,
       "scenes": [
         {
           "id": "p08_s01",
           "start": 0.0,
-          "end": 18.593,
-          "text": "Long before refrigeration, farmers in East Asia perfected an art form to preserve their autumn harvest through the bitter winter months. In China, it is called shibing; in Japan, hoshigaki. The process begins by hand-peeling firm, astringent persimmons while leaving their T-shaped stems intact."
+          "end": 19.052,
+          "text": "So, let's make this practical. You're standing in a supermarket, looking at a pile of orange persimmons. Which one should you buy? First, identify the variety. Fuyu persimmons are usually squat and tomato-shaped. You can eat them while firm, like an apple. Their flavor is mild, sweet, and slightly honey-like."
         },
         {
           "id": "p08_s02",
-          "start": 18.593,
-          "end": 34.647,
-          "text": "Workers tie the stems to long strings and hang hundreds of fruits beneath the eaves of wooden farmhouses, exposed to the crisp, dry mountain winds. Over four to six weeks, the wind slowly draws out the moisture, concentrating the sugars and neutralising the tannins."
+          "start": 19.052,
+          "end": 37.748,
+          "text": "Hachiya persimmons are more elongated. Wait until they're extremely soft, almost like a water balloon. Then scoop out the silky flesh with a spoon. Avoid fruit with deep cuts or obvious mold. Store firm fruit at room temperature until ripe. Once soft, refrigerate it and enjoy it soon."
         },
         {
           "id": "p08_s03",
-          "start": 34.647,
-          "end": 53.5,
-          "text": "Every few days, artisans gently massage each hanging fruit by hand to break down the tough inner pulp and ensure even drying. Eventually, natural fruit sugars migrate to the surface, coating the shrivelled persimmon in a delicate white frost that tastes remarkably like dried dates and honey."
+          "start": 37.748,
+          "end": 46.7,
+          "text": "You can also add persimmons to salads, oatmeal, smoothies, or desserts. Honestly, they're much easier to enjoy once you know the difference."
         }
       ]
     },
     {
       "num": 9,
-      "title": "The Persimmon in the Modern World",
+      "title": "Persimmons in the Modern World",
       "voice": "part 9.m4a",
-      "duration": 54.3,
+      "duration": 51.5,
       "scenes": [
         {
           "id": "p09_s01",
           "start": 0.0,
-          "end": 17.919,
-          "text": "Today, the persimmon is a global agricultural powerhouse, though many Western shoppers still walk past it in the supermarket aisle, unsure of what to do with it. China remains by far the largest producer, growing more than three million tonnes every year, followed by South Korea, Japan, and Spain."
+          "end": 18.754,
+          "text": "Today, persimmons are more than an autumn snack. They're appearing in bakeries, restaurants, food photography, and home kitchens around the world. Some people slice firm Fuyu persimmons into salads. Others blend soft Hachiya flesh into cakes, puddings, and bread. Dried persimmons are also popular snacks."
         },
         {
           "id": "p09_s02",
-          "start": 17.919,
-          "end": 30.34,
-          "text": "In Spain’s Ribera del Xúquer valley, growers developed a popular brand known as Rojo Brillante, treated with carbon dioxide after harvest to remove astringency while keeping the flesh firm."
+          "start": 18.754,
+          "end": 40.749,
+          "text": "Nutritionally, the fruit contains dietary fiber, natural sugars, and nutrients such as vitamin A precursors and vitamin C. The exact amounts depend on the variety and growing conditions. Researchers are also studying the plant's natural compounds, including its tannins. But let's keep things realistic. A persimmon is food, not a miracle medicine."
         },
         {
           "id": "p09_s03",
-          "start": 30.34,
-          "end": 54.3,
-          "text": "Meanwhile, chefs around the world have rediscovered the fruit’s versatility. Crisp varieties are sliced into autumn salads with bitter greens and blue cheese, while soft, custard-like varieties are baked into steamed puddings, breads, and spiced tarts. From bustling street markets in Seoul to boutique grocers in London, this once-obscure fruit is quietly enjoying a culinary renaissance."
+          "start": 40.749,
+          "end": 51.5,
+          "text": "Have you noticed how traditional fruits sometimes become trendy again? Maybe that's the magic of persimmons. They're old-fashioned, beautiful, and surprisingly versatile."
         }
       ]
     },
     {
       "num": 10,
-      "title": "A Quiet Autumn Legacy",
+      "title": "A Sweet Ending to an Ancient Story",
       "voice": "part 10.m4a",
-      "duration": 50.2,
+      "duration": 41.9,
       "scenes": [
         {
           "id": "p10_s01",
           "start": 0.0,
-          "end": 21.145,
-          "text": "Few fruits demand as much understanding as the persimmon. In a modern food system built around instant gratification and year-round uniformity, the persimmon refuses to be rushed. It arrives only when the days grow short, asking us to pay attention, to wait until its skin yields gently to the touch, and to trust that patience will be rewarded."
+          "end": 11.211,
+          "text": "Next time you see a persimmon, don't judge it by its bright orange skin. Think about the ancient farms, the autumn trees, and the people who learned to dry and preserve this unusual fruit."
         },
         {
           "id": "p10_s02",
-          "start": 21.145,
-          "end": 38.702,
-          "text": "For over two millennia, this humble tree has offered shade, timber, medicine, and sustenance across continents and cultures. Whether hanging like lanterns against a snowy Japanese hillside or resting in a wooden bowl on a kitchen table, it carries the quiet endurance of the changing seasons."
+          "start": 11.211,
+          "end": 25.122,
+          "text": "And remember, one variety can crunch like an apple, while another melts in your mouth like sweet orange jelly. That's part of what makes persimmons so special. They're a reminder that even familiar foods can have surprising stories."
         },
         {
           "id": "p10_s03",
-          "start": 38.702,
-          "end": 50.2,
-          "text": "It truly earns its ancient Greek title as a gift from the gods. Thanks for watching. In our next episode, we'll uncover the story of another fruit with a surprising past."
+          "start": 25.122,
+          "end": 41.9,
+          "text": "So, would you try a persimmon you've never tasted before? There's always another fruit waiting to surprise us. Next, watch our story of sea buckthorn, the bright orange berry that can grow in some of the world's coldest and harshest places. Thanks for watching."
         }
       ]
     }

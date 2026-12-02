@@ -1,0 +1,129 @@
+{
+  "sid": "p04_s02",
+  "site": "chatgpt",
+  "at": "2026-12-02 11:45",
+  "segments": [
+    {
+      "text": "Green mangoes bring a sharp, sour taste. They're perfect for chutneys, pickles, and spicy dishes. In some places, dried mango powder adds a tangy kick to everyday meals. Mango leaves also have cultural importance. They're used in traditional decorations during festivals and celebrations.",
+      "title": "Từ món ăn đến lễ hội",
+      "desc": "Cảnh một khu chợ truyền thống Nam Á với xoài xanh được chế biến thành gia vị chua cay và những chùm lá xoài tươi được treo làm đồ trang trí trong dịp lễ hội.",
+      "queries": [
+        "Indian mango pickle",
+        "green mango slices",
+        "Indian mango leaves"
+      ],
+      "query": "Indian green mango pickle chutney leaves festival decoration",
+      "short": "green mango, mango pickle",
+      "prompt": "A historically grounded scene in South Asia, particularly India, showing traditional everyday uses of mangoes across a rural household setting. In the foreground, freshly cut unripe green mangoes are being prepared by an Indian woman wearing a traditional cotton sari, with clay bowls containing mango chutney, pickled mango pieces, and ground dried mango powder used as a sour seasoning. In the background, fresh green mango leaves are carefully tied into traditional toran garlands and hung above the entrance of a modest Indian home in preparation for a cultural festival. Traditional utensils, woven baskets, earthen containers, and natural materials. Warm tropical daylight, authentic rural South Asian architecture, natural colours, realistic human activities, documentary photography perspective at eye level, with the mango preparations and hanging leaves clearly visible as the central subjects.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Indian_traditional_mango_pickle.jpg/1920px-Indian_traditional_mango_pickle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Indian_traditional_mango_pickle.jpg/500px-Indian_traditional_mango_pickle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "title": "Indian traditional mango pickle.jpg",
+          "author": "Kdansari07",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Indian_traditional_mango_pickle.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian mango pickle"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Green_Indian_Mango%27s_for_Pickle_02.JPG/1920px-Green_Indian_Mango%27s_for_Pickle_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Green_Indian_Mango%27s_for_Pickle_02.JPG/500px-Green_Indian_Mango%27s_for_Pickle_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "title": "Green Indian Mango's for Pickle 02.JPG",
+          "author": "Adityamadhav83",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Green_Indian_Mango%27s_for_Pickle_02.JPG",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian mango pickle"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Green_Indian_Mango%27s_for_Pickle_01.JPG/1920px-Green_Indian_Mango%27s_for_Pickle_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Green_Indian_Mango%27s_for_Pickle_01.JPG/500px-Green_Indian_Mango%27s_for_Pickle_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "title": "Green Indian Mango's for Pickle 01.JPG",
+          "author": "Adityamadhav83",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Green_Indian_Mango%27s_for_Pickle_01.JPG",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian mango pickle"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Indian_women_washing_and_cutting_raw_mangoes_for_mango_pickle_%28Aam_ka_Achar%29_02.jpg/1920px-Indian_women_washing_and_cutting_raw_mangoes_for_mango_pickle_%28Aam_ka_Achar%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Indian_women_washing_and_cutting_raw_mangoes_for_mango_pickle_%28Aam_ka_Achar%29_02.jpg/500px-Indian_women_washing_and_cutting_raw_mangoes_for_mango_pickle_%28Aam_ka_Achar%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "title": "Indian women washing and cutting raw mangoes for mango pickle (Aam ka Achar) 02.jpg",
+          "author": "Gkm563",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Indian_women_washing_and_cutting_raw_mangoes_for_mango_pickle_(Aam_ka_Achar)_02.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian mango pickle"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Indian_Mango_Pickles.JPG",
+          "thumb": "https://api.openverse.org/v1/images/e1fce726-b404-4ea8-86c3-dbb5a65e3465/thumb/",
+          "width": 4608,
+          "height": 3456,
+          "title": "Indian Mango Pickles",
+          "author": "Sidg13",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=40990318",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "Indian mango pickle"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/North_Indian_mango_pickle_marinated_in_mustard_oil_and_mixed_with_Indian_spices.JPG",
+          "thumb": "https://api.openverse.org/v1/images/acd139f5-72a4-43c0-9bfe-469124718343/thumb/",
+          "width": 3629,
+          "height": 2419,
+          "title": "North Indian mango pickle marinated in mustard oil and mixed with Indian spices",
+          "author": "Jagisnowjughead",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=40973858",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "Indian mango pickle"
+        },
+        {
+          "url": "https://live.staticflickr.com/7399/9307075592_27fb8ce234_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/97b50142-6634-4216-9036-c3c3db736c67/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "A simple lunch at home",
+          "author": "Devika_smile",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/75531279@N05/9307075592",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Indian mango pickle"
+        },
+        {
+          "url": "https://live.staticflickr.com/4035/4585291537_9df4532cbe_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/8612ff29-29d9-4aaf-bf1e-512a9e86ae61/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Great Indian Mango Pickle",
+          "author": "Bindaas Madhavi",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/24888071@N07/4585291537",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "Indian mango pickle"
+        }
+      ],
+      "slot": "p04_s02",
+      "t0": 9.3,
+      "t1": 27.63
+    }
+  ]
+}
