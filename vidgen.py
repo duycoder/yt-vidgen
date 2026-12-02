@@ -477,6 +477,36 @@ def expand_shots(proj, scenes, dur, XF):
     return out
 
 
+def bold_font(font):
+    """georgia.ttf -> georgiab.ttf (same family, bold) when it exists."""
+    f = Path(font)
+    b = f.with_name(f.stem + "b" + f.suffix)
+    return str(b) if b.exists() else str(f)
+
+
+def callout_filters(callouts, tmp: Path, tag, W, H, font):
+    """On-screen labels: [(start, end, {"text": headline, "sub": optional 2nd line})] in output seconds ->
+    drawtext filters. Big headline + smaller line in the lower third, each on a dark box, fading in/out."""
+    out = []
+    for k, (a, b, co) in enumerate(callouts):
+        a, b = a + 0.45, b - 0.25  # appear after the crossfade, leave before the next cut
+        if b - a < 1.2:
+            continue
+        fade = (f"alpha='if(lt(t,{a:.2f}),0,if(lt(t,{a + 0.4:.2f}),(t-{a:.2f})/0.4,"
+                f"if(lt(t,{b - 0.4:.2f}),1,max(0,({b:.2f}-t)/0.4))))':enable='between(t,{a:.2f},{b:.2f})'")
+        lines = [(co.get("text", ""), bold_font(font), H // 13, "white", 26, 0.66),
+                 (co.get("sub", ""), font, H // 19, "0xF5ECDC", 18, 0.66 + 1 / 13 + 0.05)]
+        for j, (txt, fnt, size, color, pad, y) in enumerate(lines):
+            if not txt:
+                continue
+            tf = tmp / f"callout_{tag}_{k}_{j}.txt"
+            tf.write_text(txt, encoding="utf-8")
+            out.append(f"drawtext=fontfile='{ff_escape(fnt)}':textfile='{ff_escape(str(tf))}':fontsize={size}:"
+                       f"fontcolor={color}:box=1:boxcolor=black@0.58:boxborderw={pad}:"
+                       f"x=(w-tw)/2:y=h*{y:.3f}:{fade}")
+    return out
+
+
 def part_timeline(proj, part, pics, args, effect_offset):
     """Everything the renderer decides for one part, without rendering:
     duration + shots [{id, text, start, end, effect, transition (into this shot), framing, image}].
@@ -484,10 +514,12 @@ def part_timeline(proj, part, pics, args, effect_offset):
     W, H, XF = args.width, args.height, args.xfade
     dur = part["duration"] + args.gap
     shots = expand_shots(proj, part["scenes"], dur, XF)
-    framing = load_prompts(proj).get("framing", {})
+    pr = load_prompts(proj)
+    framing, callouts = pr.get("framing", {}), pr.get("callouts", {})
     n = len(shots)
     effects, transitions = pick_effects(args, part["num"], n, effect_offset)
     for i, sh in enumerate(shots):
+        sh["callout"] = callouts.get(sh["id"])
         img = find_image(pics, sh["id"])
         fr = framing.get(sh["id"]) or (default_framing(img, W, H) if img else {"fit": "cover"})
         sh.update(end=shots[i + 1]["start"] if i + 1 < n else dur, image=img, framing=fr,
@@ -503,7 +535,7 @@ def part_signature(proj, part, pics, args, effect_offset):
     keys = ("width", "height", "fps", "xfade", "zoom", "gap", "titles", "font", "preset", "crf")
     data = {"args": {k: getattr(args, k, None) for k in keys}, "dur": dur, "title": part["title"],
             "voice": [voice.stat().st_size, voice.stat().st_mtime] if voice.exists() else None,
-            "shots": [[sh["id"], round(sh["start"], 3), sh["effect"], sh["transition"], sh["framing"],
+            "shots": [[sh["id"], round(sh["start"], 3), sh["effect"], sh["transition"], sh["framing"], sh.get("callout"),
                        [sh["image"].name, sh["image"].stat().st_size, sh["image"].stat().st_mtime] if sh["image"] else None]
                       for sh in shots]}
     return hashlib.sha1(json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()
@@ -514,7 +546,8 @@ def render_part(proj, part, pics, tmp: Path, args, effect_offset, scene=None, ou
     W, H, FPS, XF = args.width, args.height, args.fps, args.xfade
     dur = part["duration"] + args.gap
     shots = expand_shots(proj, part["scenes"], dur, XF)
-    framing = load_prompts(proj).get("framing", {})
+    pr = load_prompts(proj)
+    framing, callouts = pr.get("framing", {}), pr.get("callouts", {})
     n = len(shots)
     effects, transitions = pick_effects(args, part["num"], n, effect_offset)
     log("    effects: " + ", ".join(effects) + (" | transitions: " + ", ".join(transitions) if transitions else ""))
@@ -546,6 +579,9 @@ def render_part(proj, part, pics, tmp: Path, args, effect_offset, scene=None, ou
         chains.append(f"[{last}][v{j}]xfade=transition={transitions[i-1]}:duration={XF}:offset={starts[i]-t0:.3f}[{out}]")
         last = out
     fade = f"fade=t=in:st=0:d=0.5,fade=t=out:st={dur-0.6:.3f}:d=0.6"
+    labels = [(starts[i] - t0, ends[i] - t0, callouts[shots[i]["id"]]) for i in sel if callouts.get(shots[i]["id"])]
+    for f in callout_filters(labels, tmp, f"{part['num']:02d}{'_' + scene if scene else ''}", W, H, args.font):
+        fade += "," + f
     if args.titles and t0 == 0:
         tf = tmp / f"title_{part['num']:02d}.txt"
         tf.write_text(f"Part {part['num']}. {part['title']}", encoding="utf-8")

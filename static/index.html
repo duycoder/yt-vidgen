@@ -250,7 +250,9 @@ async function renderIdea() {
     ${S.project ? `<label style="margin-top:12px;display:block">Kịch bản của project <b>${esc(S.project)}</b> ${sc.name ? `<span class="muted">(${esc(sc.name)})</span>` : '— chưa có'}
       <span class="muted">· đọc lại, sửa số liệu nếu cần, rồi Lưu</span></label>
       <textarea id="iScript" rows="14" style="font-family:ui-monospace,monospace;font-size:13px">${esc(sc.text)}</textarea>
-      <div class="row" style="margin-top:6px"><button onclick="saveScriptText()">💾 Lưu kịch bản</button></div>` : ''}
+      <div class="row" style="margin-top:6px"><button onclick="saveScriptText()">💾 Lưu kịch bản</button>
+        <button onclick="polishScript()" title="Kiểm tra đọc to; AI viết lại chỉ những part bị cảnh báo (giữ nguyên ý, số liệu và chỗ chuyển ảnh)">✨ AI sửa chỗ bị cảnh báo</button>
+        <span class="muted" style="font-size:12px">bản cũ lưu ở texts/script.md.bak</span></div>` : ''}
   </div>
   <div class="card" id="voiceCard"></div>`;
   $('#iSite2').value = ro.site || 'gemini';
@@ -311,6 +313,15 @@ async function genScript() {
 async function saveScriptText() {
   try { await api(`${P()}/script`, {method: 'POST', json: {text: $('#iScript').value}}); toast('Đã lưu kịch bản'); }
   catch (e) { toast(e.message); }
+}
+async function polishScript() {
+  const site = $('#iSite2').value;
+  if (await needApiKey(site, polishScript)) return;
+  try {
+    await saveScriptText();
+    const job = await api(`${P()}/script/polish`, {method: 'POST', json: {site}});
+    watchJob(job, '#scriptJob', () => { toast('Đã sửa — đọc lại rồi tạo giọng'); renderIdea(); });
+  } catch (e) { toast(e.message); }
 }
 /* ---- voice settings (saved per project in voice.json) ---- */
 const VF = [  // [id, label, type, extra]
@@ -1247,7 +1258,7 @@ function bindRO() {  // remember render options between visits (also used by sce
 }
 function renderOpts() {
   const v = id => { const el = $('#' + id); return el ? el.value : savedRO()[id]; };
-  const def = {o_res: '1920x1080', o_transition: 'random_soft', o_effects: 'random', o_seed: '1', o_xfade: '0.8', o_zoom: '1.15',
+  const def = {o_res: '1920x1080', o_transition: 'fade', o_effects: 'random', o_seed: '1', o_xfade: '0.8', o_zoom: '1.15',
                o_gap: '0.5', o_preset: 'medium', o_titles: '0', o_parts: '', o_music: '', o_music_db: '-18', o_music_list: '[]', o_music_mode: 'playlist'};
   const g = id => v(id) ?? def[id];
   const [w, h] = g('o_res').split('x').map(Number);

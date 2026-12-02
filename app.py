@@ -37,7 +37,7 @@ def done_all():
 SETTINGS = HERE / "settings.json"
 app = FastAPI(title="vidgen")
 
-RENDER_DEFAULTS = dict(width=1920, height=1080, fps=30, xfade=0.8, transition="fade", effects="cycle", seed=1,
+RENDER_DEFAULTS = dict(width=1920, height=1080, fps=30, xfade=0.8, transition="fade", effects="random", seed=1,
                        zoom=1.15, gap=0.5,
                        titles=False, font="C:/Windows/Fonts/georgia.ttf", parts=None, preset="medium",
                        crf=20, output="video.mp4", force=False, music="", music_db=-18.0, music_mode="playlist")
@@ -894,10 +894,47 @@ def render(name: str, opts: dict = Body(default={})):
             if a and "done in" in str(a[0]):
                 job["progress"] = min(0.98, job["progress"] + 1 / (total + 0.2))
         vidgen.log = tracking
+        for w in long_holds(p, plan, args):
+            emit("⚠ " + w)
+        unk = unlicensed(p, plan)
+        if unk:
+            emit(f"⚠ {len(unk)} ảnh không rõ giấy phép (dán từ web): {', '.join(unk[:12])}{'…' if len(unk) > 12 else ''}"
+                 " → kênh có kiếm tiền: nên thay bằng ảnh Wikimedia/Openverse hoặc ảnh tự chụp")
         vidgen.cmd_render(p, args)
         write_credits(p, plan)
 
     return start_job("render", work, key=f"render:{name}")
+
+
+def long_holds(p: Path, plan, args, hook_s=30, hook_max=6, max_s=10):
+    """Pictures that stay on screen too long (viewers tune out): > hook_max s in the first hook_s s, > max_s s after."""
+    out, t0 = [], 0.0
+    for part in plan["parts"]:
+        dur = part["duration"] + args.gap
+        shots = vidgen.expand_shots(p, part["scenes"], dur, args.xfade)
+        for i, sh in enumerate(shots):
+            end = shots[i + 1]["start"] if i + 1 < len(shots) else dur
+            a, n = t0 + sh["start"], end - sh["start"]
+            if n > (hook_max if a < hook_s else max_s):
+                out.append(f"{int(a // 60)}:{int(a % 60):02d} {sh['id']} đứng {n:.0f}s")
+        t0 += dur
+    if not out:
+        return []
+    return [f"{len(out)} ảnh đứng quá lâu (người xem dễ bỏ đi; nên 🧩 Chia ý lại hoặc thêm ảnh): "
+            + ", ".join(out[:15]) + ("…" if len(out) > 15 else "")]
+
+
+def unlicensed(p: Path, plan):
+    """Slots whose picture has no known licence (pasted from the web): a copyright risk on a monetized channel.
+    Designed cards and AI images are fine."""
+    c, pr = credits_of(p), prompts_of(p)
+    out = []
+    for part in plan["parts"]:
+        for slot in [sl for s in part["scenes"] for sl in slots_of(pr, s["id"])]:
+            x = c.get(slot) or {}
+            if not x.get("license") and not str(x.get("title", "")).startswith("designed card"):
+                out.append(slot)
+    return out
 
 
 def write_credits(p: Path, plan):
@@ -1272,8 +1309,11 @@ def gen_script(name: str, opts: dict = Body(...)):
         raise HTTPException(400, "site must be " + "/".join(AI_SITES))
     p = proj_dir(name.strip())
     topic = (opts.get("topic") or name).strip()
+    next_line = ("one easy question the viewer can answer in the comments, about their own life (e.g. \"Which mango did you grow up with? Tell me in the comments.\"). "
+                 "Do NOT mention any other video, fruit or episode.")
     prompt = studio.SCRIPT_PROMPT.format(topic=topic, title=opts.get("title") or f"The History of {topic}",
-                                         parts=int(opts.get("parts") or 10), minutes=int(opts.get("minutes") or 9))
+                                         parts=int(opts.get("parts") or 10), minutes=int(opts.get("minutes") or 9),
+                                         next_line=next_line)
     def work(job, emit):
         for sub in ("texts", "voices", "pics"):
             (p / sub).mkdir(parents=True, exist_ok=True)
@@ -1287,12 +1327,53 @@ def gen_script(name: str, opts: dict = Body(...)):
             raise RuntimeError("AI trả lời sai định dạng (không thấy '## Part'). Xem texts/script.md, sửa tay hoặc tạo lại.")
         words = sum(sum(1 for k, _ in pt["tokens"] if k == "w") for pt in parts)
         emit(f"✓ {len(parts)} part, {words} từ (~{words / 150:.1f} phút đọc) → texts/script.md")
+        warn = studio.script_lint(f)
+        emit("✓ Kiểm tra đọc to: ổn" if not warn else "⚠ Kiểm tra đọc to (bấm ✨ AI sửa chỗ bị cảnh báo, hoặc sửa tay):\n  " + "\n  ".join(warn))
         yt = read_json(p / "youtube.json", {})
         if opts.get("title") and not yt.get("title"):
             yt["title"] = opts["title"]
         if opts.get("hashtags") and not yt.get("hashtags"):
             yt["hashtags"] = opts["hashtags"]
         write_json(p / "youtube.json", yt)
+
+    return start_job("script", work, key=f"script:{name}")
+
+
+@app.post("/api/projects/{name}/script/polish")
+def polish_script(name: str, opts: dict = Body(default={})):
+    """Read-aloud check, then AI rewrites only the flagged parts (facts and [pause 1s] picture cuts kept)."""
+    site = opts.get("site", "gemini")
+    if site not in AI_SITES:
+        raise HTTPException(400, "site must be " + "/".join(AI_SITES))
+    p = proj_dir(name)
+    f = p / "texts" / "script.md"
+    if not f.exists():
+        raise HTTPException(400, "chưa có kịch bản")
+
+    def work(job, emit):
+        warn = studio.script_lint(f)
+        nums = [int(x) for x in (opts.get("parts") or [])] or studio.lint_parts(warn)
+        if not nums:
+            return emit("✓ Kiểm tra đọc to: ổn — không có gì cần sửa")
+        emit(f"Sửa {len(nums)} part: {', '.join(map(str, nums))}\n  " + "\n  ".join(warn))
+        text = f.read_text(encoding="utf-8")
+        secs = studio.part_sections(text)
+        prompt = studio.POLISH_PROMPT.format(
+            topic=p.name, problems="\n".join(w for w in warn if studio.lint_parts([w]) and studio.lint_parts([w])[0] in nums) or "-",
+            parts="\n\n".join(secs[n][2] + "\n\n" + secs[n][3].strip() for n in nums if n in secs))
+        tmp = p / "texts" / "_polish.md"
+        tmp.write_text(studio.normalize_script(studio.ask(site, prompt, keys(), log=emit)), encoding="utf-8")
+        try:
+            new = {pt: secs_b[3] for pt, secs_b in studio.part_sections(tmp.read_text(encoding="utf-8")).items() if pt in nums}
+        finally:
+            tmp.unlink(missing_ok=True)
+        if not new:
+            raise RuntimeError("AI trả lời sai định dạng (không thấy '## Part'). Thử lại hoặc sửa tay.")
+        f.replace(f.with_suffix(".md.bak"))
+        f.write_text(studio.replace_part_bodies(text, new), encoding="utf-8")
+        emit(f"✓ Đã viết lại part {', '.join(map(str, sorted(new)))} (bản cũ: texts/script.md.bak)")
+        left = studio.script_lint(f)
+        emit("✓ Kiểm tra lại: ổn" if not left else f"⚠ Còn {len(left)} chỗ (sửa tay hoặc bấm lại):\n  " + "\n  ".join(left))
 
     return start_job("script", work, key=f"script:{name}")
 
@@ -1332,7 +1413,7 @@ def gen_prompts(name: str, opts: dict = Body(default={})):
         done = 0
         for k, (lines, counts) in enumerate(batches):
             emit(f"Nhóm {k + 1}/{len(batches)}: {len(counts)} cảnh…")
-            prompt = studio.SCENE_PROMPT.format(title=title, topic=p.name, style=pr["style"], scenes=lines,
+            prompt = studio.SCENE_PROMPT.format(rules=studio.IMAGE_RULES, title=title, topic=p.name, style=pr["style"], scenes=lines,
                                                 context=opts.get("context") or yt.get("description", "")[:600] or "-")
             rows = studio.parse_json_block(studio.ask(site, prompt, keys(), log=emit))
             d = prompts_of(p)  # re-read: the user may edit other scenes meanwhile
@@ -1374,7 +1455,7 @@ def suggest(name: str, sid: str, opts: dict = Body(default={})):
     except KeyError:
         raise HTTPException(404, "scene not found")
     yt = read_json(p / "youtube.json", {})
-    prompt = studio.SUGGEST_PROMPT.format(title=yt.get("title") or f"The History of {p.name}", topic=p.name,
+    prompt = studio.SUGGEST_PROMPT.format(rules=studio.IMAGE_RULES, title=yt.get("title") or f"The History of {p.name}", topic=p.name,
                                           part=part["num"], part_title=part["title"], text=scene["text"],
                                           prev=prev, next=nxt, n=max(2, min(8, int(opts.get("n") or 5))))
     k = keys()
@@ -1417,15 +1498,17 @@ def segment_scene(p: Path, base: str, site: str, k: dict, emit, plan=None):
     plan = plan or read_json(p / "output" / "plan.json", None)
     part, scene, prev, nxt = studio.scene_context(plan, base)
     secs = scene["end"] - scene["start"]
-    hi = max(1, min(3, int(secs / 8)))  # one picture per ~8s or more
+    hook = part["num"] == 1 and scene["start"] < 30
+    hi = max(1, min(6, round(secs / (4 if hook else 6))))  # a new picture every ~4-8s (faster in the hook)
     yt = read_json(p / "youtube.json", {})
-    prompt = studio.SEGMENT_PROMPT.format(title=yt.get("title") or f"The History of {p.name}", topic=p.name,
+    prompt = studio.SEGMENT_PROMPT.format(rules=studio.IMAGE_RULES, title=yt.get("title") or f"The History of {p.name}", topic=p.name,
                                           part=part["num"], part_title=part["title"], text=scene["text"], secs=secs,
-                                          prev=prev, next=nxt, lo=min(2, hi), hi=hi)
+                                          prev=prev, next=nxt, lo=min(2, hi), hi=hi,
+                                          hook="; this is the HOOK of the video, so change every 3-5 seconds" if hook else "")
     rows = [r for r in studio.parse_json_block(studio.ask(site, prompt, k, log=emit)) if r.get("text")]
     if not rows:
         raise RuntimeError("AI không trả về đoạn nào")
-    rows, fr = studio.segment_times(rows, scene, p / "voices" / part["voice"], min_len=6.0)
+    rows, fr = studio.segment_times(rows, scene, p / "voices" / part["voice"], min_len=3.0 if hook else 4.0)
     emit(f"{base}: {len(rows)} ý: " + " | ".join(f"{f * secs:.1f}s" for f in fr))
     d = prompts_of(p)
     d.setdefault("shots", {})[base] = len(rows)
@@ -1435,6 +1518,11 @@ def segment_scene(p: Path, base: str, site: str, k: dict, emit, plan=None):
         d["scenes"][slot] = r.get("prompt", "").strip()
         d.setdefault("shot_text", {})[slot] = r.get("text", "").strip()
         d.setdefault("shot_query", {})[slot] = ((r.get("queries") or [None])[0] or r.get("short") or r.get("query") or "").strip()
+        lab = {"text": (r.get("label") or "").strip()[:40], "sub": (r.get("sub") or "").strip()[:60]}
+        if lab["text"]:
+            d.setdefault("callouts", {})[slot] = lab
+        else:
+            d.get("callouts", {}).pop(slot, None)
     d["queries"][base] = (rows[0].get("short") or rows[0].get("query") or d["queries"].get(base, "")).strip()
     write_json(p / "prompts.json", d)
     emit(f"{base}: đang tìm ảnh thật cho từng ý…")
@@ -1630,6 +1718,9 @@ def gen_voices(name: str, opts: dict = Body(default={})):
                 job["progress"] = min(0.95, job["progress"] + 1 / (len(parts) if parts else n))
         mix = f" + {cfg['voice2']} {cfg['mix']:.0%}" if cfg["voice2"] and cfg["mix"] > 0 else ""
         emit(f"Giọng {cfg['voice']}{mix}, tốc độ {cfg['speed']}, pause x{cfg['pause_scale']}")
+        warn = studio.script_lint(next((p / "texts").glob("*.md")))
+        if warn:
+            emit(f"⚠ Kịch bản còn {len(warn)} chỗ nghe như văn viết (vẫn tạo giọng; lần sau bấm ✨ AI sửa chỗ bị cảnh báo ở tab Kịch bản):\n  " + "\n  ".join(warn))
         studio.make_voices(p, cfg, parts, log=tracking)
         emit("Phân cảnh lại theo giọng mới…")
         vidgen.cmd_plan(p, SimpleNamespace(**PLAN_DEFAULTS))

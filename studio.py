@@ -91,23 +91,40 @@ def fit_title(title, hashtags, limit=100):
     return title, " ".join(hs)
 
 
-SCRIPT_PROMPT = """Write the voice-over script for a calm, British-narrated YouTube history documentary: "{title}" (topic: {topic}).
+SCRIPT_PROMPT = """Write the voice-over script for a YouTube fruit documentary: "{title}" (topic: {topic}).
+AUDIENCE: curious adults aged 25-34, mostly in the USA, also Southeast Asia. Many are not native English speakers, \
+so use everyday words. The goal is to EDUCATE: they should finish knowing something true and useful about this fruit.
 
-LENGTH: about {minutes} minutes in total, exactly {parts} parts, each part 120-150 words (about 55 seconds of speech).
-STORY ARC: part 1 = a hook / mystery that makes people stay; then origins, names and legends, traditional uses, \
-how it grows, the science, how it spread around the world, modern life; last part = legacy, ending with: \
-"Thanks for watching. In our next episode, we'll uncover the story of another fruit with a surprising past."
-STYLE: warm spoken British English, short clear sentences, vivid but factual. Write numbers and years as words \
-(it will be read by text-to-speech). No lists, no headings inside parts, no emojis, no stage directions. \
-Be historically accurate; when something is only legend, say so ("tradition holds", "historians are unsure").
-PAUSES: put [pause 0.3s] for a light pause, [pause 0.5s] for a dramatic pause, [pause 1s] when the idea changes. \
-Each part needs 3 to 7 [pause 1s] markers, about every 2-3 sentences (each one becomes a new picture in the video).
+LENGTH: about {minutes} minutes in total, exactly {parts} parts, each part 110-140 words (about 50 seconds of speech).
+STORY ARC: part 1 = a hook: open on a vivid, concrete moment (a taste, a place, a surprising event), NOT a summary; \
+then origins, names and legends, traditional uses, how it grows, the science, how it spread, modern life. \
+At least one part must be PRACTICAL: what it tastes like, how to pick, eat or store it, where people can buy it.
+
+SOUND LIKE A PERSON TALKING TO A FRIEND, NOT AN ENCYCLOPEDIA (viewers call encyclopedia narration "AI slop"):
+- Short sentences, mostly under 18 words. Mix very short ones in ("It thrived.").
+- Use contractions (it's, didn't, you'd, that's) and talk to the viewer as "you".
+- Ask the viewer at least one question in every part ("Would you eat that?", "So where did it come from?").
+- React at least once per part, with a little warmth or humour ("Honestly? It looks dangerous.", "You can. Just maybe not twice.").
+- Use the senses: taste, smell, texture, colour, sound.
+- AVOID essay words: possesses, remarkable, renowned, boasts, myriad, testament, delve, tapestry, thus, moreover, \
+furthermore, "it is worth noting", "botanists trace its origins".
+- Write numbers and years as words (it is read by text-to-speech). No lists, no headings inside parts, no emojis, \
+no stage directions.
+
+BE ACCURATE (trust is everything): when something is legend or disputed, say so ("the story goes", "historians aren't sure"). \
+Never invent names, dates or quotes. No medical promises: say "researchers are studying", not "it cures" or "it protects".
+
+PAUSES: [pause 0.3s] light pause, [pause 0.5s] before a surprise or punchline, [pause 1s] when the idea changes. \
+Each part needs 3 to 7 [pause 1s] markers, about every 2-3 sentences (each one becomes a new picture in the video). \
+Vary them: rhythm is what makes a voice sound human.
+
+ENDING (last part): come back to the opening moment of part 1 (same image, now with new meaning), give the viewer one small thing to do next time they meet this fruit, end on a short punchy line, then {next_line} Stop there: do NOT end with "Thanks for watching" (the end screen takes over). Avoid vague morals ("perhaps the best ... is ...").
 
 OUTPUT: ONLY one markdown code block, nothing before or after it, in exactly this format:
 ```markdown
 # {topic}: voice-over
 
-## Part 01. <Part title> (0:00–0:50) · ~110 words
+## Part 01. <Part title> (0:00–0:50) · ~120 words
 
 <text with [pause ...] markers>
 
@@ -115,6 +132,14 @@ OUTPUT: ONLY one markdown code block, nothing before or after it, in exactly thi
 
 <text>
 ```"""
+
+IMAGE_RULES = """PICTURE RULES (viewers notice every mistake):
+- Match the narration EXACTLY: same country, same period, same people. Soviet cosmonauts are NOT NASA astronauts; \
+1991 is not a World War I photo. If no matching real picture exists, show the place, the plant or an object instead.
+- Prefer real photos, historical artworks and maps over AI images. Never an AI image of a real, named person.
+- No pictures whose main content is text in another language (charts, labels, screenshots), no product brands or logos. \
+For numbers and comparisons, describe a simple English chart/card instead (e.g. "card: vitamin C, orange 53 mg vs ...").
+- One clear subject per picture; avoid busy collages."""
 
 
 # ----------------------------------------------------------------- text AI over official APIs (no browser)
@@ -180,6 +205,8 @@ Video context: {context}
 Scenes (id | part | n | narration):
 {scenes}
 
+{rules}
+
 Return ONLY one code block containing a JSON array, no other text:
 ```json
 [{{"id": "p01_s01", "query": "...", "prompts": ["..."]}}]
@@ -203,6 +230,8 @@ For each picture give:
 - "prompt": an English prompt for an AI image generator with FULL context (subject, place, period/year, people and
   clothing, setting, lighting, camera angle), historically accurate; do NOT write art style, aspect ratio or "no text".
 Order them from best to least good.
+{rules}
+
 Return ONLY one code block with a JSON array, no other text:
 ```json
 [{{"title": "...", "desc": "...", "query": "...", "short": "...", "prompt": "..."}}]
@@ -216,9 +245,10 @@ Part {part}: "{part_title}". This narration is ONE scene, about {secs:.0f} secon
 
 (Before it: "{prev}" / After it: "{next}")
 
-Split the narration into {lo} to {hi} consecutive segments, one per distinct visual idea, so the picture changes when
-the idea changes. Each segment needs at least 20 words (about 8 seconds); prefer FEWER, longer segments. Copy the original words EXACTLY and in order,
-covering the whole narration with no gaps. If it is really one idea, return a single segment.
+Split the narration into {lo} to {hi} consecutive segments, one per visual idea, so the picture changes when
+the idea changes. Viewers tune out when one still picture stays on screen for long, so aim for a new picture about
+every 5-8 seconds (12-20 words){hook}. When the narration lists places, varieties or steps, give each its own
+segment where possible. Copy the original words EXACTLY and in order, covering the whole narration with no gaps.
 Use web search when useful to check what the real places, people, plants and objects look like.
 For each segment give:
 - "text": the exact words of that segment
@@ -232,9 +262,14 @@ For each segment give:
 - "prompt": an English prompt for an AI image generator illustrating exactly that segment, with FULL context
   (subject, place, period/year, people and clothing, setting, lighting, camera angle), historically accurate;
   do NOT write art style, aspect ratio or "no text".
+- "label": OPTIONAL on-screen text in English, max 4 words, ONLY when the segment names something the viewer should
+  read: a place ("New York"), a variety ("Tommy Atkins"), a key number ("4,000 years ago") or a list item
+  ("Tough skin"). Optional "sub": a second line, max 6 words. Leave both empty for most segments.
+{rules}
+
 Return ONLY one code block with a JSON array, no other text:
 ```json
-[{{"text": "...", "title": "...", "desc": "...", "queries": ["...", "..."], "query": "...", "short": "...", "prompt": "..."}}]
+[{{"text": "...", "title": "...", "desc": "...", "queries": ["...", "..."], "query": "...", "short": "...", "prompt": "...", "label": "", "sub": ""}}]
 ```"""
 
 
@@ -332,6 +367,84 @@ def parse_json_block(text):
     if not m:
         raise ValueError("AI không trả về danh sách JSON: " + text[:200])
     return json.loads(m.group(0))
+
+
+ESSAY_WORDS = ("possesses", "remarkable", "renowned", "boasts", "myriad", "testament", "delve", "tapestry",
+               "moreover", "furthermore", " thus", "it is worth noting", "trace its origins", "in our next episode")
+CONTRACTION = re.compile(r"\b\w+['’](s|t|re|ve|ll|d|m)\b", re.I)
+
+
+POLISH_PROMPT = """You are editing the voice-over script of a YouTube fruit documentary about {topic}.
+A read-aloud check found that some parts sound like an encyclopedia read by a robot. Rewrite ONLY the parts below.
+
+Problems found:
+{problems}
+
+HOW TO FIX (sound like a person talking to a friend):
+- Short sentences, mostly under 18 words; break up any sentence over 25 words.
+- Use contractions (it's, don't, you'd, that's, isn't) and talk to the viewer as "you".
+- Include at least one question to the viewer in every part (in the last part, e.g. "Would you try one?").
+- Replace essay words (possesses, remarkable, renowned, boasts, myriad, testament, delve, moreover, furthermore, thus) \
+with everyday words.
+- Mix pause lengths: [pause 0.3s], [pause 0.5s] and [pause 1s]. Keep about the same number of [pause 1s] markers \
+in the same places (each one starts a new picture in the video).
+
+KEEP: every fact, name, number and the order of ideas; about the same length (within 10%); numbers written as words; \
+the last part's ending (closing question); never add "Thanks for watching" or a mention of another video. Do not add new facts. Do not touch other parts.
+
+Parts to rewrite:
+{parts}
+
+OUTPUT: ONLY one markdown code block with the rewritten parts, each starting with its original "## Part NN. Title" line, \
+nothing before or after it."""
+
+
+def lint_parts(warnings):
+    """Part numbers mentioned in script_lint warnings."""
+    return sorted({int(m.group(1)) for w in warnings for m in [re.match(r"Part (\d+)", w)] if m})
+
+
+def part_sections(text):
+    """{num: (start, end, header_line, body)} for every '## Part NN.' section of a script."""
+    out = {}
+    for m in re.finditer(r"^##\s*Part\s*0*(\d+)\.?[^\n]*$(.*?)(?=^##\s*Part|\Z)", text, re.M | re.S):
+        out[int(m.group(1))] = (m.start(), m.end(), m.group(0)[:m.start(2) - m.start()].rstrip(), m.group(2))
+    return out
+
+
+def replace_part_bodies(text, bodies):
+    """Swap in new bodies {num: body} while keeping each part's original header line."""
+    secs = part_sections(text)
+    for num in sorted(bodies, reverse=True):
+        if num in secs:
+            s, e, header, _ = secs[num]
+            text = text[:s] + header + "\n\n" + bodies[num].strip() + "\n\n" + text[e:]
+    return text.rstrip() + "\n"
+
+
+def script_lint(md_path):
+    """Read-aloud check of a script: flags what makes narration sound like an encyclopedia read by a robot.
+    Returns a list of short warnings (empty = looks fine)."""
+    out = []
+    for part in vidgen.parse_script(Path(md_path)):
+        text = " ".join(v for k, v in part["tokens"] if k == "w")
+        sents = [x for x in re.split(r"(?<=[.!?])\s+", text) if x]
+        long = [x for x in sents if len(x.split()) > 25]
+        tag = f"Part {part['num']:02d}"
+        if long:
+            out.append(f"{tag}: {len(long)} câu quá dài (>25 từ), vd: \"{' '.join(long[0].split()[:10])}…\"")
+        if "?" not in text:
+            out.append(f"{tag}: không có câu hỏi nào cho người xem")
+        if len(CONTRACTION.findall(text)) < 2:
+            out.append(f"{tag}: gần như không dùng it's / don't / you'd… → nghe như văn viết")
+        low = " " + text.lower()
+        bad = [w.strip() for w in ESSAY_WORDS if w in low]
+        if bad:
+            out.append(f"{tag}: từ kiểu sách vở: {', '.join(bad)}")
+        pauses = {v for k, v in part["tokens"] if k == "p"}
+        if len(pauses) < 2:
+            out.append(f"{tag}: các nghỉ [pause] đều nhau → giọng đều đều, nên xen 0.3s / 0.5s / 1s")
+    return out
 
 
 def normalize_script(text):
