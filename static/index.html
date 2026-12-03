@@ -245,19 +245,26 @@ async function renderIdea() {
       <label>AI viết<select id="iSite2"><option value="gemini">Gemini web</option><option value="chatgpt">ChatGPT web (cần đăng nhập)</option><option value="grok">Grok web</option><option value="api_gemini">Gemini API ${d.api_keys.api_gemini ? '' : '(cần key)'}</option><option value="api_openai">OpenAI API ${d.api_keys.api_openai ? '' : '(cần key)'}</option></select></label>
     </div>
     <div class="row" style="margin-top:10px"><button class="primary" onclick="genScript()">📝 Tạo kịch bản</button>
-      <span class="muted" style="font-size:12px">Tạo project mới (nếu chưa có), AI viết đúng định dạng Part + [pause]. Mất 1–3 phút.</span></div>
+      <span class="muted" style="font-size:12px">AI viết <b>kịch bản mới hoàn toàn</b> theo các ô trên (tạo project nếu chưa có). Mất 1–3 phút.
+        Nếu project đã có kịch bản, bản cũ được cất vào texts/script.md.bak.</span></div>
     <div id="scriptJob"></div>
     ${S.project ? `<label style="margin-top:12px;display:block">Kịch bản của project <b>${esc(S.project)}</b> ${sc.name ? `<span class="muted">(${esc(sc.name)})</span>` : '— chưa có'}
       <span class="muted">· đọc lại, sửa số liệu nếu cần, rồi Lưu</span></label>
       <textarea id="iScript" rows="14" style="font-family:ui-monospace,monospace;font-size:13px">${esc(sc.text)}</textarea>
-      <div class="row" style="margin-top:6px"><button onclick="saveScriptText()">💾 Lưu kịch bản</button>
-        <button onclick="polishScript()" title="Kiểm tra đọc to; AI viết lại chỉ những part bị cảnh báo (giữ nguyên ý, số liệu và chỗ chuyển ảnh)">✨ AI sửa chỗ bị cảnh báo</button>
-        <span class="muted" style="font-size:12px">bản cũ lưu ở texts/script.md.bak</span></div>` : ''}
+      <div id="lintBox" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:6px"><button onclick="saveScriptText()" title="Lưu những gì anh sửa trong khung trên, rồi kiểm tra đọc to lại">💾 Lưu kịch bản</button>
+        <span id="saveState" class="muted" style="font-size:12px"></span>
+        <button id="polishBtn" onclick="polishScript()" title="AI viết lại CHỈ những part bị cảnh báo: câu ngắn hơn, it's/don't, câu hỏi cho người xem, nghỉ đa dạng — giữ nguyên ý, số liệu và chỗ chuyển ảnh">✨ AI sửa chỗ bị cảnh báo</button>
+        <span class="muted" style="font-size:12px">AI chỉ viết lại các part có ⚠ ở trên · bản cũ lưu ở texts/script.md.bak</span></div>
+      <div id="polishJob"></div><div id="polishResult"></div>` : ''}
   </div>
   <div class="card" id="voiceCard"></div>`;
   $('#iSite2').value = ro.site || 'gemini';
   ['iTopic', 'iTitle', 'iParts', 'iMin', 'iSite2'].forEach(id => $('#' + id).addEventListener('change', saveIdeaForm));
   renderVoiceCard(!!sc.text);
+  if (S.project && sc.text) loadScriptBox(false);
+  $('#iScript')?.addEventListener('input', markUnsaved);
+  if (S.scriptDone) { $('#scriptJob').innerHTML = S.scriptDone; S.scriptDone = null; $('#scriptJob').scrollIntoView({behavior: 'smooth', block: 'center'}); }
 }
 function saveIdeaForm() {
   const o = {topic: $('#iTopic').value, title: $('#iTitle').value, parts: +$('#iParts').value, minutes: +$('#iMin').value,
@@ -307,20 +314,62 @@ async function genScript() {
     const r = await api('/api/projects', {method: 'POST', json: {name: o.topic.trim()}});
     S.project = r.name; save(); await loadProjects();
     const job = await api(`${P()}/script/generate`, {method: 'POST', json: {...o, topic: o.topic.trim()}});
-    watchJob(job, '#scriptJob', () => { toast('Đã tạo kịch bản — đọc lại rồi tạo giọng'); renderIdea(); });
+    watchJob(job, '#scriptJob', async () => {
+      const r = (await api(`/api/jobs/${job.id}`)).result || {};
+      toast(`Đã tạo kịch bản: ${r.parts} part, ~${r.minutes} phút đọc`, 6000);
+      S.scriptDone = `<div style="margin-top:8px;padding:10px;border:1px solid #8886;border-radius:8px;font-size:13px">
+        <b>✓ Đã tạo kịch bản mới</b>: ${r.parts} part · ${r.words} từ · ~${r.minutes} phút đọc${r.backup ? ' · bản cũ: texts/script.md.bak' : ''}<br>
+        ${r.lint ? `⚠ Có ${r.lint} chỗ nghe như văn viết — xem hộp vàng dưới khung kịch bản, bấm ✨ để AI sửa.` : '✓ Kiểm tra đọc to: ổn.'}
+        Bước tiếp: đọc lại, sửa nếu cần, 💾 Lưu, rồi tạo giọng ở thẻ 3.</div>`;
+      renderIdea();
+    });
   } catch (e) { toast(e.message); }
 }
-async function saveScriptText() {
-  try { await api(`${P()}/script`, {method: 'POST', json: {text: $('#iScript').value}}); toast('Đã lưu kịch bản'); }
-  catch (e) { toast(e.message); }
+async function saveScriptText(quiet = false) {
+  const st = $('#saveState');
+  try {
+    const r = await api(`${P()}/script`, {method: 'POST', json: {text: $('#iScript').value}});
+    const t = new Date().toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'});
+    const info = r.format_error ? `⚠ ${r.format_error}` : `${r.parts} part · ${r.words} từ (~${r.minutes} phút đọc)`;
+    if (st) { st.style.color = r.format_error ? '#f9a825' : ''; st.textContent = (r.unchanged ? `✓ Không có thay đổi (${t})` : `✓ Đã lưu lúc ${t} · bản cũ: texts/script.md.bak`) + ' · ' + info; }
+    if (!quiet) toast(r.unchanged ? 'Không có gì thay đổi' : 'Đã lưu kịch bản');
+    loadScriptBox(false);
+  } catch (e) { toast(e.message); if (st) st.textContent = '⚠ Chưa lưu được: ' + e.message; }
+}
+function markUnsaved() { const st = $('#saveState'); if (st) { st.style.color = '#f9a825'; st.textContent = '● Có thay đổi chưa lưu — bấm 💾 Lưu kịch bản'; } }
+// script text + read-aloud check under it (reloadText=false keeps what's typed, refreshes only the check)
+async function loadScriptBox(reloadText = true) {
+  const sc = await api(`${P()}/script`);
+  if (reloadText && $('#iScript')) $('#iScript').value = sc.text;
+  const box = $('#lintBox'); if (!box) return;
+  const w = sc.lint;
+  if (w === null) { box.innerHTML = ''; return; }
+  const btn = $('#polishBtn'); if (btn) btn.disabled = !w.length;
+  box.innerHTML = !w.length
+    ? `<div style="padding:8px 10px;border-radius:8px;background:#2e7d3222;font-size:13px">✓ <b>Kiểm tra đọc to: ổn</b> — câu ngắn, có câu hỏi, có it's/don't, nghỉ đa dạng. Có thể tạo giọng.</div>`
+    : `<div style="padding:8px 10px;border-radius:8px;background:#f9a82522;font-size:13px">⚠ <b>Kiểm tra đọc to: ${w.length} chỗ nghe như văn viết</b> — bấm ✨ để AI sửa, hoặc sửa tay rồi 💾 Lưu
+        <ul style="margin:6px 0 0;padding-left:18px">${w.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }
 async function polishScript() {
   const site = $('#iSite2').value;
   if (await needApiKey(site, polishScript)) return;
   try {
-    await saveScriptText();
+    await saveScriptText(true);
+    $('#polishResult').innerHTML = '';
     const job = await api(`${P()}/script/polish`, {method: 'POST', json: {site}});
-    watchJob(job, '#scriptJob', () => { toast('Đã sửa — đọc lại rồi tạo giọng'); renderIdea(); });
+    $('#polishJob').scrollIntoView({behavior: 'smooth', block: 'center'});
+    watchJob(job, '#polishJob', async () => {
+      const r = (await api(`/api/jobs/${job.id}`)).result || {};
+      await loadScriptBox(true);
+      if (!r.parts || !r.parts.length) { toast('Không có gì cần sửa'); return; }
+      toast(`Đã sửa part ${r.parts.join(', ')} · cảnh báo ${r.before} → ${r.after}`, 6000);
+      $('#polishResult').innerHTML = `<div style="margin-top:8px;padding:10px;border:1px solid #8886;border-radius:8px">
+        <b>✓ AI đã viết lại part ${r.parts.join(', ')}</b> · cảnh báo ${r.before} → ${r.after} · bản cũ: texts/script.md.bak
+        ${r.moved_cuts.length ? `<div style="color:#f9a825;margin-top:4px">⚠ Part ${r.moved_cuts.join(', ')}: số chỗ [pause 1s] (chỗ chuyển ảnh) đã thay đổi — nên xem lại</div>` : ''}
+        ${r.changes.map(c => `<details style="margin-top:6px"><summary>Part ${c.num}: ${c.items.length} chỗ đổi</summary>
+          ${c.items.map(x => `<div style="margin:6px 0;font-size:13px"><div style="color:#e57373">− ${esc(x.old) || '<i>(không có)</i>'}</div>
+            <div style="color:#81c784">+ ${esc(x.new) || '<i>(bỏ)</i>'}</div></div>`).join('')}</details>`).join('')}</div>`;
+    });
   } catch (e) { toast(e.message); }
 }
 /* ---- voice settings (saved per project in voice.json) ---- */
@@ -334,6 +383,7 @@ const VF = [  // [id, label, type, extra]
 ];
 async function renderVoiceCard(hasScript) {
   const box = $('#voiceCard'); if (!box) return;
+  if (!S.agents) await loadAgents();
   if (!S.project) { box.innerHTML = '<h2><span class="step">3</span>Giọng đọc</h2><p class="muted">Chọn hoặc tạo project trước.</p>'; return; }
   const d = await api(`${P()}/voice`), c = d.cfg;
   S.voiceDefaults = d.defaults;
@@ -360,7 +410,17 @@ async function renderVoiceCard(hasScript) {
       <button class="primary" onclick="genVoices()" ${hasScript ? '' : 'disabled'}>🎙 Tạo giọng đọc cho ${esc(S.project)}</button>
       <label class="row" style="gap:4px">Chỉ part <input id="v_parts" placeholder="trống = tất cả ${d.parts}" style="width:150px"></label>
       <span class="muted" style="font-size:12px">Bản cũ cất vào voices/_old · ~30–50s mỗi phút giọng · xong tự phân cảnh</span></div>
-    <div id="voiceJob"></div>`;
+    <div id="voiceJob"></div>
+    <div style="margin-top:14px;padding:10px;border:1px dashed #8886;border-radius:8px">
+      <b style="font-size:13px">🤖 Nhờ AI agent đọc lại cho tự nhiên hơn</b>
+      <p class="muted" style="font-size:12px;margin:4px 0 8px">Agent đọc cả kịch bản như một "thám tử ẩm thực" rồi quyết định: đọc liền mạch cụm 2–3 câu,
+        chậm lại ở con số / tên / bí ẩn chính, ngừng trước cú ngoặt, nhanh hơn ở đoạn kể lướt, đoạn trích lời người xưa dùng giọng thứ hai.
+        Nó tạo <b>bản giọng mới riêng</b> (voices_&lt;agent&gt;/) để anh nghe so sánh — <b>không đổi chữ, không đè giọng đang dùng</b>. Cần có giọng đọc trước.</p>
+      <div class="row" style="align-items:center">Agent <select id="agentVoice" title="Mặc định đổi ở ⚙ Cài đặt">${agentOpts('voice')}</select>
+        <button class="primary" onclick="agentRun('voice', $('#agentVoice').value, '#agentVoiceJob')">▶ Bắt đầu đọc lại</button>
+        <button onclick="renderAgentVoices()" title="Agent làm xong thì bấm để hiện bản giọng mới bên dưới">↻ Xem kết quả</button></div></div>
+    <div id="agentVoiceJob"></div><div id="agentVoices"></div>`;
+  renderAgentVoices();
   $('#v_lang').value = c.lang; $('#v_loudness').value = String(Math.round(c.loudness)); $('#v_delivery').value = c.delivery;
   VF.forEach(([id, , , x]) => $('#v_' + id).addEventListener('input', e => $(`#v_${id}_v`).textContent = x.fmt(+e.target.value)));
   $('#v_mix').addEventListener('input', e => $('#v_mix_v').textContent = Math.round(e.target.value * 100) + '%');
@@ -452,18 +512,19 @@ async function runPlan() {
 function watchJob(job, box, onDone, onError) {
   S.job = job.id;
   $(box).innerHTML = `<div class="progress"><div id="pb"></div></div><pre class="log" id="lg">bắt đầu…\n</pre>
-    <button id="jobCancel" hidden onclick="api('/api/jobs/${job.id}/cancel',{method:'POST'}).then(()=>toast('Đã huỷ'))">✕ Huỷ (đang chờ)</button>`;
+    <button id="jobCancel" onclick="this.disabled=true;this.textContent='⏳ Đang dừng…';api('/api/jobs/${job.id}/cancel',{method:'POST'})"
+      title="Dừng việc này (ảnh AI đang chờ sẽ dừng sau vài giây); xong có thể chạy lại kiểu khác">■ Dừng</button>`;
   let since = 0;
   const tick = async () => {
     const j = await api(`/api/jobs/${job.id}?since=${since}`);
     since = j.log_count;
     const lg = $('#lg'); if (!lg) return;
     if (j.logs.length) { lg.textContent += j.logs.join('\n') + '\n'; lg.scrollTop = lg.scrollHeight; }
-    const cb = $('#jobCancel'); if (cb) cb.hidden = !(j.status === 'running' && !j.started);
+    const cb = $('#jobCancel'); if (cb) { cb.hidden = j.status !== 'running'; if (!cb.disabled) cb.textContent = j.started ? '■ Dừng' : '✕ Huỷ (đang chờ)'; }
     $('#pb').style.width = (j.progress * 100) + '%';
     if (j.status === 'running') return setTimeout(tick, 1000);
     S.job = null;
-    if (j.status === 'error') { toast('Lỗi: ' + j.error, 10000); onError && onError(j); return; }
+    if (j.status === 'error') { toast(j.error === 'đã dừng theo yêu cầu' ? '■ Đã dừng' : 'Lỗi: ' + j.error, 10000); onError && onError(j); return; }
     onDone && onDone();
   };
   tick();
@@ -1065,6 +1126,7 @@ async function doGen(sid) {
 /* ---------------- ③ RENDER ---------------- */
 async function renderRender() {
   const st = S.state;
+  if (!S.agents) await loadAgents();
   if (!st.plan) { $('#main').innerHTML = `<div class="card">Chưa phân cảnh.</div>`; return; }
   const all = st.plan.parts.flatMap(p => p.scenes.flatMap(s => s.shots)), missing = all.filter(s => !s.image).length;
   const cr = await api(`${P()}/credits`);
@@ -1115,9 +1177,19 @@ async function renderRender() {
       <button onclick="livePreview({part:+$('#pv_part').value})" title="Xem ngay, không cần render">⚡ Xem tức thì</button>
       <button onclick="preview({part:+$('#pv_part').value})" title="Render nháp 480p (vài giây) để xem đúng kiểu chuyển cảnh">🎬 Render nháp 480p</button></div>
     <div id="jobBox"></div>
+    <div style="margin-top:14px;padding:10px;border:1px dashed #8886;border-radius:8px">
+      <b style="font-size:13px">🤖 Nhờ AI agent dựng video có hoạt hình</b>
+      <p class="muted" style="font-size:12px;margin:4px 0 8px">Thay cho 🎬 Render ở trên (chỉ có ảnh tĩnh + zoom): agent dùng cùng giọng, ảnh và kịch bản nhưng thêm
+        bản đồ đường đi có chuyển động, nhãn chữ, thẻ số liệu, sơ đồ, clip thật — theo luật Phase 2 ở channel-log.
+        Ra <b>file riêng</b> output/video_&lt;agent&gt;.mp4 kèm danh sách thông tin để anh kiểm tra, <b>không đè</b> bản render của app. Codex chạy nền 20–60 phút.</p>
+      <div class="row" style="align-items:center">Agent <select id="agentEdit" title="Mặc định đổi ở ⚙ Cài đặt">${agentOpts('edit')}</select>
+        <button class="primary" onclick="agentRun('edit', $('#agentEdit').value, '#agentBox')">▶ Bắt đầu dựng</button></div></div>
+    <div id="agentBox"></div>
   </div>
   ${st.video ? `<div class="card"><h2>Video</h2><video controls src="${st.video}"></video>
      <p class="muted">${esc(st.name)}/output/video.mp4</p></div>` : ''}
+  ${(st.agent_videos || []).map(v => `<div class="card"><h2>Video — dựng bởi ${esc(v.label)}</h2><video controls src="${v.video}"></video>
+     <p class="muted">${esc(st.name)}/output/video_${v.agent}.mp4 · xem kèm facts_${v.agent}.md và notes_${v.agent}.md trước khi đăng</p></div>`).join('')}
   <div class="card" id="ytCard"></div>
   <div class="card" id="thCard"></div>
   <div class="card"><h2>Credits ảnh (dán vào mô tả YouTube)</h2><textarea rows="8" readonly>${esc(cr.text)}</textarea></div>`;
@@ -1455,17 +1527,142 @@ async function preview(what) {
     });
   } catch (e) { toast(e.message); }
 }
+S.agents = null;
+async function loadAgents() { try { S.agents = await api('/api/agents'); } catch { S.agents = null; } return S.agents; }
+function agentOpts(task) {
+  const d = (S.agents && S.agents.defaults[task]) || (task === 'voice' ? 'antigravity' : 'codex');
+  return ['antigravity', 'codex'].map(a => `<option value="${a}" ${a === d ? 'selected' : ''}>${a === 'codex' ? 'Codex' : 'Antigravity'}${a === d ? ' (mặc định)' : ''}</option>`).join('');
+}
+async function agentRun(task, agent, box) {
+  try {
+    const r = await api(`${P()}/agent/${task}`, {method: 'POST', json: {agent}});
+    if (r.opened) {
+      $(box).innerHTML = `<div style="margin-top:8px;padding:10px;border:1px solid #8886;border-radius:8px;font-size:13px">
+        <b>✓ Đã viết ${esc(r.brief)}</b> vào <code>${esc(r.folder)}</code> và mở Antigravity. Làm tiếp trong Antigravity:
+        <ol style="margin:6px 0;padding-left:20px">
+          <li>Bấm <b>+ New Conversation</b> (ở project nào cũng được, vd <b>vidgen</b>).</li>
+          <li>Dán câu dưới đây vào ô chat rồi gửi. Câu này có đường dẫn đầy đủ nên agent tự tìm đúng thư mục.</li>
+          <li>Nếu Antigravity hỏi xin quyền đọc/ghi thư mục hoặc chạy lệnh, bấm cho phép.</li>
+          <li>Agent làm xong (vài phút đến ~30 phút) thì quay lại đây bấm <b>${task === 'voice' ? '↻ Xem kết quả' : 'tải lại trang'}</b>.</li>
+        </ol>
+        <div class="row" style="flex-wrap:nowrap;gap:6px"><textarea id="askText" rows="3" readonly onclick="this.select()" style="flex:1">${esc(r.ask)}</textarea>
+          <button onclick="navigator.clipboard.writeText($('#askText').value).then(()=>toast('Đã copy'))">📋 Copy</button></div></div>`;
+      return;
+    }
+    watchJob(r, box, () => { toast('Codex xong!'); task === 'voice' ? renderAgentVoices() : refresh(); });
+  } catch (e) { toast(e.message); }
+}
+async function renderAgentVoices() {
+  const box = $('#agentVoices'); if (!box || !S.project) return;
+  const list = await api(`${P()}/agent_voices`);
+  box.innerHTML = `<div id="voiceApplyState"></div>` + list.map(v => `<div style="margin-top:10px;padding:10px;border:1px solid #3333;border-radius:8px">
+      <b>Giọng do ${esc(v.label)} chỉnh</b> — nghe so sánh từng part rồi chọn
+      <table style="margin-top:6px">${v.parts.map(x => `<tr><td>Part ${x.num}</td>
+        <td><span class="muted" style="font-size:11px">mới</span> <audio controls preload="none" src="${x.url}" style="height:30px;vertical-align:middle"></audio></td>
+        <td>${x.current ? `<span class="muted" style="font-size:11px">đang dùng</span> <audio controls preload="none" src="${x.current}" style="height:30px;vertical-align:middle"></audio>` : ''}</td>
+        <td>${x.in_use ? `<span style="color:#81c784;font-size:13px">✓ Đang dùng bản mới</span>
+            <button class="vapply" onclick="revertVoice([${x.num}],this)" title="Lấy lại giọng trước đó của part ${x.num} từ voices/_old">↶ Quay lại bản cũ</button>`
+          : `<button class="vapply" onclick="useAgentVoice('${v.agent}',[${x.num}],this)" title="Thay giọng part ${x.num} bằng bản mới (bản cũ cất vào voices/_old), rồi phân cảnh lại">Dùng bản mới cho part ${x.num}</button>`}</td></tr>`).join('')}</table>
+      ${v.notes ? `<details style="margin-top:6px"><summary class="muted">Ghi chú của agent</summary><pre style="white-space:pre-wrap;font-size:12px">${esc(v.notes)}</pre></details>` : ''}
+      <div class="row" style="margin-top:6px">${v.parts.every(x => x.in_use) ? `<span style="color:#81c784">✓ Tất cả các part đang dùng bản mới</span>`
+        : `<button class="primary vapply" onclick="useAgentVoice('${v.agent}',[],this)">✓ Dùng bản mới cho tất cả các part</button>`}
+        ${v.parts.some(x => x.in_use) ? `<button class="vapply" onclick="revertVoice([${v.parts.filter(x => x.in_use).map(x => x.num)}],this)"
+            title="Lấy lại giọng trước đó cho mọi part đang dùng bản mới">↶ Quay lại bản cũ cho các part đang dùng bản mới</button>` : ''}
+        <span class="muted" style="font-size:12px">Giọng đang dùng cất vào voices/_old · tự phân cảnh lại · ảnh giữ nguyên</span></div></div>`).join('');
+}
+async function revertVoice(parts, btn) {
+  const state = $('#voiceApplyState');
+  const box = (bg, html) => `<div style="margin-top:8px;padding:10px;border-radius:8px;font-size:13px;background:${bg}">${html}</div>`;
+  document.querySelectorAll('.vapply').forEach(b => b.disabled = true);
+  if (btn) btn.textContent = '⏳ Đang lấy lại…';
+  if (state) { state.innerHTML = box('#1e88e522', `⏳ <b>Đang lấy lại giọng cũ cho part ${parts.join(', ')}</b> rồi phân cảnh lại… (vài giây đến ~30 giây)`);
+               state.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
+  try {
+    const r = await api(`${P()}/voices/revert`, {method: 'POST', json: {parts}});
+    const t = new Date().toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'});
+    await renderAgentVoices();
+    const st = $('#voiceApplyState');
+    if (st) st.innerHTML = box('#2e7d3222', `✓ <b>Đã quay lại (${t}):</b> part ${r.parts.join(', ')} dùng lại giọng cũ · đã phân cảnh lại (${r.secs}s).
+      ${r.missing.length ? `<br>⚠ Part ${r.missing.join(', ')}: không có bản cũ trong voices/_old.` : ''} Bản mới vẫn còn, bấm "Dùng bản mới" để đổi lại.`);
+  } catch (e) {
+    const st = $('#voiceApplyState');
+    if (st) st.innerHTML = box('#e5737322', `⚠ <b>Chưa quay lại được:</b> ${esc(e.message)}`);
+    document.querySelectorAll('.vapply').forEach(b => b.disabled = false);
+    if (btn) btn.textContent = 'Thử lại';
+  }
+}
+async function useAgentVoice(agent, parts, btn) {
+  const state = $('#voiceApplyState'), what = parts.length ? `part ${parts.join(', ')}` : 'tất cả các part';
+  const box = (cls, html) => `<div style="margin-top:8px;padding:10px;border-radius:8px;font-size:13px;background:${cls}">${html}</div>`;
+  document.querySelectorAll('.vapply').forEach(b => b.disabled = true);  // one at a time
+  if (btn) btn.textContent = '⏳ Đang thay…';
+  if (state) { state.innerHTML = box('#1e88e522', `⏳ <b>Đang thay giọng ${what}</b> rồi phân cảnh lại theo giọng mới… (vài giây đến ~30 giây, đừng đóng trang)`);
+               state.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
+  try {
+    const r = await api(`${P()}/agent_voices/${agent}/apply`, {method: 'POST', json: {parts}});
+    const t = new Date().toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'});
+    await renderAgentVoices();
+    const st = $('#voiceApplyState');
+    if (st) st.innerHTML = box('#2e7d3222', `✓ <b>Xong (${t}):</b> part ${r.parts.join(', ')} đang dùng giọng mới · giọng cũ cất ở voices/_old ·
+      đã phân cảnh lại (${r.secs}s). Ảnh giữ nguyên; nên xem lại tab ② vì thời điểm chuyển ảnh có thể xê dịch.`);
+  } catch (e) {
+    const st = $('#voiceApplyState');
+    if (st) st.innerHTML = box('#e5737322', `⚠ <b>Chưa thay được:</b> ${esc(e.message)}`);
+    document.querySelectorAll('.vapply').forEach(b => b.disabled = false);
+    if (btn) btn.textContent = 'Thử lại';
+  }
+}
 async function doRender() {
   const job = await api(`${P()}/render`, {method: 'POST', json: renderOpts()});
   watchJob(job, '#jobBox', () => { toast('Render xong!'); refresh(); });
 }
 
 /* ---------------- ⚙ SETTINGS ---------------- */
+async function renderAgents(st) {
+  const box = $('#agentCard'); if (!box) return;
+  try { st = st || await api('/api/agents'); } catch (e) { box.innerHTML += `<p>${esc(e.message)}</p>`; return; }
+  S.agents = st;
+  const defs = st.defaults, tasks = st.tasks; st = st.agents;
+  const row = (a, x) => `<tr><td><b>${esc(x.label)}</b></td>
+    <td>${x.found ? '✅' : '❌ chưa thấy'}${a === 'codex' && x.found ? (x.logged_in ? ' · đã đăng nhập' : ' · <b>chưa đăng nhập</b>') : ''}</td>
+    <td class="muted" style="font-size:12px;word-break:break-all">${esc(x.path)}${x.manual ? ' (chọn tay)' : x.found ? ' (tự tìm)' : ''}</td>
+    <td style="white-space:nowrap"><button onclick="agentPath('${a}',{pick:true})" title="Mở hộp chọn file của Windows">📂 Chọn file…</button>
+      ${x.manual ? `<button onclick="agentPath('${a}',{path:''})" title="Bỏ đường dẫn đã chọn, tự tìm lại">↺ Tự tìm</button>` : ''}
+      ${a === 'codex' && x.found && !x.logged_in ? `<button class="primary" onclick="agentAct('codex','login')">🔑 Đăng nhập</button>` : ''}
+      ${x.found ? `<button onclick="agentAct('${a}','test')">${a === 'codex' ? '▶ Chạy thử' : '▶ Mở thử'}</button>` : ''}</td></tr>`;
+  box.innerHTML = `<h2>🤖 AI agent dựng video (Codex, Antigravity)</h2>
+    <p class="muted">Dùng cho nút 🤖 ở tab Render. App tự tìm chỗ cài; máy khác cài chỗ khác thì bấm 📂 Chọn file… (chỉ lưu cho máy này).
+      Codex: <code>codex.exe</code> (có sẵn trong app Codex) hoặc <code>codex.cmd</code> nếu cài bằng npm. Antigravity: <code>Antigravity.exe</code>.</p>
+    <table>${Object.entries(st).map(([a, x]) => row(a, x)).join('')}</table>
+    <div class="row" style="margin-top:10px;gap:16px"><b style="font-size:13px">Mặc định:</b>
+      ${Object.entries(tasks).map(([t, l]) => `<label class="row" style="gap:6px">${esc(l)}
+        <select onchange="agentDefault('${t}', this.value)">${Object.keys(st).map(a => `<option value="${a}" ${a === defs[t] ? 'selected' : ''}>${esc(st[a].label)}</option>`).join('')}</select></label>`).join('')}</div>
+    <p class="muted" style="font-size:12px">Chưa cài? Codex: cài app Codex của OpenAI (hoặc <code>npm i -g @openai/codex</code>). Antigravity: tải từ trang Google Antigravity. Cài xong bấm
+      <button onclick="renderAgents()">↻ Kiểm tra lại</button></p>
+    <div id="agentSetBox"></div>`;
+}
+async function agentDefault(task, agent) {
+  try { renderAgents(await api('/api/agents/defaults', {method: 'POST', json: {[task]: agent}})); toast('Đã lưu mặc định'); }
+  catch (e) { toast(e.message); }
+}
+async function agentPath(agent, body) {
+  try { if (body.pick) toast('Đang mở hộp chọn file (có thể nằm sau cửa sổ trình duyệt)…');
+        renderAgents(await api(`/api/agents/${agent}/path`, {method: 'POST', json: body})); } catch (e) { toast(e.message); }
+}
+async function agentAct(agent, action) {
+  try {
+    const r = await api(`/api/agents/${agent}/${action}`, {method: 'POST'});
+    if (r.opened) return toast('Đã mở Antigravity');
+    watchJob(r, '#agentSetBox', () => { toast(action === 'login' ? 'Đã đăng nhập Codex' : 'Codex chạy được'); renderAgents(); });
+  } catch (e) { toast(e.message); }
+}
 async function renderSettings() {
   S.settings = await api('/api/settings');
   const k = S.settings.keys, help = Object.fromEntries(Object.entries(KEY_HELP).map(([n, [t]]) => [n, t]));
   const bs = await api('/api/browser/status');
+  setTimeout(() => renderAgents(), 0);  // fills #agentCard once it exists
   $('#main').innerHTML = `
+  <div class="card" id="agentCard"><h2>🤖 AI agent dựng video (Codex, Antigravity)</h2><p class="muted">Đang kiểm tra…</p></div>
   <div class="card"><h2>🌐 Trình duyệt cho Gemini / ChatGPT / Grok (web)</h2>
     <p class="muted">Mỗi trang AI có thể chạy trên trình duyệt riêng (vd Gemini trên Edge, ChatGPT trên Brave). Trình duyệt được app
       điều khiển phải dùng <b>profile riêng</b> (Chrome/Brave/Edge chặn điều khiển profile mặc định) → đăng nhập <b>1 lần</b> trong cửa sổ app mở.</p>

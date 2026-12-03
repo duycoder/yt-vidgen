@@ -216,12 +216,33 @@ def gemini_image(prompt, keys):
     raise RuntimeError("Gemini returned no image")
 
 
+PEOPLE_RE = re.compile(r"\b(people|person|persons|man|men|woman|women|child|children|kids?|boys?|girls?|baby|family|"
+                       r"families|crowd|someone|anyone|everyone|you|your|they|them|he|she|his|her|cooks?|chefs?|"
+                       r"farmers?|workers?|monks?|villagers?|grandmother|grandfather|soak\w*|bath(?:e|es|ing)|naked|nude|"
+                       r"swim\w*)\b", re.I)
+
+
+def people_free(prompt):
+    """Same picture without people: drop every sentence that mentions people, ask for objects and scenery only.
+    Web AIs often block people in baths/beds/children with a fake 'error' reply; this version usually passes."""
+    parts = [s for s in re.split(r"(?<=[.!?])\s+", prompt) if s.strip()]
+    keep = [s for s in parts if not PEOPLE_RE.search(s)]
+    return " ".join(["Objects, food and scenery only, no people, no hands, no bodies."] + keep)
+
+
 def _web(site):
     def fn(prompt, keys):
         import browser_ai
         import vidgen
-        return browser_ai.generate(site, prompt, log=vidgen.log, aspect=keys.get("_ASPECT") or "16:9",
-                                   **browser_ai.cfg(keys, site))
+        go = lambda p: browser_ai.generate(site, p, log=vidgen.log, aspect=keys.get("_ASPECT") or "16:9",  # noqa: E731
+                                           cancel=keys.get("_CANCEL"), **browser_ai.cfg(keys, site))
+        try:
+            return go(prompt)
+        except browser_ai.Refused as e:
+            safe = people_free(prompt)
+            vidgen.log(f"  ⚠ {str(e).split(' (ảnh chụp')[0]}")
+            vidgen.log(f"  ↻ thử lại 1 lần, bỏ người khỏi prompt: {safe}")
+            return go(safe)
     return fn
 
 

@@ -1,0 +1,131 @@
+{
+  "sid": "p05_s01",
+  "site": "chatgpt",
+  "at": "2026-12-03 17:40",
+  "segments": [
+    {
+      "text": "Let's step into a food science laboratory. A researcher places a small piece of yuzu peel under examination.",
+      "title": "Phòng thí nghiệm thực phẩm",
+      "desc": "Một phòng thí nghiệm khoa học thực phẩm hiện đại với thiết bị phân tích mẫu thực vật và ánh sáng trắng sạch.",
+      "queries": [
+        "food laboratory",
+        "science laboratory",
+        "food research lab"
+      ],
+      "query": "modern food science laboratory research equipment",
+      "short": "food laboratory",
+      "prompt": "A modern food science laboratory in Japan in the present day, with stainless steel laboratory benches, analytical instruments, glass containers and scientific testing equipment. A clean, professional research environment with cool white overhead lighting. Wide interior shot from a slightly elevated camera angle, emphasizing the laboratory workspace and scientific atmosphere.",
+      "label": "",
+      "sub": "",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Government_Laboratory_Food_Safety_Laboratory.JPG/1920px-Government_Laboratory_Food_Safety_Laboratory.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Government_Laboratory_Food_Safety_Laboratory.JPG/500px-Government_Laboratory_Food_Safety_Laboratory.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4128,
+          "height": 3096,
+          "title": "Government Laboratory Food Safety Laboratory.JPG",
+          "author": "Ceeseven",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Government_Laboratory_Food_Safety_Laboratory.JPG",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "food laboratory"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Food_technology_laboratory_%2814157721718%29.jpg/1920px-Food_technology_laboratory_%2814157721718%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Food_technology_laboratory_%2814157721718%29.jpg/500px-Food_technology_laboratory_%2814157721718%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6868,
+          "height": 4572,
+          "title": "Food technology laboratory (14157721718).jpg",
+          "author": "Aalto University Library and Archive Commons",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Food_technology_laboratory_(14157721718).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "food laboratory"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Food_technology_laboratory_%2814157887027%29.jpg/1920px-Food_technology_laboratory_%2814157887027%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Food_technology_laboratory_%2814157887027%29.jpg/500px-Food_technology_laboratory_%2814157887027%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6944,
+          "height": 4624,
+          "title": "Food technology laboratory (14157887027).jpg",
+          "author": "Aalto University Library and Archive Commons",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Food_technology_laboratory_(14157887027).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "food laboratory"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/LUA%2C_Faculty_of_Food_Technology_Food_microbiology_laboratory.jpg/1920px-LUA%2C_Faculty_of_Food_Technology_Food_microbiology_laboratory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/LUA%2C_Faculty_of_Food_Technology_Food_microbiology_laboratory.jpg/500px-LUA%2C_Faculty_of_Food_Technology_Food_microbiology_laboratory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2592,
+          "height": 1944,
+          "title": "LUA, Faculty of Food Technology Food microbiology laboratory.jpg",
+          "author": "Turaids",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:LUA,_Faculty_of_Food_Technology_Food_microbiology_laboratory.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "food laboratory"
+        },
+        {
+          "url": "https://live.staticflickr.com/3615/3594482510_0cf980a671_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/54f8969f-08bb-46d6-b445-a8b2c898d80d/thumb/",
+          "width": 1024,
+          "height": 659,
+          "title": "Natural Food Laboratory",
+          "author": "SEAFDEC/AQD",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/21554387@N02/3594482510",
+          "source": "openverse",
+          "fit": 0.528,
+          "q": "food laboratory"
+        },
+        {
+          "url": "https://live.staticflickr.com/8118/8636381981_926852536b_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/756ed985-c4e2-42fb-bf92-d27a738248f2/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Food laboratory",
+          "author": "InOutPeaceProject",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/93485852@N05/8636381981",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "food laboratory"
+        },
+        {
+          "url": "https://live.staticflickr.com/676/20564188464_a52915cc04_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/dd9e779d-acf4-481d-bd79-9df238f698d1/thumb/",
+          "width": 1000,
+          "height": 750,
+          "title": "The Mad Food Laboratory!",
+          "author": "Yelp.com",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/71606984@N00/20564188464",
+          "source": "openverse",
+          "fit": 0.548,
+          "q": "food laboratory"
+        },
+        {
+          "url": "https://live.staticflickr.com/701/21186878175_fd108717a6_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/5f94ab41-ec32-4f65-9902-484c93b80e21/thumb/",
+          "width": 1000,
+          "height": 624,
+          "title": "The Mad Food Laboratory!",
+          "author": "Yelp.com",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/71606984@N00/21186878175",
+          "source": "openverse",
+          "fit": 0.515,
+          "q": "food laboratory"
+        }
+      ],
+      "slot": "p05_s01",
+      "t0": 0.0,
+      "t1": 7.84
+    }
+  ]
+}

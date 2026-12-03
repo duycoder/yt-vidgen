@@ -1,0 +1,131 @@
+{
+  "sid": "p06_s04",
+  "site": "chatgpt",
+  "at": "2026-12-03 17:46",
+  "segments": [
+    {
+      "text": "Would you enjoy working in this orchard? Probably less after meeting the thorns. And then came a bigger change.",
+      "title": "Những chiếc gai nguy hiểm",
+      "desc": "Một người nông dân Nhật Bản đang cẩn thận thu hoạch yuzu giữa những cành cây đầy gai nhọn.",
+      "queries": [
+        "farmer thorny tree",
+        "yuzu orchard",
+        "citrus tree thorns"
+      ],
+      "query": "Japanese farmer thorny yuzu orchard",
+      "short": "farmer thorns",
+      "prompt": "A Japanese citrus farmer carefully harvesting yuzu fruit in a traditional yuzu orchard in rural Japan, contemporary setting, wearing practical Japanese agricultural work clothes, gloves and protective clothing. Sharp long thorns clearly visible along the branches surrounding the farmer, with green leaves and several ripe yellow yuzu fruits. The farmer carefully reaches between the thorny branches, showing the difficulty of harvesting. Natural early morning daylight, realistic rural Japanese landscape, medium close-up camera angle focusing on the dangerous thorns and the farmer's hands.",
+      "label": "",
+      "sub": "",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Luther_Burbank%27s_bounties_from_nature_to_man_%281911%29_%2814594473399%29.jpg/1920px-Luther_Burbank%27s_bounties_from_nature_to_man_%281911%29_%2814594473399%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Luther_Burbank%27s_bounties_from_nature_to_man_%281911%29_%2814594473399%29.jpg/500px-Luther_Burbank%27s_bounties_from_nature_to_man_%281911%29_%2814594473399%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2156,
+          "height": 1590,
+          "title": "Luther Burbank's bounties from nature to man (1911) (14594473399).jpg",
+          "author": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Luther_Burbank%27s_bounties_from_nature_to_man_(1911)_(14594473399).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "farmer thorny tree"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Autumn_bulbs_catalogue_%2816264563560%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/44/Autumn_bulbs_catalogue_%2816264563560%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1211,
+          "height": 1670,
+          "title": "Autumn bulbs catalogue (16264563560).jpg",
+          "author": "Henry G. Gilbert Nursery and Seed Trade Catalog Collection.; Peter Henderson & Co.",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Autumn_bulbs_catalogue_(16264563560).jpg",
+          "source": "wikimedia",
+          "fit": 0.569,
+          "q": "farmer thorny tree"
+        },
+        {
+          "url": "https://live.staticflickr.com/6105/6311401617_f06469eaf7_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/220d37ed-545d-41d7-98e4-6fe484d6af56/thumb/",
+          "width": 1024,
+          "height": 770,
+          "title": "Monkey Brains",
+          "author": "elycefeliz",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/99175982@N00/6311401617",
+          "source": "openverse",
+          "fit": 0.559,
+          "q": "farmer thorny tree"
+        },
+        {
+          "url": "https://live.staticflickr.com/65535/53477116190_e854234528_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/33d1cddc-fa9e-4bfc-afef-ba9c75b36cae/thumb/",
+          "width": 1024,
+          "height": 576,
+          "title": "A Long Tailed Shrike expelling a pellet",
+          "author": "Hari K Patibanda",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/34176693@N06/53477116190",
+          "source": "openverse",
+          "fit": 0.506,
+          "q": "farmer thorny tree"
+        },
+        {
+          "url": "https://live.staticflickr.com/5271/7238019460_b41d7c74da_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/44d079e4-27cf-42d8-a07b-43c194aaec38/thumb/",
+          "width": 1024,
+          "height": 681,
+          "title": "NYC - LES: Mission Chinese Food New York - Shochu Cocktails",
+          "author": "wallyg",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/70323761@N00/7238019460",
+          "source": "openverse",
+          "fit": 0.534,
+          "q": "yuzu orchard"
+        },
+        {
+          "url": "https://live.staticflickr.com/4014/4286827881_f81b771b57_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/323e0958-7d40-4230-bc24-2f6e8fcb0f05/thumb/",
+          "width": 1024,
+          "height": 939,
+          "title": "Yakami Orchard",
+          "author": "godutchbaby",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/31150609@N05/4286827881",
+          "source": "openverse",
+          "fit": 0.493,
+          "q": "yuzu orchard"
+        },
+        {
+          "url": "https://live.staticflickr.com/4898/32435221138_eb39bd4184_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d1c2ce5d-8c04-4dd4-b4c4-9a50b5cb0563/thumb/",
+          "width": 1024,
+          "height": 266,
+          "title": "Fukumi-san’s citrus orchard, Setoda Island",
+          "author": "Matthew L Stevens",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/16469445@N00/32435221138",
+          "source": "openverse",
+          "fit": 0.072,
+          "q": "yuzu orchard"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Needle_like_thorns.jpg/1920px-Needle_like_thorns.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Needle_like_thorns.jpg/500px-Needle_like_thorns.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4706,
+          "height": 3285,
+          "title": "Needle like thorns.jpg",
+          "author": "Gabriel Fredrick Sindahnai",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Needle_like_thorns.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "citrus tree thorns"
+        }
+      ],
+      "slot": "p06_s04",
+      "t0": 45.53,
+      "t1": 54.6
+    }
+  ]
+}

@@ -28,7 +28,8 @@ VOICES = {  # Kokoro English voices (b = British, a = American; f = female, m = 
     "am_onyx": "🇺🇸 Onyx — nam, trầm", "am_eric": "🇺🇸 Eric — nam", "am_liam": "🇺🇸 Liam — nam", "am_adam": "🇺🇸 Adam — nam",
     "am_echo": "🇺🇸 Echo — nam",
 }
-VOICE_DEFAULTS = dict(voice="bf_emma", voice2="", mix=0.3, lang="auto", speed=1.0, sentence_pause=0.25,
+VOICE_DEFAULTS = dict(voice="bm_george",  # the channel voice (chosen 2026-12-03); keep it for every episode
+                      voice2="", mix=0.3, lang="auto", speed=1.0, sentence_pause=0.25,
                       clause_pause=0.1, pause_scale=1.0, pad_start=0.3, pad_end=0.6, loudness=-16, lexicon="",
                       delivery="story")
 VOICE_SAMPLE_LIMIT = 800
@@ -104,9 +105,24 @@ AUDIENCE: curious adults aged 25-34, mostly in the USA, also Southeast Asia. Man
 so use everyday words. The goal is to EDUCATE: they should finish knowing something true and useful about this fruit.
 
 LENGTH: about {minutes} minutes in total, exactly {parts} parts, each part 110-140 words (about 50 seconds of speech).
-STORY ARC: part 1 = a hook: open on a vivid, concrete moment (a taste, a place, a surprising event), NOT a summary; \
-then origins, names and legends, traditional uses, how it grows, the science, how it spread, modern life. \
-At least one part must be PRACTICAL: what it tastes like, how to pick, eat or store it, where people can buy it.
+TELL A STORY, NOT A LIST OF FACTS:
+- Part 1 = the hook: open on a vivid, concrete moment (a taste, a place, a surprising event), NOT a summary, \
+and raise ONE central question or mystery that the whole video answers (e.g. "Why does every supermarket sell the same mango?").
+- Every part after that is a SCENE: a specific person, place and moment (a trader in a sixteenth-century port, \
+a farmer at dawn, a scientist at a microscope) with something at stake, not a general overview. Show, then explain.
+- End each part (except the last) with a small open loop that pulls into the next ("But the ship never arrived.", \
+"And that's where things get strange."), and bring the central question back in the middle of the video.
+- Across the parts cover origins and legends, how people used it, how it grows, the science, how it spread and \
+modern life, in whatever order makes the best story. The last part answers the central question.
+- At least one part must be PRACTICAL: what it tastes like, how to pick, eat or store it, where people can buy it.
+
+THE NARRATOR (the same in every episode): a curious FOOD DETECTIVE who solves the puzzle WITH the viewer, \
+not someone reading a finished encyclopedia. Calm, warm, a little dry wit: deliver strange facts in a matter-of-fact \
+tone and let the absurdity speak for itself. In sensory moments (taste, smell, a market, an orchard) the detective \
+slows down like a field explorer describing what's in front of them.
+- Think out loud: "So why...?", "Here's the catch.", "Turns out...", "That didn't last.", "Which raises a question."
+- Use dashes for pivots: "People thought it was poisonous — until one sailor tried it."
+- Never hype ("insane", "mind-blowing"), never shout.
 
 SOUND LIKE A PERSON TALKING TO A FRIEND, NOT AN ENCYCLOPEDIA (viewers call encyclopedia narration "AI slop"):
 - Short sentences, mostly under 18 words. Mix very short ones in ("It thrived.").
@@ -120,7 +136,7 @@ Each marked sentence will be read at a slightly slower pace. Put the surprising 
 naturally stresses it, often near the end, and keep the punctuation outside the bold text.
 - Use the senses: taste, smell, texture, colour, sound.
 - AVOID essay words: possesses, remarkable, renowned, boasts, myriad, testament, delve, tapestry, thus, moreover, \
-furthermore, "it is worth noting", "botanists trace its origins".
+furthermore, in addition, consequently, "it is worth noting", "botanists trace its origins".
 - Write numbers and years as words (it is read by text-to-speech). No lists, no headings inside parts, no emojis, \
 no stage directions.
 
@@ -195,7 +211,7 @@ def ask(site, prompt, keys, log=print):
             raise RuntimeError(f"cần {API_SITES[site]}")
         return ask_api(site, prompt, keys, log)
     import browser_ai
-    return browser_ai.ask(site, prompt, log=log, **browser_ai.cfg(keys, site))
+    return browser_ai.ask(site, prompt, log=log, cancel=keys.get("_CANCEL"), **browser_ai.cfg(keys, site))
 
 
 SCENE_PROMPT = """You are the picture researcher for a YouTube history documentary: "{title}" (topic: {topic}).
@@ -383,7 +399,8 @@ def parse_json_block(text):
 
 
 ESSAY_WORDS = ("possesses", "remarkable", "renowned", "boasts", "myriad", "testament", "delve", "tapestry",
-               "moreover", "furthermore", " thus", "it is worth noting", "trace its origins", "in our next episode")
+               "moreover", "furthermore", " thus", "in addition,", "consequently", "it is worth noting",
+               "trace its origins", "in our next episode")
 CONTRACTION = re.compile(r"\b\w+['’](s|t|re|ve|ll|d|m)\b", re.I)
 
 
@@ -403,8 +420,9 @@ Let a short reaction or reveal land on its own, with the key word near the end. 
 Choose the words that carry the surprise, contrast or emotion and place punctuation outside the bold text.
 - Replace essay words (possesses, remarkable, renowned, boasts, myriad, testament, delve, moreover, furthermore, thus) \
 with everyday words.
-- Use [pause 0.3s] for an occasional breath and [pause 0.5s] before a reveal that needs a beat. Keep each \
-[pause 1s] at the same idea change (each one starts a new picture in the video).
+- Use [pause 0.3s] for an occasional breath and [pause 0.5s] before a reveal that needs a beat. Keep EVERY \
+[pause 1s] (or longer) marker exactly where it is, after the same sentence, and add no new ones: each one starts a \
+new picture in the video.
 
 KEEP: every fact, name, number and the order of ideas; about the same length (within 10%); numbers written as words; \
 the last part's ending (closing question); never add "Thanks for watching" or a mention of another video. Do not add new facts. Do not touch other parts.
@@ -414,6 +432,30 @@ Parts to rewrite:
 
 OUTPUT: ONLY one markdown code block with the rewritten parts, each starting with its original "## Part NN. Title" line, \
 nothing before or after it."""
+
+
+def long_pauses(body):
+    """Words before each [pause >= 1s] marker (the picture cuts), to check a rewrite kept them."""
+    return [len(re.findall(r"\w+", body[:m.start()])) for m in re.finditer(r"\[pause\s*([\d.]+)", body) if float(m.group(1)) >= 1]
+
+
+def part_changes(old, new):
+    """Sentence-level differences between two versions of a part: [{"old": "...", "new": "..."}]."""
+    import difflib
+    def split(t):  # sentences, each keeping the [pause] marker that follows it (pause changes show too)
+        out = []
+        for s in re.split(r"(?<=[.!?\]])\s+", t.strip()):
+            if out and re.fullmatch(r"\[pause[^\]]*\]", s.strip()):
+                out[-1] += " " + s.strip()
+            elif s.strip():
+                out.append(s.strip())
+        return out
+    a, b = split(old), split(new)
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op != "equal":
+            out.append({"old": " ".join(a[i1:i2]), "new": " ".join(b[j1:j2])})
+    return out
 
 
 def lint_parts(warnings):

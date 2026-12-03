@@ -18,6 +18,11 @@ These come from the persimmon, sea buckthorn and mango reviews (2026-12-02). Mos
 
 **Read-aloud check:** it runs after the AI writes a script and again before voices are made. Warnings show in the job log. Fix them before making voices: press **✨ AI sửa chỗ bị cảnh báo** in the script tab (the AI rewrites only the flagged parts and keeps the facts and picture cuts; the old version is saved as `texts/script.md.bak`), or edit by hand.
 
+## Voice
+| Rule | Built in? |
+|---|---|
+| **One channel voice: `bm_george`** (gentle British narrator), the same in every episode so viewers recognise the channel. Chosen 2026-12-03; earlier videos used Emma, Fable and Isabella | ✅ default voice for new projects (older projects keep their own `voice.json`) |
+
 ## Pictures
 | Rule | Built in? |
 |---|---|

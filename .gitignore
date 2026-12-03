@@ -20,3 +20,6 @@ browser-profile-*/
 projects/*/output/parts/
 projects/*/output/_music_test.mp3
 projects/*/pics/_removed/
+# AI-agent edits: their working folders (node_modules, downloads) stay local
+projects/*/edit_*/
+projects/*/EDIT_BRIEF.md

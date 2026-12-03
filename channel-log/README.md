@@ -11,8 +11,11 @@ The thinking behind the fruit channel, kept as dated notes.
 - **Topic:** fruit education. Teaching people about fruit comes first; income follows.
 - **Audience:** ages 25–34. The main market is the USA; Indonesia, Malaysia and the rest of Southeast Asia are a bonus.
 - **Horizon:** 5–10 years, so every choice should build trust.
+- **Language:** English only (videos, Shorts, titles, captions, on-screen text). Vietnamese is only how we talk while making it.
 
 **[Production rules](production-rules.md)** are the current rules for every new video, and which of them the tool enforces.
+
+**[Phase 2: rules for AI editing agents](phase-2-agent-editing-rules.md)** is the brief to give Codex, Antigravity or Claude when they edit a video (animation, maps, labels). [Bản tiếng Việt](phase-2-agent-editing-rules.vi.md).
 
 ## Entries
 - [2026-12-02 — Persimmon re-edit and three-phase plan](2026-12-02-persimmon-review-and-phase-plan.md)

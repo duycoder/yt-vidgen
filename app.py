@@ -20,6 +20,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
+import agents
 import sources
 import studio
 import vidgen
@@ -135,9 +136,10 @@ JOB_LABEL = {"plan": "phân cảnh", "generate": "tạo ảnh AI", "autofill": "
              "thumbnail": "tạo thumbnail", "tags": "tạo tags"}
 
 
-def start_job(kind, fn, key=None):
+def start_job(kind, fn, key=None, heavy=True):
     """Background job. Heavy jobs run one at a time (LOCK); others wait in line and say so.
-    key: the same key already running/waiting -> return that job instead of starting a duplicate."""
+    key: the same key already running/waiting -> return that job instead of starting a duplicate.
+    heavy=False: runs at once, outside the line (an outside agent working for an hour must not block the app)."""
     if key:
         for j in JOBS.values():
             if j.get("key") == key and j["status"] == "running":
@@ -155,6 +157,15 @@ def start_job(kind, fn, key=None):
             print(line.encode("ascii", "replace").decode())
 
     def runner():
+        if not heavy:
+            job["started"] = True
+            try:
+                fn(job, emit)
+                job["status"], job["progress"] = "done", 1.0
+            except Exception as e:  # noqa: BLE001
+                job["status"], job["error"] = "error", str(e)
+                emit(traceback.format_exc())
+            return
         if LOCK.locked():
             busy = [JOB_LABEL.get(j["kind"], j["kind"]) for j in JOBS.values()
                     if j["status"] == "running" and j.get("started")]
@@ -167,10 +178,14 @@ def start_job(kind, fn, key=None):
             vidgen.log = emit
             try:
                 fn(job, emit)
-                job["status"], job["progress"] = "done", 1.0
+                if job["cancel"]:
+                    job["status"], job["error"] = "error", "đã dừng theo yêu cầu"
+                    emit("■ Đã dừng theo yêu cầu")
+                else:
+                    job["status"], job["progress"] = "done", 1.0
             except Exception as e:  # noqa: BLE001
-                job["status"], job["error"] = "error", str(e)
-                emit(traceback.format_exc())
+                job["status"], job["error"] = "error", ("đã dừng theo yêu cầu" if job["cancel"] else str(e))
+                emit("■ Đã dừng theo yêu cầu" if job["cancel"] else traceback.format_exc())
             finally:
                 vidgen.log = print
 
@@ -187,7 +202,7 @@ def status():
 
 @app.post("/api/jobs/{jid}/cancel")
 def cancel_job(jid: str):
-    """Cancel a job that is still waiting in line (a running job finishes its current step)."""
+    """Stop a job: a waiting one at once; a running one at its next check (AI image waits check every few seconds)."""
     j = JOBS.get(jid)
     if not j:
         raise HTTPException(404, "no such job")
@@ -290,6 +305,8 @@ def project_state(name: str):
     return dict(name=name, texts=[t.name for t in texts], voices=[v.name for v in voices], parts=parts,
                 parse_error=parse_error, plan=plan, style=pr["style"], aspect=pr.get("aspect", "16:9"),
                 video=f"/files/{name}/output/video.mp4?v={int(video.stat().st_mtime)}" if video.exists() else None,
+                agent_videos=[dict(agent=a, label=agents.AGENTS[a], video=f"/files/{name}/{agents.outputs(a)['video']}?v={int(f.stat().st_mtime)}")
+                              for a in agents.AGENTS for f in [p / agents.outputs(a)["video"]] if f.exists()],
                 render_opts=read_json(p / "render.json", {}))
 
 
@@ -326,12 +343,26 @@ async def upload(name: str, kind: str = Form(...), files: list[UploadFile] = Fil
 def paste_script(name: str, text: str = Body(..., embed=True)):
     p = proj_dir(name)
     (p / "texts").mkdir(parents=True, exist_ok=True)
+    f = p / "texts" / "script.md"
+    unchanged = False
     for old in (p / "texts").glob("*.md"):
         if old.name == "script.md" and old.read_text(encoding="utf-8") == text:
-            return {"ok": True, "unchanged": True}
+            unchanged = True
+            break
         old.replace(old.with_suffix(".md.bak"))  # replace(): overwrites an older .bak (rename() fails on Windows)
-    (p / "texts" / "script.md").write_text(text, encoding="utf-8")
-    return {"ok": True}
+    if not unchanged:
+        f.write_text(text, encoding="utf-8")
+    return {"ok": True, "unchanged": unchanged, **script_summary(f)}
+
+
+def script_summary(f: Path):
+    """Parts / words / minutes of a script, or the reason it can't be read (no '## Part NN.' headings)."""
+    try:
+        parts = vidgen.parse_script(f)
+    except Exception:  # noqa: BLE001
+        return {"parts": 0, "words": 0, "minutes": 0, "format_error": "Không thấy tiêu đề '## Part 01. …' — app không đọc được kịch bản này"}
+    words = sum(sum(1 for k, _ in pt["tokens"] if k == "w") for pt in parts)
+    return {"parts": len(parts), "words": words, "minutes": round(words / 150, 1), "format_error": None}
 
 
 @app.post("/api/projects/{name}/plan")
@@ -649,7 +680,7 @@ def generate(name: str, sid: str, source: str = Body(..., embed=True), aspect: s
     def work(job, emit):
         emit(f"{sid}: {source}, khổ {aspect}")
         emit(f"prompt: {prompt}")
-        data = sources.generate(source, prompt, {**keys(), "_ASPECT": aspect})
+        data = sources.generate(source, prompt, {**keys(), "_ASPECT": aspect, "_CANCEL": lambda: job["cancel"]})
         save_image(p, sid, data, {"source": source, "title": "AI generated", "license": "AI generated",
                                   "prompt": prompt})
         emit(f"{sid}: saved")
@@ -709,7 +740,10 @@ def autofill(name: str, opts: dict = Body(...)):
         used = {c.get("url") for c in credits_of(p).values()}
         k = keys()
         cache = {}  # (source, query) -> candidates, so extra slots of a scene take the next result
+        k["_CANCEL"] = lambda: job["cancel"]
         for i, (s, sh, j) in enumerate(slots):
+            if job["cancel"]:
+                break
             job["progress"] = i / len(slots)
             if sh["image"] and not overwrite:
                 continue
@@ -872,6 +906,177 @@ async def upload_music(file: UploadFile = File(...)):
     up.mkdir(parents=True, exist_ok=True)
     (up / name).write_bytes(await file.read())
     return {**list_music(), "id": f"{MUSIC_UPLOADS}/{name}"}
+
+
+@app.get("/api/agents")
+def agents_status():
+    k = keys()
+    return {"agents": agents.status(k), "tasks": agents.TASKS,
+            "defaults": {t: agents.default_agent(k, t) for t in agents.TASKS}}
+
+
+@app.post("/api/agents/defaults")
+def agents_set_defaults(body: dict = Body(...)):
+    """{"voice": "antigravity", "edit": "codex"}: which agent each 🤖 button uses (saved for this computer)."""
+    k = keys()
+    for t, a in body.items():
+        if t in agents.TASKS and a in agents.AGENTS:
+            k[agents.DEFAULT_KEY[t]] = a
+    write_json(SETTINGS, k)
+    return agents_status()
+
+
+@app.post("/api/agents/{agent}/path")
+def agents_set_path(agent: str, body: dict = Body(default={})):
+    """pick=true: open the Windows file dialog on this computer; path="": forget the saved path (auto-detect again)."""
+    if agent not in agents.PATH_KEY:
+        raise HTTPException(400, "unknown agent")
+    path = agents.pick_exe(f"Chọn file chạy {agents.AGENTS[agent]}") if body.get("pick") else (body.get("path") or "")
+    k = keys()
+    if body.get("pick") and not path:
+        return agents_status()  # dialog cancelled
+    if path and not Path(path).is_file():
+        raise HTTPException(400, "không thấy file: " + path)
+    if path:
+        k[agents.PATH_KEY[agent]] = path
+    else:
+        k.pop(agents.PATH_KEY[agent], None)
+    write_json(SETTINGS, k)
+    return agents_status()
+
+
+@app.post("/api/agents/{agent}/{action}")
+def agents_action(agent: str, action: str):
+    k = keys()
+    if agent == "codex" and action in ("test", "login"):
+        fn = agents.test_codex if action == "test" else agents.login_codex
+        return start_job("agent", lambda job, emit: fn(k, emit), key=f"agent:codex:{action}", heavy=False)
+    if agent == "antigravity" and action == "test":
+        exe = agents.find_antigravity(k)
+        if not exe:
+            raise HTTPException(400, "Không tìm thấy Antigravity")
+        import subprocess
+        subprocess.Popen([exe], creationflags=getattr(subprocess, "DETACHED_PROCESS", 0))
+        return {"opened": True}
+    raise HTTPException(400, "unknown action")
+
+
+@app.post("/api/projects/{name}/agent/{task}")
+def run_agent(name: str, task: str, body: dict = Body(default={})):
+    """Hand the project to an AI agent for one task (voice | edit). Codex runs headless as a job; Antigravity is
+    opened on the folder and the user pastes the returned sentence into its agent panel."""
+    if task not in agents.TASKS:
+        raise HTTPException(400, "task must be " + "/".join(agents.TASKS))
+    k = keys()
+    agent = body.get("agent") or agents.default_agent(k, task)
+    if agent not in agents.AGENTS:
+        raise HTTPException(400, "agent must be " + "/".join(agents.AGENTS))
+    p = proj_dir(name)
+    if not (p / "output" / "plan.json").exists():
+        raise HTTPException(400, "chưa có giọng đọc / plan — tạo giọng đọc trước")
+    music = HERE / "music"
+    brief = (agents.write_brief(p, agent, music, read_json(p / "render.json", {})) if task == "edit"
+             else agents.write_voice_brief(p, agent))
+    if agent == "antigravity":
+        try:
+            agents.open_antigravity(p, k)
+        except RuntimeError as e:
+            raise HTTPException(400, str(e))
+        return {"opened": True, "agent": agent, "brief": brief.name, "folder": str(p.resolve()), "ask": agents.prompt(task, p)}
+
+    def work(job, emit):
+        emit(f"✓ Đã viết {brief.name}")
+        agents.run_codex(p, music, emit, job, k, task)
+
+    return start_job("agent", work, key=f"agent:{task}:{name}", heavy=False)
+
+
+@app.get("/api/projects/{name}/agent_voices")
+def agent_voices(name: str):
+    """Voices made by agents (voices_<agent>/part N.m4a) next to the current ones, to compare before adopting."""
+    p = proj_dir(name)
+    out = []
+    for a in agents.AGENTS:
+        d = p / agents.voice_dir(a)
+        files = {int(m.group(1)): f for f in d.glob("part *.m4a") for m in [re.match(r"part (\d+)\.m4a$", f.name)] if m} if d.is_dir() else {}
+        if not files:
+            continue
+        rows = []
+        for n, f in sorted(files.items()):
+            cur = vidgen.find_voice(p / "voices", n)
+            import filecmp
+            rows.append(dict(num=n, url=f"/files/{name}/{agents.voice_dir(a)}/{f.name}?v={int(f.stat().st_mtime)}",
+                             in_use=bool(cur) and filecmp.cmp(cur, f, shallow=False),
+                             secs=round(vidgen.duration(f), 1),
+                             current=f"/files/{name}/voices/{cur.name}?v={int(cur.stat().st_mtime)}" if cur else None))
+        notes = d / "notes.md"
+        out.append(dict(agent=a, label=agents.AGENTS[a], parts=rows,
+                        notes=notes.read_text(encoding="utf-8")[:4000] if notes.exists() else ""))
+    return out
+
+
+@app.post("/api/projects/{name}/voices/revert")
+def revert_voices(name: str, body: dict = Body(default={})):
+    """Undo a voice change: the newest backup in voices/_old comes back, the current voice goes to voices/_old
+    (so pressing it again swaps back). Then the scenes are re-planned on that timing."""
+    import shutil
+    p = proj_dir(name)
+    vdir, old = p / "voices", p / "voices" / "_old"
+    want = [int(x) for x in body.get("parts") or []]
+    if not want:
+        raise HTTPException(400, "chọn part")
+    stamp, done, missing = int(time.time()), [], []
+    for n in want:
+        backups = sorted((f for f in old.glob("*.m4a") if re.fullmatch(rf"\d+_part {n}\.m4a", f.name)),
+                         key=lambda f: int(f.name.split("_")[0]), reverse=True) if old.is_dir() else []
+        if not backups:
+            missing.append(n)
+            continue
+        cur = vidgen.find_voice(vdir, n)
+        import filecmp
+        # newest backup that really differs from what's playing now (repeated "use new" clicks left copies)
+        pick = next((b for b in backups if not (cur and filecmp.cmp(cur, b, shallow=False))), None)
+        if not pick:
+            missing.append(n)
+            continue
+        if cur:
+            cur.replace(old / f"{stamp}_{cur.name}")
+        shutil.move(str(pick), str(vdir / f"part {n}.m4a"))
+        done.append(n)
+    if not done:
+        raise HTTPException(400, f"không có bản cũ nào trong voices/_old cho part {', '.join(map(str, missing))}")
+    t = time.time()
+    vidgen.cmd_plan(p, SimpleNamespace(**PLAN_DEFAULTS))
+    return {"ok": True, "parts": done, "missing": missing, "secs": round(time.time() - t, 1)}
+
+
+@app.post("/api/projects/{name}/agent_voices/{agent}/apply")
+def apply_agent_voices(name: str, agent: str, body: dict = Body(default={})):
+    """Use the agent's voices: current ones go to voices/_old, then the scenes are re-planned on the new timing."""
+    if agent not in agents.AGENTS:
+        raise HTTPException(400, "unknown agent")
+    p = proj_dir(name)
+    d = p / agents.voice_dir(agent)
+    want = {int(x) for x in body.get("parts") or []}
+    files = [(int(m.group(1)), f) for f in d.glob("part *.m4a") for m in [re.match(r"part (\d+)\.m4a$", f.name)] if m
+             and (not want or int(m.group(1)) in want)]
+    if not files:
+        raise HTTPException(400, "agent chưa có giọng nào")
+    import shutil
+    vdir = p / "voices"
+    (vdir / "_old").mkdir(parents=True, exist_ok=True)
+    stamp = int(time.time())
+    import filecmp
+    for n, f in files:
+        cur = vidgen.find_voice(vdir, n)
+        if cur and filecmp.cmp(cur, f, shallow=False):
+            continue  # already this voice: don't stack another copy in _old
+        if cur:
+            cur.replace(vdir / "_old" / f"{stamp}_{cur.name}")
+        shutil.copy2(f, vdir / f"part {n}.m4a")
+    t = time.time()
+    vidgen.cmd_plan(p, SimpleNamespace(**PLAN_DEFAULTS))
+    return {"ok": True, "parts": sorted(n for n, _ in files), "secs": round(time.time() - t, 1)}
 
 
 @app.post("/api/projects/{name}/render")
@@ -1174,7 +1379,7 @@ def make_thumbnail(name: str, opts: dict = Body(default={})):
                 if THUMB_SITES[site]:
                     web = THUMB_SITES[site]
                     data = browser_ai.generate(web, prompt, log=emit, raw=True, aspect="16:9",
-                                               **browser_ai.cfg(keys(), web))
+                                               cancel=lambda: job["cancel"], **browser_ai.cfg(keys(), web))
                 else:
                     data = sources.generate(site, prompt, {**keys(), "_ASPECT": "16:9"})
                 img = ImageOps.fit(Image.open(BytesIO(data)).convert("RGB"), (1280, 720), Image.LANCZOS)
@@ -1317,7 +1522,12 @@ def gen_script(name: str, opts: dict = Body(...)):
     def work(job, emit):
         for sub in ("texts", "voices", "pics"):
             (p / sub).mkdir(parents=True, exist_ok=True)
+        job["progress"] = 0.1
+        emit(f"1/3 Đang nhờ AI ({site}) viết kịch bản \"{topic}\" — thường mất 1–3 phút…")
         text = studio.normalize_script(studio.ask(site, prompt, keys(), log=emit))
+        job["progress"] = 0.8
+        emit("2/3 AI đã trả lời, đang lưu và kiểm tra…")
+        had_old = any((p / "texts").glob("*.md"))
         for old in (p / "texts").glob("*.md"):
             old.replace(old.with_suffix(".md.bak"))
         f = p / "texts" / "script.md"
@@ -1326,8 +1536,10 @@ def gen_script(name: str, opts: dict = Body(...)):
         if not parts:
             raise RuntimeError("AI trả lời sai định dạng (không thấy '## Part'). Xem texts/script.md, sửa tay hoặc tạo lại.")
         words = sum(sum(1 for k, _ in pt["tokens"] if k == "w") for pt in parts)
-        emit(f"✓ {len(parts)} part, {words} từ (~{words / 150:.1f} phút đọc) → texts/script.md")
+        emit(f"3/3 ✓ {len(parts)} part, {words} từ (~{words / 150:.1f} phút đọc) → texts/script.md")
         warn = studio.script_lint(f)
+        job["result"] = {"parts": len(parts), "words": words, "minutes": round(words / 150, 1),
+                         "lint": len(warn), "backup": had_old}
         emit("✓ Kiểm tra đọc to: ổn" if not warn else "⚠ Kiểm tra đọc to (bấm ✨ AI sửa chỗ bị cảnh báo, hoặc sửa tay):\n  " + "\n  ".join(warn))
         yt = read_json(p / "youtube.json", {})
         if opts.get("title") and not yt.get("title"):
@@ -1353,9 +1565,11 @@ def polish_script(name: str, opts: dict = Body(default={})):
     def work(job, emit):
         warn = studio.script_lint(f)
         nums = [int(x) for x in (opts.get("parts") or [])] or studio.lint_parts(warn)
+        job["result"] = {"before": len(warn), "after": len(warn), "parts": [], "changes": [], "moved_cuts": []}
         if not nums:
             return emit("✓ Kiểm tra đọc to: ổn — không có gì cần sửa")
-        emit(f"Sửa {len(nums)} part: {', '.join(map(str, nums))}\n  " + "\n  ".join(warn))
+        job["progress"] = 0.1
+        emit(f"1/3 Gửi {len(nums)} part bị cảnh báo cho AI ({site}): part {', '.join(map(str, nums))}…")
         text = f.read_text(encoding="utf-8")
         secs = studio.part_sections(text)
         prompt = studio.POLISH_PROMPT.format(
@@ -1363,6 +1577,8 @@ def polish_script(name: str, opts: dict = Body(default={})):
             parts="\n\n".join(secs[n][2] + "\n\n" + secs[n][3].strip() for n in nums if n in secs))
         tmp = p / "texts" / "_polish.md"
         tmp.write_text(studio.normalize_script(studio.ask(site, prompt, keys(), log=emit)), encoding="utf-8")
+        job["progress"] = 0.8
+        emit("2/3 AI đã trả lời, đang ghép vào kịch bản…")
         try:
             new = {pt: secs_b[3] for pt, secs_b in studio.part_sections(tmp.read_text(encoding="utf-8")).items() if pt in nums}
         finally:
@@ -1371,9 +1587,14 @@ def polish_script(name: str, opts: dict = Body(default={})):
             raise RuntimeError("AI trả lời sai định dạng (không thấy '## Part'). Thử lại hoặc sửa tay.")
         f.replace(f.with_suffix(".md.bak"))
         f.write_text(studio.replace_part_bodies(text, new), encoding="utf-8")
-        emit(f"✓ Đã viết lại part {', '.join(map(str, sorted(new)))} (bản cũ: texts/script.md.bak)")
         left = studio.script_lint(f)
-        emit("✓ Kiểm tra lại: ổn" if not left else f"⚠ Còn {len(left)} chỗ (sửa tay hoặc bấm lại):\n  " + "\n  ".join(left))
+        moved = [n for n in sorted(new) if len(studio.long_pauses(secs[n][3])) != len(studio.long_pauses(new[n]))]
+        job["result"] = {"before": len(warn), "after": len(left), "parts": sorted(new), "moved_cuts": moved,
+                         "changes": [{"num": n, "items": studio.part_changes(secs[n][3], new[n])} for n in sorted(new)]}
+        emit(f"3/3 ✓ Đã viết lại part {', '.join(map(str, sorted(new)))} · cảnh báo {len(warn)} → {len(left)} "
+             "(bản cũ: texts/script.md.bak)")
+        if moved:
+            emit(f"⚠ Part {', '.join(map(str, moved))}: số chỗ [pause 1s] (chỗ chuyển ảnh) đã đổi — xem lại")
 
     return start_job("script", work, key=f"script:{name}")
 
@@ -1382,7 +1603,15 @@ def polish_script(name: str, opts: dict = Body(default={})):
 def get_script(name: str):
     p = proj_dir(name)
     md = next((p / "texts").glob("*.md"), None) if (p / "texts").exists() else None
-    return {"name": md.name if md else None, "text": md.read_text(encoding="utf-8") if md else ""}
+    return {"name": md.name if md else None, "text": md.read_text(encoding="utf-8") if md else "", "lint": lint_of(md)}
+
+
+def lint_of(md):
+    """Read-aloud warnings for the script tab (None = no script or not in the Part format yet)."""
+    try:
+        return studio.script_lint(md) if md else None
+    except Exception:  # noqa: BLE001
+        return None
 
 
 @app.post("/api/projects/{name}/prompts/generate")
@@ -1606,7 +1835,7 @@ def segment_all(name: str, opts: dict = Body(default={})):
     ids = [s["id"] for pt in plan["parts"] for s in pt["scenes"]]
 
     def work(job, emit):
-        k = keys()
+        k = {**keys(), "_CANCEL": lambda: job["cancel"]}
         used = {c.get("url") for c in credits_of(p).values()}
         done = fail = picked = 0
         for i, base in enumerate(ids):
@@ -1647,10 +1876,12 @@ def generate_all(name: str, sid: str, opts: dict = Body(...)):
 
     def work(job, emit):
         for i, slot in enumerate(slots):
+            if job["cancel"]:
+                break
             prompt = f"{prompt_for(pr, slot)}. {pr['style']}"
             emit(f"{slot} ({i + 1}/{len(slots)}): {source}, khổ {aspect}")
             try:
-                data = sources.generate(source, prompt, {**keys(), "_ASPECT": aspect})
+                data = sources.generate(source, prompt, {**keys(), "_ASPECT": aspect, "_CANCEL": lambda: job["cancel"]})
                 save_image(p, slot, data, {"source": source, "title": "AI generated", "license": "AI generated",
                                            "prompt": prompt})
                 emit(f"{slot}: ✓")

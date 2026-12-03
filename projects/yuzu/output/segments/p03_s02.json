@@ -1,0 +1,253 @@
+{
+  "sid": "p03_s02",
+  "site": "chatgpt",
+  "at": "2026-12-03 17:35",
+  "segments": [
+    {
+      "text": "They drop whole yuzu fruits into the water. Their yellow skins float on the surface, releasing a gentle citrus scent.",
+      "title": "Yuzu nổi trên mặt nước",
+      "desc": "Những quả yuzu vàng nguyên trái nổi nhẹ trên mặt nước nóng trong bồn tắm gỗ truyền thống của Nhật Bản.",
+      "queries": [
+        "yuzu bath",
+        "Japanese bath",
+        "yuzu fruit"
+      ],
+      "query": "Japanese wooden bath floating whole yellow yuzu fruits hot water steam",
+      "short": "yuzu bath",
+      "prompt": "A traditional Japanese household bath during the winter solstice, historically accurate rural Japan in the Edo period. Several whole ripe yellow yuzu fruits with rough textured skins float naturally on the surface of steaming hot water inside a traditional wooden bathing tub. Gentle steam rises around the floating citrus fruits. Close-up view at water level, warm natural indoor lighting, intimate peaceful atmosphere, authentic Japanese wooden architecture and bathing environment.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg/1920px-%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg/500px-%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2592,
+          "height": 1944,
+          "title": "このところ何日間かずっと柚子湯.jpg",
+          "author": "Nori Norisa",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "yuzu bath"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Citron_hot_water_of_the_winter_solstice%2Cyuzuyu%2Ckatori-city%2Cjapan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Citron_hot_water_of_the_winter_solstice%2Cyuzuyu%2Ckatori-city%2Cjapan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 1200,
+          "title": "Citron hot water of the winter solstice,yuzuyu,katori-city,japan.JPG",
+          "author": "katorisi",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Citron_hot_water_of_the_winter_solstice,yuzuyu,katori-city,japan.JPG",
+          "source": "wikimedia",
+          "fit": 0.858,
+          "q": "yuzu bath"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/%E6%81%B5%E6%AF%94%E5%AF%BF%E3%81%AE%E6%96%B0%E6%A9%8B%E6%B9%AF%E3%81%A7%E3%82%86%E3%81%9A%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9c/%E6%81%B5%E6%AF%94%E5%AF%BF%E3%81%AE%E6%96%B0%E6%A9%8B%E6%B9%AF%E3%81%A7%E3%82%86%E3%81%9A%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1536,
+          "height": 2048,
+          "title": "恵比寿の新橋湯でゆず湯.jpg",
+          "author": "Tatsuo Yamashita",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%81%B5%E6%AF%94%E5%AF%BF%E3%81%AE%E6%96%B0%E6%A9%8B%E6%B9%AF%E3%81%A7%E3%82%86%E3%81%9A%E6%B9%AF.jpg",
+          "source": "wikimedia",
+          "fit": 0.684,
+          "q": "yuzu bath"
+        },
+        {
+          "url": "https://live.staticflickr.com/2418/2186064766_459607cbca_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/ec5c77bb-e8e3-4ef7-9d6e-da758c114a0c/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "one-yuzu bath",
+          "author": "MissionControl",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/41894169961@N01/2186064766",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "yuzu bath"
+        },
+        {
+          "url": "https://live.staticflickr.com/2/1830863_b5695d367d_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/e1124a56-ad05-47ea-9c84-f6dcfac4d086/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Yuzu-yu",
+          "author": "tamaki",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/44124420092@N01/1830863",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "yuzu bath"
+        },
+        {
+          "url": "https://live.staticflickr.com/2405/2185280691_1b80f3b174_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/33d1d9d2-1984-408c-b9fe-76ca7c795231/thumb/",
+          "width": 1024,
+          "height": 940,
+          "title": "one-yuzu bath",
+          "author": "MissionControl",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/41894169961@N01/2185280691",
+          "source": "openverse",
+          "fit": 0.493,
+          "q": "yuzu bath"
+        },
+        {
+          "url": "https://live.staticflickr.com/6/76240961_7b3241d219.jpg",
+          "thumb": "https://api.openverse.org/v1/images/1d160d87-24ce-4b51-9285-77419e2b46be/thumb/",
+          "width": 500,
+          "height": 333,
+          "title": "YUZU",
+          "author": "nakagawa",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/67161842@N00/76240961",
+          "source": "openverse",
+          "fit": 0.394,
+          "q": "yuzu bath"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Japanese_bath_dsc05385.jpg/1920px-Japanese_bath_dsc05385.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Japanese_bath_dsc05385.jpg/500px-Japanese_bath_dsc05385.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2592,
+          "height": 1944,
+          "title": "Japanese bath dsc05385.jpg",
+          "author": "David Monniaux",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Japanese_bath_dsc05385.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Japanese bath"
+        }
+      ],
+      "slot": "p03_s02",
+      "t0": 9.7,
+      "t1": 17.98
+    },
+    {
+      "text": "This custom is called yuzu-yu. It's still practised in Japan today, especially around the winter solstice.",
+      "title": "Phong tục Yuzu-yu",
+      "desc": "Một người Nhật hiện đại đang thư giãn trong bồn tắm truyền thống với những quả yuzu nổi trên mặt nước vào mùa đông.",
+      "queries": [
+        "Japanese yuzu bath",
+        "winter solstice",
+        "Japanese onsen"
+      ],
+      "query": "modern Japan yuzu-yu winter solstice bathing tradition",
+      "short": "yuzu-yu tradition",
+      "prompt": "A contemporary Japanese person enjoying the traditional yuzu-yu winter solstice bath in Japan, December 3rd decade of the 21st century. Whole bright yellow yuzu fruits float in a steaming traditional wooden bath. The bather is seen modestly from behind, with only shoulders visible above the water, surrounded by authentic Japanese wooden interior details. Soft winter daylight enters through a small window, creating a calm and comforting seasonal atmosphere. Medium-wide composition from a slightly elevated angle, documentary photography capturing a living Japanese cultural tradition.",
+      "label": "Yuzu-yu",
+      "sub": "Winter Solstice Bath",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg/1920px-%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg/500px-%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2592,
+          "height": 1944,
+          "title": "このところ何日間かずっと柚子湯.jpg",
+          "author": "Nori Norisa",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Japanese yuzu bath"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Citron_hot_water_of_the_winter_solstice%2Cyuzuyu%2Ckatori-city%2Cjapan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Citron_hot_water_of_the_winter_solstice%2Cyuzuyu%2Ckatori-city%2Cjapan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1600,
+          "height": 1200,
+          "title": "Citron hot water of the winter solstice,yuzuyu,katori-city,japan.JPG",
+          "author": "katorisi",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Citron_hot_water_of_the_winter_solstice,yuzuyu,katori-city,japan.JPG",
+          "source": "wikimedia",
+          "fit": 0.858,
+          "q": "Japanese yuzu bath"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/%E6%81%B5%E6%AF%94%E5%AF%BF%E3%81%AE%E6%96%B0%E6%A9%8B%E6%B9%AF%E3%81%A7%E3%82%86%E3%81%9A%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9c/%E6%81%B5%E6%AF%94%E5%AF%BF%E3%81%AE%E6%96%B0%E6%A9%8B%E6%B9%AF%E3%81%A7%E3%82%86%E3%81%9A%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1536,
+          "height": 2048,
+          "title": "恵比寿の新橋湯でゆず湯.jpg",
+          "author": "Tatsuo Yamashita",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:%E6%81%B5%E6%AF%94%E5%AF%BF%E3%81%AE%E6%96%B0%E6%A9%8B%E6%B9%AF%E3%81%A7%E3%82%86%E3%81%9A%E6%B9%AF.jpg",
+          "source": "wikimedia",
+          "fit": 0.684,
+          "q": "Japanese yuzu bath"
+        },
+        {
+          "url": "https://live.staticflickr.com/2/1830863_b5695d367d_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/e1124a56-ad05-47ea-9c84-f6dcfac4d086/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Yuzu-yu",
+          "author": "tamaki",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/44124420092@N01/1830863",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Japanese yuzu bath"
+        },
+        {
+          "url": "https://live.staticflickr.com/7086/7196944580_a25e7fbffa_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/7a230ab3-c01a-431f-b539-18b287502f4d/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Bath salts",
+          "author": "hey skinny",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/70849827@N00/7196944580",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Japanese yuzu bath"
+        },
+        {
+          "url": "https://live.staticflickr.com/6/76240961_7b3241d219.jpg",
+          "thumb": "https://api.openverse.org/v1/images/1d160d87-24ce-4b51-9285-77419e2b46be/thumb/",
+          "width": 500,
+          "height": 333,
+          "title": "YUZU",
+          "author": "nakagawa",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/67161842@N00/76240961",
+          "source": "openverse",
+          "fit": 0.394,
+          "q": "Japanese yuzu bath"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Milwaukee_December_2025_04_%28sunrise_on_winter_solstice%29.jpg/1920px-Milwaukee_December_2025_04_%28sunrise_on_winter_solstice%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Milwaukee_December_2025_04_%28sunrise_on_winter_solstice%29.jpg/500px-Milwaukee_December_2025_04_%28sunrise_on_winter_solstice%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6000,
+          "height": 4000,
+          "title": "Milwaukee December 2025 04 (sunrise on winter solstice).jpg",
+          "author": "Michael Barera",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Milwaukee_December_2025_04_(sunrise_on_winter_solstice).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "winter solstice"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Milwaukee_December_2025_07_%28sunrise_on_winter_solstice%29.jpg/1920px-Milwaukee_December_2025_07_%28sunrise_on_winter_solstice%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Milwaukee_December_2025_07_%28sunrise_on_winter_solstice%29.jpg/500px-Milwaukee_December_2025_07_%28sunrise_on_winter_solstice%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6000,
+          "height": 4000,
+          "title": "Milwaukee December 2025 07 (sunrise on winter solstice).jpg",
+          "author": "Michael Barera",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Milwaukee_December_2025_07_(sunrise_on_winter_solstice).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "winter solstice"
+        }
+      ],
+      "slot": "p03_s02_2",
+      "t0": 17.98,
+      "t1": 25.44
+    }
+  ]
+}
