@@ -21,6 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 import agents
+import shorts
 import sources
 import studio
 import vidgen
@@ -153,7 +154,7 @@ LOCK = threading.Lock()  # one heavy job at a time (vidgen.log is global)
 JOB_LABEL = {"plan": "phân cảnh", "generate": "tạo ảnh AI", "autofill": "auto-fill ảnh", "preview": "render nháp",
              "render": "render video", "ideas": "gợi ý chủ đề", "youtube": "kiểm tra YouTube", "script": "viết kịch bản",
              "prompts": "AI nghiên cứu cảnh", "suggest": "AI gợi ý ảnh", "segment": "chia ý", "voices": "tạo giọng đọc",
-             "thumbnail": "tạo thumbnail", "tags": "tạo tags", "director": "soạn chỉ đạo dựng", "agent": "AI agent"}
+             "thumbnail": "tạo thumbnail", "tags": "tạo tags", "director": "soạn chỉ đạo dựng", "agent": "AI agent", "short": "Shorts"}
 
 
 def start_job(kind, fn, key=None, heavy=True):
@@ -1035,6 +1036,134 @@ def run_agent(name: str, task: str, body: dict = Body(default={})):
         agents.run_agent(agent, p, music, emit, job, k, task, text=full)
 
     return start_job("agent", work, key=f"agent:{task}:{name}", heavy=False)
+
+
+# ----------------------------------------------------------------- 📱 Shorts
+def short_dir(p: Path, sid: str):
+    sd = shorts.shorts_dir(p) / Path(sid).name
+    if not (sd / "short.json").exists():
+        raise HTTPException(404, "không có short này")
+    return sd
+
+
+@app.get("/api/projects/{name}/shorts")
+def get_shorts(name: str):
+    p = proj_dir(name)
+    ideas = read_json(shorts.shorts_dir(p) / "ideas.json", {})
+    return {"styles": [{"id": k, "label": v["label"], "desc": v["desc"], "needs": v.get("needs")} for k, v in shorts.STYLES.items()],
+            "items": shorts.listing(p), "ideas": ideas.get("ideas", []), "ideas_style": ideas.get("style", ""),
+            "agents": agents.available(keys()), "voices": studio.VOICES, "project_voice": studio.voice_cfg(p)["voice"]}
+
+
+@app.post("/api/projects/{name}/shorts/ideas")
+def short_ideas(name: str, opts: dict = Body(default={})):
+    """💡 AI suggests short ideas in one style from the long video's script."""
+    p = proj_dir(name)
+    style, site = opts.get("style", "did-you-know"), opts.get("site", "chatgpt")
+    if style not in shorts.STYLES or site not in AI_SITES:
+        raise HTTPException(400, "style / site không hợp lệ")
+    st = shorts.STYLES[style]
+
+    def work(job, emit):
+        prompt = shorts.IDEAS_PROMPT.format(title=shorts.title_of(p), topic=p.name, n=4, style=st["label"],
+                                            desc=st["desc"], script=shorts.long_script(p))
+        ideas = studio.parse_json_block(studio.ask(site, prompt, {**keys(), "_CANCEL": lambda: job["cancel"]}, log=emit))
+        shorts.shorts_dir(p).mkdir(exist_ok=True)
+        write_json(shorts.shorts_dir(p) / "ideas.json", {"style": style, "ideas": ideas})
+        job["result"] = {"ideas": ideas}
+        emit(f"✓ {len(ideas)} ý tưởng")
+
+    return start_job("short", work, key=f"short_ideas:{name}", heavy=False)
+
+
+@app.post("/api/projects/{name}/shorts")
+def short_create(name: str, opts: dict = Body(default={})):
+    """✍ AI writes a 5-8 scene short script for one idea -> shorts/NN-style-slug/ (editable before anything else)."""
+    p = proj_dir(name)
+    style, site, idea = opts.get("style", "did-you-know"), opts.get("site", "chatgpt"), (opts.get("idea") or "").strip()
+    if style not in shorts.STYLES or site not in AI_SITES:
+        raise HTTPException(400, "style / site không hợp lệ")
+    if not idea:
+        raise HTTPException(400, "chọn hoặc nhập 1 ý tưởng")
+    st, secs = shorts.STYLES[style], max(20, min(60, int(opts.get("seconds") or 45)))
+
+    def work(job, emit):
+        emit(f"AI ({site}) viết kịch bản short {secs}s, kiểu {st['label']}…")
+        prompt = shorts.SCRIPT_PROMPT.format(seconds=secs, topic=p.name, style=st["label"], desc=st["desc"],
+                                             rules=st["rules"], idea=idea, words=round(secs * 2.4),
+                                             script=shorts.long_script(p))
+        data = shorts.parse_object(studio.ask(site, prompt, {**keys(), "_CANCEL": lambda: job["cancel"]}, log=emit))
+        if not data.get("scenes"):
+            raise RuntimeError("AI không trả về cảnh nào")
+        sd = shorts.new_short(p, style, {**data, "idea": idea, "seconds": secs})
+        job["result"] = {"id": sd.name}
+        emit(f"✓ {len(data['scenes'])} cảnh → shorts/{sd.name}/script.md — đọc, sửa, rồi 🎙 thu giọng")
+
+    return start_job("short", work, key=f"short_new:{name}", heavy=False)
+
+
+@app.put("/api/projects/{name}/shorts/{sid}")
+def short_save(name: str, sid: str, body: dict = Body(...)):
+    p = proj_dir(name)
+    sd = short_dir(p, sid)
+    data = shorts.load(sd)
+    for k in ("title", "caption", "scenes", "sources"):
+        if k in body:
+            data[k] = body[k]
+    data["scenes"] = [s for s in data["scenes"] if (s.get("voice") or "").strip()]
+    shorts.save(sd, data)
+    return {"ok": True}
+
+
+@app.post("/api/projects/{name}/shorts/{sid}/voice")
+def short_voice(name: str, sid: str, body: dict = Body(default={})):
+    """🎙 Read the short aloud -> voice.m4a + timings.json. body {voice, speed}: default = the long video's voice."""
+    p = proj_dir(name)
+    sd = short_dir(p, sid)
+    voice, speed = body.get("voice") or None, body.get("speed") or None
+    if voice and voice not in studio.VOICES:
+        raise HTTPException(400, "giọng không hợp lệ")
+
+    def work(job, emit):
+        shorts.make_voice(p, sd, log=emit, voice=voice, speed=speed)
+
+    return start_job("short", work, key=f"short_voice:{name}:{sid}")
+
+
+@app.post("/api/projects/{name}/shorts/{sid}/agent")
+def short_agent(name: str, sid: str, body: dict = Body(default={})):
+    """▶ The whole short prompt to Claude Code (uses the fruit-facts-shorts skill) / Codex (headless) or shown to paste."""
+    p = proj_dir(name)
+    sd = short_dir(p, sid)
+    if not (sd / "voice.m4a").exists():
+        raise HTTPException(400, "chưa có giọng đọc — bấm 🎙 Thu giọng trước")
+    k = keys()
+    agent = body.get("agent") or "claude"
+    if agent not in agents.AGENTS:
+        raise HTTPException(400, "agent must be " + "/".join(agents.AGENTS))
+    music = HERE / "music"
+    full = shorts.handoff(p, sd, agent, music)
+    (sd / "SHORT_PROMPT.md").write_text(full, encoding="utf-8")
+    (sd / "work").mkdir(exist_ok=True)
+    if body.get("prompt_only") or agent not in agents.HEADLESS:
+        opened = ""
+        if agent == "antigravity" and not body.get("prompt_only"):
+            try:
+                agents.open_antigravity(p, k)
+                opened = "Antigravity"
+            except Exception as e:
+                opened = f"(không mở được Antigravity: {e})"
+        short = (f"Read shorts/{sd.name}/SHORT_PROMPT.md and follow it exactly. "
+                 f"Write every output file inside shorts/{sd.name}/ and change nothing else.")
+        return {"prompt_only": True, "agent": agent, "brief": "SHORT_PROMPT.md", "folder": str(sd.resolve()),
+                "full": full, "short": short, "opened": opened}
+
+    def work(job, emit):
+        emit(f"✓ Đã viết shorts/{sd.name}/SHORT_PROMPT.md")
+        agents.run_agent(agent, p, music, emit, job, k, task="short", text=full,
+                         want=f"shorts/{sd.name}/short.mp4", reply=sd / f"agent_{agent}_reply.md")
+
+    return start_job("agent", work, key=f"agent:short:{name}:{sid}", heavy=False)
 
 
 @app.get("/api/projects/{name}/agent_voices")

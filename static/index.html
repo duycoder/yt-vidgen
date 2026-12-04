@@ -1198,6 +1198,7 @@ async function renderRender() {
   ${(st.agent_videos || []).map(v => `<div class="card"><h2>Video — dựng bởi ${esc(v.label)}</h2><video controls src="${v.video}"></video>
      <p class="muted">${esc(st.name)}/${esc(v.path)} · xem kèm ${esc(v.notes)} trước khi đăng</p></div>`).join('')}
   <div class="card" id="improveCard"></div>
+  <div class="card" id="shortsCard"></div>
   <div class="card" id="ytCard"></div>
   <div class="card" id="thCard"></div>
   <div class="card"><h2>Credits ảnh (dán vào mô tả YouTube)</h2><textarea rows="8" readonly>${esc(cr.text)}</textarea></div>`;
@@ -1207,6 +1208,7 @@ async function renderRender() {
   ['#o_music', '#o_music_mode'].forEach(s => $(s)?.addEventListener('change', renderPlaylist));
   renderYT();
   renderImprove();
+  renderShorts();
   renderThumbs();
 }
 /* ---- 🖼 thumbnail with text (AI image) ---- */
@@ -1623,6 +1625,137 @@ async function improveRun(promptOnly) {
       return;
     }
     watchJob(r, '#improveBox', () => { toast(`${agent === 'claude' ? 'Claude' : 'Codex'} sửa xong!`); refresh(); });
+  } catch (e) { toast(e.message); }
+}
+/* 📱 Shorts from this long video: 💡 ideas in a style -> ✍ AI script (editable) -> 🎙 the long video's voice reads it
+   -> ▶ Claude Code (fruit-facts-shorts skill) / Codex render it, or 📋 prompt for Antigravity. Each short has its own folder. */
+async function renderShorts() {
+  const box = $('#shortsCard'); if (!box || !S.project) return;
+  let r; try { r = await api(`${P()}/shorts`); } catch (e) { box.innerHTML = `<p>${esc(e.message)}</p>`; return; }
+  S.shorts = r;
+  const st0 = localStorage.getItem('vg_short_style') || r.ideas_style || 'did-you-know';
+  const site0 = localStorage.getItem('vg_short_site') || 'chatgpt';
+  box.innerHTML = `<h2>📱 Shorts từ video này</h2>
+    <p class="muted" style="font-size:12px;margin:4px 0 8px">Chọn kiểu → 💡 AI gợi ý ý tưởng từ kịch bản dài (hoặc tự nhập) → ✍ AI viết kịch bản 5–8 cảnh (sửa được)
+      → 🎙 thu giọng (mặc định giọng video dài, đổi được từng short) → ▶ agent dựng video dọc 1080×1920. <b>Codex</b> chạy nền tự dựng; <b>Antigravity</b> mở sẵn project, bạn dán 1 dòng prompt. Cả hai nhận luật của skill <i>fruit-facts-shorts</i> trong <code>SHORT_PROMPT.md</code>.
+      Mỗi short một thư mục riêng <code>shorts/NN-…/</code>, không đè cái cũ.</p>
+    <div class="form-grid">
+      <label>Kiểu short<select id="shStyle" onchange="localStorage.setItem('vg_short_style',this.value);shortStyleDesc()">
+        ${r.styles.map(s => `<option value="${s.id}" ${s.needs ? 'disabled' : ''} ${s.id === st0 && !s.needs ? 'selected' : ''}>${esc(s.label)}${s.needs ? ' (cần chốt mascot trước)' : ''}</option>`).join('')}</select></label>
+      <label>AI viết<select id="shSite" onchange="localStorage.setItem('vg_short_site',this.value)">${AI_TEXT_SITES.map(([v, l]) => `<option value="${v}" ${v === site0 ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label>Độ dài (giây)<input id="shSecs" type="number" min="20" max="60" value="45"></label></div>
+    <p id="shStyleDesc" class="muted" style="font-size:12px;margin:6px 0"></p>
+    <div class="row" style="gap:8px"><button onclick="shortIdeas()">💡 Gợi ý ý tưởng</button></div>
+    <div id="shIdeaJob"></div>
+    <div id="shIdeas" style="margin-top:6px">${shortIdeasHtml(r.ideas)}</div>
+    <label style="display:block;margin-top:8px">Ý tưởng (chọn ở trên hoặc tự viết)<textarea id="shIdea" rows="2" placeholder="vd: Yuzu has almost no juice, yet Japan pays a fortune for it"></textarea></label>
+    <div class="row" style="margin-top:8px;gap:8px"><button class="primary" onclick="shortCreate()">✍ Viết kịch bản short</button></div>
+    <div id="shNewJob"></div>
+    <div id="shList">${r.items.map(shortItemHtml).join('') || '<p class="muted" style="margin-top:10px">Chưa có short nào.</p>'}</div>`;
+  shortStyleDesc();
+}
+function shortStyleDesc() {
+  const s = (S.shorts?.styles || []).find(x => x.id === $('#shStyle')?.value);
+  if (s && $('#shStyleDesc')) $('#shStyleDesc').textContent = s.desc;
+}
+function shortIdeasHtml(ideas) {
+  return (ideas || []).map((x, i) => `<label style="display:block;padding:6px 8px;margin:4px 0;border:1px solid #8884;border-radius:6px;cursor:pointer;font-size:13px">
+      <input type="radio" name="shIdeaPick" onchange="$('#shIdea').value=${esc(JSON.stringify(x.title + ' — ' + x.fact))}">
+      <b>${esc(x.title)}</b> · <i>"${esc(x.hook)}"</i><br><span class="muted">${esc(x.fact)}${x.why ? ' — ' + esc(x.why) : ''}</span></label>`).join('');
+}
+async function shortIdeas() {
+  try {
+    const r = await api(`${P()}/shorts/ideas`, {method: 'POST', json: {style: $('#shStyle').value, site: $('#shSite').value}});
+    watchJob(r, '#shIdeaJob', j => { $('#shIdeas').innerHTML = shortIdeasHtml(j?.result?.ideas); toast('✓ Có ý tưởng — chọn 1 cái'); });
+  } catch (e) { toast(e.message); }
+}
+async function shortCreate() {
+  const idea = $('#shIdea').value.trim();
+  if (!idea) return toast('Chọn 1 ý tưởng hoặc tự viết');
+  try {
+    const r = await api(`${P()}/shorts`, {method: 'POST', json: {style: $('#shStyle').value, site: $('#shSite').value, idea, seconds: +$('#shSecs').value}});
+    watchJob(r, '#shNewJob', () => { toast('✓ Đã viết kịch bản — đọc, sửa, rồi 🎙 thu giọng'); renderShorts(); });
+  } catch (e) { toast(e.message); }
+}
+function shortFile(x, k) { return `/files/${encodeURIComponent(S.project)}/${x.files[k].split('/').map(encodeURIComponent).join('/')}?v=${x.mtime[k]}`; }
+function shortItemHtml(x) {
+  const id = x.id, sty = (S.shorts?.styles || []).find(s => s.id === x.style);
+  const name = {codex: 'Codex (chạy nền)', antigravity: 'Antigravity (dán prompt)'};
+  const ag0 = localStorage.getItem('vg_short_agent') || 'codex';
+  return `<div class="short-item" data-id="${esc(id)}" data-voice="${x.files.voice ? 1 : ''}" style="margin-top:12px;padding:10px;border:1px solid #8886;border-radius:8px">
+    <div class="row" style="gap:8px;align-items:baseline"><b style="font-size:14px">${esc(x.title || id)}</b>
+      <span class="muted" style="font-size:12px">${esc(sty?.label || x.style)} · ${esc(id)} · ${esc(x.created || '')}</span></div>
+    ${x.files.video ? `<div class="row" style="gap:12px;align-items:flex-start;margin-top:8px"><video controls src="${shortFile(x, 'video')}" style="width:240px;max-height:430px;background:#000;border-radius:6px"></video>
+       <div style="font-size:12px">${x.files.cover ? `<a href="${shortFile(x, 'cover')}" target="_blank">cover.png</a><br>` : ''}
+       ${x.files.caption ? `<a href="${shortFile(x, 'caption')}" target="_blank">caption.txt</a><br>` : ''}
+       ${x.files.notes ? `<a href="${shortFile(x, 'notes')}" target="_blank">notes.md</a> (đọc trước khi đăng)` : ''}</div></div>` : ''}
+    <details ${x.files.video ? '' : 'open'} style="margin-top:6px"><summary>Kịch bản (${(x.scenes || []).length} cảnh) — sửa trực tiếp</summary>
+      <label style="display:block;margin-top:6px">Tiêu đề<input class="shTitle" value="${esc(x.title || '')}"></label>
+      <table style="width:100%;font-size:12px;margin-top:6px;border-collapse:collapse"><tr><th>#</th><th>Giọng đọc</th><th>Chữ trên màn hình</th><th>Hình</th></tr>
+        ${(x.scenes || []).map((s, i) => `<tr class="shScene"><td>${i + 1}</td>
+          <td><textarea class="shV" rows="2">${esc(s.voice || '')}</textarea></td>
+          <td><textarea class="shT" rows="2">${esc(s.text || '')}</textarea></td>
+          <td><textarea class="shP" rows="2">${esc(s.visual || '')}</textarea></td></tr>`).join('')}</table>
+      <label style="display:block;margin-top:6px">Caption<textarea class="shCap" rows="2">${esc(x.caption || '')}</textarea></label>
+      <div class="row" style="margin-top:6px;gap:8px"><button onclick="shortSave('${esc(id)}')">💾 Lưu kịch bản</button>
+        <span class="muted" style="font-size:12px">Xoá hết giọng đọc của 1 cảnh = bỏ cảnh đó. Sửa xong nhớ 🎙 thu lại giọng.</span></div></details>
+    <div class="row" style="margin-top:8px;gap:8px;align-items:center">Giọng
+      <select class="shVoice">${Object.entries(S.shorts?.voices || {}).map(([v, l]) => `<option value="${v}" ${v === (x.voice || S.shorts.project_voice) ? 'selected' : ''}>${esc(l)}${v === S.shorts.project_voice ? ' (giọng video dài)' : ''}</option>`).join('')}</select>
+      Tốc độ <input class="shSpeed" type="number" min="0.7" max="1.4" step="0.05" value="${x.speed || 1}" style="width:70px">
+      <button onclick="shortVoice('${esc(id)}')">🎙 ${x.files.voice ? 'Thu lại giọng' : 'Thu giọng'}</button>
+      ${x.files.voice ? `<audio controls src="${shortFile(x, 'voice')}" style="height:32px"></audio>` : ''}</div>
+    <div class="row" style="margin-top:8px;gap:8px;align-items:center">Agent
+      <select class="shAgent" onchange="localStorage.setItem('vg_short_agent',this.value)">${Object.keys(name).map(a => `<option value="${a}" ${a === ag0 ? 'selected' : ''}>${name[a]}</option>`).join('')}</select>
+      <button class="primary" onclick="shortAgent('${esc(id)}', false)">▶ Dựng short</button>
+      <button onclick="shortAgent('${esc(id)}', true)">📋 Xem prompt</button>
+      ${x.files.voice ? '' : '<span class="muted" style="font-size:12px">chưa có giọng → bấm ▶ sẽ tự thu giọng trước rồi mới gửi agent</span>'}</div>
+    <div class="shJob" id="shj_${esc(id)}"></div></div>`;
+}
+function shortVoiceOpts(el) { return {voice: el.querySelector('.shVoice')?.value, speed: +el.querySelector('.shSpeed')?.value || 1}; }
+function shortEl(id) { return document.querySelector(`.short-item[data-id="${CSS.escape(id)}"]`); }
+async function shortSave(id, quiet) {
+  const el = shortEl(id);
+  const scenes = [...el.querySelectorAll('.shScene')].map(tr => ({voice: tr.querySelector('.shV').value.trim(),
+    text: tr.querySelector('.shT').value.trim(), visual: tr.querySelector('.shP').value.trim()}));
+  try {
+    await api(`${P()}/shorts/${encodeURIComponent(id)}`, {method: 'PUT', json: {title: el.querySelector('.shTitle').value, caption: el.querySelector('.shCap').value, scenes}});
+    if (!quiet) toast('✓ Đã lưu kịch bản');
+    return true;
+  } catch (e) { toast(e.message); return false; }
+}
+async function shortVoice(id) {
+  if (!await shortSave(id, true)) return;
+  try {
+    const el = shortEl(id);
+    const r = await api(`${P()}/shorts/${encodeURIComponent(id)}/voice`, {method: 'POST', json: shortVoiceOpts(el)});
+    watchJob(r, '#shj_' + id, () => { toast('✓ Đã thu giọng'); renderShorts(); });
+  } catch (e) { toast(e.message); }
+}
+async function shortAgent(id, promptOnly) {
+  const el = shortEl(id), agent = el.querySelector('.shAgent').value, box = el.querySelector('.shJob'), sel = '#shj_' + id;
+  if (!el.dataset.voice) {  // no voice yet: save the script, record it, then come back here
+    if (!await shortSave(id, true)) return;
+    try {
+      const v = await api(`${P()}/shorts/${encodeURIComponent(id)}/voice`, {method: 'POST', json: shortVoiceOpts(el)});
+      toast('Thu giọng trước, xong sẽ tự gửi agent…');
+      watchJob(v, sel, async () => { await renderShorts(); shortAgent(id, promptOnly); });
+    } catch (e) { toast(e.message); }
+    return;
+  }
+  try {
+    const r = await api(`${P()}/shorts/${encodeURIComponent(id)}/agent`, {method: 'POST', json: {agent, prompt_only: promptOnly}});
+    if (r.prompt_only) {
+      const cp = `onclick="navigator.clipboard.writeText(this.previousElementSibling.value).then(()=>toast('Đã copy'))"`;
+      box.innerHTML = `<div style="margin-top:8px;font-size:13px"><b>✓ Đã viết ${esc(r.brief)}</b> vào <code>${esc(r.folder)}</code>.
+        ${r.opened === 'Antigravity' ? 'Đã mở Antigravity ở thư mục project. ' : r.opened ? esc(r.opened) + ' ' : ''}
+        Trong agent bấm <b>+ New Conversation</b>, dán dòng dưới (agent tự đọc file prompt). Xong thì tải lại trang để xem short.mp4.
+        <div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:6px"><input readonly style="flex:1" value="${esc(r.short)}"><button ${cp}>📋 Copy</button></div>
+        <details style="margin-top:6px"><summary>Prompt đầy đủ (nếu agent không đọc được file)</summary>
+        <div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:6px;align-items:flex-start"><textarea rows="12" readonly style="flex:1">${esc(r.full)}</textarea>
+          <button ${cp}>📋 Copy</button></div></details></div>`;
+      return;
+    }
+    watchJob(r, sel, () => { toast('Codex dựng xong short!'); renderShorts(); });
   } catch (e) { toast(e.message); }
 }
 async function renderAgentVoices() {

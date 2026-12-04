@@ -1,25 +1,28 @@
-# Yuzu re-edit notes
+# The History of Yuzu — revised cut
 
 | Goal | Edit |
 | --- | --- |
-| 00:25–00:32 · Cut-open fruit | Cut to real yuzu halves at 00:25. The close framing shows the large seeds, pale flesh, and thick rind. The cut returns to the original shot progression around 00:33. |
-| 02:04 · Winter bath | Replaced the horizontal blur with a 15-frame cross-dissolve from 02:04.521 to 02:05.021. Both bath views and their existing camera moves carry through the dissolve. The original **Yuzu-yu** and **Winter Solstice Bath** cues remain in sync. |
-| 05:57–06:04 · Fine dining | Replaced the exhibition wall with plated salmon with yuja crème fraîche. The chapter still opens on the original restaurant kitchen wide shot. The same exhibition reappeared just after that wide shot, so I replaced that angle with the project's existing sushi-chef photo as a closer view of restaurant preparation. |
-| 07:20–07:26 · Yuzu alternatives | Replaced the storefront with a close-up of a retail jar and open jar of preserved yuzu peel. The original **Yuzu Alternatives** and **Juice · Frozen · Dried Peel** label styling and timing carry over. The grocery interior follows at the original point. |
-| 08:39–end · Continue watching | Used the existing kitchen shot and darkened its right side beneath a small **Watch Next** cue. The layout fades up over the closing question and stays visible through the last frame. The cut ends after the full question and “Tell me in the comments,” trimming about 0.96 seconds of post-speech tail. |
+| Opening sensory hook | Kept the market and whole-fruit photographs. Cut to a chef grating actual yuzu at 00:12, then illustrated the oil release on the existing grater close-up. The mist is a graphic. At 00:25, a labeled lemon cutting detail supplies the knife action and leads into the original close-up of seed-filled yuzu. |
+| Historical journey | Used a parchment map of East Asia at 00:48 and again at 01:08, with clear China and Japan labels and the original botanical artwork between the first map and the ancestry plate. The dotted arrow represents the general direction of travel. The map identifies China as a possible origin and leaves the arrival date open. |
+| Botanical ancestry | Held an illustrated **Mandarin + Papeda → Yuzu** plate for about eight seconds with the heading **Yuzu’s possible ancestry**. The illustrations and relationship are schematic. |
+| Winter bathing | Cut to real steam and moving water at Kusatsu around 01:43 and identified the hot spring on screen. At 01:49, the original photograph of floating whole yuzu carries roughly 4.6 seconds of animated steam and water movement. I found no qualifying clip showing floating yuzu and live steam together. Kept the traditional bathing photographs and softened the transition between two of them at 02:04 with a short dissolve. |
+| Aroma science | Kept the lab and peel imagery. Fine particles rise from the peel held near the nose, and **Floral**, **Green Leaf** and **Grapefruit** appear on their spoken cues. The particles and labels clear at the end of the explanation. |
+| Fine dining | A chef at Momofuku Ko in New York brushes yuzu zest onto a plated dish around 06:24. A bartender finishes citrus-garnished cocktails around 06:32, as the narration lists restaurant uses. The cocktail footage illustrates the category. Its citrus is unspecified. |
 
-I kept the optional opening, harvest and 06:45 commercial-form revisions out of this pass to preserve the surrounding cut. The plated dish and retail jar are photographs of documented yuzu uses. The alternatives photo illustrates the preserved form and the lower third lists the three options named by the narrator.
+## Pacing and review
 
-## YouTube Studio
+Reviewed the eight flagged times at 00:11, 00:17, 00:25, 03:44, 04:16, 04:50, 05:53 and 06:45. The sensory and aroma changes sit next to the relevant action and words. The orchard, harvest, kosho and supply photographs carry their existing pacing. The other protected intervals use the original picture sequence.
 
-I chose **The Strange History of the Persimmon: Fruit of the Gods** as the primary recommendation. Use **The History of Mango: Why You Only Ever Eat One Clone** if the persimmon video is unavailable for selection. [Persimmon documentary](https://www.youtube.com/watch?v=Z4ukhOiJgj4) · [Mango documentary](https://www.youtube.com/watch?v=5NJS7YjeyH4)
+The master is **08:45.421** at **1920×1080, 30 fps, H.264 + AAC**. Its duration matches `output/video.mp4`. FFmpeg decoded both streams through the last frame, and the SHA-256 payload hashes and timestamps match for all **24,625** original AAC packets. That preserves the original narration, music mix and timing across all ten parts. The picture frame timestamps also match the original.
 
-Add one **Video → Choose specific video** element on the revised upload, from **08:39.000** to the end. Place its thumbnail beneath **Watch Next** on the right, approximately within x = 1090–1760 and y = 345–722 on the 1920×1080 canvas. The MP4 provides the background and cue. The clickable element requires creator-side setup and preview in Studio. [YouTube end-screen instructions](https://support.google.com/youtube/answer/6388789?hl=en)
+The comparison grabs and transition checks are in `improve_codex/history_recuts/review/`. The full-cut visual screening samples every second. The brief’s 08:48 endpoint falls beyond the source, so that check uses the final available picture.
 
-## Sources and verification
+## New assets and credits
 
-The three stock photos were added to `output/credits.txt`. They were cropped and given a small push-in. The preserved-yuzu crop retains the source photo's CC BY-SA 2.0 terms. [Yuzu halves](https://commons.wikimedia.org/wiki/File:Citrus_junos_fruits.jpg) · [Plated salmon](https://commons.wikimedia.org/wiki/File:Salmon_with_doenjang,_yuja_cr%C3%A8me_fra%C3%AEche.jpg) · [Preserved yuzu](https://commons.wikimedia.org/wiki/File:Korean_tea-Yujacha-05.jpg)
+All footage excerpts use the source motion at normal speed, reframed to 16:9, graded and muted. The credits file lists the added assets. The earlier export and its edit notes are archived under `improve_codex/history_recuts/previous_delivery/`.
 
-The sequence keeps the original mixed narration and music. The retained AAC packets have the same content and timestamps as the current cut through the closing trim. The revised runtime is 08:44.458, down from 08:45.421. The FFmpeg edit windows are in `output/edit_codex_v2.json`.
-
-The exported H.264/AAC file decoded from the first frame to the end without errors. I reviewed the original and revised frame sequences at each edit and at the brief's timestamps. The contact sheets are in `improve_codex/qa_frames/`, and `improve_codex/qa_report.json` records the format, runtime, and packet comparison.
+- **Buttermilk Matsutake “Takoyaki,” Yuzu Zest, Mushroom Powder** by Lou Stejskal, cropped and used in two excerpts. [Source](https://www.flickr.com/photos/loustejskal/31675263071/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- **Cutting a lemon 1** by Wheeler Cowperthwaite, cropped and labeled in the edit. [Source](https://www.flickr.com/photos/wcowperthwaite/52613350064/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- **Around Hot Spring** by Tanaka Juuyoh, cropped and labeled in the edit. [Source](https://www.flickr.com/photos/tanaka_juuyoh/49075949908/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- **Mixing Cocktail Drinks** by Coverr, cropped and excerpted. [Source](https://www.pexels.com/video/mixing-cocktail-drinks-854128/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- The map uses public-domain Natural Earth data. The new artwork and overlays are original. [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)

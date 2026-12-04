@@ -1,11 +1,9 @@
-Rendered the [revised cut](D:/Vibes/MMO/YT/vidgen/projects/yuzu/output/video_codex_v2.mp4) at 1920×1080, 30 fps, H.264 + AAC. It runs **8:44.458**, about 0.96 seconds shorter than the original. The full file decoded without errors, and every retained audio packet matches the original at the same timestamp.
+[Download the revised cut](D:/Vibes/MMO/YT/vidgen/projects/yuzu/output/video_codex_v2.mp4). It runs **8:45.421** at **1920×1080, 30 fps, H.264 + AAC**. I verified playback from start to finish and reviewed frame grabs at 189 timestamps. The original narration and music are bit-for-bit unchanged.
 
-- **00:25** — Seed-filled yuzu halves replace the thorny branch.
-- **02:04** — A half-second cross-dissolve joins the two bath shots.
-- **05:57** — A plated yuzu dish replaces the display wall. A sushi chef replaces the second angle of the same display at 06:09.
-- **07:20** — Preserved yuzu jars appear beneath the original **Yuzu Alternatives** label.
-- **08:39** — The full closing question plays over a **Watch Next** layout. The music-only tail is trimmed.
+- **Opening** — Added real yuzu grating, illustrated oil mist, and a labeled lemon-cutting insert that leads into the original yuzu seed reveal.
+- **Origins and ancestry** — Added a parchment map with a dotted China-to-Japan route and an illustrated **Mandarin + Papeda → Yuzu** diagram.
+- **Winter bathing** — Paired live steam footage from Kusatsu with subtle motion on the floating-yuzu photograph. No footage I could verify under the required licenses showed both together.
+- **Aroma** — Added particles rising from the peel and timed **Floral**, **Green Leaf**, and **Grapefruit** to the narration.
+- **Fine dining** — Added footage of a chef finishing a dish with yuzu zest and a bartender preparing citrus cocktails.
 
-I chose the persimmon documentary for the 5.5-second end-screen window. The clickable video element still needs to be added in YouTube Studio.
-
-[Edit list](D:/Vibes/MMO/YT/vidgen/projects/yuzu/output/edit_codex_v2.json) · [Notes](D:/Vibes/MMO/YT/vidgen/projects/yuzu/output/notes_codex_v2.md) · [Credits](D:/Vibes/MMO/YT/vidgen/projects/yuzu/output/credits.txt) · [Verification report](D:/Vibes/MMO/YT/vidgen/projects/yuzu/improve_codex/qa_report.json)
+[Edit list](D:/Vibes/MMO/YT/vidgen/projects/yuzu/output/edit_codex_v2.json) · [Editorial notes](D:/Vibes/MMO/YT/vidgen/projects/yuzu/output/notes_codex_v2.md) · [Credits](D:/Vibes/MMO/YT/vidgen/projects/yuzu/output/credits.txt)

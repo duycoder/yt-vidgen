@@ -2,82 +2,322 @@
   "title": "The History of Yuzu: The Citrus That Conquered Fine Dining",
   "source": "output/video.mp4",
   "output": "output/video_codex_v2.mp4",
-  "video": { "width": 1920, "height": 1080, "fps": 30, "codec": "H.264" },
+  "time_convention": "Zero-based video frames. Ranges include the start and exclude the end. Master times include the original video PTS offset.",
   "audio": {
+    "operation": "Stream-copy all AAC packets from the original master",
     "source": "output/video.mp4",
-    "codec": "AAC",
-    "operation": "Copy the original mixed audio packets through the closing trim, keeping the original timestamps.",
-    "requested_playlist_order": [
-      "Ambient/Dreamy Flashback.mp3",
-      "Ambient/Lasting Hope.mp3",
-      "Classical/Bach - Air on the G String.mp3",
-      "Classical/Satie - Gnossienne No 1.mp3"
+    "narration_parts": 10,
+    "music_order": [
+      "Dreamy Flashback",
+      "Lasting Hope",
+      "Bach - Air on the G String",
+      "Satie - Gnossienne No 1"
     ]
   },
-  "time_convention": "Seconds on the master timeline. Frame numbers are zero-based. Ranges include the first frame and exclude the last frame.",
+  "verification": {
+    "file_sha256": "ba5b3ba0ecfdecd0719e228884091d0f57f62cec21d89576240d7c469c92b49d",
+    "original_duration": 525.421354,
+    "revised_duration": 525.421354,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "picture_codec": "h264",
+    "audio_codec": "aac",
+    "aac_packets": 24625,
+    "aac_packets_and_timestamps_identical": true,
+    "video_presentation_timestamps_identical": true,
+    "video_frames": 15762,
+    "decoded_cleanly": true,
+    "screening_frames": 525
+  },
+  "assets": {
+    "momofuku_ko": {
+      "title": "Buttermilk Matsutake \"Takoyaki,\" Yuzu Zest, Mushroom Powder",
+      "author": "Lou Stejskal",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/loustejskal/31675263071/",
+      "local_file": "yuzu_food_source.mp4"
+    },
+    "lemon": {
+      "title": "Cutting a lemon 1",
+      "author": "Wheeler Cowperthwaite",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/wcowperthwaite/52613350064/",
+      "local_file": "cut_source.mp4"
+    },
+    "kusatsu": {
+      "title": "Around Hot Spring / 湯畑(ゆばたけ)一廻り(ひとまわり)",
+      "author": "Tanaka Juuyoh",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/tanaka_juuyoh/49075949908/",
+      "local_file": "hot_spring_source.mp4"
+    },
+    "cocktails": {
+      "title": "Mixing Cocktail Drinks",
+      "author": "Coverr",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://www.pexels.com/video/mixing-cocktail-drinks-854128/",
+      "local_file": "pexmix.mp4"
+    },
+    "geography": {
+      "title": "Natural Earth 1:50m Admin 0 Countries",
+      "author": "Natural Earth",
+      "license": "public domain",
+      "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "source_url": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/",
+      "local_file": "natural_earth_50m.geojson"
+    },
+    "graphics": {
+      "title": "East Asia map artwork, botanical plate and motion overlays",
+      "author": "Codex",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "local_file": "graphics.py"
+    }
+  },
   "edits": [
     {
-      "goal": "Show the cut fruit",
-      "shot": "p01_s03",
-      "frames": [749, 999],
-      "seconds": [24.988021, 33.321354],
-      "operation": "Cut to a close-up of two seed-filled yuzu halves. Begin the dissolve into the existing following shot at 32.521354.",
-      "asset": "improve_codex/assets/yuzu_cross.jpg",
-      "credit": "Citrus junos fruits.jpg by 경빈마마 (CC BY 4.0)",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Citrus_junos_fruits.jpg"
+      "goal": "Opening sensory hook",
+      "shots": [
+        "p01_s02"
+      ],
+      "frames": [
+        373,
+        462
+      ],
+      "master_seconds": [
+        12.454688,
+        15.421354
+      ],
+      "operation": "Cut to real hands picking up and grating a yuzu. Widescreen crop, light grade and short dissolves.",
+      "assets": [
+        "momofuku_ko"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_yuzu_grating.mp4",
+      "asset_in_seconds": 12.47
     },
     {
-      "goal": "Soften the winter bath transition",
-      "shots": ["p03_s02_2", "p03_s03"],
-      "frames": [3730, 3756],
-      "seconds": [124.354687, 125.221354],
-      "dissolve_seconds": [124.521354, 125.021354],
-      "operation": "Replace the whip blur with a 15-frame linear cross-dissolve using both original bath shots, their existing framing and the original label cue."
+      "goal": "Opening sensory hook",
+      "shots": [
+        "p01_s02"
+      ],
+      "frames": [
+        462,
+        526
+      ],
+      "master_seconds": [
+        15.421354,
+        17.554688
+      ],
+      "operation": "An illustrated, brief spray originates at the edge of the peel in the original grater photograph.",
+      "assets": [
+        "graphics"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_oil_mist.mp4"
     },
     {
-      "goal": "Bridge into modern fine dining",
-      "shot": "p07_s03_2",
-      "frames": [10598, 10962],
-      "seconds": [353.288021, 365.421354],
-      "operation": "Replace the exhibition wall with plated salmon dressed with yuja crème fraîche. Preserve the fade into the existing restaurant kitchen shot.",
-      "asset": "improve_codex/assets/yuzu_salmon.jpg",
-      "credit": "Salmon with doenjang, yuja crème fraîche.jpg by Lou Stejskal (CC BY 2.0)",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Salmon_with_doenjang,_yuja_cr%C3%A8me_fra%C3%AEche.jpg"
+      "goal": "Opening sensory hook",
+      "shots": [
+        "p01_s03"
+      ],
+      "frames": [
+        751,
+        853
+      ],
+      "master_seconds": [
+        25.054688,
+        28.454687
+      ],
+      "operation": "Dissolve to a real knife halving a labeled lemon ahead of the original whip blur, then dissolve into the original seed-filled yuzu photograph.",
+      "assets": [
+        "lemon"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_citrus_cut.mp4",
+      "asset_in_seconds": 3.4
     },
     {
-      "goal": "Keep the follow-through in the restaurant",
-      "shot": "p08_s01_2",
-      "frames": [11076, 11226],
-      "seconds": [369.221354, 374.221354],
-      "operation": "Replace the second angle of the same exhibition with the existing sushi chef photo. Dissolve from the kitchen wide shot and into the original following shot.",
-      "asset": "pics/p07_s01.jpg"
+      "goal": "Geographic origins",
+      "shots": [
+        "p02_s01",
+        "p02_s01_2"
+      ],
+      "frames": [
+        1440,
+        1659
+      ],
+      "master_seconds": [
+        48.021354,
+        55.321354
+      ],
+      "operation": "Introduce the East Asia map, then add Possible origin under China. Dissolve to the original botanical artwork.",
+      "assets": [
+        "geography",
+        "graphics"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_east_asia.mp4"
     },
     {
-      "goal": "Show a packaged yuzu alternative",
-      "shot": "p09_s02",
-      "frames": [13199, 13425],
-      "seconds": [439.988021, 447.521354],
-      "operation": "Cut to a retail jar and open jar of preserved yuzu. Keep the original Yuzu Alternatives lower third and dissolve back to the grocery sequence at 446.721354.",
-      "asset": "improve_codex/assets/yuzu_preserve.jpg",
-      "credit": "Korean tea-Yujacha-05.jpg by FotoosVanRobin (CC BY-SA 2.0)",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Korean_tea-Yujacha-05.jpg"
+      "goal": "Botanical ancestry",
+      "shots": [
+        "p02_s01_2",
+        "p02_s01_3"
+      ],
+      "frames": [
+        1791,
+        2041
+      ],
+      "master_seconds": [
+        59.721354,
+        68.054688
+      ],
+      "operation": "Show Mandarin + Papeda → Yuzu as a possible ancestry, with original botanical illustrations.",
+      "assets": [
+        "graphics"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_ancestry.mp4"
     },
     {
-      "goal": "Preserve the closing question and prepare the YouTube end screen",
-      "shot": "p10_s03_2",
-      "frames": [15564, 15733],
-      "seconds": [518.821354, 524.454687],
-      "operation": "Fade in a Watch Next cue and a darkened right side over the existing kitchen shot. End after the original final spoken line.",
-      "youtube_end_screen": {
-        "activation": "Creator adds one specific-video element in YouTube Studio after uploading this cut.",
-        "start_seconds": 519.0,
-        "end": "end of upload",
-        "target_title": "The Strange History of the Persimmon: Fruit of the Gods",
-        "target_url": "https://www.youtube.com/watch?v=Z4ukhOiJgj4",
-        "fallback_title": "The History of Mango: Why You Only Ever Eat One Clone",
-        "fallback_url": "https://www.youtube.com/watch?v=5NJS7YjeyH4",
-        "video_element_area_px_at_1080p": { "left": 1090, "top": 345, "right": 1760, "bottom": 722 }
-      }
+      "goal": "Geographic origins",
+      "shots": [
+        "p02_s01_3",
+        "p02_s02",
+        "p02_s02_2"
+      ],
+      "frames": [
+        2041,
+        2249
+      ],
+      "master_seconds": [
+        68.054688,
+        74.988021
+      ],
+      "operation": "Dissolve from the diagram to the map. Reveal the dotted route to Japan with arrival date marked unknown.",
+      "assets": [
+        "geography",
+        "graphics"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_journey.mp4"
+    },
+    {
+      "goal": "Winter bathing",
+      "shots": [
+        "p03_s01"
+      ],
+      "frames": [
+        3098,
+        3214
+      ],
+      "master_seconds": [
+        103.288021,
+        107.154688
+      ],
+      "operation": "Insert a labeled detail of live steam over the Kusatsu hot spring. Crop the source and match the cool bath palette.",
+      "assets": [
+        "kusatsu"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_kusatsu_steam.mp4",
+      "asset_in_seconds": 13.1
+    },
+    {
+      "goal": "Winter bathing",
+      "shots": [
+        "p03_s02"
+      ],
+      "frames": [
+        3283,
+        3421
+      ],
+      "master_seconds": [
+        109.454688,
+        114.054688
+      ],
+      "operation": "Add subtle steam drift and water-surface ripples to the project photograph of whole floating yuzu.",
+      "assets": [
+        "graphics"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_bath_study.mp4"
+    },
+    {
+      "goal": "Winter bathing",
+      "shots": [
+        "p03_s02_2",
+        "p03_s03"
+      ],
+      "frames": [
+        3730,
+        3756
+      ],
+      "master_seconds": [
+        124.354687,
+        125.221354
+      ],
+      "operation": "Use a short dissolve between adjacent original bath photographs at the existing cut point.",
+      "assets": [],
+      "rendered_patch": "improve_codex/history_recuts/patch_bath_dissolve.mp4"
+    },
+    {
+      "goal": "Aroma science",
+      "shots": [
+        "p05_s02_3",
+        "p05_s03"
+      ],
+      "frames": [
+        6758,
+        7054
+      ],
+      "master_seconds": [
+        225.288021,
+        235.154687
+      ],
+      "operation": "Particles rise from the peel. Floral, Green Leaf and Grapefruit appear on the matching spoken cues and fade before the next point.",
+      "assets": [
+        "graphics"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_aroma.mp4"
+    },
+    {
+      "goal": "Modern fine dining",
+      "shots": [
+        "p08_s02_3"
+      ],
+      "frames": [
+        11514,
+        11684
+      ],
+      "master_seconds": [
+        383.821354,
+        389.488021
+      ],
+      "operation": "Cut to a chef brushing real yuzu zest onto a dish and starting the final garnish at Momofuku Ko in New York.",
+      "assets": [
+        "momofuku_ko"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_chef_finishing.mp4",
+      "asset_in_seconds": 16.62
+    },
+    {
+      "goal": "Modern fine dining",
+      "shots": [
+        "p08_s02_4"
+      ],
+      "frames": [
+        11768,
+        11902
+      ],
+      "master_seconds": [
+        392.288021,
+        396.754687
+      ],
+      "operation": "Show a bartender finishing citrus-garnished cocktails after the original plated-food photograph.",
+      "assets": [
+        "cocktails"
+      ],
+      "rendered_patch": "improve_codex/history_recuts/patch_cocktail_finish.mp4",
+      "asset_in_seconds": 8.55
     }
   ]
 }

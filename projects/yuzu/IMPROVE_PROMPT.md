@@ -18,85 +18,105 @@ the safer option and write it in the notes.
 ## Brief for this video
 ### What the revised cut should accomplish
 
-Make the visuals accurately support the narration at the three clearly identified mismatch points: the cut-open fruit, modern fine dining, and yuzu alternatives. Preserve the calm documentary atmosphere, especially during the winter bath sequence, by softening its jarring transition. Improve the ending by removing the unnecessary music-only tail and giving viewers a clear opportunity to continue watching through YouTube's end screen.
+Make the documentary feel less like a sequence of photographs and more like a visual journey through yuzu's history, science, and culinary evolution. Introduce real motion footage at key sensory moments and use restrained graphics to explain the fruit's origins and aroma. Preserve the existing calm documentary tone and keep still photographs wherever they already communicate effectively.
 
 ### Editorial goals
 
-1. Show the fruit's interior when discussing its seeds and limited juice.
+1. Make the opening sensory and immediate.
 
-Where: 00:25–00:32, p01_s03.
+Where: 00:11–00:32, shots p01_s02, p01_s02_2, p01_s03.
 
-Why: The thorny branch contradicts the narration. Viewers should see the actual flesh, seeds, and limited juice while hearing the description.
+Why: The viewer should see the physical actions being described: scratching citrus peel, releasing its oils, cutting the fruit, and revealing its seeds. Real footage will communicate texture and fragrance more effectively than static photographs.
 
-2. Make the transition into modern fine dining visually relevant.
+2. Make yuzu's historical journey geographically understandable.
 
-Where: 05:57–06:04, within the modern culinary discussion; timeline shot p08_s01 begins at 06:05.
+Where: 00:48–01:15, shots p02_s01 through p02_s02.
 
-Why: The empty Wikimedia display wall provides no useful information. Viewers should see yuzu being used in actual culinary preparation or a finished restaurant dish.
+Why: The viewer should understand the relationship between China and Japan rather than merely hearing the geographical explanation over unrelated historical images.
 
-3. Make the alternatives section visually demonstrate the products being discussed.
+3. Clarify the botanical ancestry.
 
-Where: 07:20–07:26, p09_s02.
+Where: 00:59–01:08, shot p02_s01_3.
 
-Why: The storefront with the "Parkir Motor" sign conflicts with the shopping advice. Viewers should immediately recognize bottled yuzu juice, preserved products, or dried peel.
+Why: The relationship between mandarin, papeda, and yuzu is abstract when explained through narration alone. A simple visual diagram will make the botanical explanation immediately understandable.
 
-4. Preserve the peaceful atmosphere of the winter bath sequence.
+4. Bring the winter bathing tradition to life.
 
-Where: 02:04, transition into p03_s03.
+Where: 01:40–02:15, shots p03_s02 through p03_s03_2.
 
-Why: Two similar bath shots should feel like one continuous, relaxing experience rather than an abrupt change of scene.
+Why: The viewer should experience the warmth, steam, and floating citrus that make yuzu-yu distinctive. A short real-motion clip will communicate this better than another static bath photograph.
 
-5. Give the ending a useful viewer journey.
+5. Make the aroma science visually tangible.
 
-Where: From the closing question at approximately 08:39 through the end.
+Where: 03:30–03:58, shots p05_s02 through p05_s02_3.
 
-Why: Avoid an unnecessary music-only ending and provide a clear visual destination for viewers who want to watch another fruit documentary.
+Why: The viewer should understand that volatile oils escape from the peel and create different scent impressions. Subtle aroma graphics and readable scent labels can translate invisible chemistry into something visual.
+
+6. Give modern fine dining a sense of movement.
+
+Where: 06:05–06:36, shots p08_s01 through p08_s03.
+
+Why: The transition from traditional Japanese uses to international fine dining should feel like a meaningful change in setting. Actual chef and food-preparation footage will make this evolution more convincing.
 
 ### Scene plan
 
-1. Opening – fruit interior (00:25–00:32)
+1. Opening sensory hook — 00:11–00:32
 
-Replace the thorny branch with existing footage or an image showing a halved yuzu or comparable seedy citrus interior.
+Replace one or two relevant stills with short close-up footage of citrus peel being scratched or grated and a knife cutting through a seedy citrus fruit.
 
-Prioritize a clearly visible cross-section with seeds and relatively little pulp or juice.
+Show the peel's texture and released oil mist.
 
-Keep the following narration and shot progression intact.
+Keep the footage tightly synchronized with the existing narration.
 
-2. Winter bath – transition (02:04)
+Avoid replacing every opening image; retain the market and whole-fruit photographs.
 
-Replace the fast motion-blur transition with a gentle cross-dissolve of approximately 0.5 seconds.
+2. Historical origins — 00:48–01:15
 
-Preserve both bath visuals.
+Introduce a restrained parchment-style East Asia map.
 
-Avoid unnecessary additional movement or effects. The atmosphere should remain calm.
+Highlight China and Japan with clear geographical labels.
 
-3. Modern fine dining – culinary visual (05:57–06:04)
+Animate a dotted route across the sea to Japan.
 
-Replace the empty Wikimedia display wall.
+Preserve the historical botanical artwork as a visual transition or background.
 
-Prefer existing sushi preparation, zesting, sauce preparation, or plated food footage.
+3. Botanical ancestry — 00:59–01:08
 
-Make the visual connection between yuzu and contemporary restaurant cooking immediately understandable.
+Overlay a simple illustrated relationship diagram:
 
-4. Finding yuzu alternatives (07:20–07:26)
+Mandarin + Papeda → Yuzu.
 
-Replace the storefront background under the existing "Yuzu Alternatives" label.
+Use small citrus illustrations and minimal connecting lines.
 
-Use a close-up of bottled yuzu juice, jars of preserved yuzu, frozen yuzu products, or dried citrus peel.
+Keep the diagram visible long enough to understand without competing with the map or narration.
 
-Keep the existing text label and its clean visual treatment.
+4. Winter bathing — 01:40–02:15
 
-5. Closing – end screen (approximately 08:44 onward)
+Replace one existing bath photograph with a 3–5-second clip of whole yellow citrus floating in steaming hot water.
 
-Remove the unnecessary music-only tail.
+Let the steam and gentle water movement provide the visual interest.
 
-Prepare a clean, calm end-screen composition with sufficient space for YouTube's clickable video elements.
+Retain the other traditional bathhouse photographs to preserve historical atmosphere.
 
-Use either the persimmon documentary or mango documentary as the suggested next video, subject to the creator's available end-screen configuration.
+5. Aroma science — 03:30–03:58
 
-Preserve the final spoken question and narration unchanged.
+Retain the laboratory and yuzu peel imagery.
 
-Scenes to keep as they are: The remaining opening shots, historical origins, Japanese winter bath imagery, traditional cooking, food science, orchard, yuzu kosho, modern culinary shots outside the identified mismatch, and the remaining supermarket, preparation, and closing imagery. Keep the existing chapter labels, particularly "Yuzu-yu: Winter Solstice Bath" and "Yuzu Alternatives".
+Introduce subtle rising aroma particles or translucent lines emerging from the peel.
+
+Bring in three small scent labels in synchronization with the narration: Floral, Green Leaf, and Grapefruit.
+
+Remove the labels cleanly after the explanation rather than leaving permanent interface-like graphics.
+
+6. Modern fine dining — 06:05–06:36
+
+Replace one or two still photographs with short footage of a chef squeezing citrus over a plated dish or adding a bright sauce.
+
+Favor close-up shots showing actual preparation and presentation.
+
+Use the footage to bridge the transition into international restaurant kitchens.
+
+Scenes to keep as they are: 01:15–01:39, 02:15–03:30, 03:58–04:30, 04:30–05:11, 05:11–06:05, 06:36–06:59, 06:59–07:52, and 07:52–08:48. Preserve their existing photographs and pacing unless a targeted transition is needed to accommodate the revised scenes.
 
 ### Creator's requirements (must do)
 
@@ -104,61 +124,65 @@ None beyond the goals above.
 
 ### Suggestions the agent can adapt
 
-At 00:11–00:32, consider whether a more informative progression from whole fruit to aromatic peel to cut-open fruit would improve the opening. Only change additional shots if the existing footage makes the opening confusing.
+Use restrained Ken Burns movement on selected historical illustrations, orchard photographs, and close-up fruit images where it improves visual continuity.
 
-At 04:50–05:01 (p06_s03_2), consider a brief visual progression from green yuzu to ripe yellow yuzu to illustrate harvesting differences.
+Consider subtle parallax on the historical bathhouse illustration around 02:30 only if the source image supports convincing separation.
 
-At 05:53–06:05 (p07_s03_2 into p08_s01), consider a more purposeful visual bridge from yuzu kosho to international restaurant cooking.
+Use short, licensed stock footage rather than extending clips artificially.
 
-At 06:45–06:59 (p08_s03_2), consider showing the different commercial forms mentioned in the narration: bottled juice, frozen products, and preserved peel.
+Consider a simple visual contrast between green and ripe yellow yuzu around 04:45–05:01 if it helps explain the harvesting discussion.
 
-At 08:35 onward, a restrained end-screen background movement may help maintain visual interest without competing with clickable elements.
+Automatic check: review the eight flagged long stills at 00:11, 00:17, 00:25, 03:44, 04:16, 04:50, 05:53, and 06:45. Address only those that visibly weaken the specific scenes above or interrupt their pacing.
+
+Keep graphics consistent with the documentary's restrained historical and natural-food aesthetic.
 
 ### What the agent decides
 
-Which existing footage best matches the three identified visual replacements.
+Exact stock footage selection, framing, crop, and duration.
 
-Whether an additional stock visual is necessary when existing footage cannot adequately communicate the subject.
+Whether one or two still images should be replaced in each targeted scene.
 
-Exact replacement boundaries and cut points, preserving narration synchronization.
+Exact map design, geographical labels, route direction, and animation timing.
 
-The most suitable cross-dissolve implementation at 02:04.
+Exact botanical illustration style and diagram layout.
 
-Whether the closing end-screen composition should use the existing kitchen footage or another relevant closing visual.
+Aroma particle density, animation speed, and scent-label placement.
 
-Exact end-screen placement, duration, and layout based on YouTube's available elements.
+Whether selected stills benefit from slow zoom, pan, or subtle parallax.
 
-Whether the optional improvements genuinely add information or merely introduce unnecessary visual changes.
+Transitions between new motion footage and existing photographs.
+
+Audio synchronization and visual timing, without changing the narration or voice-over.
+
+Whether additional motion would genuinely improve a scene or unnecessarily disturb its atmosphere.
 
 ### Checks for this video
 
-At 00:25, viewers see a cut-open fruit rather than a thorny branch.
+Verify that the opening footage clearly shows peel scratching or grating, oil release, and fruit cutting.
 
-At 05:57–06:04, the empty Wikimedia display wall is gone and the replacement supports the modern culinary narration.
+Verify that the map correctly identifies China and Japan and does not imply a historically confirmed arrival date.
 
-At 07:20–07:26, the "Yuzu Alternatives" label appears over relevant product imagery.
+Verify that the botanical diagram communicates the stated mandarin + papeda relationship without suggesting unsupported scientific precision.
 
-At 02:04, the bath transition is smooth, approximately half a second, and does not interrupt the peaceful mood.
+Verify that aroma particles originate visually from the peel and that all three scent labels match the narration.
 
-Existing chapter labels remain readable and correctly synchronized.
+Verify that the winter bathing footage visibly shows floating citrus and rising steam.
 
-All original narration and script wording remain unchanged.
+Verify that fine-dining footage matches the narration and depicts actual food preparation.
 
-The final spoken question is preserved completely.
+Check that new clips have consistent resolution, aspect ratio, colour treatment, and documentary style.
 
-The music-only tail does not remain unnecessarily after the closing question.
+Check that graphics remain readable and do not obscure important details.
 
-The YouTube end screen has sufficient duration, readable clickable elements, and no visual obstruction.
+Watch the transitions into and out of every modified scene for abrupt changes.
 
-Watch the rendered opening, bath transition, modern culinary section, alternatives section, and ending to confirm that replacements do not introduce mismatches or awkward cuts.
+Confirm that the original narration, wording, timing, and sequence of the ten parts remain intact.
+
+Watch the complete rendered video to ensure the new motion footage and graphics improve engagement without making the documentary feel overproduced.
 
 ### Needs the creator
 
-End-screen destination: Confirm whether the persimmon documentary or mango documentary should be the primary recommended video.
-
-End-screen configuration: YouTube video selection and clickable end-screen elements may require creator-side configuration.
-
-Additional spoken CTA: Not included because changing or adding voice-over is outside the editing scope.
+Nothing
 
 ## Constraints
 - Make the edit in the project, as new files. **Do not change or delete** `texts/`, `voices/`, `pics/`,
@@ -213,22 +237,19 @@ Additional spoken CTA: Not included because changing or adding voice-over is out
 | 2:32 | p04_s01 | `pics/p04_s01.jpg` | Imagine a Japanese cook preparing dinner several centuries ago. |
 | 2:35 | p04_s01_2 | `pics/p04_s01_2.jpg` | There's grilled fish on the table, a bowl of soup, and something missing. |
 | 2:40 | p04_s02 | `pics/p04_s02.jpg` | They reach for a yuzu and scrape a little of its yellow skin over the food. |
-| 2:47 | p04_s02_2 | `pics/p04_s02_2.jpg` | That's it. Suddenly, the dish smells brighter. Yuzu became useful in Japanese cooking |
-| 2:52 | p04_s02_3 | `pics/p04_s02_3.jpg` | because its aromatic peel could add fragrance without overwhelming everything else. |
-| 2:57 | p04_s02_4 | `pics/p04_s02_4.jpg` | Its juice also found a place in sauces, dressings, and ponzu. |
+| 2:47 | p04_s02_2 | `pics/p04_s02_2.jpg` | That's it. Suddenly, the dish smells brighter. Yuzu became useful in Japanese cooking because its aromatic |
+| 2:57 | p04_s02_3 | `pics/p04_s02_3.jpg` | without overwhelming everything else. Its juice also found a place in sauces, dressings, and ponzu. |
 | 3:02 | p04_s03 | `pics/p04_s03.jpg` | Ponzu combines citrus juice with ingredients such as soy sauce, vinegar, and other flavourings. |
 | 3:08 | p04_s03_2 | `pics/p04_s03_2.jpg` | The result is salty, sour, and deeply savoury. Honestly, that's a lot of work for a |
 | 3:17 | p04_s03_3 | `pics/p04_s03_3.jpg` | But why does its smell feel so different from ordinary lemons? |
 | 3:22 | p05_s01 | `pics/p05_s01.jpg` | Let's step into a food science laboratory. A researcher places a small piece of yuzu peel |
 | 3:30 | p05_s02 | `pics/p05_s02.jpg` | The secret isn't magic. It's chemistry. Citrus peels contain aromatic compounds called volatile oils. |
 | 3:37 | p05_s02_2 | `pics/p05_s02_2.jpg` | These compounds escape into the air, reaching your nose before you even taste the fruit. |
-| 3:44 | p05_s02_3 | `pics/p05_s02_3.jpg` | Yuzu contains a complex mix of these aromas. Some smell fresh and floral. |
-| 3:49 | p05_s02_4 | `pics/p05_s02_4.jpg` | Others suggest green leaves, grapefruit, or familiar citrus fruits. |
-| 3:55 | p05_s03 | `pics/p05_s03.jpg` | That's why its fragrance feels layered rather than simply sour. Its juice brings acidity, while the |
-| 4:04 | p05_s03_2 | `pics/p05_s03_2.jpg` | Here's the catch: cooking can change those delicate smells. |
+| 3:44 | p05_s02_3 | `pics/p05_s02_3.jpg` | Yuzu contains a complex mix of these aromas. Some smell fresh and floral. Others suggest green |
+| 3:55 | p05_s03 | `pics/p05_s03.jpg` | That's why its fragrance feels layered rather than simply sour. Its juice brings acidity, |
+| 4:00 | p05_s03_2 | `pics/p05_s03_2.jpg` | while the peel delivers much of the distinctive aroma. Here's the catch: cooking can change those |
 | 4:08 | p05_s03_3 | `pics/p05_s03_3.jpg` | So chefs often add fresh zest near the end. But how does a fruit like this |
-| 4:16 | p06_s01 | `pics/p06_s01.jpg` | It's early morning in a Japanese yuzu orchard. A farmer walks between trees |
-| 4:21 | p06_s01_2 | `pics/p06_s01_2.jpg` | covered in thick green leaves. Small fruits are developing, but there's a problem. |
+| 4:16 | p06_s01 | `pics/p06_s01.jpg` | It's early morning in a Japanese yuzu orchard. A farmer walks between trees covered in thick |
 | 4:26 | p06_s02 | `pics/p06_s02.jpg` | Yuzu trees have serious thorns. Harvesting isn't exactly a relaxing afternoon activity. |
 | 4:33 | p06_s02_2 | `pics/p06_s02_2.jpg` | The trees are also known for handling colder conditions better than many other citrus varieties. |
 | 4:39 | p06_s02_3 | `pics/p06_s02_3.jpg` | That's one reason they're grown in parts of Japan with relatively cool winters. |
@@ -242,16 +263,17 @@ Additional spoken CTA: Not included because changing or adding voice-over is out
 | 5:39 | p07_s02_3 | `pics/p07_s02_3.jpg` | It's often served with grilled meat, fish, noodles, and hot pots. |
 | 5:44 | p07_s03 | `pics/p07_s03.jpg` | Green yuzu gives it a fresh, slightly bitter edge. Red versions also exist, usually made with |
 | 5:53 | p07_s03_2 | `pics/p07_s03_2.jpg` | Here's the interesting part: yuzu didn't need to become sweeter to become popular. Its sharpness was |
-| 6:05 | p08_s01 | `pics/p08_s01.jpg` | Move forward to a modern restaurant kitchen in New York or London. |
-| 6:09 | p08_s01_2 | `pics/p08_s01_2.jpg` | A chef tastes a sauce and reaches for something unfamiliar. |
-| 6:13 | p08_s02 | `pics/p08_s02.jpg` | A few drops of yuzu juice go into the bowl. The flavour becomes brighter, with a |
-| 6:23 | p08_s02_2 | `pics/p08_s02_2.jpg` | As Japanese food gained international attention, yuzu also became more familiar to chefs outside Japan. |
-| 6:29 | p08_s02_3 | `pics/p08_s02_3.jpg` | Restaurants began using its juice and zest in seafood dishes, desserts, sauces, and cocktails. |
+| 6:05 | p08_s01 | `pics/p08_s01.jpg` | Move forward to a modern restaurant kitchen in New York or London. A chef tastes a |
+| 6:13 | p08_s02 | `pics/p08_s02.jpg` | A few drops of yuzu juice go into the bowl. |
+| 6:18 | p08_s02_2 | `pics/p08_s02_2.jpg` | The flavour becomes brighter, with a fragrance that ordinary lemon juice doesn't quite reproduce. |
+| 6:23 | p08_s02_3 | `pics/p08_s02_3.jpg` | As Japanese food gained international attention, yuzu also became more familiar to chefs outside Japan. |
+| 6:29 | p08_s02_4 | `pics/p08_s02_4.jpg` | Restaurants began using its juice and zest in seafood dishes, desserts, sauces, and cocktails. |
 | 6:36 | p08_s03 | `pics/p08_s03.jpg` | Its popularity grew, but supply wasn't always simple. Yuzu trees take years to mature, and harvesting |
 | 6:45 | p08_s03_2 | `pics/p08_s03_2.jpg` | Fresh fruit also isn't equally available everywhere. So restaurants sometimes use bottled juice, frozen products, or |
-| 6:59 | p09_s01 | `pics/p09_s01.jpg` | Let's solve that problem at a supermarket or Asian grocery store. You're looking for yuzu, but |
-| 7:07 | p09_s01_2 | `pics/p09_s01_2.jpg` | Fresh fruit is usually yellow when ripe, with a thick, uneven skin and a strong fragrance. |
-| 7:13 | p09_s01_3 | `pics/p09_s01_3.jpg` | Pick one that feels firm and smells pleasantly citrusy. Avoid fruit with soft, damaged areas. |
+| 6:59 | p09_s01 | `pics/p09_s01.jpg` | Let's solve that problem at a supermarket or Asian grocery store. |
+| 7:03 | p09_s01_2 | `pics/p09_s01_2.jpg` | You're looking for yuzu, but the shelves offer several possibilities. |
+| 7:07 | p09_s01_3 | `pics/p09_s01_3.jpg` | Fresh fruit is usually yellow when ripe, with a thick, uneven skin and a strong fragrance. |
+| 7:13 | p09_s01_4 | `pics/p09_s01_4.jpg` | Pick one that feels firm and smells pleasantly citrusy. Avoid fruit with soft, damaged areas. |
 | 7:20 | p09_s02 | `pics/p09_s02.jpg` | Can't find fresh yuzu? Look for bottled juice, frozen yuzu, or dried peel. |
 | 7:26 | p09_s02_2 | `pics/p09_s02_2.jpg` | Japanese and Korean grocery stores are useful places to check. |
 | 7:31 | p09_s03 | `pics/p09_s03.jpg` | At home, try grating a little zest over grilled fish or mixing juice into a simple |
@@ -263,4 +285,4 @@ Additional spoken CTA: Not included because changing or adding voice-over is out
 | 8:13 | p10_s02 | `pics/p10_s02.jpg` | Japanese communities found uses for it in food and seasonal traditions. |
 | 8:19 | p10_s02_2 | `pics/p10_s02_2.jpg` | Later, international chefs discovered that same combination. That's how a small, thorny citrus travelled from regional |
 | 8:28 | p10_s03 | `pics/p10_s03.jpg` | Next time you find a yuzu, don't just squeeze it. Scratch the skin gently and smell |
-| 8:35 | p10_s03_2 | `pics/p10_s03_2.jpg` | That's where the story begins. Have you ever tasted yuzu? What did you try it in? |
+| 8:38 | p10_s03_2 | `pics/p10_s03_2.jpg` | Have you ever tasted yuzu? What did you try it in? Tell me in the comments. |

@@ -93,7 +93,7 @@ def available(k=None):
 def claude_cmd(exe, music_dir=None, read_only=False):
     """Headless Claude Code: prompt on stdin, JSON events on stdout. It may edit files in the project and run
     commands (ffmpeg, node, python) without asking: nobody is there to click 'allow'."""
-    tools = "Read Glob Grep" if read_only else "Read Write Edit Glob Grep Bash WebFetch WebSearch TodoWrite"
+    tools = "Read Glob Grep" if read_only else "Read Write Edit Glob Grep Bash WebFetch WebSearch TodoWrite Skill"
     cmd = [exe, "-p", "--output-format", "stream-json", "--verbose", "--allowedTools", tools]
     if not read_only:
         cmd += ["--permission-mode", "acceptEdits"]
@@ -516,11 +516,12 @@ def _want(agent, task):
     return outputs(agent, task)["video"] if task in ("edit", "improve") else f"{voice_dir(agent)}/part 1.m4a"
 
 
-def run_agent(agent, p: Path, music_dir: Path, emit, job, k=None, task="edit", text=None):
+def run_agent(agent, p: Path, music_dir: Path, emit, job, k=None, task="edit", text=None, want=None, reply=None):
     """Run a headless agent (Codex or Claude) in the project folder with `text` as the whole instruction
     (default: the short 'read the brief file' sentence). Streams progress to the job log; ■ Dừng kills it."""
-    (p / (outputs(agent, task)["work"] if task in ("edit", "improve") else voice_dir(agent))).mkdir(exist_ok=True)
-    reply = p / "output" / f"agent_{agent}_reply.md"
+    if task in ("edit", "improve", "voice"):
+        (p / (outputs(agent, task)["work"] if task in ("edit", "improve") else voice_dir(agent))).mkdir(exist_ok=True)
+    reply = reply or p / "output" / f"agent_{agent}_reply.md"
     if agent == "codex":
         exe = find_codex(k)
         if not exe:
@@ -559,7 +560,7 @@ def run_agent(agent, p: Path, music_dir: Path, emit, job, k=None, task="edit", t
     if final:
         reply.write_text(final, encoding="utf-8")
         emit("— trả lời cuối —\n" + final[:2000])
-    want = _want(agent, task)
+    want = want or _want(agent, task)
     if not (p / want).exists():
         raise RuntimeError(f"{AGENTS[agent]} chạy xong nhưng không có {want} (xem log / notes)")
     emit(f"✓ {want}")
