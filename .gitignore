@@ -24,3 +24,5 @@ projects/*/pics/_removed/
 projects/*/edit_*/
 projects/*/EDIT_BRIEF.md
 projects/*/improve_*/
+# Shorts: the agent's check/render frames stay local
+projects/*/shorts/*/work/frames*/
