@@ -400,7 +400,8 @@ def ask(site_id, prompt, port=9222, browser_path=None, user_data_dir=None, profi
             return re.sub(r"^\s*(gemini|chatgpt|grok)\s+(said|đã nói)\s*:?\s*\n+", "", last, flags=re.I)
 
 
-ASPECTS = {"16:9": "Wide landscape 16:9 aspect ratio", "4:3": "Landscape 4:3 aspect ratio",
+ASPECTS = {"3:2": "Landscape 3:2 aspect ratio, 1920x1280 pixels or the closest size you can make at the highest resolution",
+           "16:9": "Wide landscape 16:9 aspect ratio", "4:3": "Landscape 4:3 aspect ratio",
            "1:1": "Square 1:1 aspect ratio", "3:4": "Vertical portrait 3:4 aspect ratio",
            "9:16": "Tall vertical 9:16 aspect ratio (phone screen)"}
 
@@ -415,6 +416,76 @@ class Cancelled(RuntimeError):
 
 class Refused(RuntimeError):
     """The AI answered with an error/refusal instead of an image (often a safety block that it words as an error)."""
+
+
+def _answer_images(page, site, before_srcs, min_w=200):
+    """Images shown in the last answer (photo search results), with the link around each one (the source page)
+    and its alt/caption text. Smaller limit than generated images: search results are thumbnails."""
+    return page.evaluate("""([sel, before, minW]) => {
+        const seen = new Set(before);
+        const r = [...document.querySelectorAll(sel)].pop() || document.body;
+        const out = [], uniq = new Set();
+        for (const im of r.querySelectorAll('img')) {
+          const src = im.currentSrc || im.src;
+          if (!src || seen.has(src) || uniq.has(src)) continue;
+          if (!im.complete || im.naturalWidth < minW || im.naturalHeight < 120) continue;
+          const a = im.closest('a');
+          const fig = im.closest('figure, li, div');
+          uniq.add(src);
+          out.push({src, w: im.naturalWidth, h: im.naturalHeight, link: a ? a.href : '',
+                    alt: (im.alt || (fig && fig.innerText) || '').trim().slice(0, 200)});
+        }
+        return out;
+    }""", [site["response"], before_srcs, min_w])
+
+
+def find_images(site_id, prompt, port=9222, browser_path=None, user_data_dir=None, profile=None, timeout=240,
+                log=print, cancel=None):
+    """Ask a web AI to SEARCH the web and show photos; return the photos shown in its answer:
+    [{data, w, h, src, link, alt}] (bytes from what the tab received / the image URL)."""
+    from io import BytesIO
+    from PIL import Image
+    from playwright.sync_api import sync_playwright
+    site = SITES[site_id]
+    with LOCK:
+        how = ensure_browser(port, browser_path, (), user_data_dir, profile)
+        log(f"  browser: {how} (CDP {port}) → {site['label']}")
+        with sync_playwright() as p:
+            browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
+            ctx = browser.contexts[0] if browser.contexts else browser.new_context()
+            page, captured, before = _open_and_send(ctx, site_id, prompt)
+            start, last, stable_since, imgs = time.time(), None, None, []
+            while time.time() - start < timeout:
+                page.wait_for_timeout(2500)
+                if cancel and cancel():
+                    page.close()
+                    raise Cancelled("đã dừng theo yêu cầu")
+                busy = _generating(page, site)
+                imgs = _answer_images(page, site, before)
+                txt = _last_text(page, site, 2000)
+                state = (len(imgs), len(txt))
+                if not busy and txt and state == last:
+                    stable_since = stable_since or time.time()
+                    if time.time() - stable_since > (5 if imgs else 12):
+                        break
+                else:
+                    stable_since = None
+                last = state
+            if not imgs:
+                said = _last_text(page, site)
+                _fail(page, f"{site_id}-find", f"{site['label']}: không hiện ảnh nào"
+                      + (f'. Trả lời: "{said}"' if said else f" (hết {timeout}s)") + ".")
+            out = []
+            for im in imgs:
+                try:
+                    data = _save(page, ctx, im["src"], captured)
+                    w, h = Image.open(BytesIO(data)).size
+                    out.append({**im, "data": data, "w": w, "h": h})
+                except Exception as e:  # noqa: BLE001
+                    log(f"  bỏ 1 ảnh không tải được ({e})")
+            log(f"  {len(out)} ảnh trong câu trả lời ({time.time() - start:.0f}s)")
+            page.close()
+            return out
 
 
 def generate(site_id, prompt, port=9222, browser_path=None, user_data_dir=None, profile=None, timeout=300, log=print,
@@ -469,7 +540,7 @@ def generate(site_id, prompt, port=9222, browser_path=None, user_data_dir=None, 
                 _fail(page, f"{site_id}-result", f"{site['label']}: không trả về ảnh"
                       + (f'. Trả lời: "{said}"' if said else f" (hết {timeout}s)") + ".")
             # prefer the image closest to the requested shape, then the biggest
-            want = {"16:9": 16 / 9, "4:3": 4 / 3, "1:1": 1, "3:4": 3 / 4, "9:16": 9 / 16}.get(aspect, 16 / 9)
+            want = {"3:2": 3 / 2, "16:9": 16 / 9, "4:3": 4 / 3, "1:1": 1, "3:4": 3 / 4, "9:16": 9 / 16}.get(aspect, 16 / 9)
             best = sorted(images, key=lambda i: (-abs(i["w"] / i["h"] - want), i["w"] * i["h"]), reverse=True)[0]
             data = _save(page, ctx, best["src"], captured, site)
             try:

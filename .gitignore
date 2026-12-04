@@ -23,3 +23,4 @@ projects/*/pics/_removed/
 # AI-agent edits: their working folders (node_modules, downloads) stay local
 projects/*/edit_*/
 projects/*/EDIT_BRIEF.md
+projects/*/improve_*/

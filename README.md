@@ -21,6 +21,7 @@ Trong **Giọng đọc**, chế độ **Kể chuyện** đọc chậm hơn ở c
 3. **③ Render**: độ phân giải, chuyển cảnh / hiệu ứng (cố định, luân phiên hoặc ngẫu nhiên theo seed), zoom, tiêu đề…
    - **⚡ Xem tức thì** cả part, hoặc **🎬 Render nháp 480p** vài giây để xem đúng kiểu chuyển cảnh.
    - Render chỉ làm lại part có thay đổi; part không đổi giữ bản cũ.
+   - **🔧 Nhờ agent sửa video theo nhận xét** (hiện khi đã có video): dán review YouTube / góp ý của anh, app ghép thêm lỗi tự kiểm tra (ảnh đứng lâu, thiếu nhãn, ảnh không rõ giấy phép, ảnh AI, kết thúc, thiếu đuôi end screen) + bảng mốc thời gian → ảnh → lời đọc thành `IMPROVE_PROMPT.md`. **▶ Gửi cho agent** (Codex chạy nền / mở Antigravity) hoặc **📋 Chỉ lấy prompt** để dán vào agent bất kỳ. Kết quả: `output/video_<agent>_v2.mp4` + `notes_<agent>_v2.md`, không đè video cũ.
    - **📺 YouTube**: tiêu đề, mô tả, timestamps chương (theo thời lượng thật), tags, credits ảnh → nút copy mô tả hoàn chỉnh (lưu ở `<project>/youtube.json`).
 4. **⚙ Nguồn ảnh**: nhập API key (lưu trong `vidgen/settings.json`).
 

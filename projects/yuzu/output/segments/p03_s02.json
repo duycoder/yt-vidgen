@@ -1,20 +1,22 @@
 {
   "sid": "p03_s02",
   "site": "chatgpt",
-  "at": "2026-12-03 17:35",
+  "at": "2026-12-04 13:12",
   "segments": [
     {
       "text": "They drop whole yuzu fruits into the water. Their yellow skins float on the surface, releasing a gentle citrus scent.",
-      "title": "Yuzu nổi trên mặt nước",
-      "desc": "Những quả yuzu vàng nguyên trái nổi nhẹ trên mặt nước nóng trong bồn tắm gỗ truyền thống của Nhật Bản.",
+      "title": "Những quả yuzu trên mặt nước",
+      "desc": "Những quả yuzu vàng nguyên trái nổi trên mặt nước nóng trong bồn tắm Nhật Bản, hơi nước bốc lên tạo cảm giác ấm áp giữa mùa đông.",
       "queries": [
         "yuzu bath",
-        "Japanese bath",
-        "yuzu fruit"
+        "Japanese wooden bath",
+        "floating yuzu"
       ],
-      "query": "Japanese wooden bath floating whole yellow yuzu fruits hot water steam",
+      "query": "yuzu bath floating whole yellow citrus fruits steaming water Japan",
       "short": "yuzu bath",
-      "prompt": "A traditional Japanese household bath during the winter solstice, historically accurate rural Japan in the Edo period. Several whole ripe yellow yuzu fruits with rough textured skins float naturally on the surface of steaming hot water inside a traditional wooden bathing tub. Gentle steam rises around the floating citrus fruits. Close-up view at water level, warm natural indoor lighting, intimate peaceful atmosphere, authentic Japanese wooden architecture and bathing environment.",
+      "prompt": "A realistic documentary photograph of several whole ripe yellow yuzu citrus fruits floating naturally on the surface of hot bathwater inside a traditional Japanese wooden soaking tub. Set in a rural Japanese home during the winter solstice, present-day Japan. The fruits have distinctive uneven, dimpled citrus skins and are clearly recognizable as whole yuzu. Gentle steam rises from the water, emphasizing the warmth of the bath against the cold winter atmosphere. Close-up camera angle slightly above the water level, soft natural winter window light, authentic Japanese bathing environment, no modern commercial products.",
+      "label": "",
+      "sub": "",
       "cands": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg/1920px-%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -108,17 +110,17 @@
           "q": "yuzu bath"
         },
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Japanese_bath_dsc05385.jpg/1920px-Japanese_bath_dsc05385.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Japanese_bath_dsc05385.jpg/500px-Japanese_bath_dsc05385.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 2592,
-          "height": 1944,
-          "title": "Japanese bath dsc05385.jpg",
-          "author": "David Monniaux",
-          "license": "CC BY-SA 3.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Japanese_bath_dsc05385.jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/The_Russo-Japanese_war_-_medical_and_sanitary_reports_from_officers_attached_to_the_Japanese_and_Russian_forces_in_the_field%2C_General_staff%2C_War_office%2C_April_1908_%281908%29_%2814586418769%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/The_Russo-Japanese_war_-_medical_and_sanitary_reports_from_officers_attached_to_the_Japanese_and_Russian_forces_in_the_field%2C_General_staff%2C_War_office%2C_April_1908_%281908%29_%2814586418769%29.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2550,
+          "height": 1430,
+          "title": "The Russo-Japanese war - medical and sanitary reports from officers attached to the Japanese and Russian forces in the field, General staff, War office, April 1908 (1908) (14586418769).jpg",
+          "author": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Russo-Japanese_war_-_medical_and_sanitary_reports_from_officers_attached_to_the_Japanese_and_Russian_forces_in_the_field,_General_staff,_War_office,_April_1908_(1908)_(14586418769).jpg",
           "source": "wikimedia",
           "fit": 1.0,
-          "q": "Japanese bath"
+          "q": "Japanese wooden bath"
         }
       ],
       "slot": "p03_s02",
@@ -128,17 +130,17 @@
     {
       "text": "This custom is called yuzu-yu. It's still practised in Japan today, especially around the winter solstice.",
       "title": "Phong tục Yuzu-yu",
-      "desc": "Một người Nhật hiện đại đang thư giãn trong bồn tắm truyền thống với những quả yuzu nổi trên mặt nước vào mùa đông.",
+      "desc": "Một bồn tắm truyền thống tại nhà tắm công cộng Nhật Bản với nhiều quả yuzu nổi trên mặt nước, thể hiện phong tục tắm trái cây mùa đông.",
       "queries": [
         "Japanese yuzu bath",
-        "winter solstice",
-        "Japanese onsen"
+        "yuzu yu tradition",
+        "Japanese sento"
       ],
-      "query": "modern Japan yuzu-yu winter solstice bathing tradition",
-      "short": "yuzu-yu tradition",
-      "prompt": "A contemporary Japanese person enjoying the traditional yuzu-yu winter solstice bath in Japan, December 3rd decade of the 21st century. Whole bright yellow yuzu fruits float in a steaming traditional wooden bath. The bather is seen modestly from behind, with only shoulders visible above the water, surrounded by authentic Japanese wooden interior details. Soft winter daylight enters through a small window, creating a calm and comforting seasonal atmosphere. Medium-wide composition from a slightly elevated angle, documentary photography capturing a living Japanese cultural tradition.",
+      "query": "Japanese yuzu yu winter bathing tradition sento",
+      "short": "yuzu yu",
+      "prompt": "A historically grounded documentary photograph illustrating yuzu-yu, the traditional Japanese citrus bath custom. Show a genuine Japanese public bathhouse, a sento, with numerous whole yellow yuzu fruits floating in a large steaming communal bath. A few Japanese adult bathers are relaxing naturally in the background, with modest traditional bathing towels on their heads. The custom originated during the Edo period, but depict a contemporary Japanese bathhouse preserving this historical tradition. Authentic Japanese tiled bathing architecture, warm indoor lighting, eye-level wide camera angle, realistic water reflections and gentle steam.",
       "label": "Yuzu-yu",
-      "sub": "Winter Solstice Bath",
+      "sub": "Japan's citrus bath",
       "cands": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg/1920px-%E3%81%93%E3%81%AE%E3%81%A8%E3%81%93%E3%82%8D%E4%BD%95%E6%97%A5%E9%96%93%E3%81%8B%E3%81%9A%E3%81%A3%E3%81%A8%E6%9F%9A%E5%AD%90%E6%B9%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -219,30 +221,30 @@
           "q": "Japanese yuzu bath"
         },
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Milwaukee_December_2025_04_%28sunrise_on_winter_solstice%29.jpg/1920px-Milwaukee_December_2025_04_%28sunrise_on_winter_solstice%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Milwaukee_December_2025_04_%28sunrise_on_winter_solstice%29.jpg/500px-Milwaukee_December_2025_04_%28sunrise_on_winter_solstice%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 6000,
-          "height": 4000,
-          "title": "Milwaukee December 2025 04 (sunrise on winter solstice).jpg",
-          "author": "Michael Barera",
-          "license": "CC BY-SA 4.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Milwaukee_December_2025_04_(sunrise_on_winter_solstice).jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kiyonaga_bathhouse_women-2.jpg/1920px-Kiyonaga_bathhouse_women-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kiyonaga_bathhouse_women-2.jpg/500px-Kiyonaga_bathhouse_women-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 9892,
+          "height": 7451,
+          "title": "Kiyonaga bathhouse women-2.jpg",
+          "author": "Torii Kiyonaga, 1752–1815\nderivative work: Torsodog (talk)",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Kiyonaga_bathhouse_women-2.jpg",
           "source": "wikimedia",
           "fit": 1.0,
-          "q": "winter solstice"
+          "q": "Japanese sento"
         },
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Milwaukee_December_2025_07_%28sunrise_on_winter_solstice%29.jpg/1920px-Milwaukee_December_2025_07_%28sunrise_on_winter_solstice%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Milwaukee_December_2025_07_%28sunrise_on_winter_solstice%29.jpg/500px-Milwaukee_December_2025_07_%28sunrise_on_winter_solstice%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 6000,
-          "height": 4000,
-          "title": "Milwaukee December 2025 07 (sunrise on winter solstice).jpg",
-          "author": "Michael Barera",
-          "license": "CC BY-SA 4.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Milwaukee_December_2025_07_(sunrise_on_winter_solstice).jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/The_view_from_BANDAI_in_Japanese_SENTO_%E7%95%AA%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_01.jpg/1920px-The_view_from_BANDAI_in_Japanese_SENTO_%E7%95%AA%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/The_view_from_BANDAI_in_Japanese_SENTO_%E7%95%AA%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_01.jpg/500px-The_view_from_BANDAI_in_Japanese_SENTO_%E7%95%AA%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2048,
+          "height": 1536,
+          "title": "The view from BANDAI in Japanese SENTO 番台からの眺め 01.jpg",
+          "author": "ウィキ太郎(WikiTaro)",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_view_from_BANDAI_in_Japanese_SENTO_%E7%95%AA%E5%8F%B0%E3%81%8B%E3%82%89%E3%81%AE%E7%9C%BA%E3%82%81_01.jpg",
           "source": "wikimedia",
           "fit": 1.0,
-          "q": "winter solstice"
+          "q": "Japanese sento"
         }
       ],
       "slot": "p03_s02_2",

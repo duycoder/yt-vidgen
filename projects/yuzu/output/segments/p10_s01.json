@@ -1,20 +1,20 @@
 {
   "sid": "p10_s01",
   "site": "chatgpt",
-  "at": "2026-12-03 17:56",
+  "at": "2026-12-04 14:02",
   "segments": [
     {
       "text": "Remember that cold Japanese market from the beginning? The rough yellow fruit sitting quietly in a wooden basket?",
-      "title": "Trở lại khu chợ Nhật Bản",
-      "desc": "Một khu chợ truyền thống Nhật Bản vào mùa đông với những quả yuzu vàng sần sùi nằm trong chiếc giỏ gỗ.",
+      "title": "Quay lại khu chợ Nhật Bản",
+      "desc": "Một khu chợ truyền thống Nhật Bản trong tiết trời lạnh, với những quả yuzu vàng sần sùi nằm yên lặng trong chiếc giỏ gỗ.",
       "queries": [
         "Japanese market",
-        "Yuzu fruit",
-        "Wooden basket"
+        "yuzu basket",
+        "winter fruit market"
       ],
-      "query": "Japanese winter market yuzu yellow citrus wooden basket",
-      "short": "Japanese market, yuzu fruit",
-      "prompt": "A traditional Japanese outdoor market in a rural Japanese town during winter, early 20th century. A weathered wooden basket filled with rough-skinned, ripe yellow yuzu citrus fruits sits quietly on a market stall. Subtle cold morning atmosphere, traditional wooden shopfronts in the background, a few Japanese vendors wearing period-appropriate work clothing and aprons. Soft overcast winter daylight, close-up camera angle focused on the textured yellow fruit, authentic Japanese market details.",
+      "query": "Japanese winter market yuzu wooden basket yellow citrus",
+      "short": "Japanese market yuzu",
+      "prompt": "A traditional Japanese outdoor produce market on a cold winter morning, inspired by rural Japanese markets of the late 19th to early 20th century. A small wooden basket filled with rough-skinned, uneven, ripe yellow yuzu fruits sits quietly on a weathered market stall. Japanese vendors in historically appropriate winter work clothing and customers in traditional layered garments appear softly in the background. Cold overcast daylight, subtle winter atmosphere, realistic market details, eye-level close-up camera angle focused on the basket and distinctive yuzu fruit.",
       "label": "",
       "sub": "",
       "cands": [
@@ -130,121 +130,121 @@
     {
       "text": "Now you know why it matters. Yuzu never needed to compete with lemons for juice. Its strength was somewhere else.",
       "title": "Không phải để cạnh tranh với chanh",
-      "desc": "Yuzu và chanh vàng được đặt cạnh nhau trên mặt bàn bếp để thể hiện sự khác biệt về công dụng.",
+      "desc": "Những quả yuzu và chanh vàng được đặt cạnh nhau, làm nổi bật sự khác biệt giữa hai loại quả thay vì so sánh lượng nước ép.",
       "queries": [
-        "Citrus comparison",
-        "Yuzu lemons",
-        "Japanese kitchen"
+        "yuzu lemons",
+        "citrus comparison",
+        "yuzu whole fruit"
       ],
-      "query": "yuzu lemons citrus comparison wooden kitchen table",
-      "short": "Yuzu, lemons, comparison",
-      "prompt": "A realistic culinary still life in a traditional Japanese kitchen, early 20th century. Several rough-skinned yellow yuzu fruits sit beside smooth yellow lemons on a simple wooden preparation table. A Japanese cook in traditional work clothing is partially visible in the background, preparing ingredients. The composition emphasizes the visual differences between the two citrus fruits rather than presenting them as competitors. Natural soft window light, eye-level close-up camera angle, authentic period kitchen utensils and surroundings.",
+      "query": "whole yuzu lemons citrus fruit comparison",
+      "short": "yuzu lemons",
+      "prompt": "A historically grounded Japanese kitchen in the late 19th century, with several whole rough-skinned yellow yuzu fruits placed beside ordinary smooth yellow lemons on a simple wooden preparation table. A Japanese cook wearing traditional practical kitchen clothing examines the two citrus fruits without squeezing them. The yuzu is clearly the focal subject, emphasizing its distinctive appearance rather than juice production. Natural soft window light, understated rustic kitchen surroundings, medium close-up camera angle, authentic Japanese culinary environment.",
       "label": "",
       "sub": "",
       "cands": [
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Pomelo_Citrus_maxima.jpg/1920px-Pomelo_Citrus_maxima.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Pomelo_Citrus_maxima.jpg/500px-Pomelo_Citrus_maxima.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 4896,
-          "height": 3264,
-          "title": "Pomelo Citrus maxima.jpg",
-          "author": "Goga504",
-          "license": "CC BY-SA 4.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Pomelo_Citrus_maxima.jpg",
-          "source": "wikimedia",
-          "fit": 1.0,
-          "q": "Citrus comparison"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Unidentified_fruit_tree_%2834350744165%29.jpg/1920px-Unidentified_fruit_tree_%2834350744165%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Unidentified_fruit_tree_%2834350744165%29.jpg/500px-Unidentified_fruit_tree_%2834350744165%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 4608,
-          "height": 3456,
-          "title": "Unidentified fruit tree (34350744165).jpg",
-          "author": "calamity_sal from Brooklyn, NY",
-          "license": "CC BY 2.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Unidentified_fruit_tree_(34350744165).jpg",
-          "source": "wikimedia",
-          "fit": 1.0,
-          "q": "Citrus comparison"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Finger_limes_-_size_comparison.jpg/1920px-Finger_limes_-_size_comparison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Finger_limes_-_size_comparison.jpg/500px-Finger_limes_-_size_comparison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 3399,
-          "height": 2137,
-          "title": "Finger limes - size comparison.jpg",
-          "author": "Ivar the Boneful",
-          "license": "CC BY-SA 4.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Finger_limes_-_size_comparison.jpg",
-          "source": "wikimedia",
-          "fit": 1.0,
-          "q": "Citrus comparison"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Picture_in_Picture_%28Photomontage%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/62/Picture_in_Picture_%28Photomontage%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Yuzu_zrel%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Yuzu_zrel%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "width": 1920,
-          "height": 1080,
-          "title": "Picture in Picture (Photomontage).jpg",
-          "author": "",
-          "license": "CC BY-SA 3.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Picture_in_Picture_(Photomontage).jpg",
+          "height": 1440,
+          "title": "Yuzu zrelé.jpg",
+          "author": "Asiainfocenter",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Yuzu_zrel%C3%A9.jpg",
           "source": "wikimedia",
-          "fit": 0.898,
-          "q": "Citrus comparison"
+          "fit": 1.0,
+          "q": "yuzu lemons"
         },
         {
-          "url": "https://live.staticflickr.com/5747/22978466792_20a6815f17_b.jpg",
-          "thumb": "https://api.openverse.org/v1/images/bf50f2fd-71aa-4ed3-a273-02e2b1c8e385/thumb/",
-          "width": 1024,
-          "height": 678,
-          "title": "1680 MTA Gold Line Ft Ext Azusa Downtown Sta 20150919 AKW",
-          "author": "Metro Transportation Library and Archive",
-          "license": "CC BY-NC-SA 2.0",
-          "page": "https://www.flickr.com/photos/30993133@N04/22978466792",
-          "source": "openverse",
-          "fit": 0.534,
-          "q": "Citrus comparison"
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Sea_flavors_and_citrus_2.0_-_Alma%2C_Lisbon_%2852740258331%29.jpg/1920px-Sea_flavors_and_citrus_2.0_-_Alma%2C_Lisbon_%2852740258331%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Sea_flavors_and_citrus_2.0_-_Alma%2C_Lisbon_%2852740258331%29.jpg/500px-Sea_flavors_and_citrus_2.0_-_Alma%2C_Lisbon_%2852740258331%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3326,
+          "height": 3201,
+          "title": "Sea flavors and citrus 2.0 - Alma, Lisbon (52740258331).jpg",
+          "author": "Haydn Blackey from Cardiff, Wales",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Sea_flavors_and_citrus_2.0_-_Alma,_Lisbon_(52740258331).jpg",
+          "source": "wikimedia",
+          "fit": 0.877,
+          "q": "yuzu lemons"
         },
         {
-          "url": "https://live.staticflickr.com/689/22991918495_07204f6795_b.jpg",
-          "thumb": "https://api.openverse.org/v1/images/6d7be2fe-2874-4663-bc2d-479da946bc64/thumb/",
-          "width": 1024,
-          "height": 678,
-          "title": "1672 MTA Gold Line Ft Ext Ex AT&SF Sta 2015 AKW",
-          "author": "Metro Transportation Library and Archive",
-          "license": "CC BY-NC-SA 2.0",
-          "page": "https://www.flickr.com/photos/30993133@N04/22991918495",
-          "source": "openverse",
-          "fit": 0.534,
-          "q": "Citrus comparison"
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Yuzufruit.jpg/1920px-Yuzufruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Yuzufruit.jpg/500px-Yuzufruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2000,
+          "height": 3008,
+          "title": "Yuzufruit.jpg",
+          "author": "Nagarazoku from TOKYO, Japan",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Yuzufruit.jpg",
+          "source": "wikimedia",
+          "fit": 0.795,
+          "q": "yuzu lemons"
         },
         {
-          "url": "https://live.staticflickr.com/644/22965875606_ea601efa09_b.jpg",
-          "thumb": "https://api.openverse.org/v1/images/ce72dd8f-e5f4-4842-a83a-ebb7258f36be/thumb/",
-          "width": 1024,
-          "height": 678,
-          "title": "1675 MTA Gold LIne Ft Ext Azusa Sta 20150919 AKW",
-          "author": "Metro Transportation Library and Archive",
-          "license": "CC BY-NC-SA 2.0",
-          "page": "https://www.flickr.com/photos/30993133@N04/22965875606",
-          "source": "openverse",
-          "fit": 0.534,
-          "q": "Citrus comparison"
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Yuzutreeikeda.png/1920px-Yuzutreeikeda.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Yuzutreeikeda.png/500px-Yuzutreeikeda.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2193,
+          "height": 3057,
+          "title": "Yuzutreeikeda.png",
+          "author": "Kujiro",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Yuzutreeikeda.png",
+          "source": "wikimedia",
+          "fit": 0.807,
+          "q": "yuzu lemons"
         },
         {
-          "url": "https://live.staticflickr.com/677/22991917255_23afa35173_b.jpg",
-          "thumb": "https://api.openverse.org/v1/images/2da42d5d-f9d9-46bd-9cc1-e6a6bfbdb28c/thumb/",
+          "url": "https://live.staticflickr.com/2742/4184380448_8d5ffacdfb_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/3cf3ea29-79f8-45ea-b570-d43a42ae6268/thumb/",
           "width": 1024,
-          "height": 678,
-          "title": "1676 MTA Gold LIne Ft Ext Azusa Sta 20150919 AKW",
-          "author": "Metro Transportation Library and Archive",
-          "license": "CC BY-NC-SA 2.0",
-          "page": "https://www.flickr.com/photos/30993133@N04/22991917255",
+          "height": 768,
+          "title": "Yuzu Lemon",
+          "author": "eekim",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/63669472@N00/4184380448",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "yuzu lemons"
+        },
+        {
+          "url": "https://live.staticflickr.com/7262/8151610887_f1a2f82b22_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2069b15c-8805-4fb7-8567-9d5aa7dabb52/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Ohio Citrus",
+          "author": "Edsel L",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/27119975@N00/8151610887",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "yuzu lemons"
+        },
+        {
+          "url": "https://live.staticflickr.com/3214/2685772027_bcf3a68e24_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/419fcc96-fafa-4bde-a25e-356914accd27/thumb/",
+          "width": 1024,
+          "height": 681,
+          "title": "Yuzu lemon",
+          "author": "FoodMayhem.com",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/14991743@N00/2685772027",
           "source": "openverse",
           "fit": 0.534,
-          "q": "Citrus comparison"
+          "q": "yuzu lemons"
+        },
+        {
+          "url": "https://live.staticflickr.com/4841/46150261861_26323c40f4.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d88a4c93-e637-4443-914e-6026327e8265/thumb/",
+          "width": 500,
+          "height": 430,
+          "title": "Qu'est ce qui est jaune et acide ? La tarte au citron et au yuzu. #lemon #pie #yuzu #foodporn",
+          "author": "Dernier Exile",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/30335316@N00/46150261861",
+          "source": "openverse",
+          "fit": 0.311,
+          "q": "yuzu lemons"
         }
       ],
       "slot": "p10_s01_2",
@@ -253,16 +253,16 @@
     },
     {
       "text": "The fragrant peel, complex aroma, and sharp acidity gave cooks something different.",
-      "title": "Sức mạnh nằm trong lớp vỏ",
-      "desc": "Đầu bếp Nhật Bản bào lớp vỏ yuzu tươi lên món ăn, làm nổi bật tinh dầu và hương thơm đặc trưng.",
+      "title": "Sức mạnh nằm trong hương thơm",
+      "desc": "Đầu bếp Nhật Bản bào lớp vỏ yuzu tươi trên món ăn, làm nổi bật tinh dầu thơm và vai trò đặc biệt của loại quả này trong ẩm thực.",
       "queries": [
-        "Chef zesting",
-        "Yuzu peel",
-        "Japanese cooking"
+        "chef zesting",
+        "yuzu zest",
+        "Japanese cuisine"
       ],
-      "query": "Japanese chef zesting fresh yuzu aromatic citrus peel",
-      "short": "Yuzu peel, chef",
-      "prompt": "A Japanese chef working in a traditional restaurant kitchen in Japan during the early 20th century, carefully grating the fragrant yellow peel of a freshly harvested yuzu over a small ceramic dish. Fine curls of citrus zest are visible beneath the grater, with several whole rough-skinned yuzu fruits nearby. The chef wears authentic traditional Japanese kitchen work clothing and a white head covering. Warm natural light illuminates the citrus oils and textured peel, intimate close-up shot from slightly above, historically accurate Japanese cooking environment.",
+      "query": "Japanese chef fresh yuzu zest aromatic peel citrus",
+      "short": "yuzu zest aroma",
+      "prompt": "A Japanese professional cook in a traditional restaurant kitchen during the late 19th to early 20th century, carefully grating the fragrant outer peel of a fresh yellow yuzu over a beautifully prepared Japanese fish dish. Fine curls of yellow citrus zest fall onto the food. A freshly cut yuzu rests beside the preparation board, revealing its textured peel. The cook wears historically appropriate Japanese kitchen work clothing and a simple apron. Warm natural kitchen lighting, intimate close-up of the hands, grater, aromatic peel and finished dish, authentic Japanese culinary setting.",
       "label": "",
       "sub": "",
       "cands": [
@@ -277,7 +277,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Steelport_6-Inch_Chef_Knife_(2026)-104A7331.jpg",
           "source": "wikimedia",
           "fit": 1.0,
-          "q": "Chef zesting"
+          "q": "chef zesting"
         },
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Famille_d%E2%80%99un_Chef_Camacan_se_pr%C3%A9parant_pour_une_F%C3%AAte.jpg/1920px-Famille_d%E2%80%99un_Chef_Camacan_se_pr%C3%A9parant_pour_une_F%C3%AAte.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -290,7 +290,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Famille_d%E2%80%99un_Chef_Camacan_se_pr%C3%A9parant_pour_une_F%C3%AAte.jpg",
           "source": "wikimedia",
           "fit": 1.0,
-          "q": "Chef zesting"
+          "q": "chef zesting"
         },
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/44182-Saint-Michel-Chef-Chef-Hydro.jpeg/1920px-44182-Saint-Michel-Chef-Chef-Hydro.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -303,7 +303,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:44182-Saint-Michel-Chef-Chef-Hydro.jpeg",
           "source": "wikimedia",
           "fit": 1.0,
-          "q": "Chef zesting"
+          "q": "chef zesting"
         },
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Saint-Chef_-_Eglise_abbatiale_Saint-Chef_-_111.jpg/1920px-Saint-Chef_-_Eglise_abbatiale_Saint-Chef_-_111.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -316,7 +316,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Chef_-_Eglise_abbatiale_Saint-Chef_-_111.jpg",
           "source": "wikimedia",
           "fit": 0.796,
-          "q": "Chef zesting"
+          "q": "chef zesting"
         },
         {
           "url": "https://live.staticflickr.com/7423/9532465467_9f53c41a28_b.jpg",
@@ -329,7 +329,7 @@
           "page": "https://www.flickr.com/photos/22439010@N04/9532465467",
           "source": "openverse",
           "fit": 0.507,
-          "q": "Chef zesting"
+          "q": "chef zesting"
         },
         {
           "url": "https://live.staticflickr.com/6065/6066419835_c6efa952b0_b.jpg",
@@ -342,7 +342,7 @@
           "page": "https://www.flickr.com/photos/9020344@N02/6066419835",
           "source": "openverse",
           "fit": 0.494,
-          "q": "Chef zesting"
+          "q": "chef zesting"
         },
         {
           "url": "https://live.staticflickr.com/8319/8061185102_db7eb6bcdf_b.jpg",
@@ -355,7 +355,7 @@
           "page": "https://www.flickr.com/photos/22439010@N04/8061185102",
           "source": "openverse",
           "fit": 0.535,
-          "q": "Chef zesting"
+          "q": "chef zesting"
         },
         {
           "url": "https://live.staticflickr.com/1338/1223798900_207f150530.jpg",
@@ -368,7 +368,7 @@
           "page": "https://www.flickr.com/photos/22481796@N00/1223798900",
           "source": "openverse",
           "fit": 0.386,
-          "q": "Chef zesting"
+          "q": "chef zesting"
         }
       ],
       "slot": "p10_s01_3",

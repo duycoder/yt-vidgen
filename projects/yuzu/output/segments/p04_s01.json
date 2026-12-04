@@ -1,20 +1,20 @@
 {
   "sid": "p04_s01",
   "site": "chatgpt",
-  "at": "2026-12-03 17:38",
+  "at": "2026-12-04 13:18",
   "segments": [
     {
       "text": "Imagine a Japanese cook preparing dinner several centuries ago.",
-      "title": "Người đầu bếp Nhật Bản",
-      "desc": "Một đầu bếp Nhật Bản trong trang phục truyền thống chuẩn bị bữa tối bên trong căn bếp gỗ cổ xưa.",
+      "title": "Bữa tối Nhật Bản xưa",
+      "desc": "Một đầu bếp Nhật Bản đang chuẩn bị bữa tối trong căn bếp truyền thống thời Edo.",
       "queries": [
         "Japanese cooking",
         "Edo kitchen",
-        "Japanese chef"
+        "Japanese cook"
       ],
-      "query": "Japanese cook traditional kitchen Edo period",
-      "short": "Japanese cook kitchen",
-      "prompt": "A Japanese male cook preparing an evening meal in a traditional rural Japanese wooden kitchen during the Edo period, approximately 18th century. He wears a simple indigo cotton kimono with tied sleeves and traditional trousers. He stands beside a low wooden preparation counter, carefully arranging ingredients for dinner. Traditional clay cooking vessels, wooden utensils, rice containers and a charcoal hearth establish the historical setting. Warm natural light from a small window mixes with the soft glow of the hearth. Medium-wide camera angle at eye level, historically accurate everyday Japanese domestic life.",
+      "query": "Edo period Japanese cook traditional kitchen preparing dinner",
+      "short": "Japanese cook, Edo kitchen",
+      "prompt": "A Japanese household cook preparing an evening meal in Japan during the Edo period, approximately the 18th century. The cook wears historically accurate simple cotton kimono clothing and a traditional cloth apron, standing in a modest wooden Japanese kitchen with a traditional hearth, ceramic cooking pots, wooden utensils and neatly arranged ingredients. Authentic rural Japanese domestic architecture, warm natural light entering through a small window, subtle firelight, documentary-style historical reconstruction, medium-wide camera angle showing the cook and kitchen environment.",
       "label": "",
       "sub": "",
       "cands": [
@@ -129,16 +129,16 @@
     },
     {
       "text": "There's grilled fish on the table, a bowl of soup, and something missing.",
-      "title": "Bữa tối còn thiếu điều gì?",
-      "desc": "Một mâm cơm Nhật Bản cổ xưa với cá nướng và bát súp được bày trên bàn gỗ thấp.",
+      "title": "Món ăn còn thiếu hương vị",
+      "desc": "Mâm cơm Nhật Bản thời Edo với cá nướng, một bát súp nóng và một khoảng trống nhỏ bên cạnh.",
       "queries": [
         "Japanese grilled fish",
-        "Japanese soup bowl",
-        "Edo dinner"
+        "Japanese soup",
+        "Edo Japanese meal"
       ],
-      "query": "grilled fish soup traditional Japanese dinner",
-      "short": "grilled fish soup",
-      "prompt": "A traditional Japanese dinner table in an 18th-century Edo-period household. A freshly grilled whole fish rests on a simple ceramic plate beside a small bowl of clear soup in traditional Japanese pottery. The meal is arranged neatly on a low wooden dining table with understated wooden chopsticks and simple ceramic dishes. No modern ingredients or utensils. The food is the clear central subject, with a softly blurred traditional Japanese interior in the background. Warm evening lantern light, slightly elevated close-up camera angle, historically accurate Japanese domestic dining scene.",
+      "query": "Japanese grilled fish soup traditional dinner table",
+      "short": "Grilled fish, Japanese soup",
+      "prompt": "A traditional Japanese evening meal in an Edo-period household in Japan, approximately the 18th century. A simple wooden dining table holds freshly grilled whole fish on a ceramic plate and a steaming bowl of traditional Japanese soup in a rustic pottery bowl. Wooden chopsticks and understated ceramic tableware complete the setting. Leave a subtle empty space beside the dishes, suggesting that an important finishing ingredient is missing. No modern objects or contemporary restaurant presentation. Warm indoor candlelight, intimate historical domestic atmosphere, slightly elevated close-up camera angle focused on the food.",
       "label": "",
       "sub": "",
       "cands": [

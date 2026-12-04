@@ -1,0 +1,83 @@
+{
+  "title": "The History of Yuzu: The Citrus That Conquered Fine Dining",
+  "source": "output/video.mp4",
+  "output": "output/video_codex_v2.mp4",
+  "video": { "width": 1920, "height": 1080, "fps": 30, "codec": "H.264" },
+  "audio": {
+    "source": "output/video.mp4",
+    "codec": "AAC",
+    "operation": "Copy the original mixed audio packets through the closing trim, keeping the original timestamps.",
+    "requested_playlist_order": [
+      "Ambient/Dreamy Flashback.mp3",
+      "Ambient/Lasting Hope.mp3",
+      "Classical/Bach - Air on the G String.mp3",
+      "Classical/Satie - Gnossienne No 1.mp3"
+    ]
+  },
+  "time_convention": "Seconds on the master timeline. Frame numbers are zero-based. Ranges include the first frame and exclude the last frame.",
+  "edits": [
+    {
+      "goal": "Show the cut fruit",
+      "shot": "p01_s03",
+      "frames": [749, 999],
+      "seconds": [24.988021, 33.321354],
+      "operation": "Cut to a close-up of two seed-filled yuzu halves. Begin the dissolve into the existing following shot at 32.521354.",
+      "asset": "improve_codex/assets/yuzu_cross.jpg",
+      "credit": "Citrus junos fruits.jpg by 경빈마마 (CC BY 4.0)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Citrus_junos_fruits.jpg"
+    },
+    {
+      "goal": "Soften the winter bath transition",
+      "shots": ["p03_s02_2", "p03_s03"],
+      "frames": [3730, 3756],
+      "seconds": [124.354687, 125.221354],
+      "dissolve_seconds": [124.521354, 125.021354],
+      "operation": "Replace the whip blur with a 15-frame linear cross-dissolve using both original bath shots, their existing framing and the original label cue."
+    },
+    {
+      "goal": "Bridge into modern fine dining",
+      "shot": "p07_s03_2",
+      "frames": [10598, 10962],
+      "seconds": [353.288021, 365.421354],
+      "operation": "Replace the exhibition wall with plated salmon dressed with yuja crème fraîche. Preserve the fade into the existing restaurant kitchen shot.",
+      "asset": "improve_codex/assets/yuzu_salmon.jpg",
+      "credit": "Salmon with doenjang, yuja crème fraîche.jpg by Lou Stejskal (CC BY 2.0)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Salmon_with_doenjang,_yuja_cr%C3%A8me_fra%C3%AEche.jpg"
+    },
+    {
+      "goal": "Keep the follow-through in the restaurant",
+      "shot": "p08_s01_2",
+      "frames": [11076, 11226],
+      "seconds": [369.221354, 374.221354],
+      "operation": "Replace the second angle of the same exhibition with the existing sushi chef photo. Dissolve from the kitchen wide shot and into the original following shot.",
+      "asset": "pics/p07_s01.jpg"
+    },
+    {
+      "goal": "Show a packaged yuzu alternative",
+      "shot": "p09_s02",
+      "frames": [13199, 13425],
+      "seconds": [439.988021, 447.521354],
+      "operation": "Cut to a retail jar and open jar of preserved yuzu. Keep the original Yuzu Alternatives lower third and dissolve back to the grocery sequence at 446.721354.",
+      "asset": "improve_codex/assets/yuzu_preserve.jpg",
+      "credit": "Korean tea-Yujacha-05.jpg by FotoosVanRobin (CC BY-SA 2.0)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Korean_tea-Yujacha-05.jpg"
+    },
+    {
+      "goal": "Preserve the closing question and prepare the YouTube end screen",
+      "shot": "p10_s03_2",
+      "frames": [15564, 15733],
+      "seconds": [518.821354, 524.454687],
+      "operation": "Fade in a Watch Next cue and a darkened right side over the existing kitchen shot. End after the original final spoken line.",
+      "youtube_end_screen": {
+        "activation": "Creator adds one specific-video element in YouTube Studio after uploading this cut.",
+        "start_seconds": 519.0,
+        "end": "end of upload",
+        "target_title": "The Strange History of the Persimmon: Fruit of the Gods",
+        "target_url": "https://www.youtube.com/watch?v=Z4ukhOiJgj4",
+        "fallback_title": "The History of Mango: Why You Only Ever Eat One Clone",
+        "fallback_url": "https://www.youtube.com/watch?v=5NJS7YjeyH4",
+        "video_element_area_px_at_1080p": { "left": 1090, "top": 345, "right": 1760, "bottom": 722 }
+      }
+    }
+  ]
+}

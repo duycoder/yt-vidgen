@@ -80,6 +80,9 @@ def find_voice(voices_dir: Path, num: int):
 
 # --------------------------------------------------------------------------- audio
 def run(cmd, **kw):
+    # stdin=DEVNULL: ffmpeg otherwise reads keys from the server's console window (a click or keypress
+    # there can put it in "enter command" mode and the render hangs forever)
+    kw.setdefault("stdin", subprocess.DEVNULL)
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
 
 

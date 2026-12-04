@@ -1,20 +1,20 @@
 {
   "sid": "p07_s01",
   "site": "chatgpt",
-  "at": "2026-12-03 17:47",
+  "at": "2026-12-04 13:40",
   "segments": [
     {
       "text": "Now imagine a kitchen in southern Japan. A cook opens a small jar of green paste.",
-      "title": "Mở chiếc hũ gia vị",
-      "desc": "Một đầu bếp Nhật Bản trong căn bếp truyền thống ở miền Nam Nhật mở chiếc hũ nhỏ chứa hỗn hợp gia vị màu xanh.",
+      "title": "Trong căn bếp Nhật Bản",
+      "desc": "Một đầu bếp Nhật Bản trong căn bếp truyền thống mở chiếc lọ nhỏ đựng gia vị màu xanh.",
       "queries": [
         "Japanese cook kitchen",
-        "Japanese condiment jar",
-        "Japanese farmhouse kitchen"
+        "Japanese home kitchen",
+        "Japanese condiment jar"
       ],
-      "query": "Japanese cook opening green condiment jar",
-      "short": "Japanese cook, condiment jar",
-      "prompt": "A traditional home kitchen in southern Japan, around the early 2000s. A Japanese cook wearing a simple white cotton kitchen jacket carefully opens a small glass jar containing vivid green paste on a wooden preparation counter. Traditional Japanese kitchen utensils and ceramic bowls in the background, natural morning window light, intimate documentary photography, close-up three-quarter camera angle focused on the cook's hands and the jar.",
+      "query": "Japanese cook traditional kitchen green condiment jar",
+      "short": "Japanese cook, green paste",
+      "prompt": "A Japanese cook in a traditional home kitchen in southern Japan, around the early 20th century, carefully opening a small ceramic jar containing vivid green condiment paste. The cook wears a simple traditional Japanese work kimono and a practical apron. Wooden kitchen surfaces, ceramic bowls, natural cooking utensils, and subtle signs of everyday rural Japanese life. Soft daylight entering through a window, close-up three-quarter camera angle focused on the cook's hands opening the jar, authentic historical Japanese domestic setting.",
       "label": "",
       "sub": "",
       "cands": [
@@ -32,14 +32,14 @@
           "q": "Japanese cook kitchen"
         },
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Sushi_chef_Masayoshi_Kazato_04.JPG/1920px-Sushi_chef_Masayoshi_Kazato_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Sushi_chef_Masayoshi_Kazato_04.JPG/500px-Sushi_chef_Masayoshi_Kazato_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Sushi_chef_Masayoshi_Kazato_03.JPG/1920px-Sushi_chef_Masayoshi_Kazato_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Sushi_chef_Masayoshi_Kazato_03.JPG/500px-Sushi_chef_Masayoshi_Kazato_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "width": 2160,
           "height": 1440,
-          "title": "Sushi chef Masayoshi Kazato 04.JPG",
+          "title": "Sushi chef Masayoshi Kazato 03.JPG",
           "author": "Geraldshields11",
           "license": "CC BY-SA 3.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Sushi_chef_Masayoshi_Kazato_04.JPG",
+          "page": "https://commons.wikimedia.org/wiki/File:Sushi_chef_Masayoshi_Kazato_03.JPG",
           "source": "wikimedia",
           "fit": 1.0,
           "q": "Japanese cook kitchen"
@@ -58,14 +58,14 @@
           "q": "Japanese cook kitchen"
         },
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Sushi_chef_Masayoshi_Kazato_03.JPG/1920px-Sushi_chef_Masayoshi_Kazato_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Sushi_chef_Masayoshi_Kazato_03.JPG/500px-Sushi_chef_Masayoshi_Kazato_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Sushi_chef_Masayoshi_Kazato_04.JPG/1920px-Sushi_chef_Masayoshi_Kazato_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Sushi_chef_Masayoshi_Kazato_04.JPG/500px-Sushi_chef_Masayoshi_Kazato_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "width": 2160,
           "height": 1440,
-          "title": "Sushi chef Masayoshi Kazato 03.JPG",
+          "title": "Sushi chef Masayoshi Kazato 04.JPG",
           "author": "Geraldshields11",
           "license": "CC BY-SA 3.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Sushi_chef_Masayoshi_Kazato_03.JPG",
+          "page": "https://commons.wikimedia.org/wiki/File:Sushi_chef_Masayoshi_Kazato_04.JPG",
           "source": "wikimedia",
           "fit": 1.0,
           "q": "Japanese cook kitchen"
@@ -129,16 +129,16 @@
     },
     {
       "text": "Inside is a sharp mixture of green yuzu peel, chilli, and salt. This is yuzu kosho, a traditional Japanese condiment.",
-      "title": "Ba nguyên liệu cay thơm",
-      "desc": "Cận cảnh vỏ yuzu xanh bào nhỏ, ớt xanh tươi và muối được đặt riêng cạnh hỗn hợp gia vị vừa nghiền.",
+      "title": "Ba nguyên liệu cay nồng",
+      "desc": "Cận cảnh hỗn hợp yuzu kosho xanh với vỏ yuzu bào, ớt xanh tươi và muối đặt cạnh nhau.",
       "queries": [
-        "yuzu kosho ingredients",
+        "yuzu kosho preparation",
         "green yuzu peel",
         "Japanese green chilli"
       ],
-      "query": "green yuzu peel chilli salt ingredients",
+      "query": "green yuzu peel green chili salt ingredients",
       "short": "Yuzu peel, green chilli",
-      "prompt": "A close-up documentary photograph of the traditional ingredients used to make Japanese green yuzu kosho in southern Japan. Fresh green yuzu fruits cut open, finely grated green citrus peel, fresh green chillies, coarse salt and a small stone mortar arranged naturally on a rustic wooden kitchen counter. Authentic Japanese food preparation setting, soft natural daylight, overhead three-quarter camera angle, highly detailed realistic ingredients.",
+      "prompt": "A close-up view of freshly prepared traditional Japanese yuzu kosho ingredients on a rustic wooden kitchen table in southern Japan. Bright green grated yuzu peel, fresh green Japanese chili peppers cut open to reveal their seeds, and coarse salt arranged separately beside a small stone mortar containing partially mixed green paste. Authentic Japanese culinary ingredients and preparation, early 20th-century rural Japanese kitchen environment, natural window light, detailed overhead three-quarter camera angle.",
       "label": "",
       "sub": "",
       "cands": [

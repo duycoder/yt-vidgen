@@ -1,20 +1,20 @@
 {
   "sid": "p03_s04",
   "site": "chatgpt",
-  "at": "2026-12-03 17:37",
+  "at": "2026-12-04 13:16",
   "segments": [
     {
       "text": "Here's something interesting: yuzu wasn't only used in bathing.",
-      "title": "Không chỉ dùng để tắm",
-      "desc": "Một quả yuzu vàng tươi nằm trên chiếc khay gỗ trong căn bếp truyền thống Nhật Bản, gợi mở công dụng khác của loại quả này.",
+      "title": "Yuzu ngoài phòng tắm",
+      "desc": "Những quả yuzu vàng tươi được đặt trên chiếc bàn gỗ trong căn bếp truyền thống Nhật Bản, gợi mở một công dụng khác ngoài việc tắm.",
       "queries": [
         "Japanese kitchen",
         "yuzu fruit",
-        "Edo kitchen"
+        "Japanese citrus"
       ],
-      "query": "Japanese traditional kitchen yuzu citrus",
-      "short": "Japanese kitchen yuzu",
-      "prompt": "A traditional Japanese kitchen during the Edo period, approximately 18th century. A few freshly harvested yellow yuzu fruits rest on a simple wooden tray beside traditional cooking utensils. The rustic wooden interior suggests an ordinary Japanese household rather than a wealthy residence. Soft natural winter daylight enters through a small window. Close-up composition from a slightly elevated camera angle, with the yuzu fruits as the unmistakable central subject. Historically accurate Japanese kitchen objects and environment.",
+      "query": "yuzu fruit traditional Japanese kitchen wooden counter",
+      "short": "yuzu fruit, Japanese kitchen",
+      "prompt": "A historically grounded Japanese domestic kitchen during the Edo period, approximately 18th century. Several fresh yellow yuzu fruits with naturally bumpy citrus skins rest on a simple wooden kitchen counter. Traditional Japanese wooden architecture, natural cooking utensils and a quiet domestic atmosphere. No modern appliances or plastic objects. Soft winter daylight enters through a small window, illuminating the distinctive golden fruit. Medium close-up camera angle focused on the yuzu, with the traditional kitchen softly visible in the background.",
       "label": "",
       "sub": "",
       "cands": [
@@ -129,16 +129,16 @@
     },
     {
       "text": "Japanese cooks had another reason to keep this fruit close to the kitchen. And it involved very little juice.",
-      "title": "Bí mật bên trong quả Yuzu",
-      "desc": "Một đầu bếp Nhật thời Edo đang bổ đôi quả yuzu trên thớt gỗ, để lộ phần ruột ít nước và rất nhiều hạt.",
+      "title": "Bí mật trong căn bếp Nhật",
+      "desc": "Một đầu bếp Nhật thời Edo đang cầm quả yuzu bên bàn chế biến, chuẩn bị lấy phần vỏ thơm thay vì ép lấy nhiều nước.",
       "queries": [
         "Japanese cook",
-        "yuzu cut",
-        "citrus seeds"
+        "yuzu zest",
+        "traditional kitchen"
       ],
-      "query": "Edo Japanese cook cutting yuzu citrus",
-      "short": "Japanese cook yuzu",
-      "prompt": "An ordinary Japanese cook preparing food in a traditional household kitchen during the Edo period, around the 18th century. The cook wears historically accurate simple cotton kimono clothing and a traditional work apron. On a wooden cutting board lies a freshly cut yellow yuzu citrus fruit, its thick textured peel, numerous seeds and relatively small amount of juice clearly visible. The cook holds a small traditional Japanese kitchen knife. Rustic wooden kitchen, simple ceramic bowls and cooking utensils in the background. Warm natural window light, intimate close-up at table height, focusing on the cut fruit and the cook's hands. Historically accurate Edo-period Japanese domestic cooking environment.",
+      "query": "Edo Japanese cook yuzu citrus peel preparation",
+      "short": "Japanese cook, yuzu peel",
+      "prompt": "A Japanese male cook in an 18th-century Edo-period household kitchen, wearing historically appropriate simple cotton kimono work clothing and a traditional waist apron. He holds a small yellow yuzu fruit over a wooden preparation surface, carefully examining its aromatic outer skin rather than squeezing it for juice. A few whole yuzu fruits and a simple traditional Japanese kitchen knife are nearby. Authentic wooden kitchen interior, traditional cookware, no modern equipment. Warm natural light mixed with subtle firelight from the cooking area. Three-quarter medium close-up camera angle, emphasizing the cook's hands and the small citrus fruit. Historically accurate Japanese domestic cooking environment.",
       "label": "",
       "sub": "",
       "cands": [

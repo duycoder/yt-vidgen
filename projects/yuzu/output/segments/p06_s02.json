@@ -1,22 +1,20 @@
 {
   "sid": "p06_s02",
   "site": "chatgpt",
-  "at": "2026-12-03 17:44",
+  "at": "2026-12-04 13:33",
   "segments": [
     {
       "text": "Yuzu trees have serious thorns. Harvesting isn't exactly a relaxing afternoon activity.",
-      "title": "Những chiếc gai sắc nhọn",
-      "desc": "Cận cảnh cành cây yuzu với những chiếc gai dài sắc nhọn bên cạnh một người nông dân Nhật Bản đang cẩn thận thu hoạch trái.",
+      "title": "Thu hoạch đầy gai nhọn",
+      "desc": "Cận cảnh một người nông dân Nhật Bản mặc quần áo lao động và găng tay bảo hộ cẩn thận hái quả yuzu giữa những cành cây đầy gai nhọn.",
       "queries": [
         "yuzu harvesting",
-        "yuzu tree thorns",
-        "citrus thorn branch"
+        "yuzu thorns",
+        "citrus thorn branches"
       ],
-      "query": "Japanese yuzu orchard thorny branches farmer harvesting",
-      "short": "yuzu harvesting",
-      "prompt": "A Japanese farmer carefully harvesting yuzu fruit from a mature thorny yuzu tree in a rural Japanese orchard. Long sharp thorns are clearly visible along the branches, making the harvesting process difficult. The farmer wears practical traditional Japanese agricultural work clothing, long sleeves, protective gloves and a wide-brimmed work hat. Several ripe and unripe yuzu fruits hang among dense green leaves. Contemporary rural Japan, natural early morning daylight, realistic agricultural details, close-up documentary photography from slightly below branch level, with sharp focus on the thorns and the farmer's careful hands.",
-      "label": "Sharp Thorns",
-      "sub": "",
+      "query": "Japanese yuzu farmer harvesting thorny branches fruit orchard gloves",
+      "short": "yuzu harvesting thorns",
+      "prompt": "A Japanese farmer carefully harvesting yuzu fruit from a heavily thorned citrus tree in a rural Japanese orchard, early autumn, present-day Japan. The farmer wears practical traditional-style agricultural work clothing, long sleeves, protective gloves and a brimmed work hat. Long sharp thorns are clearly visible along the branches surrounding ripe and developing yuzu fruits. The farmer cautiously reaches between the branches to pick one fruit. Natural early morning light, realistic rural Japanese countryside, close medium camera angle emphasizing the dangerous thorns and difficult harvesting process.",
       "cands": [
         {
           "url": "https://live.staticflickr.com/7262/8151610887_f1a2f82b22_b.jpg",
@@ -81,7 +79,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Citrus_aurantiifolia_in_Kadavoor.jpg",
           "source": "wikimedia",
           "fit": 1.0,
-          "q": "citrus thorn branch"
+          "q": "citrus thorn branches"
         },
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Citrus_aurantiifolia_at_Kadavoor.jpg/1920px-Citrus_aurantiifolia_at_Kadavoor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -94,7 +92,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Citrus_aurantiifolia_at_Kadavoor.jpg",
           "source": "wikimedia",
           "fit": 1.0,
-          "q": "citrus thorn branch"
+          "q": "citrus thorn branches"
         },
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Citrus_aurantiifolia_at_Kadavoor.jpg",
@@ -107,7 +105,7 @@
           "page": "https://commons.wikimedia.org/w/index.php?curid=30883628",
           "source": "openverse",
           "fit": 1.0,
-          "q": "citrus thorn branch"
+          "q": "citrus thorn branches"
         },
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Citrus_aurantiifolia_in_Kadavoor.jpg",
@@ -120,7 +118,7 @@
           "page": "https://commons.wikimedia.org/w/index.php?curid=30883648",
           "source": "openverse",
           "fit": 1.0,
-          "q": "citrus thorn branch"
+          "q": "citrus thorn branches"
         }
       ],
       "slot": "p06_s02",
@@ -130,31 +128,16 @@
     {
       "text": "The trees are also known for handling colder conditions better than many other citrus varieties.",
       "title": "Khả năng chịu lạnh",
-      "desc": "Một cây yuzu vẫn xanh tốt trong khu vườn Nhật Bản giữa thời tiết lạnh, với lớp sương giá nhẹ trên cành lá.",
+      "desc": "Một cây yuzu xanh tốt giữa khu vườn Nhật Bản trong tiết trời lạnh, thể hiện khả năng thích nghi với điều kiện nhiệt độ thấp.",
       "queries": [
-        "frosty citrus tree",
-        "yuzu tree winter",
-        "Japanese winter orchard"
+        "yuzu winter tree",
+        "yuzu citrus tree",
+        "winter citrus orchard"
       ],
-      "query": "yuzu tree cold climate frost winter citrus",
-      "short": "yuzu tree winter",
-      "prompt": "A mature Japanese yuzu tree growing outdoors in a cold mountainous region of Japan during early winter. The evergreen tree retains its dense green foliage and several small yellow yuzu fruits despite the chilly conditions. A light layer of frost rests on nearby grass and surrounding branches, with a subtle cold morning atmosphere. No heavy snowfall obscuring the tree. Contemporary rural Japanese agricultural landscape, soft overcast winter daylight, medium-wide eye-level camera angle, realistic botanical details, documentary nature photography emphasizing the tree's resilience to cold weather.",
-      "label": "Cold Tolerance",
-      "sub": "",
+      "query": "yuzu tree cold winter green leaves Japanese citrus orchard",
+      "short": "yuzu winter tree",
+      "prompt": "A mature Japanese yuzu citrus tree growing outdoors during a cold winter in rural Japan. The evergreen tree has dense green foliage and visible yellow yuzu fruits, with a light dusting of frost on nearby grass and surrounding branches. A quiet traditional Japanese agricultural landscape in the background, bare winter trees and distant hills suggesting cold conditions. No people necessary. Soft overcast winter morning light, eye-level medium-wide documentary photography angle, botanically accurate yuzu tree with characteristic long thorns and dense leaves.",
       "cands": [
-        {
-          "url": "https://live.staticflickr.com/5513/10721386725_1a5af3c8b1_b.jpg",
-          "thumb": "https://api.openverse.org/v1/images/db6f9264-4d7e-41b4-9be0-d2214465e744/thumb/",
-          "width": 1024,
-          "height": 678,
-          "title": "_IGP9616 Colors of Autumn - navel oranges",
-          "author": "niiicedave",
-          "license": "CC BY-SA 2.0",
-          "page": "https://www.flickr.com/photos/33671002@N00/10721386725",
-          "source": "openverse",
-          "fit": 0.534,
-          "q": "frosty citrus tree"
-        },
         {
           "url": "https://live.staticflickr.com/2315/2751261828_c86faa9415_b.jpg",
           "thumb": "https://api.openverse.org/v1/images/84806bcb-44af-4c3b-b1e9-c497ddcf2f74/thumb/",
@@ -166,59 +149,98 @@
           "page": "https://www.flickr.com/photos/49462908@N00/2751261828",
           "source": "openverse",
           "fit": 0.558,
-          "q": "yuzu tree winter"
+          "q": "yuzu winter tree"
         },
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Catalogue_%281899%29_%2820558229951%29.jpg/1920px-Catalogue_%281899%29_%2820558229951%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Catalogue_%281899%29_%2820558229951%29.jpg/500px-Catalogue_%281899%29_%2820558229951%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 2504,
-          "height": 1366,
-          "title": "Catalogue (1899) (20558229951).jpg",
-          "author": "Internet Archive Book Images",
-          "license": "No restrictions",
-          "page": "https://commons.wikimedia.org/wiki/File:Catalogue_(1899)_(20558229951).jpg",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Yuzu_oranges_%286459456959%29.jpg/1920px-Yuzu_oranges_%286459456959%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Yuzu_oranges_%286459456959%29.jpg/500px-Yuzu_oranges_%286459456959%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5054,
+          "height": 3369,
+          "title": "Yuzu oranges (6459456959).jpg",
+          "author": "Nikita from Russian Federation",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Yuzu_oranges_(6459456959).jpg",
           "source": "wikimedia",
           "fit": 1.0,
-          "q": "Japanese winter orchard"
+          "q": "yuzu citrus tree"
         },
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Great_Tit%2C_Lincoln_Inn_Fields_Park%2C_Holborn%2C_London.jpg/1920px-Great_Tit%2C_Lincoln_Inn_Fields_Park%2C_Holborn%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Great_Tit%2C_Lincoln_Inn_Fields_Park%2C_Holborn%2C_London.jpg/500px-Great_Tit%2C_Lincoln_Inn_Fields_Park%2C_Holborn%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 1928,
-          "height": 1984,
-          "title": "Great Tit, Lincoln Inn Fields Park, Holborn, London.jpg",
-          "author": "Keven Law",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Yuzu_amazake.jpg/1920px-Yuzu_amazake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Yuzu_amazake.jpg/500px-Yuzu_amazake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4080,
+          "height": 3072,
+          "title": "Yuzu amazake.jpg",
+          "author": "Syced",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Yuzu_amazake.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "yuzu citrus tree"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Yuzutreeikeda.png/1920px-Yuzutreeikeda.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Yuzutreeikeda.png/500px-Yuzutreeikeda.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2193,
+          "height": 3057,
+          "title": "Yuzutreeikeda.png",
+          "author": "Kujiro",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Yuzutreeikeda.png",
+          "source": "wikimedia",
+          "fit": 0.807,
+          "q": "yuzu citrus tree"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Citrus_%C3%97_junos-Citrus%C3%97junos-IMG_20180822_182150.jpg/1920px-Citrus_%C3%97_junos-Citrus%C3%97junos-IMG_20180822_182150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Citrus_%C3%97_junos-Citrus%C3%97junos-IMG_20180822_182150.jpg/500px-Citrus_%C3%97_junos-Citrus%C3%97junos-IMG_20180822_182150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3024,
+          "height": 4032,
+          "title": "Citrus × junos-Citrus×junos-IMG 20180822 182150.jpg",
+          "author": "Sun Jiao (Interaccoonale)",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Citrus_%C3%97_junos-Citrus%C3%97junos-IMG_20180822_182150.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "yuzu citrus tree"
+        },
+        {
+          "url": "https://live.staticflickr.com/7262/8151610887_f1a2f82b22_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2069b15c-8805-4fb7-8567-9d5aa7dabb52/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Ohio Citrus",
+          "author": "Edsel L",
           "license": "CC BY-SA 2.0",
-          "page": "https://commons.wikimedia.org/wiki/File:Great_Tit,_Lincoln_Inn_Fields_Park,_Holborn,_London.jpg",
-          "source": "wikimedia",
-          "fit": 0.863,
-          "q": "Japanese winter orchard"
+          "page": "https://www.flickr.com/photos/27119975@N00/8151610887",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "yuzu citrus tree"
         },
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Biology_and_man_%281944%29_%2820357251576%29.jpg/1920px-Biology_and_man_%281944%29_%2820357251576%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Biology_and_man_%281944%29_%2820357251576%29.jpg/500px-Biology_and_man_%281944%29_%2820357251576%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 1930,
-          "height": 1498,
-          "title": "Biology and man (1944) (20357251576).jpg",
-          "author": "Internet Archive Book Images",
-          "license": "No restrictions",
-          "page": "https://commons.wikimedia.org/wiki/File:Biology_and_man_(1944)_(20357251576).jpg",
-          "source": "wikimedia",
-          "fit": 0.932,
-          "q": "Japanese winter orchard"
+          "url": "https://live.staticflickr.com/7424/9649675939_e25d76b469_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/b92d3bea-b6a9-436a-8e90-ac8aa0de2dcf/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Yuzu",
+          "author": "305 Seahill",
+          "license": "CC BY-ND 2.0",
+          "page": "https://www.flickr.com/photos/52347715@N02/9649675939",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "yuzu citrus tree"
         },
         {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/The_California_horticulturist_and_floral_magazine_%281870%29_%2814761157226%29.jpg/1920px-The_California_horticulturist_and_floral_magazine_%281870%29_%2814761157226%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/The_California_horticulturist_and_floral_magazine_%281870%29_%2814761157226%29.jpg/500px-The_California_horticulturist_and_floral_magazine_%281870%29_%2814761157226%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "width": 2265,
-          "height": 3685,
-          "title": "The California horticulturist and floral magazine (1870) (14761157226).jpg",
-          "author": "Internet Archive Book Images",
-          "license": "No restrictions",
-          "page": "https://commons.wikimedia.org/wiki/File:The_California_horticulturist_and_floral_magazine_(1870)_(14761157226).jpg",
-          "source": "wikimedia",
-          "fit": 0.784,
-          "q": "Japanese winter orchard"
+          "url": "https://live.staticflickr.com/4007/4315489610_b109eef209_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/45753886-d53d-4e5a-a951-22b04a287d3d/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Early spring Yuzu",
+          "author": "mrlins",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/68467272@N00/4315489610",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "yuzu citrus tree"
         }
       ],
       "slot": "p06_s02_2",
@@ -227,19 +249,30 @@
     },
     {
       "text": "That's one reason they're grown in parts of Japan with relatively cool winters.",
-      "title": "Những vùng trồng yuzu ở Nhật Bản",
-      "desc": "Toàn cảnh một vườn yuzu trên sườn đồi vùng nông thôn Nhật Bản, bao quanh bởi núi non trong tiết trời mùa đông se lạnh.",
+      "title": "Vườn yuzu miền núi Nhật Bản",
+      "desc": "Toàn cảnh những vườn yuzu trồng trên sườn đồi tại vùng nông thôn Nhật Bản, với núi non và khung cảnh mùa đông mát lạnh.",
       "queries": [
-        "Japanese mountain orchard",
         "yuzu orchard Japan",
-        "rural Japan winter"
+        "Japanese mountain orchard",
+        "Kochi yuzu farms"
       ],
-      "query": "Japanese yuzu orchard mountainous countryside cool winter",
-      "short": "yuzu orchard Japan",
-      "prompt": "A scenic Japanese yuzu orchard established on gentle mountain slopes in a relatively cool inland region of Japan. Rows of mature green yuzu trees cover the hillside, with small yellow citrus fruits visible among the foliage. Traditional Japanese rural farmhouses and distant forested mountains establish the Japanese countryside setting. The season is late autumn transitioning into winter, with cool crisp air, slightly overcast natural daylight and subtle mist over the mountains. Contemporary Japan, authentic agricultural landscape, elevated wide-angle documentary photography, realistic geography and vegetation, peaceful rural atmosphere.",
-      "label": "",
-      "sub": "",
+      "query": "Japanese yuzu orchard mountainous countryside cool climate",
+      "short": "Japan yuzu orchard",
+      "prompt": "A real agricultural landscape in rural Kochi Prefecture, Shikoku, Japan, showing rows of mature yuzu citrus trees cultivated along steep green mountain slopes. The orchard follows the natural contours of the hillside, with dense evergreen foliage and small yellow citrus fruits visible among the branches. Distant forested Japanese mountains and a cool, cloudy late-autumn atmosphere establish the relatively cool regional climate. No tropical scenery. Natural diffused daylight, elevated wide documentary photography angle showing the scale and geography of the orchard.",
       "cands": [
+        {
+          "url": "https://live.staticflickr.com/4898/32435221138_eb39bd4184_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d1c2ce5d-8c04-4dd4-b4c4-9a50b5cb0563/thumb/",
+          "width": 1024,
+          "height": 266,
+          "title": "Fukumi-san’s citrus orchard, Setoda Island",
+          "author": "Matthew L Stevens",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/16469445@N00/32435221138",
+          "source": "openverse",
+          "fit": 0.072,
+          "q": "yuzu orchard Japan"
+        },
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Mount_Ozorayama_and_orange_trees.jpg/1920px-Mount_Ozorayama_and_orange_trees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Mount_Ozorayama_and_orange_trees.jpg/500px-Mount_Ozorayama_and_orange_trees.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -329,19 +362,6 @@
           "page": "https://www.flickr.com/photos/22834654@N04/9636292762",
           "source": "openverse",
           "fit": 0.523,
-          "q": "Japanese mountain orchard"
-        },
-        {
-          "url": "https://live.staticflickr.com/7346/9633214269_c3c5f0a4f5_b.jpg",
-          "thumb": "https://api.openverse.org/v1/images/571edb67-e0de-4c81-b39c-0a903ab86ec1/thumb/",
-          "width": 1024,
-          "height": 486,
-          "title": "Morning - Thuya Garden, Mt. Desert Island, Maine",
-          "author": "UGArdener",
-          "license": "CC BY-NC 2.0",
-          "page": "https://www.flickr.com/photos/22834654@N04/9633214269",
-          "source": "openverse",
-          "fit": 0.371,
           "q": "Japanese mountain orchard"
         }
       ],

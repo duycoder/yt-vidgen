@@ -86,6 +86,26 @@ def prompt_for(pr, sid):
     return pr["scenes"].get(sid) or pr["scenes"].get(base_sid(sid), "")
 
 
+def gen_prompt(pr, sid, topic=""):
+    """Prompt for an AI picture, built around the narration line it illustrates (from 🧩 Chia ý) so the picture shows
+    what the voice actually means; the stored visual prompt is only a hint. Falls back to the visual prompt alone."""
+    said = pr.get("shot_text", {}).get(sid, "").strip()
+    idea = prompt_for(pr, sid).strip().rstrip(".")
+    style = re.sub(r",?\s*\b16:9\b", "", pr["style"]).strip().rstrip(".")  # the shape is asked for separately
+    if not said:
+        return f"{idea}. Style: {style}. Sharp focus, highest resolution, landscape."
+    base, k = (sid.rsplit("_", 1) if re.search(r"_s\d+_\d+$", sid) else (sid, "1"))
+    prev = pr.get("shot_text", {}).get(base if k == "2" else f"{base}_{int(k) - 1}", "").strip() if k != "1" else ""
+    return (f"One picture for this moment of a documentary{f' about {topic}' if topic else ''}. "
+            + (f'The narrator has just said: "{prev}" ' if prev else "")
+            + f'Now the narrator says: "{said}" '
+            "The picture must show what this line actually means: the specific thing, action, place, people and time "
+            "it talks about, so a viewer hearing it sees exactly that. If it names a place, a person, an event or a "
+            "use, show that, not just the fruit on a table. If it is a comparison or a feeling, show it concretely. "
+            f"Visual idea (use it only if it fits the line, otherwise change it): {idea}. "
+            f"Style: {style}. Sharp focus, highest resolution.")
+
+
 def slots_of(pr, sid):
     return [vidgen.shot_id(sid, k) for k in range(1, max(1, int(pr.get("shots", {}).get(sid, 1))) + 1)]
 
@@ -133,7 +153,7 @@ LOCK = threading.Lock()  # one heavy job at a time (vidgen.log is global)
 JOB_LABEL = {"plan": "phân cảnh", "generate": "tạo ảnh AI", "autofill": "auto-fill ảnh", "preview": "render nháp",
              "render": "render video", "ideas": "gợi ý chủ đề", "youtube": "kiểm tra YouTube", "script": "viết kịch bản",
              "prompts": "AI nghiên cứu cảnh", "suggest": "AI gợi ý ảnh", "segment": "chia ý", "voices": "tạo giọng đọc",
-             "thumbnail": "tạo thumbnail", "tags": "tạo tags"}
+             "thumbnail": "tạo thumbnail", "tags": "tạo tags", "director": "soạn chỉ đạo dựng", "agent": "AI agent"}
 
 
 def start_job(kind, fn, key=None, heavy=True):
@@ -305,8 +325,11 @@ def project_state(name: str):
     return dict(name=name, texts=[t.name for t in texts], voices=[v.name for v in voices], parts=parts,
                 parse_error=parse_error, plan=plan, style=pr["style"], aspect=pr.get("aspect", "16:9"),
                 video=f"/files/{name}/output/video.mp4?v={int(video.stat().st_mtime)}" if video.exists() else None,
-                agent_videos=[dict(agent=a, label=agents.AGENTS[a], video=f"/files/{name}/{agents.outputs(a)['video']}?v={int(f.stat().st_mtime)}")
-                              for a in agents.AGENTS for f in [p / agents.outputs(a)["video"]] if f.exists()],
+                agent_videos=[dict(agent=a, label=agents.AGENTS[a] + (" (bản sửa)" if t == "improve" else ""),
+                                   path=agents.outputs(a, t)["video"], notes=agents.outputs(a, t)["notes"],
+                                   video=f"/files/{name}/{agents.outputs(a, t)['video']}?v={int(f.stat().st_mtime)}")
+                              for a in agents.AGENTS for t in ("edit", "improve")
+                              for f in [p / agents.outputs(a, t)["video"]] if f.exists()],
                 render_opts=read_json(p / "render.json", {}))
 
 
@@ -673,7 +696,7 @@ def generate(name: str, sid: str, source: str = Body(..., embed=True), aspect: s
         raise HTTPException(400, "unknown AI source")
     pr = prompts_of(p)
     aspect = aspect or pr.get("aspect") or "16:9"
-    prompt = f"{prompt_for(pr, sid)}. {pr['style']}"
+    prompt = gen_prompt(pr, sid, p.name)
     if sid != base_sid(sid) and sid not in pr["scenes"]:  # extra slot without its own prompt: vary the framing
         prompt += " Different composition and camera angle from the previous shot."
 
@@ -951,6 +974,8 @@ def agents_action(agent: str, action: str):
     if agent == "codex" and action in ("test", "login"):
         fn = agents.test_codex if action == "test" else agents.login_codex
         return start_job("agent", lambda job, emit: fn(k, emit), key=f"agent:codex:{action}", heavy=False)
+    if agent == "claude" and action == "test":
+        return start_job("agent", lambda job, emit: agents.test_claude(k, emit), key="agent:claude:test", heavy=False)
     if agent == "antigravity" and action == "test":
         exe = agents.find_antigravity(k)
         if not exe:
@@ -963,7 +988,7 @@ def agents_action(agent: str, action: str):
 
 @app.post("/api/projects/{name}/agent/{task}")
 def run_agent(name: str, task: str, body: dict = Body(default={})):
-    """Hand the project to an AI agent for one task (voice | edit). Codex runs headless as a job; Antigravity is
+    """Hand the project to an AI agent for one task (voice | edit | improve). Codex runs headless as a job; Antigravity is
     opened on the folder and the user pastes the returned sentence into its agent panel."""
     if task not in agents.TASKS:
         raise HTTPException(400, "task must be " + "/".join(agents.TASKS))
@@ -975,18 +1000,39 @@ def run_agent(name: str, task: str, body: dict = Body(default={})):
     if not (p / "output" / "plan.json").exists():
         raise HTTPException(400, "chưa có giọng đọc / plan — tạo giọng đọc trước")
     music = HERE / "music"
-    brief = (agents.write_brief(p, agent, music, read_json(p / "render.json", {})) if task == "edit"
-             else agents.write_voice_brief(p, agent))
-    if agent == "antigravity":
-        try:
-            agents.open_antigravity(p, k)
-        except RuntimeError as e:
-            raise HTTPException(400, str(e))
-        return {"opened": True, "agent": agent, "brief": brief.name, "folder": str(p.resolve()), "ask": agents.prompt(task, p)}
+    ro = read_json(p / "render.json", {})
+    full = None  # the improve task sends its whole prompt; the others send "read <brief file>"
+    if task == "improve":
+        source = body.get("source") or "output/video.mp4"
+        if source not in improve_sources(p):
+            raise HTTPException(400, "chưa có video này — render trước")
+        direction = (body.get("direction") or "").strip()
+        if not direction:
+            raise HTTPException(400, "chưa có chỉ đạo dựng — bấm 📝 Soạn chỉ đạo trước (hoặc tự viết vào ô)")
+        (p / "output" / "improve_direction.md").write_text(direction, encoding="utf-8")
+        plan = read_json(p / "output" / "plan.json", {})
+        full = agents.handoff(p, agent, music, ro, source, direction, timeline_rows(p, plan, ro))
+        brief = p / agents.BRIEF["improve"]
+        brief.write_text(full, encoding="utf-8")
+        (p / agents.outputs(agent, "improve")["work"]).mkdir(exist_ok=True)
+    elif task == "edit":
+        brief = agents.write_brief(p, agent, music, ro)
+    else:
+        brief = agents.write_voice_brief(p, agent)
+    if body.get("prompt_only") or agent not in agents.HEADLESS:  # the prompt to paste into the agent by hand
+        opened = False
+        if agent == "antigravity" and not body.get("prompt_only"):
+            try:
+                agents.open_antigravity(p, k)
+                opened = True
+            except RuntimeError as e:
+                raise HTTPException(400, str(e))
+        return {"opened": opened, "prompt_only": not opened, "agent": agent, "brief": brief.name,
+                "folder": str(p.resolve()), "ask": agents.prompt(task, p), "full": full}
 
     def work(job, emit):
         emit(f"✓ Đã viết {brief.name}")
-        agents.run_codex(p, music, emit, job, k, task)
+        agents.run_agent(agent, p, music, emit, job, k, task, text=full)
 
     return start_job("agent", work, key=f"agent:{task}:{name}", heavy=False)
 
@@ -1127,6 +1173,145 @@ def long_holds(p: Path, plan, args, hook_s=30, hook_max=6, max_s=10):
         return []
     return [f"{len(out)} ảnh đứng quá lâu (người xem dễ bỏ đi; nên 🧩 Chia ý lại hoặc thêm ảnh): "
             + ", ".join(out[:15]) + ("…" if len(out) > 15 else "")]
+
+
+def render_args(ro: dict):
+    """Gap / crossfade as last rendered (render.json keeps the form values as o_*)."""
+    def num(key, d):
+        try:
+            return float(ro.get("o_" + key, d))
+        except (TypeError, ValueError):
+            return d
+    return SimpleNamespace(gap=num("gap", RENDER_DEFAULTS["gap"]), xfade=num("xfade", RENDER_DEFAULTS["xfade"]))
+
+
+def improve_sources(p: Path):
+    """Rendered videos that can be handed to an agent to improve: the app's render and each agent's edit."""
+    cands = ["output/video.mp4"] + [agents.outputs(a, t)["video"] for a in agents.AGENTS for t in ("edit", "improve")]
+    return [c for c in cands if (p / c).exists()]
+
+
+def timeline_rows(p: Path, plan, ro):
+    """Every shot of output/video.mp4: start time, shot id, picture file, the start of its narration."""
+    args, rows, t0 = render_args(ro), [], 0.0
+    own = prompts_of(p).get("shot_text", {})  # the idea each extra picture shows (from 🧩 Chia ý)
+    for part in (plan or {}).get("parts", []):
+        dur = part["duration"] + args.gap
+        last = None
+        for sh in vidgen.expand_shots(p, part["scenes"], dur, args.xfade):
+            a = t0 + sh["start"]
+            im = vidgen.find_image(p / "pics", sh["id"])
+            txt = own.get(sh["id"]) or (sh["text"] if sh["text"] != last else "")
+            words = " ".join(txt.split()[:16]) or "″ (same narration)"
+            last = sh["text"]
+            rows.append(dict(time=f"{int(a // 60)}:{int(a % 60):02d}", shot=sh["id"],
+                             file=f"pics/{im.name}" if im else "(none)", text=words.replace("|", "/")))
+        t0 += dur
+    return rows
+
+
+def improve_checks(p: Path, plan, ro, source="output/video.mp4"):
+    """Measurable problems the reviews taught us to look for, in English for the agent (and shown in the app)."""
+    args, out = render_args(ro), []
+    holds, t0 = [], 0.0
+    for part in plan.get("parts", []):
+        dur = part["duration"] + args.gap
+        shots = vidgen.expand_shots(p, part["scenes"], dur, args.xfade)
+        for i, sh in enumerate(shots):
+            end = shots[i + 1]["start"] if i + 1 < len(shots) else dur
+            a, n = t0 + sh["start"], end - sh["start"]
+            if n > (6 if a < 30 else 10):
+                holds.append(f"{int(a // 60)}:{int(a % 60):02d} ({sh['id']}, {n:.0f}s)")
+        t0 += dur
+    if holds:
+        out.append(f"**Long stills** ({len(holds)}): a picture held >6s in the first 30s or >10s later loses viewers. "
+                   "Split each with more pictures, a real clip, a label or a card: " + ", ".join(holds))
+    first = [r for r in timeline_rows(p, plan, ro) if int(r["time"].split(":")[0]) == 0 and int(r["time"].split(":")[1]) < 30]
+    if len(first) < 6:
+        out.append(f"**Slow hook:** only {len(first)} pictures in the first 30s (aim for a new picture every 3–5s).")
+    pr = prompts_of(p)
+    n_lab, n_shots = len(pr.get("callouts", {})), sum(len(slots_of(pr, s["id"])) for pt in plan.get("parts", []) for s in pt["scenes"])
+    if n_lab < max(3, n_shots // 12):
+        out.append(f"**Few on-screen labels:** {n_lab} for {n_shots} shots. Add a label whenever the voice names a "
+                   "place, variety, year, number or list item.")
+    unk = unlicensed(p, plan)
+    if unk:
+        out.append(f"**Unknown licence** ({len(unk)} pictures, copyright risk on a monetized channel): replace with "
+                   "Wikimedia/Openverse/Pexels pictures or a designed card: " + ", ".join(unk[:20]))
+    c = credits_of(p)
+    ai = [s for s, x in c.items() if x.get("license") == "AI generated"]
+    if ai:
+        out.append(f"**AI pictures** ({len(ai)}): check none shows a real person's face or a wrong country/period; "
+                   "replace any that does with a real photo: " + ", ".join(sorted(ai)[:20]))
+    texts = sorted((p / "texts").glob("*.md"))
+    if texts:
+        tail = texts[0].read_text(encoding="utf-8").strip()[-400:]
+        if "thank" in tail.lower() and "watch" in tail.lower():
+            out.append("**Passive ending:** the script ends with \"thanks for watching\" (needs the creator: script change).")
+        elif "?" not in tail[-200:]:
+            out.append("**Ending:** the video should end on a question to the viewer with a calm 10s end-screen tail.")
+    try:
+        d = vidgen.duration(p / source)
+        want = sum(pt["duration"] for pt in plan["parts"]) + args.gap * len(plan["parts"])
+        if d < want + 4:
+            out.append(f"**No end-screen tail:** the video is {d:.0f}s; add a calm, moving, text-free 10s tail "
+                       "after the last question for the YouTube end screen.")
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+@app.get("/api/projects/{name}/improve")
+def improve_info(name: str):
+    """What the 🔧 improve box shows: videos to choose from, the remembered review, the automatic checks."""
+    p = proj_dir(name)
+    plan = read_json(p / "output" / "plan.json", None)
+    if not plan:
+        return {"sources": [], "review": "", "checks": []}
+    rv, dr = p / "output" / "review.md", p / "output" / "improve_direction.md"
+    inp = read_json(p / "output" / "improve_input.json", {})
+    return {"sources": improve_sources(p), "review": rv.read_text(encoding="utf-8") if rv.exists() else "",
+            "notes": inp.get("notes", ""), "focus": inp.get("focus", ""), "site": inp.get("site", ""),
+            "direction": dr.read_text(encoding="utf-8") if dr.exists() else "",
+            "checks": improve_checks(p, plan, read_json(p / "render.json", {}))}
+
+
+@app.post("/api/projects/{name}/improve/draft")
+def improve_draft(name: str, body: dict = Body(default={})):
+    """📝 The director: an AI reads the feedback, the creator's notes, the script and the timeline of the current cut
+    and writes the brief for THIS video (goals, scene plan, must-do vs suggestions, checks). The creator can edit it
+    before it goes to the agent."""
+    p = proj_dir(name)
+    plan = read_json(p / "output" / "plan.json", None)
+    if not plan:
+        raise HTTPException(400, "chưa có giọng đọc / plan")
+    source = body.get("source") or "output/video.mp4"
+    if source not in improve_sources(p):
+        raise HTTPException(400, "chưa có video này — render trước")
+    review, notes, focus = (str(body.get(x) or "").strip() for x in ("review", "notes", "focus"))
+    if not (review or notes):
+        raise HTTPException(400, "dán nhận xét hoặc ghi yêu cầu của anh trước")
+    site = body.get("site") or "gemini"
+    (p / "output" / "review.md").write_text(review, encoding="utf-8")
+    write_json(p / "output" / "improve_input.json", dict(notes=notes, focus=focus, site=site, source=source))
+    ro = read_json(p / "render.json", {})
+    texts = sorted((p / "texts").glob("*.md"))
+    script = texts[0].read_text(encoding="utf-8") if texts else ""
+
+    def work(job, emit):
+        emit("Gom kịch bản, mốc thời gian, nhận xét…")
+        prompt = agents.director_prompt(p, review, notes, focus, improve_checks(p, plan, ro, source),
+                                        timeline_rows(p, plan, ro), script)
+        emit(f"Hỏi {site} soạn chỉ đạo dựng cho video này… ({len(prompt) // 1000}k ký tự)")
+        k = {**keys(), "_CANCEL": lambda: job["cancel"]}
+        text, found = agents.clean_direction(studio.ask(site, prompt, k, log=emit))
+        if found < 4 or len(text) < 200:
+            raise RuntimeError(f"AI trả lời không đúng dạng (chỉ thấy {found}/8 mục) — bấm soạn lại hoặc đổi AI: " + text[:300])
+        (p / "output" / "improve_direction.md").write_text(text, encoding="utf-8")
+        job["result"] = {"direction": text}
+        emit(f"✓ Xong: {found}/8 mục. Xem / sửa trong ô bên dưới rồi gửi cho agent.")
+
+    return start_job("director", work, key=f"director:{name}", heavy=False)
 
 
 def unlicensed(p: Path, plan):
@@ -1732,7 +1917,7 @@ def segment_scene(p: Path, base: str, site: str, k: dict, emit, plan=None):
     yt = read_json(p / "youtube.json", {})
     prompt = studio.SEGMENT_PROMPT.format(rules=studio.IMAGE_RULES, title=yt.get("title") or f"The History of {p.name}", topic=p.name,
                                           part=part["num"], part_title=part["title"], text=scene["text"], secs=secs,
-                                          prev=prev, next=nxt, lo=min(2, hi), hi=hi,
+                                          prev=prev, next=nxt, lo=1, hi=hi,
                                           hook="; this is the HOOK of the video, so change every 3-5 seconds" if hook else "")
     rows = [r for r in studio.parse_json_block(studio.ask(site, prompt, k, log=emit)) if r.get("text")]
     if not rows:
@@ -1766,6 +1951,110 @@ def segment_scene(p: Path, base: str, site: str, k: dict, emit, plan=None):
                         for j, r in enumerate(rows)]}
     write_json(p / "output" / "segments" / f"{base}.json", res)
     return res
+
+
+FIND_PROMPT = """Search the web and show me real photos (not AI generated, do not draw anything) for this moment
+of a documentary about {topic}.
+{prev}The narrator says: "{line}"
+Show 3 to 4 photos that show exactly what this line means: the specific thing, action, place, people and time it
+talks about, so a viewer hearing it sees exactly that. If the line names a place, a person, an event or a use, show
+that, not just the fruit on a table. Prefer large, sharp landscape photos. Do not ask questions."""
+
+
+def _og_image(page_url: str):
+    """The main image of a web page (og:image / twitter:image), for when the AI gives a page instead of an image link."""
+    r = requests.get(page_url, headers=sources.UA, timeout=60)
+    r.raise_for_status()
+    for pat in (r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image',
+                r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)'):
+        m = re.search(pat, r.text, re.I)
+        if m:
+            return requests.compat.urljoin(page_url, m.group(1).replace("&amp;", "&"))
+    return None
+
+
+def _fetch_candidate(c: dict):
+    """Download one candidate: its image link, else the page's main image. Returns (bytes, w, h, url) or None."""
+    for url in [c.get("image_url")] + (["og"] if c.get("page_url") else []):
+        try:
+            if url == "og":
+                url = _og_image(c["page_url"])
+            if not url or not url.startswith("http"):
+                continue
+            data = download(url)
+            w, h = Image.open(io.BytesIO(data)).size
+            return data, w, h, url
+        except Exception:  # noqa: BLE001
+            continue
+    return None
+
+
+def find_segments(p: Path, res: dict, site: str, k: dict, emit, overwrite=False, used=None):
+    """For each idea of a segmented scene, ChatGPT (or another web AI) searches the web and shows photos; the app takes
+    the photos shown in its answer: the first landscape >= 1280 px wide, else the biggest landscape (a bigger copy from
+    the source page's main image when the shown one is a thumbnail). Licences are unknown: credited as such."""
+    import browser_ai
+    used = used if used is not None else set()
+    n, prev = 0, ""
+    for x in res.get("segments", []):
+        line = (x.get("text") or "").strip()
+        if k.get("_CANCEL") and k["_CANCEL"]():
+            break
+        if not line or (not overwrite and vidgen.find_image(p / "pics", x["slot"])):
+            prev = line
+            continue
+        emit(f"{x['slot']}: {site} tìm ảnh cho \"{line[:70]}…\"")
+        prompt = FIND_PROMPT.format(topic=p.name, line=line,
+                                    prev=f'The narrator has just said: "{prev}"\n' if prev else "")
+        prev = line
+        try:
+            shown = browser_ai.find_images(site, prompt, log=emit, cancel=k.get("_CANCEL"), **browser_ai.cfg(k, site))
+        except Exception as e:  # noqa: BLE001
+            emit(f"{x['slot']}: lỗi — {e}")
+            continue
+        shown = [im for im in shown if im["w"] >= im["h"] and (im.get("link") or im["src"]) not in used]
+        for im in shown:  # thumbnail -> try the source page's main image for a bigger copy
+            if im["w"] < 1280 and im.get("link", "").startswith("http"):
+                try:
+                    big = _fetch_candidate({"page_url": im["link"]})
+                    if big and big[1] > im["w"] and big[1] >= big[2]:
+                        im.update(data=big[0], w=big[1], h=big[2], src=big[3])
+                except Exception:  # noqa: BLE001
+                    pass
+        pick = next((im for im in shown if im["w"] >= 1280), None) or max(shown, key=lambda im: im["w"] * im["h"], default=None)
+        if not pick:
+            emit(f"{x['slot']}: không có ảnh ngang dùng được — mở 🧩 để tìm tay hoặc ✨ AI tạo")
+            continue
+        used.add(pick.get("link") or pick["src"])
+        save_image(p, x["slot"], pick["data"], {"source": "web (tìm bằng " + site + ")", "title": pick.get("alt", "")[:120],
+                                                "page": pick.get("link") or "", "url": pick["src"] if pick["src"].startswith("http") else "",
+                                                "license": "unknown (licence unknown - check before publishing)"})
+        emit(f"{x['slot']}: ✓ {pick['w']}×{pick['h']} {(pick.get('link') or '')[:80]}")
+        n += 1
+    return n
+
+
+def ai_fill_segments(p: Path, res: dict, source: str, k: dict, emit, overwrite=False):
+    """Generate the picture of every idea of a segmented scene with an AI source, prompted with its narration line."""
+    n = 0
+    for x in res.get("segments", []):
+        if k.get("_CANCEL") and k["_CANCEL"]():
+            break
+        if not overwrite and vidgen.find_image(p / "pics", x["slot"]):
+            continue
+        prompt = gen_prompt(prompts_of(p), x["slot"], p.name)
+        emit(f"{x['slot']}: {source} vẽ \"{(x.get('text') or '')[:70]}…\"")
+        try:
+            data = sources.generate(source, prompt, {**k, "_ASPECT": "3:2"})  # 1920x1280 or closest
+            save_image(p, x["slot"], data, {"source": source, "title": "AI generated", "license": "AI generated",
+                                            "prompt": prompt})
+            w, h = Image.open(io.BytesIO(data)).size
+            emit(f"{x['slot']}: ✓ {w}×{h}" + ("" if w >= 1500 else " (nhỏ — nên vẽ lại)"))
+            n += 1
+        except Exception as e:  # noqa: BLE001
+            emit(f"{x['slot']}: lỗi — {e}")
+    return n
 
 
 def autopick_segments(p: Path, res: dict, used: set, emit, overwrite=False):
@@ -1832,6 +2121,9 @@ def segment_all(name: str, opts: dict = Body(default={})):
     if not plan:
         raise HTTPException(400, "run plan first")
     redo = bool(opts.get("redo"))
+    fill = opts.get("fill") or "photo"  # "photo" = best real photo, or an AI source (e.g. web_chatgpt) generates each idea
+    if fill not in ("photo", "find_chatgpt", "find_gemini") and sources.SOURCES.get(fill, {}).get("kind") != "ai":
+        raise HTTPException(400, "unknown AI source")
     ids = [s["id"] for pt in plan["parts"] for s in pt["scenes"]]
 
     def work(job, emit):
@@ -1851,7 +2143,12 @@ def segment_all(name: str, opts: dict = Body(default={})):
                     emit(f"── {base} ({i + 1}/{len(ids)})")
                     res = segment_scene(p, base, site, k, emit, plan)
                     done += 1
-                picked += autopick_segments(p, res, used, emit)
+                if fill == "photo":
+                    picked += autopick_segments(p, res, used, emit)
+                elif fill.startswith("find_"):
+                    picked += find_segments(p, res, fill[5:], k, emit, overwrite=redo, used=used)
+                else:
+                    picked += ai_fill_segments(p, res, fill, k, emit, overwrite=redo)
             except Exception as e:  # noqa: BLE001
                 fail += 1
                 emit(f"{base}: lỗi — {e}")
@@ -1878,7 +2175,7 @@ def generate_all(name: str, sid: str, opts: dict = Body(...)):
         for i, slot in enumerate(slots):
             if job["cancel"]:
                 break
-            prompt = f"{prompt_for(pr, slot)}. {pr['style']}"
+            prompt = gen_prompt(pr, slot, p.name)
             emit(f"{slot} ({i + 1}/{len(slots)}): {source}, khổ {aspect}")
             try:
                 data = sources.generate(source, prompt, {**keys(), "_ASPECT": aspect, "_CANCEL": lambda: job["cancel"]})
