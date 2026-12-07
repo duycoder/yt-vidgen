@@ -24,6 +24,8 @@ import agents
 import shorts
 import sources
 import studio
+import thumbs
+import tiktok
 import vidgen
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -154,7 +156,8 @@ LOCK = threading.Lock()  # one heavy job at a time (vidgen.log is global)
 JOB_LABEL = {"plan": "phân cảnh", "generate": "tạo ảnh AI", "autofill": "auto-fill ảnh", "preview": "render nháp",
              "render": "render video", "ideas": "gợi ý chủ đề", "youtube": "kiểm tra YouTube", "script": "viết kịch bản",
              "prompts": "AI nghiên cứu cảnh", "suggest": "AI gợi ý ảnh", "segment": "chia ý", "voices": "tạo giọng đọc",
-             "thumbnail": "tạo thumbnail", "tags": "tạo tags", "director": "soạn chỉ đạo dựng", "agent": "AI agent", "short": "Shorts"}
+             "thumbnail": "tạo thumbnail", "tags": "tạo tags", "director": "soạn chỉ đạo dựng", "agent": "AI agent", "short": "Shorts", "tiktok": "TikTok",
+             "thumb_hooks": "gợi ý hook", "thumb_chars": "gợi ý nhân vật"}
 
 
 def start_job(kind, fn, key=None, heavy=True):
@@ -1050,9 +1053,26 @@ def short_dir(p: Path, sid: str):
 def get_shorts(name: str):
     p = proj_dir(name)
     ideas = read_json(shorts.shorts_dir(p) / "ideas.json", {})
-    return {"styles": [{"id": k, "label": v["label"], "desc": v["desc"], "needs": v.get("needs")} for k, v in shorts.STYLES.items()],
+    return {"styles": [{"id": k, "label": v["label"], "desc": v["desc"], "needs": v.get("needs")}
+                       for k, v in shorts.STYLES.items()],
             "items": shorts.listing(p), "ideas": ideas.get("ideas", []), "ideas_style": ideas.get("style", ""),
             "agents": agents.available(keys()), "voices": studio.VOICES, "project_voice": studio.voice_cfg(p)["voice"]}
+
+
+def write_short(p: Path, style: str, site: str, idea: str, secs: int, k: dict, emit):
+    """AI writes one short -> shorts/NN-style-slug/. Returns its folder."""
+    st = shorts.STYLES[style]
+    prompt = shorts.SCRIPT_PROMPT.format(seconds=secs, topic=p.name, style=st["label"], desc=st["desc"],
+                                         rules=st["rules"], idea=idea, words=round(secs * 2.4),
+                                         script=shorts.long_script(p))
+    data = shorts.parse_object(studio.ask(site, prompt, k, log=emit))
+    if not data.get("scenes"):
+        raise RuntimeError("AI không trả về cảnh nào")
+    return shorts.new_short(p, style, {**data, "idea": idea, "seconds": secs})
+
+
+def short_secs(style, v):
+    return max(20, min(60, int(v or 45)))
 
 
 @app.post("/api/projects/{name}/shorts/ideas")
@@ -1085,19 +1105,13 @@ def short_create(name: str, opts: dict = Body(default={})):
         raise HTTPException(400, "style / site không hợp lệ")
     if not idea:
         raise HTTPException(400, "chọn hoặc nhập 1 ý tưởng")
-    st, secs = shorts.STYLES[style], max(20, min(60, int(opts.get("seconds") or 45)))
+    st, secs = shorts.STYLES[style], short_secs(style, opts.get("seconds"))
 
     def work(job, emit):
         emit(f"AI ({site}) viết kịch bản short {secs}s, kiểu {st['label']}…")
-        prompt = shorts.SCRIPT_PROMPT.format(seconds=secs, topic=p.name, style=st["label"], desc=st["desc"],
-                                             rules=st["rules"], idea=idea, words=round(secs * 2.4),
-                                             script=shorts.long_script(p))
-        data = shorts.parse_object(studio.ask(site, prompt, {**keys(), "_CANCEL": lambda: job["cancel"]}, log=emit))
-        if not data.get("scenes"):
-            raise RuntimeError("AI không trả về cảnh nào")
-        sd = shorts.new_short(p, style, {**data, "idea": idea, "seconds": secs})
+        sd = write_short(p, style, site, idea, secs, {**keys(), "_CANCEL": lambda: job["cancel"]}, emit)
         job["result"] = {"id": sd.name}
-        emit(f"✓ {len(data['scenes'])} cảnh → shorts/{sd.name}/script.md — đọc, sửa, rồi 🎙 thu giọng")
+        emit(f"✓ {len(shorts.load(sd)['scenes'])} cảnh → shorts/{sd.name}/script.md — đọc, sửa, rồi 🎙 thu giọng")
 
     return start_job("short", work, key=f"short_new:{name}", heavy=False)
 
@@ -1107,9 +1121,12 @@ def short_save(name: str, sid: str, body: dict = Body(...)):
     p = proj_dir(name)
     sd = short_dir(p, sid)
     data = shorts.load(sd)
+    old = data.get("scenes") or []
     for k in ("title", "caption", "scenes", "sources"):
         if k in body:
             data[k] = body[k]
+    if "scenes" in body:  # the editor sends voice/text/visual only: keep each scene's other fields
+        data["scenes"] = [{**(old[i] if i < len(old) else {}), **s} for i, s in enumerate(data["scenes"])]
     data["scenes"] = [s for s in data["scenes"] if (s.get("voice") or "").strip()]
     shorts.save(sd, data)
     return {"ok": True}
@@ -1164,6 +1181,195 @@ def short_agent(name: str, sid: str, body: dict = Body(default={})):
                          want=f"shorts/{sd.name}/short.mp4", reply=sd / f"agent_{agent}_reply.md")
 
     return start_job("agent", work, key=f"agent:short:{name}:{sid}", heavy=False)
+
+
+# ----------------------------------------------------------------- 🎬 TikTok story episodes (not Shorts)
+def tk_dir(p: Path, eid: str):
+    ed = tiktok.tiktok_dir(p) / Path(eid).name
+    if not (ed / "episode.json").exists():
+        raise HTTPException(404, "không có tập này")
+    return ed
+
+
+@app.get("/api/projects/{name}/tiktok")
+def get_tiktok(name: str):
+    p = proj_dir(name)
+    ideas = read_json(tiktok.tiktok_dir(p) / "ideas.json", {})
+    return {"items": tiktok.listing(p), "ideas": ideas.get("ideas", []), "seconds": tiktok.SECONDS,
+            "destination": tiktok.destination(p), "character": tiktok.character_of(p),
+            "character_art": tiktok.character_art(p), "voices": studio.VOICES, "narrator": tiktok.NARRATOR,
+            "agents": agents.available(keys())}
+
+
+@app.put("/api/projects/{name}/tiktok/settings")
+def tiktok_settings(name: str, body: dict = Body(...)):
+    """Where episodes send viewers: the long video's YouTube URL and whether a clickable bio link is confirmed."""
+    p = proj_dir(name)
+    url = (body.get("video_url") or "").strip()
+    if url and not re.match(r"https://(www\.)?(youtube\.com|youtu\.be)/", url):
+        raise HTTPException(400, "link phải là https://youtube.com/… hoặc https://youtu.be/…")
+    yt = read_json(p / "youtube.json", {})
+    yt.update(video_url=url, bio_link=bool(body.get("bio_link")))
+    write_json(p / "youtube.json", yt)
+    return tiktok.destination(p)
+
+
+def write_episode(p: Path, site: str, idea: str, secs: int, k: dict, emit):
+    """AI writes one ~60 s story episode -> tiktok/NN-slug/. The first episode of a fruit fixes its hero."""
+    data = tiktok.clean(shorts.parse_object(studio.ask(site, tiktok.episode_prompt(p, idea, secs), k, log=emit)))
+    if not data["beats"]:
+        raise RuntimeError("AI không trả về lời thoại nào")
+    h = tiktok.hero(data)
+    if h and not tiktok.character_of(p):
+        tiktok.save_character(p, h)
+        emit(f"✓ nhân vật {h.get('name')} lưu ở character/character.json (mọi tập sau dùng lại)")
+    return tiktok.new_episode(p, {**data, "idea": idea, "seconds": secs})
+
+
+def _ai_site(opts):
+    site = opts.get("site", "chatgpt")
+    if site not in AI_SITES:
+        raise HTTPException(400, "site không hợp lệ")
+    return site
+
+
+@app.post("/api/projects/{name}/tiktok/ideas")
+def tiktok_ideas(name: str, opts: dict = Body(default={})):
+    """💡 AI suggests 3 story ideas (different story, different facts) from the long video's script."""
+    p, site, secs = proj_dir(name), _ai_site(opts), tiktok.secs(opts.get("seconds"))
+
+    def work(job, emit):
+        ideas = studio.parse_json_block(studio.ask(site, tiktok.ideas_prompt(p, 3, secs),
+                                                   {**keys(), "_CANCEL": lambda: job["cancel"]}, log=emit))
+        tiktok.tiktok_dir(p).mkdir(exist_ok=True)
+        write_json(tiktok.tiktok_dir(p) / "ideas.json", {"ideas": ideas})
+        job["result"] = {"ideas": ideas}
+        emit(f"✓ {len(ideas)} ý tưởng")
+
+    return start_job("tiktok", work, key=f"tiktok_ideas:{name}", heavy=False)
+
+
+@app.post("/api/projects/{name}/tiktok")
+def tiktok_create(name: str, opts: dict = Body(default={})):
+    """✍ AI writes one story episode for an idea (editable before the voice)."""
+    p, site, secs = proj_dir(name), _ai_site(opts), tiktok.secs(opts.get("seconds"))
+    idea = (opts.get("idea") or "").strip()
+    if not idea:
+        raise HTTPException(400, "chọn hoặc nhập 1 ý tưởng")
+
+    def work(job, emit):
+        emit(f"AI ({site}) viết tập TikTok ~{secs}s…")
+        ed = write_episode(p, site, idea, secs, {**keys(), "_CANCEL": lambda: job["cancel"]}, emit)
+        job["result"] = {"id": ed.name}
+        emit(f"✓ {len(tiktok.load(ed)['beats'])} câu thoại → tiktok/{ed.name}/script.md — đọc, sửa, rồi 🎙 thu giọng")
+
+    return start_job("tiktok", work, key=f"tiktok_new:{name}", heavy=False)
+
+
+@app.post("/api/projects/{name}/tiktok/batch")
+def tiktok_batch(name: str, opts: dict = Body(default={})):
+    """📦 Weekly batch: 3 episodes of one fruit, one after another (the first fixes the hero the next ones reuse).
+    Uses the saved ideas, else asks for 3 first."""
+    p, site, secs = proj_dir(name), _ai_site(opts), tiktok.secs(opts.get("seconds"))
+
+    def work(job, emit):
+        k = {**keys(), "_CANCEL": lambda: job["cancel"]}
+        ideas = read_json(tiktok.tiktok_dir(p) / "ideas.json", {}).get("ideas")
+        if not ideas:
+            emit("AI gợi ý 3 câu chuyện…")
+            ideas = studio.parse_json_block(studio.ask(site, tiktok.ideas_prompt(p, 3, secs), k, log=emit))
+            tiktok.tiktok_dir(p).mkdir(exist_ok=True)
+            write_json(tiktok.tiktok_dir(p) / "ideas.json", {"ideas": ideas})
+        made = []
+        for i, x in enumerate(ideas[:3]):
+            if job["cancel"]:
+                emit("đã dừng theo yêu cầu")
+                break
+            job["progress"] = i / 3
+            emit(f"── tập {i + 1}/3: {x.get('title', '')}")
+            try:
+                ed = write_episode(p, site, tiktok_idea_text(x), secs, k, emit)
+                made.append(ed.name)
+                emit(f"✓ tiktok/{ed.name}/")
+            except Exception as e:  # noqa: BLE001
+                emit(f"tập {i + 1}: lỗi — {e}")
+        job["result"] = {"ids": made}
+        emit(f"✓ xong {len(made)}/3 tập — đọc, sửa từng tập, rồi 🎙 thu giọng và ▶ dựng")
+
+    return start_job("tiktok", work, key=f"tiktok_batch:{name}", heavy=False)
+
+
+def tiktok_idea_text(x: dict):
+    return (f"{x.get('title', '')} — {x.get('logline', '')} Facts: {x.get('fact', '')}. "
+            f"Hook: {x.get('hook', '')}. Payoff: {x.get('why', '')}")
+
+
+@app.put("/api/projects/{name}/tiktok/{eid}")
+def tiktok_save(name: str, eid: str, body: dict = Body(...)):
+    """The editor sends title, caption, end_card, voices and beats (shot, speaker, line, text, visual); each beat
+    keeps its generation prompt by position. A beat with an empty line is dropped."""
+    p = proj_dir(name)
+    ed = tk_dir(p, eid)
+    data = tiktok.load(ed)
+    old = data.get("beats") or []
+    for k in ("title", "caption", "end_card", "logline"):
+        if k in body:
+            data[k] = body[k]
+    if "beats" in body:
+        data["beats"] = [{**(old[i] if i < len(old) else {}), **b} for i, b in enumerate(body["beats"])]
+    if isinstance(body.get("voices"), dict):
+        data["voices"] = {s: v for s, v in body["voices"].items() if v in studio.VOICES}
+    tiktok.save(ed, tiktok.clean(data))
+    return {"ok": True}
+
+
+@app.post("/api/projects/{name}/tiktok/{eid}/voice")
+def tiktok_voice(name: str, eid: str, body: dict = Body(default={})):
+    """🎙 Every line read by its speaker's voice -> voice.m4a + timings.json."""
+    p = proj_dir(name)
+    ed = tk_dir(p, eid)
+    voices = {s: v for s, v in (body.get("voices") or {}).items() if v in studio.VOICES}
+
+    def work(job, emit):
+        tiktok.make_voice(p, ed, log=emit, voices=voices, speed=body.get("speed") or None)
+
+    return start_job("tiktok", work, key=f"tiktok_voice:{name}:{eid}")
+
+
+@app.post("/api/projects/{name}/tiktok/{eid}/agent")
+def tiktok_agent(name: str, eid: str, body: dict = Body(default={})):
+    """▶ Codex / Claude Code animate the episode in the background, or Antigravity gets a one-line prompt to paste."""
+    p = proj_dir(name)
+    ed = tk_dir(p, eid)
+    if not (ed / "voice.m4a").exists():
+        raise HTTPException(400, "chưa có giọng đọc — bấm 🎙 Thu giọng trước")
+    k = keys()
+    agent = body.get("agent") or "codex"
+    if agent not in agents.AGENTS:
+        raise HTTPException(400, "agent must be " + "/".join(agents.AGENTS))
+    music = HERE / "music"
+    full = tiktok.handoff(p, ed, agent, music)
+    (ed / "TIKTOK_PROMPT.md").write_text(full, encoding="utf-8")
+    (ed / "work").mkdir(exist_ok=True)
+    if body.get("prompt_only") or agent not in agents.HEADLESS:
+        opened = ""
+        if agent == "antigravity" and not body.get("prompt_only"):
+            try:
+                agents.open_antigravity(p, k)
+                opened = "Antigravity"
+            except Exception as e:  # noqa: BLE001
+                opened = f"(không mở được Antigravity: {e})"
+        short = (f"Read tiktok/{ed.name}/TIKTOK_PROMPT.md and follow it exactly. Write every output file inside "
+                 f"tiktok/{ed.name}/ (and the character art in character/) and change nothing else.")
+        return {"prompt_only": True, "agent": agent, "brief": "TIKTOK_PROMPT.md", "folder": str(ed.resolve()),
+                "full": full, "short": short, "opened": opened}
+
+    def work(job, emit):
+        emit(f"✓ Đã viết tiktok/{ed.name}/TIKTOK_PROMPT.md")
+        agents.run_agent(agent, p, music, emit, job, k, task="tiktok", text=full,
+                         want=f"tiktok/{ed.name}/tiktok.mp4", reply=ed / f"agent_{agent}_reply.md")
+
+    return start_job("agent", work, key=f"agent:tiktok:{name}:{eid}", heavy=False)
 
 
 @app.get("/api/projects/{name}/agent_voices")
@@ -1717,6 +1923,200 @@ def del_thumbnail(name: str, fname: str):
     if f.exists():
         f.unlink()
     return {"items": thumbs_of(name)}
+
+
+# ----------------------------------------------------------------- 🖼 thumbnail designer (thumbs.py)
+FONT_DIR = HERE / "static" / "fonts"
+
+
+@app.get("/fonts/{fname}")
+def get_font(fname: str):
+    f = FONT_DIR / Path(fname).name
+    if not f.is_file():
+        raise HTTPException(404, "no such font")
+    return FileResponse(f, headers={"Cache-Control": "max-age=86400"})
+
+
+@app.get("/api/thumb_templates")
+def get_thumb_templates():
+    return {"items": thumbs.load_templates(), "fonts": thumbs.FONTS}
+
+
+@app.post("/api/thumb_templates")
+def save_thumb_template(t: dict = Body(...)):
+    try:
+        return {"items": thumbs.upsert_template(t)}
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.delete("/api/thumb_templates/{tid}")
+def del_thumb_template(tid: str):
+    return {"items": thumbs.delete_template(tid)}
+
+
+def thumb_bgs(name: str):
+    """Pictures usable as a thumbnail background: AI backgrounds / uploads / video frames (output/thumb_bg),
+    then the project's own pictures."""
+    p = proj_dir(name)
+    url = lambda f: f"/files/{name}/{f.relative_to(p).as_posix()}?v={int(f.stat().st_mtime)}"
+    d = p / "output" / "thumb_bg"
+    own = sorted(d.glob("*.jpg"), key=lambda f: f.stat().st_mtime, reverse=True) if d.exists() else []
+    group = lambda f: {"ai": "AI", "up": "tải lên", "frame": "khung hình video"}.get(f.name.split("_")[0], "khác")
+    pics = sorted(f for f in (p / "pics").glob("*") if f.suffix.lower() in vidgen.IMG_EXT) if (p / "pics").exists() else []
+    return [{"url": url(f), "name": f.name, "group": group(f)} for f in own] + \
+           [{"url": url(f), "name": f.name, "group": "ảnh dự án"} for f in pics]
+
+
+@app.get("/api/projects/{name}/thumb_bgs")
+def get_thumb_bgs(name: str):
+    p = proj_dir(name)
+    yt = read_json(p / "youtube.json", {})
+    design = read_json(p / "output" / "thumb_design.json", None)
+    return {"items": thumb_bgs(name), "design": design, "title": yt.get("title") or f"The History of {p.name}"}
+
+
+@app.post("/api/projects/{name}/thumb_bg/upload")
+async def upload_thumb_bg(name: str, file: UploadFile = File(...)):
+    from PIL import Image
+    p = proj_dir(name)
+    try:
+        img = Image.open(io.BytesIO(await file.read()))
+    except Exception:  # noqa: BLE001
+        raise HTTPException(400, "không đọc được ảnh")
+    f = thumbs.save_jpeg(img, p / "output" / "thumb_bg" / f"up_{time.strftime('%Y%m%d_%H%M%S')}.jpg")
+    return {"items": thumb_bgs(name), "url": f"/files/{name}/output/thumb_bg/{f.name}?v={int(f.stat().st_mtime)}"}
+
+
+@app.post("/api/projects/{name}/thumb_bg/frames")
+def thumb_frames(name: str, opts: dict = Body(default={})):
+    """Grab n evenly spaced frames from the rendered video as background candidates."""
+    p = proj_dir(name)
+    v = p / "output" / "video.mp4"
+    if not v.exists():
+        raise HTTPException(400, "chưa có output/video.mp4 — render trước")
+    n = max(1, min(16, int(opts.get("n") or 8)))
+    dur = vidgen.duration(v)
+    d = p / "output" / "thumb_bg"
+    d.mkdir(parents=True, exist_ok=True)
+    for old in d.glob("frame_*.jpg"):
+        old.unlink()
+    for i in range(n):
+        t = dur * (i + 0.5) / n
+        vidgen.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(v),
+                    "-frames:v", "1", "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+                    "-q:v", "3", str(d / f"frame_{i + 1:02d}_{int(t)}s.jpg")])
+    return {"items": thumb_bgs(name)}
+
+
+@app.delete("/api/projects/{name}/thumb_bg/{fname}")
+def del_thumb_bg(name: str, fname: str):
+    f = proj_dir(name) / "output" / "thumb_bg" / Path(fname).name
+    if f.exists():
+        f.unlink()
+    return {"items": thumb_bgs(name)}
+
+
+def story_of(p: Path, n=2500):
+    plan = read_json(p / "output" / "plan.json", {"parts": []})
+    return " ".join(s["text"] for pt in plan["parts"] for s in pt["scenes"])[:n]
+
+
+def _thumb_ask(name, opts, prompt_tpl, kind, label):
+    p = proj_dir(name)
+    site = opts.get("site", "chatgpt")
+    if site not in AI_SITES:
+        raise HTTPException(400, "site must be " + "/".join(AI_SITES))
+    yt = read_json(p / "youtube.json", {})
+    prompt = prompt_tpl.format(title=yt.get("title") or f"The History of {p.name}", topic=p.name, story=story_of(p))
+
+    def work(job, emit):
+        res = studio.parse_json_block(studio.ask(site, prompt, {**keys(), "_CANCEL": lambda: job["cancel"]}, log=emit))
+        if not isinstance(res, list) or not res:
+            raise RuntimeError("AI không trả về danh sách")
+        job["result"] = res
+        emit(f"✓ {len(res)} {label}")
+
+    return start_job(kind, work, key=f"{kind}:{name}", heavy=False)
+
+
+@app.post("/api/projects/{name}/thumb_hooks")
+def thumb_hooks(name: str, opts: dict = Body(default={})):
+    """💡 5 hooks of 2-3 words from the script (text only, no image)."""
+    return _thumb_ask(name, opts, thumbs.HOOKS_PROMPT, "thumb_hooks", "hook")
+
+
+@app.post("/api/projects/{name}/thumb_characters")
+def thumb_characters(name: str, opts: dict = Body(default={})):
+    """🧑 4-6 people from the script who could stand next to the fruit, surprising ones marked."""
+    return _thumb_ask(name, opts, thumbs.CHARACTERS_PROMPT, "thumb_chars", "nhân vật")
+
+
+@app.post("/api/projects/{name}/thumb_bg/ai")
+def thumb_bg_ai(name: str, opts: dict = Body(default={})):
+    """🎨 AI paints n backgrounds that follow a template's layout (empty side for the text, no text at all)."""
+    p = proj_dir(name)
+    site = opts.get("site", "web_chatgpt")
+    if site not in THUMB_SITES:
+        raise HTTPException(400, "site must be " + "/".join(THUMB_SITES))
+    tpl = next((t for t in thumbs.load_templates() if t["id"] == opts.get("template")), None) or opts.get("tpl")
+    if not tpl:
+        raise HTTPException(400, "chưa chọn mẫu")
+    prompt = thumbs.bg_prompt(tpl, p.name, (opts.get("character") or "").strip())
+    n = max(1, min(4, int(opts.get("n") or 2)))
+
+    def work(job, emit):
+        import browser_ai
+        made = []
+        for i in range(n):
+            if job["cancel"]:
+                break
+            emit(f"nền {i + 1}/{n}: {site}…")
+            try:
+                if THUMB_SITES[site]:
+                    web = THUMB_SITES[site]
+                    data = browser_ai.generate(web, prompt, log=emit, raw=True, aspect="16:9",
+                                               cancel=lambda: job["cancel"], **browser_ai.cfg(keys(), web))
+                else:
+                    data = sources.generate(site, prompt, {**keys(), "_ASPECT": "16:9"})
+                data = thumbs.clean_background(data, crop_watermark=site in ("web_gemini", "gemini"))
+                f = p / "output" / "thumb_bg" / f"ai_{time.strftime('%Y%m%d_%H%M%S')}_{i + 1}.jpg"
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes(data)
+                made.append(f"/files/{name}/output/thumb_bg/{f.name}?v={int(f.stat().st_mtime)}")
+                emit(f"✓ {f.name}")
+            except Exception as e:  # noqa: BLE001
+                emit(f"lỗi: {e}")
+            job["progress"] = (i + 1) / n
+        job["result"] = {"made": made, "items": thumb_bgs(name)}
+
+    return start_job("thumbnail", work, key=f"thumbbg:{name}")
+
+
+@app.post("/api/projects/{name}/thumb_save")
+async def thumb_save(name: str, file: UploadFile = File(...), design: str = Form("{}"), label: str = Form("")):
+    """💾 Save exactly what the canvas shows: 1280x720 JPG < 2 MB in output/thumbnails, plus its design (JSON),
+    which also becomes the editor's last design for this project."""
+    from PIL import Image
+    p = proj_dir(name)
+    try:
+        img = Image.open(io.BytesIO(await file.read()))
+        d = json.loads(design or "{}")
+    except Exception:  # noqa: BLE001
+        raise HTTPException(400, "ảnh / thiết kế hỏng")
+    tag = re.sub(r"[^a-z0-9\-]+", "-", label.lower()).strip("-")[:30]
+    stem = f"thumb_{time.strftime('%Y%m%d_%H%M%S')}" + (f"_{tag}" if tag else "")
+    f = thumbs.save_jpeg(img, p / "output" / "thumbnails" / f"{stem}.jpg")
+    write_json(p / "output" / "thumbnails" / "designs" / f"{stem}.json", d)
+    write_json(p / "output" / "thumb_design.json", d)
+    return {"items": thumbs_of(name), "name": f.name, "kb": round(f.stat().st_size / 1024)}
+
+
+@app.post("/api/projects/{name}/thumb_design")
+def save_thumb_design(name: str, d: dict = Body(...)):
+    """Editor state autosave (so a reload keeps the words, template and background)."""
+    write_json(proj_dir(name) / "output" / "thumb_design.json", d)
+    return {"ok": True}
 
 
 @app.get("/api/projects/{name}/credits")
@@ -2403,6 +2803,9 @@ def tts_sample(body: dict = Body(...)):
 @app.get("/")
 def index():
     return FileResponse(HERE / "static" / "index.html")
+
+
+app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")  # thumbs.js, fonts
 
 
 @app.get("/files/{name}/{path:path}")
