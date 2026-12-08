@@ -1821,48 +1821,122 @@ def research_idea(opts: dict = Body(...)):
     return start_job("ideas", work, key=f"research:{fruit.lower()}")
 
 
-@app.post("/api/projects/{name}/script/generate")
-def gen_script(name: str, opts: dict = Body(...)):
-    site = opts.get("site", "chatgpt")
-    if site not in AI_SITES:
-        raise HTTPException(400, "site must be " + "/".join(AI_SITES))
-    p = proj_dir(name.strip())
-    topic = (opts.get("topic") or name).strip()
+SCRIPT_AGENTS = ("codex", "claude", "antigravity")
+
+
+def script_prompt(p: Path, opts: dict):
+    """mode new: the channel's script rules (+ the creator's request); mode revise: current script + request."""
+    topic, req = (opts.get("topic") or p.name).strip(), (opts.get("request") or "").strip()
+    if opts.get("mode") == "revise":
+        f = p / "texts" / "script.md"
+        if not f.exists():
+            raise HTTPException(400, "chưa có kịch bản để sửa — bấm 📝 Tạo kịch bản mới")
+        if not req:
+            raise HTTPException(400, "viết yêu cầu sửa vào ô 'Yêu cầu của bạn'")
+        return studio.REVISE_PROMPT.format(topic=topic, request=req, script=f.read_text(encoding="utf-8").strip())
     next_line = ("one easy question the viewer can answer in the comments, about their own life (e.g. \"Which mango did you grow up with? Tell me in the comments.\"). "
                  "Do NOT mention any other video, fruit or episode.")
     prompt = studio.SCRIPT_PROMPT.format(topic=topic, title=opts.get("title") or f"The History of {topic}",
                                          parts=int(opts.get("parts") or 10), minutes=int(opts.get("minutes") or 9),
                                          next_line=next_line)
+    return prompt + (studio.REQUEST_BLOCK.format(request=req) if req else "")
+
+
+@app.post("/api/projects/{name}/script/generate")
+def gen_script(name: str, opts: dict = Body(...)):
+    """📝 new script / ✍ revise by the creator's request, by a chat AI or an agent (Codex/Claude headless, Antigravity pasted)."""
+    site = opts.get("site", "chatgpt")
+    if site not in AI_SITES + SCRIPT_AGENTS:
+        raise HTTPException(400, "site must be " + "/".join(AI_SITES + SCRIPT_AGENTS))
+    p = proj_dir(name.strip())
+    topic = (opts.get("topic") or name).strip()
+    prompt = script_prompt(p, opts)
+    verb = "sửa" if opts.get("mode") == "revise" else "viết"
+    if site in SCRIPT_AGENTS:
+        ad = p / "agent_script"
+        ad.mkdir(exist_ok=True)
+        (ad / "script.md").unlink(missing_ok=True)
+        full = prompt + studio.AGENT_SCRIPT_OUT
+        (ad / "SCRIPT_PROMPT.md").write_text(full, encoding="utf-8")
+        if site == "antigravity":
+            try:
+                agents.open_antigravity(p, keys())
+                opened = "Antigravity"
+            except Exception as e:
+                opened = f"(không mở được Antigravity: {e})"
+            return {"prompt_only": True, "opened": opened, "full": full,
+                    "short": "Read agent_script/SCRIPT_PROMPT.md and follow it exactly. "
+                             "Write the script to agent_script/script.md and change nothing else."}
+
     def work(job, emit):
         for sub in ("texts", "voices", "pics"):
             (p / sub).mkdir(parents=True, exist_ok=True)
         job["progress"] = 0.1
-        emit(f"1/3 Đang nhờ AI ({site}) viết kịch bản \"{topic}\" — thường mất 1–3 phút…")
-        text = studio.normalize_script(studio.ask(site, prompt, keys(), log=emit))
-        job["progress"] = 0.8
-        emit("2/3 AI đã trả lời, đang lưu và kiểm tra…")
-        had_old = any((p / "texts").glob("*.md"))
-        for old in (p / "texts").glob("*.md"):
-            old.replace(old.with_suffix(".md.bak"))
-        f = p / "texts" / "script.md"
-        f.write_text(text, encoding="utf-8")
-        parts = vidgen.parse_script(f)
-        if not parts:
-            raise RuntimeError("AI trả lời sai định dạng (không thấy '## Part'). Xem texts/script.md, sửa tay hoặc tạo lại.")
-        words = sum(sum(1 for k, _ in pt["tokens"] if k == "w") for pt in parts)
-        emit(f"3/3 ✓ {len(parts)} part, {words} từ (~{words / 150:.1f} phút đọc) → texts/script.md")
-        warn = studio.script_lint(f)
-        job["result"] = {"parts": len(parts), "words": words, "minutes": round(words / 150, 1),
-                         "lint": len(warn), "backup": had_old}
-        emit("✓ Kiểm tra đọc to: ổn" if not warn else "⚠ Kiểm tra đọc to (bấm ✨ AI sửa chỗ bị cảnh báo, hoặc sửa tay):\n  " + "\n  ".join(warn))
-        yt = read_json(p / "youtube.json", {})
-        if opts.get("title") and not yt.get("title"):
-            yt["title"] = opts["title"]
-        if opts.get("hashtags") and not yt.get("hashtags"):
-            yt["hashtags"] = opts["hashtags"]
-        write_json(p / "youtube.json", yt)
+        if site in SCRIPT_AGENTS:
+            emit(f"1/3 {agents.AGENTS[site]} {verb} kịch bản \"{topic}\" (prompt: agent_script/SCRIPT_PROMPT.md)…")
+            agents.run_agent(site, p, HERE / "music", emit, job, keys(), task="script", text=full,
+                             want="agent_script/script.md", reply=p / "agent_script" / f"reply_{site}.md")
+            raw = (p / "agent_script" / "script.md").read_text(encoding="utf-8")
+        else:
+            emit(f"1/3 Đang nhờ AI ({site}) {verb} kịch bản \"{topic}\" — thường mất 1–3 phút…")
+            raw = studio.ask(site, prompt, keys(), log=emit)
+        install_script(p, raw, opts, job, emit)
 
     return start_job("script", work, key=f"script:{name}")
+
+
+@app.post("/api/projects/{name}/script/import_agent")
+def import_agent_script(name: str, opts: dict = Body(default={})):
+    """📥 Take the script Antigravity wrote to agent_script/script.md."""
+    p = proj_dir(name)
+    f = p / "agent_script" / "script.md"
+    if not f.exists():
+        raise HTTPException(400, "chưa thấy agent_script/script.md — agent viết xong chưa?")
+
+    def work(job, emit):
+        install_script(p, f.read_text(encoding="utf-8"), opts, job, emit)
+
+    return start_job("script", work, key=f"script:{name}")
+
+
+def install_script(p: Path, raw: str, opts: dict, job, emit):
+    """The AI's answer -> texts/script.md (old one -> .bak), format + read-aloud check, title/hashtags.
+    The format is checked first, so a bad answer never replaces the current script."""
+    text = studio.normalize_script(raw)
+    job["progress"] = 0.8
+    emit("2/3 AI đã trả lời, đang lưu và kiểm tra…")
+    (p / "texts").mkdir(parents=True, exist_ok=True)
+    tmp = p / "texts" / "_new_script.tmp"
+    tmp.write_text(text, encoding="utf-8")
+    try:
+        ok = vidgen.parse_script(tmp)
+    except Exception:
+        ok = None
+    finally:
+        tmp.unlink(missing_ok=True)
+    if not ok:
+        bad = p / "agent_script" / "bad_answer.md"
+        bad.parent.mkdir(exist_ok=True)
+        bad.write_text(text, encoding="utf-8")
+        raise RuntimeError("AI trả lời sai định dạng (không thấy '## Part'). Kịch bản cũ giữ nguyên; câu trả lời lưu ở agent_script/bad_answer.md.")
+    had_old = any((p / "texts").glob("*.md"))
+    for old in (p / "texts").glob("*.md"):
+        old.replace(old.with_suffix(".md.bak"))
+    f = p / "texts" / "script.md"
+    f.write_text(text, encoding="utf-8")
+    parts = vidgen.parse_script(f)
+    words = sum(sum(1 for k, _ in pt["tokens"] if k == "w") for pt in parts)
+    emit(f"3/3 ✓ {len(parts)} part, {words} từ (~{words / 150:.1f} phút đọc) → texts/script.md")
+    warn = studio.script_lint(f)
+    job["result"] = {"parts": len(parts), "words": words, "minutes": round(words / 150, 1),
+                     "lint": len(warn), "backup": had_old}
+    emit("✓ Kiểm tra đọc to: ổn" if not warn else "⚠ Kiểm tra đọc to (bấm ✨ AI sửa chỗ bị cảnh báo, hoặc sửa tay):\n  " + "\n  ".join(warn))
+    yt = read_json(p / "youtube.json", {})
+    if opts.get("title") and not yt.get("title"):
+        yt["title"] = opts["title"]
+    if opts.get("hashtags") and not yt.get("hashtags"):
+        yt["hashtags"] = opts["hashtags"]
+    write_json(p / "youtube.json", yt)
 
 
 @app.post("/api/projects/{name}/script/polish")

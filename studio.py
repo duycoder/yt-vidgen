@@ -162,6 +162,34 @@ OUTPUT: ONLY one markdown code block, nothing before or after it, in exactly thi
 <text>
 ```"""
 
+REQUEST_BLOCK = """
+
+THE CREATOR'S REQUEST (follow it; where it clashes with the rules above, the request wins, except the OUTPUT format):
+{request}"""
+
+REVISE_PROMPT = """Here is the current voice-over script for a YouTube fruit documentary about {topic}.
+Rewrite it following the creator's request below. Keep everything the request doesn't ask to change: the facts, \
+the story, the narrator's voice, the [pause ...] markers and the **bold** key phrases. Keep the same style rules: \
+short spoken sentences, contractions, talk to "you", numbers and years written as words, no invented names, dates \
+or quotes, no medical promises.
+
+THE CREATOR'S REQUEST:
+{request}
+
+CURRENT SCRIPT:
+```markdown
+{script}
+```
+
+OUTPUT: ONLY the whole new script as one markdown code block, nothing before or after it, in the same format \
+("# ...: voice-over" first line, then "## Part 01. <Part title> (0:00–0:50) · ~120 words" headings)."""
+
+AGENT_SCRIPT_OUT = """
+
+YOU ARE AN AGENT WORKING IN THE PROJECT FOLDER. You may read anything in it (texts/ has the current script) and \
+check facts online. Change no existing file. Write the finished script (the markdown only, without the ``` fence) \
+to `agent_script/script.md` (UTF-8). Then reply with a 3-line summary of what you wrote or changed."""
+
 IMAGE_RULES = """PICTURE RULES (viewers notice every mistake):
 - Match the narration EXACTLY: same country, same period, same people. Soviet cosmonauts are NOT NASA astronauts; \
 1991 is not a World War I photo. If no matching real picture exists, show the place, the plant or an object instead.

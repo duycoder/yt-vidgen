@@ -536,7 +536,8 @@ def run_agent(agent, p: Path, music_dir: Path, emit, job, k=None, task="edit", t
         cmd = claude_cmd(exe, music_dir)
     else:
         raise RuntimeError(f"{agent} không chạy nền được")
-    emit(f"▶ {AGENTS[agent]} (" + ("khoảng 10–30 phút" if task == "voice" else "có thể mất 20–60 phút") + "; xem log ở đây)")
+    wait = {"voice": "khoảng 10–30 phút", "script": "thường 3–15 phút"}.get(task, "có thể mất 20–60 phút")
+    emit(f"▶ {AGENTS[agent]} ({wait}; xem log ở đây)")
     proc = subprocess.Popen(cmd, cwd=p, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, encoding="utf-8", errors="replace", creationflags=NOWIN)
     proc.stdin.write(text or prompt(task, p))

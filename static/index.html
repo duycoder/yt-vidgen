@@ -242,11 +242,15 @@ async function renderIdea() {
       <label>Tiêu đề video<input id="iTitle" value="${esc(ro.title || '')}" placeholder="The History of ..."></label>
       <label>Số part<input id="iParts" type="number" value="${ro.parts || 10}" min="3" max="20"></label>
       <label>Độ dài (phút)<input id="iMin" type="number" value="${ro.minutes || 9}" min="2" max="30"></label>
-      <label>AI viết<select id="iSite2"><option value="gemini">Gemini web</option><option value="chatgpt">ChatGPT web (cần đăng nhập)</option><option value="grok">Grok web</option><option value="api_gemini">Gemini API ${d.api_keys.api_gemini ? '' : '(cần key)'}</option><option value="api_openai">OpenAI API ${d.api_keys.api_openai ? '' : '(cần key)'}</option></select></label>
+      <label>AI viết<select id="iSite2"><option value="gemini">Gemini web</option><option value="chatgpt">ChatGPT web (cần đăng nhập)</option><option value="grok">Grok web</option><option value="api_gemini">Gemini API ${d.api_keys.api_gemini ? '' : '(cần key)'}</option><option value="api_openai">OpenAI API ${d.api_keys.api_openai ? '' : '(cần key)'}</option>
+        <optgroup label="Agent"><option value="codex">Codex (chạy nền)</option><option value="claude">Claude Code (chạy nền)</option><option value="antigravity">Antigravity (dán prompt)</option></optgroup></select></label>
     </div>
-    <div class="row" style="margin-top:10px"><button class="primary" onclick="genScript()">📝 Tạo kịch bản</button>
-      <span class="muted" style="font-size:12px">AI viết <b>kịch bản mới hoàn toàn</b> theo các ô trên (tạo project nếu chưa có). Mất 1–3 phút.
-        Nếu project đã có kịch bản, bản cũ được cất vào texts/script.md.bak.</span></div>
+    <label style="display:block;margin-top:8px">Yêu cầu của bạn (tuỳ chọn, viết tiếng Việt hay tiếng Anh đều được — kịch bản vẫn bằng tiếng Anh)
+      <textarea id="iReq" rows="3" placeholder="vd: mở đầu bằng cảnh tắm yuzu ngày đông chí; thêm 1 part về cách chọn và bảo quản; bớt phần lịch sử Trung Quốc">${esc(ro.request || '')}</textarea></label>
+    <div class="row" style="margin-top:10px;gap:8px"><button class="primary" onclick="genScript('new')">📝 Tạo kịch bản mới</button>
+      ${sc.text ? `<button onclick="genScript('revise')" title="Gửi kịch bản hiện tại + yêu cầu của bạn cho AI/agent đã chọn, nhận về bản đã sửa">✍ Sửa kịch bản theo yêu cầu</button>` : ''}
+      <span class="muted" style="font-size:12px">📝 viết mới theo các ô trên + yêu cầu (tạo project nếu chưa có) · ✍ sửa kịch bản hiện tại theo yêu cầu.
+        AI chat 1–3 phút, agent 3–15 phút. Bản cũ luôn được cất vào texts/script.md.bak.</span></div>
     <div id="scriptJob"></div>
     ${S.project ? `<label style="margin-top:12px;display:block">Kịch bản của project <b>${esc(S.project)}</b> ${sc.name ? `<span class="muted">(${esc(sc.name)})</span>` : '— chưa có'}
       <span class="muted">· đọc lại, sửa số liệu nếu cần, rồi Lưu</span></label>
@@ -260,7 +264,7 @@ async function renderIdea() {
   </div>
   <div class="card" id="voiceCard"></div>`;
   $('#iSite2').value = ro.site || 'gemini';
-  ['iTopic', 'iTitle', 'iParts', 'iMin', 'iSite2'].forEach(id => $('#' + id).addEventListener('change', saveIdeaForm));
+  ['iTopic', 'iTitle', 'iParts', 'iMin', 'iSite2', 'iReq'].forEach(id => $('#' + id).addEventListener('change', saveIdeaForm));
   renderVoiceCard(!!sc.text);
   if (S.project && sc.text) loadScriptBox(false);
   $('#iScript')?.addEventListener('input', markUnsaved);
@@ -268,7 +272,7 @@ async function renderIdea() {
 }
 function saveIdeaForm() {
   const o = {topic: $('#iTopic').value, title: $('#iTitle').value, parts: +$('#iParts').value, minutes: +$('#iMin').value,
-             site: $('#iSite2').value, hashtags: $('#iTitle').dataset.hashtags || ''};
+             site: $('#iSite2').value, hashtags: $('#iTitle').dataset.hashtags || '', request: $('#iReq')?.value || ''};
   try { localStorage.setItem('vg_idea', JSON.stringify(o)); } catch {}
   return o;
 }
@@ -306,24 +310,46 @@ function pickIdea(i, j) {
   $('#iTitle').dataset.hashtags = t ? t.hashtags : (x.hashtags || ''); saveIdeaForm();
   $('#iTopic').scrollIntoView({behavior: 'smooth', block: 'center'}); toast('Đã chọn: ' + x.fruit);
 }
-async function genScript() {
+async function genScript(mode = 'new') {
   const o = saveIdeaForm();
-  if (!o.topic.trim()) return toast('Nhập chủ đề');
-  if (await needApiKey(o.site, genScript)) return;
+  if (mode === 'revise') {
+    if (!o.request.trim()) { $('#iReq').focus(); return toast('Viết yêu cầu sửa vào ô "Yêu cầu của bạn"'); }
+    if ($('#iScript')) await saveScriptText(true);  // send what's in the box now
+  } else if (!o.topic.trim()) return toast('Nhập chủ đề');
+  if (await needApiKey(o.site, () => genScript(mode))) return;
   try {
-    const r = await api('/api/projects', {method: 'POST', json: {name: o.topic.trim()}});
-    S.project = r.name; save(); await loadProjects();
-    const job = await api(`${P()}/script/generate`, {method: 'POST', json: {...o, topic: o.topic.trim()}});
+    if (mode === 'new') {
+      const r = await api('/api/projects', {method: 'POST', json: {name: o.topic.trim()}});
+      S.project = r.name; save(); await loadProjects();
+    }
+    const job = await api(`${P()}/script/generate`, {method: 'POST', json: {...o, mode, topic: (o.topic.trim() || S.project)}});
+    if (job.prompt_only) return showAgentScript(job);
+    watchScriptJob(job);
+  } catch (e) { toast(e.message); }
+}
+function showAgentScript(r) {  // Antigravity: paste one line, then 📥 take its script
+  const cp = `onclick="navigator.clipboard.writeText(this.previousElementSibling.value).then(()=>toast('Đã copy'))"`;
+  $('#scriptJob').innerHTML = `<div style="margin-top:8px;padding:10px;border:1px solid #8886;border-radius:8px;font-size:13px">
+    <b>✓ Đã viết agent_script/SCRIPT_PROMPT.md.</b> ${r.opened === 'Antigravity' ? 'Đã mở Antigravity ở thư mục project.' : esc(r.opened || '')}
+    Trong Antigravity bấm <b>+ New Conversation</b>, dán dòng dưới. Khi agent viết xong, bấm 📥.
+    <div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:6px"><input readonly style="flex:1" value="${esc(r.short)}"><button ${cp}>📋 Copy</button></div>
+    <div class="row" style="margin-top:8px"><button class="primary" onclick="importAgentScript()">📥 Nhận kịch bản agent đã viết</button></div>
+    <details style="margin-top:6px"><summary>Prompt đầy đủ (nếu agent không đọc được file)</summary>
+      <div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:6px;align-items:flex-start"><textarea rows="10" readonly style="flex:1">${esc(r.full)}</textarea><button ${cp}>📋 Copy</button></div></details></div>`;
+}
+async function importAgentScript() {
+  try { watchScriptJob(await api(`${P()}/script/import_agent`, {method: 'POST', json: saveIdeaForm()})); } catch (e) { toast(e.message); }
+}
+function watchScriptJob(job) {
     watchJob(job, '#scriptJob', async () => {
       const r = (await api(`/api/jobs/${job.id}`)).result || {};
-      toast(`Đã tạo kịch bản: ${r.parts} part, ~${r.minutes} phút đọc`, 6000);
+      toast(`Đã có kịch bản: ${r.parts} part, ~${r.minutes} phút đọc`, 6000);
       S.scriptDone = `<div style="margin-top:8px;padding:10px;border:1px solid #8886;border-radius:8px;font-size:13px">
-        <b>✓ Đã tạo kịch bản mới</b>: ${r.parts} part · ${r.words} từ · ~${r.minutes} phút đọc${r.backup ? ' · bản cũ: texts/script.md.bak' : ''}<br>
+        <b>✓ Đã có kịch bản</b>: ${r.parts} part · ${r.words} từ · ~${r.minutes} phút đọc${r.backup ? ' · bản cũ: texts/script.md.bak' : ''}<br>
         ${r.lint ? `⚠ Có ${r.lint} chỗ nghe như văn viết — xem hộp vàng dưới khung kịch bản, bấm ✨ để AI sửa.` : '✓ Kiểm tra đọc to: ổn.'}
         Bước tiếp: đọc lại, sửa nếu cần, 💾 Lưu, rồi tạo giọng ở thẻ 3.</div>`;
       renderIdea();
     });
-  } catch (e) { toast(e.message); }
 }
 async function saveScriptText(quiet = false) {
   const st = $('#saveState');
@@ -352,6 +378,7 @@ async function loadScriptBox(reloadText = true) {
 }
 async function polishScript() {
   const site = $('#iSite2').value;
+  if (['codex', 'claude', 'antigravity'].includes(site)) return toast('✨ dùng AI chat — chọn Gemini/ChatGPT ở ô "AI viết", hoặc dùng ✍ Sửa kịch bản theo yêu cầu với agent');
   if (await needApiKey(site, polishScript)) return;
   try {
     await saveScriptText(true);

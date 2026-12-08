@@ -1,0 +1,383 @@
+{
+  "script": "script.md",
+  "parts": [
+    {
+      "num": 1,
+      "title": "The Fruit That Looks Like a Weapon",
+      "voice": "part 1.m4a",
+      "duration": 37.966,
+      "scenes": [
+        {
+          "id": "p01_s01",
+          "start": 0.0,
+          "end": 11.647,
+          "text": "Imagine standing in a market in southern India. It's early morning. A woman places something enormous on a wooden table. It's green, covered in sharp bumps, and nearly as big as a suitcase."
+        },
+        {
+          "id": "p01_s02",
+          "start": 11.647,
+          "end": 26.726,
+          "text": "You lean closer. Someone cuts it open. A thick, sticky smell fills the air. Inside are dozens of golden-yellow pieces, each hiding a smooth seed. You take one. It's sweet, soft, and slightly chewy. Almost like a mixture of banana and pineapple."
+        },
+        {
+          "id": "p01_s03",
+          "start": 26.726,
+          "end": 37.966,
+          "text": "This is jackfruit. One fruit can weigh more than a small child. And people have been eating it for centuries. So how did this strange giant become one of the world's most important tropical foods?"
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "title": "A Forest Before the Markets",
+      "voice": "part 2.m4a",
+      "duration": 43.214,
+      "scenes": [
+        {
+          "id": "p02_s01",
+          "start": 0.0,
+          "end": 16.679,
+          "text": "Our investigation begins in the forests of South and Southeast Asia. Long before supermarkets existed, jackfruit trees were already growing in warm, humid landscapes. The exact history is difficult to reconstruct. But Southwestern India is widely considered its native home."
+        },
+        {
+          "id": "p02_s02",
+          "start": 16.679,
+          "end": 33.746,
+          "text": "From there, the fruit became familiar across nearby regions. Imagine a family walking through a village orchard centuries ago. A large fruit hangs from the trunk, not from a delicate branch. They don't need a ladder for every harvest. They can find fruit growing close to the ground."
+        },
+        {
+          "id": "p02_s03",
+          "start": 33.746,
+          "end": 43.214,
+          "text": "And there's plenty inside. One mature jackfruit can feed several people. But how did anyone discover that the enormous, rough-looking fruit was worth eating?"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "title": "The Fruit With a Thousand Seeds",
+      "voice": "part 3.m4a",
+      "duration": 40.785,
+      "scenes": [
+        {
+          "id": "p03_s01",
+          "start": 0.0,
+          "end": 20.36,
+          "text": "Picture a family preparing dinner in an Indian village. Someone brings home a mature jackfruit. The cutting begins. First, there's the sticky white latex. It clings to the knife and hands like stubborn glue. A little oil helps remove it. Then comes the real work. The thick green shell opens, revealing yellow flesh arranged around large seeds."
+        },
+        {
+          "id": "p03_s02",
+          "start": 20.36,
+          "end": 40.785,
+          "text": "You'd probably expect the seeds to be thrown away. But would you? They're food too. People roast, boil, or cook them in different dishes. Both the flesh and seeds matter. The unripe fruit has another use. Its firm texture makes it perfect for curries and stews. So this wasn't simply a sweet treat. It was a whole meal inside one shell."
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "title": "The Name Behind the Giant",
+      "voice": "part 4.m4a",
+      "duration": 48.718,
+      "scenes": [
+        {
+          "id": "p04_s01",
+          "start": 0.0,
+          "end": 16.548,
+          "text": "Now imagine a trader visiting a coastal market in southwestern India. He hears locals talking about a fruit called *chakka*. The word belongs to the Malayalam language. Over time, European visitors encountered the fruit and its name. Here's something interesting."
+        },
+        {
+          "id": "p04_s02",
+          "start": 16.548,
+          "end": 36.65,
+          "text": "Did you know that jackfruit probably got its English name from Portuguese? The English word jackfruit is believed to come from the Portuguese word jaca. Portuguese speakers had adapted the local name. The fruit was unfamiliar to Europeans. Its enormous size probably didn't help. Imagine trying to explain it to someone who'd only seen apples and oranges."
+        },
+        {
+          "id": "p04_s03",
+          "start": 36.65,
+          "end": 48.718,
+          "text": "But the traders weren't just collecting strange things for conversation. They were moving through busy ports, connecting distant markets. And jackfruit was about to travel much farther from home."
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "title": "A Giant Enters the Trading World",
+      "voice": "part 5.m4a",
+      "duration": 50.409833,
+      "scenes": [
+        {
+          "id": "p05_s01",
+          "start": 0.0,
+          "end": 18.184,
+          "text": "It's the sixteenth century. European ships are visiting ports along India's coastline. Portuguese traders are building commercial networks across the Indian Ocean. They encounter unfamiliar foods, spices, and plants. Jackfruit is among them. But here's the catch. It's not easy to transport."
+        },
+        {
+          "id": "p05_s02",
+          "start": 18.184,
+          "end": 39.898,
+          "text": "Why not just load hundreds onto a ship like sacks of rice? Because a ripe jackfruit is heavy, delicate once opened, and quick to spoil in hot weather. Its enormous size makes transportation difficult. Still, jackfruit was already known beyond its original growing region through centuries of regional movement. Trade helped carry knowledge of the fruit farther."
+        },
+        {
+          "id": "p05_s03",
+          "start": 39.898,
+          "end": 50.41,
+          "text": "And sailors weren't the only people moving plants. Farmers and communities were doing something even more important: growing jackfruit in new places."
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "title": "How a Giant Grows From a Tiny Beginning",
+      "voice": "part 6.m4a",
+      "duration": 46.555,
+      "scenes": [
+        {
+          "id": "p06_s01",
+          "start": 0.0,
+          "end": 15.796,
+          "text": "Let's step into a tropical orchard just after sunrise. A farmer checks the trees. Their broad, glossy leaves catch the morning light. One tree can grow quite tall, reaching around twenty metres under suitable conditions. But look closer."
+        },
+        {
+          "id": "p06_s02",
+          "start": 15.796,
+          "end": 32.778,
+          "text": "The fruit isn't hanging from the ends of thin branches. Jackfruit grows directly from the trunk and thicker branches. This unusual growth pattern is called cauliflory. Why would a tree do that? It allows heavy fruits to develop on stronger parts of the plant."
+        },
+        {
+          "id": "p06_s03",
+          "start": 32.778,
+          "end": 46.555,
+          "text": "The farmer watches the young fruits develop over several months. Some will become enormous. Others will be harvested while still green. And that difference changes everything about what happens in the kitchen."
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "title": "The Fruit That Changes Its Personality",
+      "voice": "part 7.m4a",
+      "duration": 44.1805,
+      "scenes": [
+        {
+          "id": "p07_s01",
+          "start": 0.0,
+          "end": 14.664,
+          "text": "A farmer holds two jackfruits side by side. One is young and green. The other is mature and beginning to ripen. They look related, but they're heading for different dinners. The young fruit has firm, pale flesh and a fairly neutral taste."
+        },
+        {
+          "id": "p07_s02",
+          "start": 14.664,
+          "end": 30.83,
+          "text": "Cook it with spices, and it absorbs their flavours. That's why it's popular in savoury dishes. The ripe fruit is different. Its yellow bulbs become sweet, fragrant, and softer. You can eat them straight from the shell."
+        },
+        {
+          "id": "p07_s03",
+          "start": 30.83,
+          "end": 44.181,
+          "text": "One fruit, two very different ingredients. Would you expect that from something this ordinary-looking? Honestly, jackfruit has a useful trick. But the secret isn't just its texture. There's chemistry happening inside those golden bulbs."
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "title": "What Makes It Smell So Strong?",
+      "voice": "part 8.m4a",
+      "duration": 48.879667,
+      "scenes": [
+        {
+          "id": "p08_s01",
+          "start": 0.0,
+          "end": 16.269,
+          "text": "Back in a food laboratory, a researcher places a ripe jackfruit sample under analysis. The smell is unmistakable. Sweet, tropical, and sometimes almost overwhelming. Some people describe banana. Others notice pineapple, mango, or bubblegum. So what's responsible?"
+        },
+        {
+          "id": "p08_s02",
+          "start": 16.269,
+          "end": 34.921,
+          "text": "The answer lies in a mixture of natural aroma compounds called volatile compounds. No single molecule creates the entire jackfruit smell. Different compounds work together, and their amounts change as the fruit ripens. The flesh also contains natural sugars, which contribute to its sweetness."
+        },
+        {
+          "id": "p08_s03",
+          "start": 34.921,
+          "end": 48.88,
+          "text": "Here's something interesting. The smell that attracts one person might send another person looking for fresh air. And that raises another question: what does science say about the fruit's actual food value?"
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "title": "The Science Inside the Golden Flesh",
+      "voice": "part 9.m4a",
+      "duration": 46.3735,
+      "scenes": [
+        {
+          "id": "p09_s01",
+          "start": 0.0,
+          "end": 17.988,
+          "text": "A nutrition researcher cuts open a ripe jackfruit bulb and examines its contents. There's water, natural sugar, dietary fibre, and several vitamins and minerals. Jackfruit also provides vitamin C and potassium. Its seeds contain starch, making them useful in cooked dishes. But let's keep things realistic."
+        },
+        {
+          "id": "p09_s02",
+          "start": 17.988,
+          "end": 34.449,
+          "text": "Jackfruit isn't a complete replacement for every food. Its protein content is relatively low compared with beans, lentils, or meat. Researchers are studying different ways to use its flesh, seeds, and other parts. Each has different nutritional properties."
+        },
+        {
+          "id": "p09_s03",
+          "start": 34.449,
+          "end": 46.373,
+          "text": "So why has this fruit attracted so much attention from food companies? The answer has less to do with miracle nutrition and more to do with something surprisingly simple: texture."
+        }
+      ]
+    },
+    {
+      "num": 10,
+      "title": "The Meat That Isn't Meat",
+      "voice": "part 10.m4a",
+      "duration": 40.971833,
+      "scenes": [
+        {
+          "id": "p10_s01",
+          "start": 0.0,
+          "end": 15.089,
+          "text": "Imagine a cook in a small restaurant preparing lunch for a customer who doesn't eat meat. On the counter sits a bowl of shredded green jackfruit. It looks surprisingly similar to pulled pork. The cook adds onions, garlic, spices, and sauce."
+        },
+        {
+          "id": "p10_s02",
+          "start": 15.089,
+          "end": 31.916,
+          "text": "After cooking, the pieces become tender and absorb the seasoning. The result goes into a sandwich. The customer takes a bite. It's not pork, of course. But the texture is familiar. Young jackfruit can imitate pulled meat in certain dishes. That's why it's become popular in vegetarian and vegan cooking."
+        },
+        {
+          "id": "p10_s03",
+          "start": 31.916,
+          "end": 40.972,
+          "text": "But here's the important detail. Jackfruit doesn't naturally taste like barbecue. The seasoning does much of the work. So how did it become an international food trend?"
+        }
+      ]
+    },
+    {
+      "num": 11,
+      "title": "From Village Kitchens to Global Supermarkets",
+      "voice": "part 11.m4a",
+      "duration": 51.158667,
+      "scenes": [
+        {
+          "id": "p11_s01",
+          "start": 0.0,
+          "end": 21.62,
+          "text": "Walk into an Asian grocery store in an American city. You'll find something interesting in the canned food section. Rows of jackfruit sit beside coconut milk and curry ingredients. Some cans contain young green fruit. Others contain ripe jackfruit packed in syrup. Have you ever wondered how this giant fruit reaches kitchens so far away?"
+        },
+        {
+          "id": "p11_s02",
+          "start": 21.62,
+          "end": 40.386,
+          "text": "The answer is simple. Preservation makes it possible. Canned jackfruit is easier to buy and prepare. In Southeast Asia, the fruit is also sold fresh, dried, frozen, or prepared in desserts. Different communities have developed their own ways of using it."
+        },
+        {
+          "id": "p11_s03",
+          "start": 40.386,
+          "end": 51.159,
+          "text": "The international market is growing, but fresh jackfruit still has a practical problem. A whole fruit can be enormous. And opening one isn't exactly a clean kitchen activity."
+        }
+      ]
+    },
+    {
+      "num": 12,
+      "title": "The Farmer's Difficult Harvest",
+      "voice": "part 12.m4a",
+      "duration": 46.207167,
+      "scenes": [
+        {
+          "id": "p12_s01",
+          "start": 0.0,
+          "end": 15.655,
+          "text": "It's harvest season in a Vietnamese jackfruit orchard. A farmer walks between the trees, checking the fruits carefully. Some varieties are grown for their sweet, firm flesh. Others are selected for their aroma and texture."
+        },
+        {
+          "id": "p12_s02",
+          "start": 15.655,
+          "end": 28.545,
+          "text": "The farmer can't simply wait until every fruit becomes extremely soft. Timing matters. What happens if the farmer picks too early? The quality may suffer. Wait too long, and the fruit can become overripe or damaged."
+        },
+        {
+          "id": "p12_s03",
+          "start": 28.545,
+          "end": 46.207,
+          "text": "A sharp knife cuts the stem. The fruit is lowered carefully. One damaged harvest means lost income. Farmers also face pests, diseases, weather changes, and unstable market prices. So even a tree that produces huge amounts of food doesn't guarantee an easy business."
+        }
+      ]
+    },
+    {
+      "num": 13,
+      "title": "Could Jackfruit Help Feed the World?",
+      "voice": "part 13.m4a",
+      "duration": 45.219333,
+      "scenes": [
+        {
+          "id": "p13_s01",
+          "start": 0.0,
+          "end": 18.123,
+          "text": "A food researcher visits a rural community where farmers are discussing future crops. Someone points toward a mature jackfruit tree. It produces large fruits, grows in tropical climates, and offers both ripe and unripe food. Its seeds can also be cooked. That's an attractive combination."
+        },
+        {
+          "id": "p13_s02",
+          "start": 18.123,
+          "end": 34.541,
+          "text": "Some people call it a potential crop for food security. But is it really a solution to world hunger? Not by itself. Jackfruit still depends on suitable growing conditions, storage, transport, and reliable markets. Its low protein content also matters when planning balanced diets."
+        },
+        {
+          "id": "p13_s03",
+          "start": 34.541,
+          "end": 45.219,
+          "text": "The potential is real, but so are the limits. And perhaps the most useful question isn't whether jackfruit can feed everyone. It's whether we can make better use of what already grows."
+        }
+      ]
+    },
+    {
+      "num": 14,
+      "title": "How to Choose and Eat One",
+      "voice": "part 14.m4a",
+      "duration": 43.730333,
+      "scenes": [
+        {
+          "id": "p14_s01",
+          "start": 0.0,
+          "end": 17.089,
+          "text": "Now let's return to the market. You're standing in front of three jackfruits. Which one should you buy? First, decide what you want. For sweet, ready-to-eat flesh, look for a ripe fruit with a noticeable sweet aroma. The skin may become more yellowish or brownish, depending on the variety."
+        },
+        {
+          "id": "p14_s02",
+          "start": 17.089,
+          "end": 34.013,
+          "text": "For cooking, canned young jackfruit is often easier to handle. You can find it in Asian grocery stores and some larger supermarkets. Want to open a whole fruit? Oil your knife and hands first. The sticky latex is difficult to remove."
+        },
+        {
+          "id": "p14_s03",
+          "start": 34.013,
+          "end": 43.73,
+          "text": "Store ripe bulbs in an airtight container in the refrigerator. Freeze them for longer storage. Simple enough. But there's one final detail about this giant that deserves a closer look."
+        }
+      ]
+    },
+    {
+      "num": 15,
+      "title": "The Answer Inside the Giant",
+      "voice": "part 15.m4a",
+      "duration": 47.190667,
+      "scenes": [
+        {
+          "id": "p15_s01",
+          "start": 0.0,
+          "end": 24.138,
+          "text": "Remember that woman in the market? The enormous green fruit on her wooden table? Now you know what's hidden inside it. A sweet ripe flesh. Cookable green bulbs. Large edible seeds. A tree that produces food directly from its trunk and branches. Jackfruit didn't become important because of one invention or one lucky trader. It became important through generations of farmers and families who learned how to use every part of it."
+        },
+        {
+          "id": "p15_s02",
+          "start": 24.138,
+          "end": 47.191,
+          "text": "Its greatest strength is versatility. Next time you see one, don't judge it by its rough exterior. Look for the golden bulbs inside. Maybe try a fresh piece, or cook the green fruit with your favourite spices. A giant worth opening. Have you ever eaten jackfruit? And how did your family prepare it?"
+        }
+      ]
+    }
+  ]
+}
