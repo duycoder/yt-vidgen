@@ -1,0 +1,39 @@
+{
+  "video": {
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "duration_seconds": 55.7,
+    "frames": 1671
+  },
+  "audio": {
+    "codec": "aac",
+    "duration_seconds": 55.153333,
+    "packet_count": 2587,
+    "packet_hashes_and_timestamps_match_voice": true
+  },
+  "faststart": true,
+  "full_decode": "passed",
+  "frames_sampled": [
+    [
+      0,
+      "start"
+    ],
+    [
+      16.9,
+      "seeds"
+    ],
+    [
+      34.333333,
+      "oil-glands"
+    ],
+    [
+      55.666667,
+      "end"
+    ]
+  ]
+}

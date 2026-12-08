@@ -1,6 +1,10 @@
 # Thumbnail designer: plan (not built yet)
 
-Date: 2026-12-04. Status: planned, to build later. Pilot video: yuzu (still a draft).
+Date: 2026-12-04. Status: built 2026-12-04 (all six steps), not yet used on a published video. Pilot video: yuzu.
+
+Where it lives: `thumbs.py` (templates, prompts, cleanup), `static/thumbs.js` (canvas editor), endpoints in
+`app.py`, fonts in `static/fonts/`. Templates are in `thumb_templates.json` at the repo root, not `data/`, because
+`data/` is git-ignored and the templates must reach every computer.
 
 ## Why
 

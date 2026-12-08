@@ -1,0 +1,26 @@
+[
+  {
+    "scene": 1,
+    "start": 0.25,
+    "end": 4.44,
+    "voice": "Whoa! Why am I in a bathtub? Wait... why are there MORE of me in here?"
+  },
+  {
+    "scene": 2,
+    "start": 4.74,
+    "end": 11.23,
+    "voice": "It's actually a Japanese tradition! People float whole yuzu fruits in hot baths around the winter solstice."
+  },
+  {
+    "scene": 3,
+    "start": 11.53,
+    "end": 16.41,
+    "voice": "The custom is called yuzu-yu! The warm water fills the room with our lovely citrus smell."
+  },
+  {
+    "scene": 4,
+    "start": 16.71,
+    "end": 23.01,
+    "voice": "So we're not just for eating! We're bath buddies, too. Want more yuzu surprises? Search The Boi Fruit on YouTube!"
+  }
+]

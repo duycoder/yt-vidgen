@@ -42,8 +42,7 @@ STYLES = {
     "funny-story": dict(
         label="Funny Story", desc="A fruit mascot: setup -> problem -> twist -> punchline, built on a true fact.",
         rules="A cute original fruit mascot (botanically right shape and colour, simple face) in a setup / problem / "
-              "twist / punchline plot that is still built on a TRUE fact. Never copy an existing cartoon character.",
-        needs="mascot"),
+              "twist / punchline plot that is still built on a TRUE fact. Never copy an existing cartoon character."),
     "slideshow": dict(
         label="Slideshow", desc="5-10 beautiful pictures, slow zoom and slides, calm voice.",
         rules="5-10 of the best pictures, one per scene, slow Ken Burns zoom (1.0 -> 1.12) and smooth slide or "
@@ -186,11 +185,13 @@ def make_voice(p: Path, sd: Path, log=print, voice=None, speed=None):
     return total
 
 
-def skill_text():
-    """The fruit-facts-shorts skill, for agents that can't load Claude skills (Codex, Antigravity)."""
-    for f in (Path.home() / ".claude" / "skills").glob("**/fruit-facts-shorts/SKILL.md"):
-        t = f.read_text(encoding="utf-8")
-        return re.sub(r"^---.*?---\s*", "", t, flags=re.S).strip()
+def skill_text(name="fruit-facts-shorts"):
+    """A Claude skill's instructions, for agents that can't load skills (Codex, Antigravity). Looks in the repo's
+    .claude/skills first (travels with git), then the user's ~/.claude/skills."""
+    for root in (HERE / ".claude" / "skills", Path.home() / ".claude" / "skills"):
+        for f in root.glob(f"**/{name}/SKILL.md"):
+            t = f.read_text(encoding="utf-8")
+            return re.sub(r"^---.*?---\s*", "", t, flags=re.S).strip()
     return ""
 
 

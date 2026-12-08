@@ -24,3 +24,7 @@ projects/*/pics/_removed/
 projects/*/edit_*/
 projects/*/EDIT_BRIEF.md
 projects/*/improve_*/
+# tool binaries agents drop into short work folders (ffmpeg, whisper): too big for git
+projects/*/shorts/*/work/*.exe
+projects/*/shorts/*/work/*.bin
+projects/*/shorts/*/work/whisper-bin/
