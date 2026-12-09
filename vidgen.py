@@ -18,6 +18,7 @@ Usage:
 """
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -168,7 +169,10 @@ def build_scenes(part, dur, markers, sil, split_pause=1.0, max_scene=25.0, min_l
         mid = (a["t"] + b["t"]) / 2
         s, e = min(cand, key=lambda se: abs((se[0] + se[1]) / 2 - mid))
         t = (s + e) / 2
-        word_idx = [i for i in range(a["idx"] + 1, b["idx"]) if part["tokens"][i][0] == "w"]
+        # a silence cut sits between two words (idx = word + 0.5), so a recursive half can start/end on one
+        word_idx = [i for i in range(math.floor(a["idx"]) + 1, math.ceil(b["idx"])) if part["tokens"][i][0] == "w"]
+        if len(word_idx) < 2:
+            return []
         target = word_idx[0] + (len(word_idx)) * (t - a["t"]) / (b["t"] - a["t"])
         ends = [i for i in word_idx[:-1] if re.search(r"[.!?:;]$", part["tokens"][i][1])]
         if not ends:

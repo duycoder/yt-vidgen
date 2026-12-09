@@ -51,21 +51,21 @@ explorer describing what's in front of him. He never hypes or rushes.
 
 | Part | Current length |
 |---|---|
-| 1 | 38.0s |
-| 2 | 43.2s |
-| 3 | 40.8s |
-| 4 | 48.7s |
-| 5 | 50.4s |
-| 6 | 46.6s |
-| 7 | 44.2s |
-| 8 | 48.9s |
-| 9 | 46.4s |
-| 10 | 41.0s |
-| 11 | 51.2s |
-| 12 | 46.2s |
-| 13 | 45.2s |
-| 14 | 43.7s |
-| 15 | 47.2s |
+| 1 | 45.5s |
+| 2 | 51.4s |
+| 3 | 46.3s |
+| 4 | 46.4s |
+| 5 | 39.9s |
+| 6 | 53.5s |
+| 7 | 49.5s |
+| 8 | 56.4s |
+| 9 | 48.2s |
+| 10 | 50.1s |
+| 11 | 47.5s |
+| 12 | 55.1s |
+| 13 | 48.7s |
+| 14 | 51.0s |
+| 15 | 48.7s |
 
 ## Where things go
 - Sheet: `voices_antigravity/sheet.json`. Voices: `voices_antigravity/part N.m4a` (the tool writes them there). Notes: `voices_antigravity/notes.md`
