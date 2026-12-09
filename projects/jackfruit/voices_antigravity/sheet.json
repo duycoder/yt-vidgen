@@ -3,23 +3,23 @@
   "1": [
    {
     "text": "Imagine standing in a market in southern India. It's early morning. A woman places something enormous on a wooden table.",
-    "speed": 1.04,
-    "pause": 0.3
+    "speed": 1.06,
+    "pause": 0.25
    },
    {
     "text": "It's green, covered in sharp bumps, and nearly as big as a suitcase. You lean closer. Someone cuts it open.",
-    "speed": 1.01,
-    "pause": 0.45
+    "speed": 1.04,
+    "pause": 0.4
    },
    {
     "text": "A thick, sticky smell fills the air. Inside are dozens of golden-yellow pieces, each hiding a smooth seed. You take one.",
-    "speed": 0.94,
-    "pause": 0.35
+    "speed": 0.96,
+    "pause": 0.3
    },
    {
     "text": "It's sweet, soft, and slightly chewy. Almost like a mixture of banana and pineapple.",
-    "speed": 0.92,
-    "pause": 0.6
+    "speed": 0.94,
+    "pause": 0.55
    },
    {
     "text": "This is jackfruit.",
@@ -28,12 +28,12 @@
    },
    {
     "text": "One fruit can weigh more than a small child. And people have been eating it for centuries.",
-    "speed": 0.96,
-    "pause": 0.55
+    "speed": 1.0,
+    "pause": 0.5
    },
    {
     "text": "So how did this strange giant become one of the world's most important tropical foods?",
-    "speed": 0.92,
+    "speed": 0.94,
     "pause": 0.0
    }
   ],
@@ -72,42 +72,42 @@
   "3": [
    {
     "text": "Picture a family preparing dinner in an Indian village. Someone brings home a mature jackfruit. The cutting begins.",
+    "speed": 1.06,
+    "pause": 0.3
+   },
+   {
+    "text": "First, there's the sticky, white latex. It clings to the knife and hands like stubborn glue. A little oil helps remove it.",
+    "speed": 0.98,
+    "pause": 0.25
+   },
+   {
+    "text": "Then comes the real work. The thick green shell opens, revealing yellow flesh arranged around large seeds. You'd probably expect the seeds to be thrown away.",
     "speed": 1.04,
     "pause": 0.4
    },
    {
-    "text": "First, there's the sticky, white latex. It clings to the knife and hands like stubborn glue. A little oil helps remove it.",
-    "speed": 0.95,
-    "pause": 0.3
-   },
-   {
-    "text": "Then comes the real work. The thick green shell opens, revealing yellow flesh arranged around large seeds. You'd probably expect the seeds to be thrown away.",
-    "speed": 1.01,
-    "pause": 0.5
-   },
-   {
     "text": "But would you?",
-    "speed": 0.97,
-    "pause": 0.65
-   },
-   {
-    "text": "They're food too.",
-    "speed": 0.91,
-    "pause": 0.6
-   },
-   {
-    "text": "People roast, boil, or cook them in different dishes. Both the flesh and seeds matter.",
-    "speed": 1.03,
-    "pause": 0.35
-   },
-   {
-    "text": "The unripe fruit has another use. Its firm texture makes it perfect for curries and stews.",
     "speed": 1.0,
     "pause": 0.55
    },
    {
-    "text": "So this wasn't simply a sweet treat. It was a whole meal inside one shell.",
+    "text": "They're food too.",
     "speed": 0.92,
+    "pause": 0.6
+   },
+   {
+    "text": "People roast, boil, or cook them in different dishes. Both the flesh and seeds matter.",
+    "speed": 1.06,
+    "pause": 0.3
+   },
+   {
+    "text": "The unripe fruit has another use. Its firm texture makes it perfect for curries and stews.",
+    "speed": 1.04,
+    "pause": 0.5
+   },
+   {
+    "text": "So this wasn't simply a sweet treat. It was a whole meal inside one shell.",
+    "speed": 0.94,
     "pause": 0.0
    }
   ],
