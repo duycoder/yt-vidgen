@@ -1,0 +1,16 @@
+{
+  "o_res": "1920x1080",
+  "o_transition": "random_soft",
+  "o_effects": "random",
+  "o_seed": "1",
+  "o_xfade": "0.8",
+  "o_zoom": "1.15",
+  "o_gap": "0.5",
+  "o_preset": "medium",
+  "o_titles": "0",
+  "o_parts": "",
+  "o_music": "Ambient/Healing.mp3",
+  "o_music_db": "-21",
+  "o_music_list": "[\"Ambient/Dreamy Flashback.mp3\",\"Ambient/Long Note Two.mp3\",\"Ambient/Heartwarming.mp3\",\"Ambient/Healing.mp3\"]",
+  "o_music_mode": "playlist"
+}

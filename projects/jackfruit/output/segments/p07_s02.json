@@ -1,0 +1,131 @@
+{
+  "sid": "p07_s02",
+  "site": "chatgpt",
+  "at": "2026-12-10 21:42",
+  "segments": [
+    {
+      "text": "Now let's head to Bangladesh. Jackfruit has a special place in everyday food culture. It's widely recognised as the national fruit. People eat both its ripe flesh and young green fruit.",
+      "title": "Mít – Quốc quả Bangladesh",
+      "desc": "Một người bán hàng Bangladesh trưng bày những quả mít lớn tại khu chợ địa phương, phản ánh vị trí đặc biệt của loại quả này trong văn hóa ẩm thực quốc gia.",
+      "queries": [
+        "Bangladesh fruit market",
+        "Bangladesh jackfruit",
+        "jackfruit market"
+      ],
+      "query": "Bangladesh jackfruit market national fruit",
+      "short": "Bangladesh jackfruit",
+      "prompt": "A realistic documentary photograph of a traditional outdoor fruit market in rural Bangladesh during the 2020s, featuring a local Bangladeshi fruit seller standing beside several enormous fresh green and yellow jackfruits displayed on a wooden market stall. The seller wears ordinary modest South Asian clothing appropriate to contemporary Bangladesh. Other tropical produce and a busy everyday market environment appear softly in the background. Warm natural daylight, authentic local atmosphere, eye-level medium-wide camera angle. Accurately represent Bangladesh's everyday food culture and jackfruit as its national fruit.",
+      "label": "Bangladesh",
+      "sub": "National Fruit",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Traditional_Floating_Fruit_Markets_in_the_Hill_Tracts.jpg/1920px-Traditional_Floating_Fruit_Markets_in_the_Hill_Tracts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Traditional_Floating_Fruit_Markets_in_the_Hill_Tracts.jpg/500px-Traditional_Floating_Fruit_Markets_in_the_Hill_Tracts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5229,
+          "height": 3530,
+          "title": "Traditional Floating Fruit Markets in the Hill Tracts.jpg",
+          "author": "MOHAMMAD SHAJAHAN Bangladesh",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Traditional_Floating_Fruit_Markets_in_the_Hill_Tracts.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Bangladesh fruit market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Traditional_floating_fruits_market_01.jpg/1920px-Traditional_floating_fruits_market_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Traditional_floating_fruits_market_01.jpg/500px-Traditional_floating_fruits_market_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5272,
+          "height": 3948,
+          "title": "Traditional floating fruits market 01.jpg",
+          "author": "Azimronnie",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Traditional_floating_fruits_market_01.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Bangladesh fruit market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Fruit_Market_At_Purana_Paltan_%2831247349%29.jpeg/1920px-Fruit_Market_At_Purana_Paltan_%2831247349%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Fruit_Market_At_Purana_Paltan_%2831247349%29.jpeg/500px-Fruit_Market_At_Purana_Paltan_%2831247349%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2048,
+          "height": 1154,
+          "title": "Fruit Market At Purana Paltan (31247349).jpeg",
+          "author": "Hasan Iqbal",
+          "license": "CC BY 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Fruit_Market_At_Purana_Paltan_(31247349).jpeg",
+          "source": "wikimedia",
+          "fit": 0.936,
+          "q": "Bangladesh fruit market"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Fruit_bazaar_lane_with_colorful_canopies_Khulna.jpg/1920px-Fruit_bazaar_lane_with_colorful_canopies_Khulna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Fruit_bazaar_lane_with_colorful_canopies_Khulna.jpg/500px-Fruit_bazaar_lane_with_colorful_canopies_Khulna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3000,
+          "height": 4000,
+          "title": "Fruit bazaar lane with colorful canopies Khulna.jpg",
+          "author": "TanvirSdq",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Fruit_bazaar_lane_with_colorful_canopies_Khulna.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "Bangladesh fruit market"
+        },
+        {
+          "url": "https://live.staticflickr.com/8533/27971264363_0e5381f62f_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/85355be7-83fc-407c-a057-2243a38b483c/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Vegetable Vendor",
+          "author": "D-Stanley",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/79721788@N00/27971264363",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Bangladesh fruit market"
+        },
+        {
+          "url": "https://live.staticflickr.com/8110/8655130373_b14d219d7e_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/c1b8092e-8aff-48fb-8112-a9952c8253e8/thumb/",
+          "width": 1024,
+          "height": 577,
+          "title": "Fruit Market at Purana Paltan",
+          "author": "hasaniqbal",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/39383038@N07/8655130373",
+          "source": "openverse",
+          "fit": 0.506,
+          "q": "Bangladesh fruit market"
+        },
+        {
+          "url": "https://live.staticflickr.com/3711/14297589301_8feae79eeb_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/9c6cbd2e-ed8b-491c-98e3-1430335586aa/thumb/",
+          "width": 1024,
+          "height": 684,
+          "title": "Produce vendor",
+          "author": "World Bank Photo Collection",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/10816734@N03/14297589301",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "Bangladesh fruit market"
+        },
+        {
+          "url": "https://live.staticflickr.com/3797/14113843919_6df059ec2c_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/5a542cf9-9262-4608-926d-1628569c6e4a/thumb/",
+          "width": 1024,
+          "height": 684,
+          "title": "Vegetable stand along side of a road",
+          "author": "World Bank Photo Collection",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/10816734@N03/14113843919",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "Bangladesh fruit market"
+        }
+      ],
+      "slot": "p07_s02",
+      "t0": 15.4,
+      "t1": 27.68
+    }
+  ]
+}

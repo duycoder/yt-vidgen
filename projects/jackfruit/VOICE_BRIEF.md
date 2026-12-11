@@ -1,6 +1,6 @@
 # Voice brief: jackfruit
 
-**Project folder:** `D:/Vibes/MMO/YT/vidgen/projects/jackfruit`. Work inside it; every relative path in this brief is relative to it (`cd` there first if
+**Project folder:** `D:/MMO/social tools/yt-vidgen/projects/jackfruit`. Work inside it; every relative path in this brief is relative to it (`cd` there first if
 your session started somewhere else).
 
 You are the voice director for this episode of a fruit-education YouTube channel (viewers aged 25-34, USA and
@@ -12,9 +12,9 @@ questions. When unsure, choose the calmer option and write it in the notes.
 
 ## The tool
 ```
-"C:/Python312/python.exe" "D:/Vibes/MMO/YT/vidgen/voice_tool.py" init   "D:/Vibes/MMO/YT/vidgen/projects/jackfruit" voices_antigravity/sheet.json            # starting sheet: thought blocks of 1-3 sentences, normal speed
-"C:/Python312/python.exe" "D:/Vibes/MMO/YT/vidgen/voice_tool.py" render "D:/Vibes/MMO/YT/vidgen/projects/jackfruit" voices_antigravity/sheet.json            # checks the words, writes voices_antigravity/part N.m4a, prints each length
-"C:/Python312/python.exe" "D:/Vibes/MMO/YT/vidgen/voice_tool.py" render "D:/Vibes/MMO/YT/vidgen/projects/jackfruit" voices_antigravity/sheet.json --parts 3  # only part 3
+"C:/Python312/python.exe" "D:/MMO/social tools/yt-vidgen/voice_tool.py" init   "D:/MMO/social tools/yt-vidgen/projects/jackfruit" voices_claude/sheet.json            # starting sheet: thought blocks of 1-3 sentences, normal speed
+"C:/Python312/python.exe" "D:/MMO/social tools/yt-vidgen/voice_tool.py" render "D:/MMO/social tools/yt-vidgen/projects/jackfruit" voices_claude/sheet.json            # checks the words, writes voices_claude/part N.m4a, prints each length
+"C:/Python312/python.exe" "D:/MMO/social tools/yt-vidgen/voice_tool.py" render "D:/MMO/social tools/yt-vidgen/projects/jackfruit" voices_claude/sheet.json --parts 3  # only part 3
 ```
 Sheet: `{"parts": {"1": [{"text": "...", "speed": 1.0, "pause": 0.3}, ...]}}`. Each line is a **thought block**:
 1-3 sentences read in one breath. The voice keeps its intonation flowing inside a line and restarts it at every new
@@ -51,28 +51,23 @@ explorer describing what's in front of him. He never hypes or rushes.
 
 | Part | Current length |
 |---|---|
-| 1 | 45.5s |
-| 2 | 51.4s |
-| 3 | 46.3s |
-| 4 | 46.4s |
-| 5 | 39.9s |
-| 6 | 53.5s |
-| 7 | 49.5s |
-| 8 | 56.4s |
-| 9 | 48.2s |
-| 10 | 50.1s |
-| 11 | 47.5s |
-| 12 | 55.1s |
-| 13 | 48.7s |
-| 14 | 51.0s |
-| 15 | 48.7s |
+| 1 | 44.8s |
+| 2 | 50.7s |
+| 3 | 54.0s |
+| 4 | 39.9s |
+| 5 | 46.1s |
+| 6 | 52.4s |
+| 7 | 50.4s |
+| 8 | 48.8s |
+| 9 | 44.2s |
+| 10 | 50.7s |
 
 ## Where things go
-- Sheet: `voices_antigravity/sheet.json`. Voices: `voices_antigravity/part N.m4a` (the tool writes them there). Notes: `voices_antigravity/notes.md`
+- Sheet: `voices_claude/sheet.json`. Voices: `voices_claude/part N.m4a` (the tool writes them there). Notes: `voices_claude/notes.md`
   (what you changed per part, anything uncertain).
 - **Do not touch** `texts/`, `voices/` or anything else. We compare your voice with the current one and choose.
 
 ## Done when
-- [ ] Every part is rendered from `voices_antigravity/sheet.json` with no errors.
+- [ ] Every part is rendered from `voices_claude/sheet.json` with no errors.
 - [ ] Each part's length is within ±10%; long pauses only at the `[pause 1s]` markers.
 - [ ] Notes written.

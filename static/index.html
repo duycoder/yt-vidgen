@@ -25,6 +25,13 @@ nav button.on{background:var(--accent);color:#1a1205;border-color:var(--accent)}
 main{max-width:1280px;margin:0 auto;padding:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
 .card h2{font-size:15px;margin:0 0 12px}
+.modes{display:flex;gap:8px;margin-bottom:12px}
+.modes button{flex:1;max-width:280px;text-align:left;padding:10px 14px;border-radius:10px;font-weight:600}
+.modes button small{display:block;font-weight:normal;color:var(--muted);font-size:12px;margin-top:2px}
+.modes button.on{border-color:var(--accent);background:#2a2417;box-shadow:inset 0 0 0 1px var(--accent)}
+.idea-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.idea-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.idea-form label input{min-width:220px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .muted{color:var(--muted)}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:22px;text-align:center;color:var(--muted);cursor:pointer}
@@ -199,30 +206,37 @@ async function refreshTab() {
 /* ---------------- ⓪ IDEA: topic -> script -> voices ---------------- */
 async function renderIdea() {
   const d = await api('/api/ideas');
-  S.ideas = d.ideas;
+  S.ideas = d.ideas; S.angles = d.angles || {};
+  S.ideaMode = S.ideaMode || localStorage.getItem('vg_ideamode') || 'auto';
   const sc = S.project ? await api(`${P()}/script`).catch(() => ({text: ''})) : {text: ''};
   const ro = (() => { try { return JSON.parse(localStorage.getItem('vg_idea') || '{}'); } catch { return {}; } })();
   const fmtN = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : n;
   $('#main').innerHTML = `
   <div class="card"><h2><span class="step">1</span>Chọn chủ đề</h2>
-    <p class="muted">AI gợi ý loại quả đang được chú ý và có lịch sử thú vị (bỏ qua các project đã làm: ${esc(d.done.join(', ') || '—')}).</p>
-    <div class="row">
-      <select id="iSite"><option value="gemini">Gemini web (có tìm web)</option><option value="chatgpt">ChatGPT web</option><option value="grok">Grok web</option><option value="api_gemini">Gemini API ${d.api_keys.api_gemini ? '' : '(cần key)'}</option><option value="api_openai">OpenAI API ${d.api_keys.api_openai ? '' : '(cần key)'}</option></select>
-      <button class="primary" onclick="suggestIdeas()">✨ Gợi ý chủ đề</button>
-      ${d.ideas.length ? `<button onclick="checkYT()">📈 Kiểm tra độ cạnh tranh trên YouTube${d.youtube_key ? '' : ' 🔑'}</button>` : ''}
+    <div class="modes">
+      <button class="${S.ideaMode === 'pick' ? '' : 'on'}" onclick="setIdeaMode('auto')">🤖 Tự động<small>AI chọn quả đang hot</small></button>
+      <button class="${S.ideaMode === 'pick' ? 'on' : ''}" onclick="setIdeaMode('pick')">🍍 Chọn quả<small>Bạn chọn quả, AI tìm ý tưởng</small></button>
     </div>
-    <div class="row" style="margin-top:8px">
-      <input id="rFruit" placeholder="Hoặc nhập quả bạn muốn làm — vd: jackfruit" style="flex:1;min-width:200px"
-        onkeydown="if(event.key==='Enter')researchFruit()">
-      <button class="primary" onclick="researchFruit()">🔎 Nghiên cứu đối thủ</button>
-      <span class="muted" style="font-size:12px">YouTube thật (view, kênh) + AI phân tích góc kể, 3 tiêu đề (tiêu đề + hashtags ≤ 100 ký tự)</span></div>
+    <div class="idea-form">
+      ${S.ideaMode === 'pick' ? `<label>Quả<input id="rFruit" placeholder="vd: jackfruit" value="${esc(localStorage.getItem('vg_rfruit') || '')}"
+          onchange="localStorage.setItem('vg_rfruit', this.value)" onkeydown="if(event.key==='Enter')suggestIdeas()"></label>` : ''}
+      <label>Góc kể<select id="iAngle">${Object.entries(d.angles || {}).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
+      <label>AI<select id="iSite"><option value="gemini">Gemini web (có tìm web)</option><option value="chatgpt">ChatGPT web</option><option value="grok">Grok web</option><option value="api_gemini">Gemini API ${d.api_keys.api_gemini ? '' : '(cần key)'}</option><option value="api_openai">OpenAI API ${d.api_keys.api_openai ? '' : '(cần key)'}</option></select></label>
+      <button class="primary" onclick="suggestIdeas()">✨ ${S.ideaMode === 'pick' ? 'Gợi ý video cho quả này' : 'Gợi ý quả'}</button>
+      ${S.ideaMode === 'pick' ? `<button onclick="researchFruit()" title="YouTube thật (view, kênh) + AI phân tích góc kể, 3 tiêu đề (tiêu đề + hashtags ≤ 100 ký tự)">🔎 Nghiên cứu đối thủ</button>` : ''}
+    </div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">${S.ideaMode === 'pick'
+      ? '✨ ra khoảng 12 video khác nhau về quả này · 🔎 xem đối thủ trên YouTube rồi đề xuất 1 góc + 3 tiêu đề'
+      : `AI gợi ý khoảng 12 loại quả, bỏ qua các quả đã làm: ${esc(d.done.join(', ') || '—')}`}</p>
     <div id="ideaJob"></div>
+    ${d.ideas.length ? `<div class="row" style="margin-top:10px"><span class="muted" style="font-size:12px">${d.ideas.length} gợi ý</span>
+      <button onclick="checkYT()">📈 Kiểm tra độ cạnh tranh trên YouTube${d.youtube_key ? '' : ' 🔑'}</button></div>` : ''}
     <div class="ideas">${d.ideas.map((x, i) => `<div class="idea">
-      <b>${esc(x.fruit)}</b><span>${esc(x.title || '')}</span>
+      <b>${esc(x.fruit)} ${d.angles && d.angles[x.angle] && x.angle !== 'auto' ? `<span class="muted" style="font-size:11px;font-weight:normal">${esc(d.angles[x.angle])}</span>` : ''}</b><span>${esc(x.title || '')}</span>
       <span class="muted" style="font-size:13px">${esc(x.hook || '')}</span>
       <span style="font-size:12px">🔥 ${esc(x.why_now || '')}</span>
       ${x.covered ? `<span style="font-size:12px">⚔ Đối thủ đã làm: ${esc(x.covered)}</span>` : ''}
-      ${x.angle ? `<span style="font-size:12px">🎯 Góc của mình: <b style="font-size:12px">${esc(x.angle)}</b></span>` : ''}
+      ${(x.angle_note || (d.angles && !d.angles[x.angle] && x.angle)) ? `<span style="font-size:12px">🎯 Góc của mình: <b style="font-size:12px">${esc(x.angle_note || x.angle)}</b></span>` : ''}
       ${(x.titles || []).length ? `<div style="font-size:12px">${x.titles.map((t, j) => `<div style="margin:3px 0">
         <a href="#" onclick="pickIdea(${i},${j});return false" title="Chọn tiêu đề này">✏ ${esc(t.title)} <span class="muted">${esc(t.hashtags)}</span></a>
         <span class="${t.len > 100 ? 'tag bad' : 'muted'}" style="font-size:11px">${t.len}/100</span></div>`).join('')}</div>` : ''}
@@ -240,6 +254,7 @@ async function renderIdea() {
     <div class="form-grid">
       <label>Chủ đề (= tên project)<input id="iTopic" value="${esc(ro.topic || '')}" placeholder="ví dụ: dragon fruit"></label>
       <label>Tiêu đề video<input id="iTitle" value="${esc(ro.title || '')}" placeholder="The History of ..."></label>
+      <label>Góc kể<select id="iAngle2">${Object.entries(d.angles || {}).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
       <label>Số part<input id="iParts" type="number" value="${ro.parts || 10}" min="3" max="20"></label>
       <label>Độ dài (phút)<input id="iMin" type="number" value="${ro.minutes || 9}" min="2" max="30"></label>
       <label>AI viết<select id="iSite2"><option value="gemini">Gemini web</option><option value="chatgpt">ChatGPT web (cần đăng nhập)</option><option value="grok">Grok web</option><option value="api_gemini">Gemini API ${d.api_keys.api_gemini ? '' : '(cần key)'}</option><option value="api_openai">OpenAI API ${d.api_keys.api_openai ? '' : '(cần key)'}</option>
@@ -264,7 +279,12 @@ async function renderIdea() {
   </div>
   <div class="card" id="voiceCard"></div>`;
   $('#iSite2').value = ro.site || 'gemini';
-  ['iTopic', 'iTitle', 'iParts', 'iMin', 'iSite2', 'iReq'].forEach(id => $('#' + id).addEventListener('change', saveIdeaForm));
+  $('#iAngle2').value = ro.angle || 'auto';
+  $('#iAngle').value = localStorage.getItem('vg_angle') || 'auto';
+  $('#iAngle').addEventListener('change', e => localStorage.setItem('vg_angle', e.target.value));
+  $('#iSite').value = localStorage.getItem('vg_isite') || 'gemini';
+  $('#iSite').addEventListener('change', e => localStorage.setItem('vg_isite', e.target.value));
+  ['iTopic', 'iTitle', 'iParts', 'iMin', 'iSite2', 'iAngle2', 'iReq'].forEach(id => $('#' + id).addEventListener('change', saveIdeaForm));
   renderVoiceCard(!!sc.text);
   if (S.project && sc.text) loadScriptBox(false);
   $('#iScript')?.addEventListener('input', markUnsaved);
@@ -272,7 +292,7 @@ async function renderIdea() {
 }
 function saveIdeaForm() {
   const o = {topic: $('#iTopic').value, title: $('#iTitle').value, parts: +$('#iParts').value, minutes: +$('#iMin').value,
-             site: $('#iSite2').value, hashtags: $('#iTitle').dataset.hashtags || '', request: $('#iReq')?.value || ''};
+             site: $('#iSite2').value, angle: $('#iAngle2').value, hashtags: $('#iTitle').dataset.hashtags || '', request: $('#iReq')?.value || ''};
   try { localStorage.setItem('vg_idea', JSON.stringify(o)); } catch {}
   return o;
 }
@@ -286,9 +306,13 @@ async function needApiKey(site, retry) {  // true = blocked, key dialog opened
 }
 // colour of a level: for demand high = good, for competition high = bad
 const lvc = (lv, highIsGood) => ({cao: highIsGood ? 'g' : 'r', 'vừa': 'y', 'thấp': highIsGood ? 'r' : 'g'})[lv] || 'y';
+function setIdeaMode(m) { S.ideaMode = m; localStorage.setItem('vg_ideamode', m); renderIdea(); }
 async function suggestIdeas() {
+  const fruit = S.ideaMode === 'pick' ? $('#rFruit').value.trim() : '';
+  if (S.ideaMode === 'pick' && !fruit) { $('#rFruit').focus(); return toast('Nhập tên quả'); }
+  if (fruit) localStorage.setItem('vg_rfruit', fruit);
   if (await needApiKey($('#iSite').value, suggestIdeas)) return;
-  try { const job = await api('/api/ideas', {method: 'POST', json: {site: $('#iSite').value}});
+  try { const job = await api('/api/ideas', {method: 'POST', json: {site: $('#iSite').value, fruit, angle: $('#iAngle').value}});
         watchJob(job, '#ideaJob', () => { toast('Đã có gợi ý'); renderIdea(); }); } catch (e) { toast(e.message); }
 }
 async function checkYT() {
@@ -301,13 +325,15 @@ async function researchFruit() {
   if (!fruit) return toast('Nhập tên quả');
   const site = $('#iSite').value;
   if (await needApiKey(site, researchFruit)) return;
-  try { const job = await api('/api/ideas/research', {method: 'POST', json: {fruit, site}});
+  try { const job = await api('/api/ideas/research', {method: 'POST', json: {fruit, site, angle: $('#iAngle').value}});
         watchJob(job, '#ideaJob', () => { toast('Đã nghiên cứu ' + fruit); renderIdea(); }); } catch (e) { toast(e.message); }
 }
 function pickIdea(i, j) {
   const x = S.ideas[i], t = (x.titles || [])[j || 0];
   $('#iTopic').value = x.fruit.toLowerCase(); $('#iTitle').value = t ? t.title : (x.title || '');
-  $('#iTitle').dataset.hashtags = t ? t.hashtags : (x.hashtags || ''); saveIdeaForm();
+  $('#iTitle').dataset.hashtags = t ? t.hashtags : (x.hashtags || '');
+  if (S.angles && S.angles[x.angle]) $('#iAngle2').value = x.angle;
+  saveIdeaForm();
   $('#iTopic').scrollIntoView({behavior: 'smooth', block: 'center'}); toast('Đã chọn: ' + x.fruit);
 }
 async function genScript(mode = 'new') {
@@ -436,6 +462,8 @@ async function renderVoiceCard(hasScript) {
     <div class="row" style="margin-top:12px">
       <button class="primary" onclick="genVoices()" ${hasScript ? '' : 'disabled'}>🎙 Tạo giọng đọc cho ${esc(S.project)}</button>
       <label class="row" style="gap:4px">Chỉ part <input id="v_parts" placeholder="trống = tất cả ${d.parts}" style="width:150px"></label>
+      <label class="row" style="gap:4px" title="Sau khi Kokoro đọc xong, agent tự đọc lại cả kịch bản và chỉnh nhịp (bản riêng voices_<agent>/, không đè giọng đang dùng)">Chỉnh nhịp bằng
+        <select id="v_agent"><option value="">— không —</option>${agentOpts('voice').replace(/ selected/, '')}</select></label>
       <span class="muted" style="font-size:12px">Bản cũ cất vào voices/_old · ~30–50s mỗi phút giọng · xong tự phân cảnh</span></div>
     <div id="voiceJob"></div>
     <div style="margin-top:14px;padding:10px;border:1px dashed #8886;border-radius:8px">
@@ -448,6 +476,8 @@ async function renderVoiceCard(hasScript) {
         <button onclick="renderAgentVoices()" title="Agent làm xong thì bấm để hiện bản giọng mới bên dưới">↻ Xem kết quả</button></div></div>
     <div id="agentVoiceJob"></div><div id="agentVoices"></div>`;
   renderAgentVoices();
+  $('#v_agent').value = localStorage.getItem('vg_vagent') || '';
+  $('#v_agent').addEventListener('change', e => localStorage.setItem('vg_vagent', e.target.value));
   $('#v_lang').value = c.lang; $('#v_loudness').value = String(Math.round(c.loudness)); $('#v_delivery').value = c.delivery;
   VF.forEach(([id, , , x]) => $('#v_' + id).addEventListener('input', e => $(`#v_${id}_v`).textContent = x.fmt(+e.target.value)));
   $('#v_mix').addEventListener('input', e => $('#v_mix_v').textContent = Math.round(e.target.value * 100) + '%');
@@ -478,7 +508,15 @@ async function genVoices() {
   if ($('#iScript') && $('#iScript').value.trim()) await saveScriptText();
   const parts = $('#v_parts').value.trim().split(/[\s,]+/).filter(Boolean).map(Number);
   try { const job = await api(`${P()}/voices/generate`, {method: 'POST', json: {...voiceForm(), parts}});
-        watchJob(job, '#voiceJob', () => { toast('Xong giọng đọc + phân cảnh → tab ②'); }); } catch (e) { toast(e.message); }
+        const agent = $('#v_agent').value;
+        watchJob(job, '#voiceJob', () => {
+          if (!agent) return toast('Xong giọng đọc + phân cảnh → tab ②');
+          toast('Xong giọng đọc → agent chỉnh nhịp…');
+          $('#voiceJob').innerHTML = '<p class="muted" style="font-size:12px">✓ Kokoro xong giọng đọc + phân cảnh. Agent đang chỉnh nhịp ở khung 🤖 bên dưới.</p>';
+          $('#agentVoice').value = agent;
+          agentRun('voice', agent, '#agentVoiceJob');
+          $('#agentVoiceJob').scrollIntoView({behavior: 'smooth', block: 'center'});
+        }); } catch (e) { toast(e.message); }
 }
 
 /* ---------------- ① DATA ---------------- */

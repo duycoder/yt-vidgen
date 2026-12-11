@@ -57,23 +57,59 @@ def save_voice_cfg(proj: Path, cfg):
                                      encoding="utf-8")
 
 # ----------------------------------------------------------------- prompts
-IDEAS_PROMPT = """Suggest {n} fruits (or fruit-like plants) that would make a strong 8-10 minute YouTube history documentary \
-in the style "The history of <fruit>" for an English-speaking audience.
-Prefer fruits that are getting attention right now (health trends, social media, news, supermarkets, recent YouTube interest) \
-AND have a surprising, story-rich history. Use web search if you can.
-Do NOT suggest any of these (already made): {done}.
+# video angle: key -> (Vietnamese label for the UI, what the video is about, what the script's parts should cover)
+ANGLES = {
+    "auto": ("🎲 AI tự chọn góc hay nhất", "the strongest angle for this fruit (history, surprising facts, science, health, "
+             "food & culture or a dark side), whichever makes the best story",
+             "whatever this angle needs: pick from origins and legends, how people used it, how it grows, the science, "
+             "how it spread, health and modern life"),
+    "history": ("📜 Lịch sử", "the history of the fruit: origins, legends, how it spread and changed the world",
+                "origins and legends, how people used it, how it grows, the science, how it spread and modern life"),
+    "facts": ("🤯 Sự thật bất ngờ", "surprising, little-known true facts about the fruit, each one a small story",
+              "one surprising true fact per part, each shown as a scene, building to the most surprising one"),
+    "science": ("🔬 Khoa học", "the science of the fruit: how it grows, its chemistry, taste, smell, colour and genetics",
+                "how the plant grows and reproduces, the chemistry of taste, smell and colour, breeding and genetics, "
+                "what scientists are studying now"),
+    "health": ("🥗 Dinh dưỡng & sức khoẻ", "nutrition and health: what is really in the fruit, what research says, "
+               "myths and risks (no medical promises)",
+               "what is inside the fruit, what studies really show, popular myths, who should be careful, how to eat it well"),
+    "culture": ("🍲 Ẩm thực & văn hoá", "food and culture: how different countries eat, cook, celebrate and believe in the fruit",
+                "dishes and recipes around the world, festivals and traditions, beliefs and symbols, how to cook it at home"),
+    "dark": ("🕵 Mặt tối & bí ẩn", "the dark side or mystery: wars, crime, slavery, disease, bans, scandals or unsolved questions "
+             "connected to the fruit (told calmly and accurately)",
+             "the hidden or dark events behind the fruit, the people affected, what is still unknown and what changed"),
+}
+
+
+def angle(key):
+    return ANGLES.get(key or "auto", ANGLES["auto"])
+
+
+IDEAS_PROMPT = """Suggest {n} ideas for an 8-10 minute YouTube fruit documentary for an English-speaking audience \
+(calm narration, illustrated).
+ANGLE: {angle}.
+{subject}
+Use web search if you can. Every idea must be TRUE and story-rich.
+"angle" is one of: history, facts, science, health, culture, dark.
 Return ONLY one code block containing a JSON array, no other text:
 ```json
-[{{"fruit": "...", "title": "catchy YouTube title", "hook": "one-sentence surprising hook", "why_now": "why it is trending now"}}]
+[{{"fruit": "...", "angle": "history", "title": "catchy YouTube title", "hook": "one-sentence surprising hook", "why_now": "why people care now"}}]
 ```"""
 
-RESEARCH_PROMPT = """I want to make an 8-10 minute YouTube history documentary about this fruit: "{fruit}",
-in the style "The history of <fruit>" for an English-speaking audience (calm British narration, illustrated).
+IDEAS_ANY_FRUIT = """Suggest {n} DIFFERENT fruits (or fruit-like plants). Prefer fruits that are getting attention right now \
+(health trends, social media, news, recent YouTube interest) AND fit the angle above.
+Do NOT suggest any of these (already made): {done}."""
+
+IDEAS_ONE_FRUIT = """Every idea is about this ONE fruit: "{fruit}". Give {n} clearly DIFFERENT video ideas about it \
+(different story, question and title each; mix angles if the angle above lets you), so the creator can pick one."""
+
+RESEARCH_PROMPT = """I want to make an 8-10 minute YouTube documentary about this fruit: "{fruit}",
+for an English-speaking audience (calm narration, illustrated). ANGLE: {angle}.
 
 These are the competing long videos already on YouTube (views | minutes | date | channel | title):
 {competitors}
 
-Use web search to research "{fruit}": its history, legends, surprising facts, why people care about it now
+Use web search to research "{fruit}" for this angle: history, legends, surprising facts, why people care about it now
 (health trends, news, social media, supermarkets), and what the competitors above already cover.
 Then answer in JSON:
 - "fruit": the fruit's common English name
@@ -100,25 +136,63 @@ def fit_title(title, hashtags, limit=100):
     return title, " ".join(hs)
 
 
+HOOK_STYLES = [
+    "start in the middle of a real historical event with a date and a real place (a ship, a royal court, an expedition)",
+    "start with one hard-to-believe true number or fact about this fruit, said plainly, then react to it",
+    "start with a mistake: someone eats, cuts or cooks this fruit the wrong way and pays for it",
+    "start with a common belief about this fruit that turns out to be wrong",
+    "start at the tree or the farm: the moment of growing or harvest, told from the plant's side",
+    "start with a direct question to the viewer about this fruit that most people get wrong",
+    "start with a real, named person from history whose life was changed by this fruit",
+    "start with a strange law, ban, price or record connected to this fruit",
+    "start in a home kitchen with a family recipe or a grandmother's habit, then twist it",
+    "start with the science: what happens inside the fruit (or your mouth) in one second, as a tiny scene",
+]
+
+
+def used_openings(projects_dir: Path, skip: str = "", limit: int = 8):
+    """First ~2 sentences of Part 1 of other projects' scripts, so a new script does not open the same way."""
+    out = []
+    files = sorted(projects_dir.glob("*/texts/script.md"), key=lambda f: f.stat().st_mtime, reverse=True)
+    for f in files:
+        if f.parent.parent.name == skip:
+            continue
+        lines = f.read_text(encoding="utf-8", errors="ignore").splitlines()
+        for ln in lines:
+            s = ln.strip()
+            if s and not s.startswith(("#", "```")) and s.lower() != "markdown":
+                s = re.sub(r"\[pause[^\]]*\]|\*\*", "", s)
+                sents = re.split(r"(?<=[.!?])\s+", s)
+                out.append("  - " + " ".join(sents[:2])[:220])
+                break
+        if len(out) >= limit:
+            break
+    return "\n".join(out) or "  - (none yet)"
+
+
 SCRIPT_PROMPT = """Write the voice-over script for a YouTube fruit documentary: "{title}" (topic: {topic}).
 AUDIENCE: curious adults aged 25-34, mostly in the USA, also Southeast Asia. Many are not native English speakers, \
 so use everyday words. The goal is to EDUCATE: they should finish knowing something true and useful about this fruit.
 
 LENGTH: about {minutes} minutes in total, exactly {parts} parts, each part 110-140 words (about 50 seconds of speech).
 TELL A STORY, NOT A LIST OF FACTS:
-- Part 1 = the hook: open on a vivid, concrete moment (a taste, a place, a surprising event), NOT a summary, \
-and raise ONE central question or mystery that the whole video answers (e.g. "Why does every supermarket sell the same mango?").
+- Part 1 = the hook, NOT a summary. THIS episode's opening style: {hook_style}. \
+Raise ONE central question or mystery that the whole video answers, specific to THIS fruit.
+- The opening must feel fresh: do NOT start with "Imagine", "Picture this" or "You're standing", and do NOT open \
+in a market, shop or supermarket. Other episodes of this channel already open like this, so do not copy their \
+setting, sentence shape or first words:
+{used_openings}
 - Every part after that is a SCENE: a specific person, place and moment (a trader in a sixteenth-century port, \
 a farmer at dawn, a scientist at a microscope) with something at stake, not a general overview. Show, then explain.
 - End each part (except the last) with a small open loop that pulls into the next ("But the ship never arrived.", \
 "And that's where things get strange."), and bring the central question back in the middle of the video.
-- Across the parts cover origins and legends, how people used it, how it grows, the science, how it spread and \
-modern life, in whatever order makes the best story. The last part answers the central question.
+- VIDEO ANGLE: {angle}. Across the parts cover {coverage}, in whatever order makes the best story. \
+The last part answers the central question.
 - At least one part must be PRACTICAL: what it tastes like, how to pick, eat or store it, where people can buy it.
 
 THE NARRATOR (the same in every episode): a curious FOOD DETECTIVE who solves the puzzle WITH the viewer, \
 not someone reading a finished encyclopedia. Calm, warm, a little dry wit: deliver strange facts in a matter-of-fact \
-tone and let the absurdity speak for itself. In sensory moments (taste, smell, a market, an orchard) the detective \
+tone and let the absurdity speak for itself. In sensory moments (taste, smell, a kitchen, an orchard) the detective \
 slows down like a field explorer describing what's in front of them.
 - Think out loud: "So why...?", "Here's the catch.", "Turns out...", "That didn't last.", "Which raises a question."
 - Use dashes for pivots: "People thought it was poisonous — until one sailor tried it."

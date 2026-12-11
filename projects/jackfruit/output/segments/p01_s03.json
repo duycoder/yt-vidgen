@@ -1,0 +1,129 @@
+{
+  "sid": "p01_s03",
+  "site": "chatgpt",
+  "at": "2026-12-10 21:06",
+  "segments": [
+    {
+      "text": "One fruit. Two completely different identities. So how did this happen? Let's go back to where its story began.",
+      "title": "Hai bản sắc",
+      "desc": "Cận cảnh một quả mít chín lớn được bổ đôi, để lộ những múi vàng óng bên trong và lớp vỏ xanh gai xù xì.",
+      "queries": [
+        "jackfruit cut open",
+        "ripe jackfruit",
+        "jackfruit flesh"
+      ],
+      "query": "jackfruit whole ripe yellow flesh spiky skin",
+      "short": "jackfruit ripe",
+      "prompt": "A single enormous ripe jackfruit freshly cut open, revealing rich golden-yellow fleshy bulbs and its distinctive rough green spiky exterior. The fruit rests on a simple wooden table in a traditional rural South Indian kitchen, India, present day. Natural morning window light, intimate close-up from a slightly elevated camera angle, realistic fruit anatomy and natural colors.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Andhra_Telangana_Sweet_-_Panasa_Thonalu.jpg/1920px-Andhra_Telangana_Sweet_-_Panasa_Thonalu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Andhra_Telangana_Sweet_-_Panasa_Thonalu.jpg/500px-Andhra_Telangana_Sweet_-_Panasa_Thonalu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3264,
+          "height": 2178,
+          "title": "Andhra Telangana Sweet - Panasa Thonalu.jpg",
+          "author": "SnapMeUp",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Andhra_Telangana_Sweet_-_Panasa_Thonalu.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "jackfruit cut open"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Jackfruit_tree_Malabar_hills_Hanging_gardens_Mumbai.jpg/1920px-Jackfruit_tree_Malabar_hills_Hanging_gardens_Mumbai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Jackfruit_tree_Malabar_hills_Hanging_gardens_Mumbai.jpg/500px-Jackfruit_tree_Malabar_hills_Hanging_gardens_Mumbai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2304,
+          "height": 4096,
+          "title": "Jackfruit tree Malabar hills Hanging gardens Mumbai.jpg",
+          "author": "Vishvaradhya",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Jackfruit_tree_Malabar_hills_Hanging_gardens_Mumbai.jpg",
+          "source": "wikimedia",
+          "fit": 0.773,
+          "q": "jackfruit cut open"
+        },
+        {
+          "url": "https://live.staticflickr.com/3/3666867_d7eafb3727_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/8e2d9f9b-7771-4db4-92e4-1fa74e789641/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Death to the Jaca",
+          "author": "Natecull",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/64857724@N00/3666867",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "jackfruit cut open"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Very_strange_fruit_%28Bread_Fruit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/93/Very_strange_fruit_%28Bread_Fruit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 640,
+          "height": 480,
+          "title": "Very strange fruit (Bread Fruit).jpg",
+          "author": "Leonora (Ellie) Enking",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Very_strange_fruit_(Bread_Fruit).jpg",
+          "source": "wikimedia",
+          "fit": 0.431,
+          "q": "jackfruit cut open"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Ripe_jackfruit.jpg/1920px-Ripe_jackfruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Ripe_jackfruit.jpg/500px-Ripe_jackfruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "title": "Ripe jackfruit.jpg",
+          "author": "Chandana12",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Ripe_jackfruit.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "ripe jackfruit"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Jackfruit_Brownie.jpg/1920px-Jackfruit_Brownie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Jackfruit_Brownie.jpg/500px-Jackfruit_Brownie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3640,
+          "height": 2730,
+          "title": "Jackfruit Brownie.jpg",
+          "author": "Dr. Chinchu C.",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Jackfruit_Brownie.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "ripe jackfruit"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ripe_jackfruit.jpg",
+          "thumb": "https://api.openverse.org/v1/images/31878d25-1439-4fff-96a9-1d9fef68ab3f/thumb/",
+          "width": 4000,
+          "height": 3000,
+          "title": "Ripe jackfruit",
+          "author": "Chandana12",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=17002518",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "ripe jackfruit"
+        },
+        {
+          "url": "https://pd.w.org/2026/02/92269920ef9153d34.63319827-2048x1536.jpeg",
+          "thumb": "https://api.openverse.org/v1/images/287d0067-91f1-464a-a9b8-002f8186c2ee/thumb/",
+          "width": 2048,
+          "height": 1536,
+          "title": "Large, ripe jackfruits hang in clusters from a tree in Velliparamba, Kozhikode, surrounded by green leaves, highlighting the region’s rich tropical harvest.",
+          "author": "Bigul Malayi",
+          "license": "CC CC0 1.0",
+          "page": "https://wordpress.org/photos/photo/92269920ef/",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "ripe jackfruit"
+        }
+      ],
+      "slot": "p01_s03",
+      "t0": 40.05,
+      "t1": 48.6
+    }
+  ]
+}

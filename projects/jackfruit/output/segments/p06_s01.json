@@ -1,0 +1,251 @@
+{
+  "sid": "p06_s01",
+  "site": "chatgpt",
+  "at": "2026-12-10 21:34",
+  "segments": [
+    {
+      "text": "In an American restaurant kitchen, a cook opens a can of young green jackfruit.",
+      "title": "Mở hộp mít non",
+      "desc": "Một đầu bếp trong bếp nhà hàng Mỹ mở hộp mít non đóng hộp để chuẩn bị chế biến món ăn.",
+      "queries": [
+        "chef opening can",
+        "canned green jackfruit",
+        "restaurant kitchen"
+      ],
+      "query": "American restaurant chef opening canned young green jackfruit",
+      "short": "chef canned jackfruit",
+      "prompt": "A professional American restaurant kitchen in the mid-2020s, a cook wearing a white chef jacket and dark apron opens a plain unbranded metal can of young green jackfruit at a stainless steel preparation counter. Visible pale yellow-green jackfruit pieces inside the opened can, commercial kitchen equipment and cooking utensils in the background, natural overhead kitchen lighting, medium close-up camera angle focused on the cook's hands and the can.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/HUA-165502-Afbeelding_van_de_opening_van_het_nieuwe_gebouw_van_het_NS_station_Akkrum_te_Akkrum_met_rechts_JA_Muetstege_chef_van_het_districtsbureau_Noord_Oost_va.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/HUA-165502-Afbeelding_van_de_opening_van_het_nieuwe_gebouw_van_het_NS_station_Akkrum_te_Akkrum_met_rechts_JA_Muetstege_chef_van_het_districtsbureau_Noord_Oost_va.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2070,
+          "height": 1484,
+          "title": "HUA-165502-Afbeelding van de opening van het nieuwe gebouw van het NS station Akkrum te Akkrum met rechts JA Muetstege chef van het districtsbureau Noord Oost va.jpg",
+          "author": "Nederlandse Spoorwegen, fotograaf",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:HUA-165502-Afbeelding_van_de_opening_van_het_nieuwe_gebouw_van_het_NS_station_Akkrum_te_Akkrum_met_rechts_JA_Muetstege_chef_van_het_districtsbureau_Noord_Oost_va.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "chef opening can"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ouverture_Can_2021-418.jpg/1920px-Ouverture_Can_2021-418.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ouverture_Can_2021-418.jpg/500px-Ouverture_Can_2021-418.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4800,
+          "height": 3199,
+          "title": "Ouverture Can 2021-418.jpg",
+          "author": "Fabrice2005",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Ouverture_Can_2021-418.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "chef opening can"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/HUA-171915-G.E._Leertouwer%2C_chef_exploitatie_van_het_district_Noord-West_van_de_N.S.%2C_tijdens_zijn_toespraak_in_de_rijwielstalling_bij_de_opening_van_het_nieuwe_N.S.-station_Amsterdam_Bijlmer.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/HUA-171915-G.E._Leertouwer%2C_chef_exploitatie_van_het_district_Noord-West_van_de_N.S.%2C_tijdens_zijn_toespraak_in_de_rijwielstalling_bij_de_opening_van_het_nieuwe_N.S.-station_Amsterdam_Bijlmer.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4102,
+          "height": 5829,
+          "title": "HUA-171915-G.E. Leertouwer, chef exploitatie van het district Noord-West van de N.S., tijdens zijn toespraak in de rijwielstalling bij de opening van het nieuwe N.S.-station Amsterdam Bijlmer.jpg",
+          "author": "Nederlandse Spoorwegen",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:HUA-171915-G.E._Leertouwer,_chef_exploitatie_van_het_district_Noord-West_van_de_N.S.,_tijdens_zijn_toespraak_in_de_rijwielstalling_bij_de_opening_van_het_nieuwe_N.S.-station_Amsterdam_Bijlmer.jpg",
+          "source": "wikimedia",
+          "fit": 0.804,
+          "q": "chef opening can"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/HUA-171866-Afbeelding_van_de_opening_van_het_nieuwe_N.S.-station_Vlaardingen_West_te_Vlaardingen%2C_tijdens_de_toespraak_door_Chef_Exploitatie-district_Zuid_West_mr._J.K.J._Muller.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/HUA-171866-Afbeelding_van_de_opening_van_het_nieuwe_N.S.-station_Vlaardingen_West_te_Vlaardingen%2C_tijdens_de_toespraak_door_Chef_Exploitatie-district_Zuid_West_mr._J.K.J._Muller.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4209,
+          "height": 5902,
+          "title": "HUA-171866-Afbeelding van de opening van het nieuwe N.S.-station Vlaardingen West te Vlaardingen, tijdens de toespraak door Chef Exploitatie-district Zuid West mr. J.K.J. Muller.jpg",
+          "author": "Nederlandse Spoorwegen",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:HUA-171866-Afbeelding_van_de_opening_van_het_nieuwe_N.S.-station_Vlaardingen_West_te_Vlaardingen,_tijdens_de_toespraak_door_Chef_Exploitatie-district_Zuid_West_mr._J.K.J._Muller.jpg",
+          "source": "wikimedia",
+          "fit": 0.806,
+          "q": "chef opening can"
+        },
+        {
+          "url": "https://live.staticflickr.com/65535/51010202725_586f36f02d_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/4d972a6a-708c-47c1-9494-094c6a68c2c9/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "UK Lock down (3) day 84, Cold in the kitchen.",
+          "author": "Neil. Moralee",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/62586117@N05/51010202725",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "chef opening can"
+        },
+        {
+          "url": "https://live.staticflickr.com/1418/1099889186_d0ca57104a_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/19a066b7-1acd-4b93-9cec-4538e316c04d/thumb/",
+          "width": 1024,
+          "height": 682,
+          "title": "NYC - Chelsea: Chelsea Market - Morimoto",
+          "author": "wallyg",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/70323761@N00/1099889186",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "chef opening can"
+        },
+        {
+          "url": "https://live.staticflickr.com/2331/2458008908_efa74ce703_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/11559daf-207f-47da-9d7f-ca5e0ccd48d3/thumb/",
+          "width": 1024,
+          "height": 711,
+          "title": "Wood Tavern, Best Restaurant in the East Bay",
+          "author": "Thomas Hawk",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/51035555243@N01/2458008908",
+          "source": "openverse",
+          "fit": 0.543,
+          "q": "chef opening can"
+        },
+        {
+          "url": "https://live.staticflickr.com/4125/5115671116_6c416255db_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/13d52e84-14bb-4e60-ab62-6469bd411af8/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "The Swan, Winwick",
+          "author": "Caza_No_7",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/32365888@N05/5115671116",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "chef opening can"
+        }
+      ],
+      "slot": "p06_s01",
+      "t0": 0.0,
+      "t1": 5.23
+    },
+    {
+      "text": "The pieces are drained, separated with a fork, and dropped into a pan. Onions sizzle. Garlic follows. Then smoked paprika, pepper, and barbecue sauce.",
+      "title": "Chuẩn bị mít BBQ",
+      "desc": "Đầu bếp để ráo mít non, dùng nĩa xé thành sợi rồi cho vào chảo đang phi hành tỏi và thêm gia vị cùng sốt BBQ.",
+      "queries": [
+        "jackfruit cooking pan",
+        "shredded jackfruit",
+        "barbecue sauce cooking"
+      ],
+      "query": "cook shredding young jackfruit frying pan onions spices",
+      "short": "jackfruit cooking pan",
+      "prompt": "Inside a contemporary American restaurant kitchen in the mid-2020s, a restaurant cook in a white chef jacket and dark apron prepares vegan barbecue filling. Close-up of drained young green jackfruit pieces being separated into fibrous strands with a metal fork, then added to a hot stainless steel frying pan. Sliced onions are sizzling in the pan, minced garlic is being added, followed by smoked paprika, ground black pepper and thick barbecue sauce. Clearly visible cooking action, realistic commercial kitchen surroundings, warm practical kitchen lighting, three-quarter overhead close-up camera angle emphasizing the jackfruit texture and ingredients.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Dhonne-Fole_step_2.jpg/1920px-Dhonne-Fole_step_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Dhonne-Fole_step_2.jpg/500px-Dhonne-Fole_step_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3173,
+          "height": 2169,
+          "title": "Dhonne-Fole step 2.jpg",
+          "author": "ChasingVel",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Dhonne-Fole_step_2.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "jackfruit cooking pan"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Dhonne-Fole_korpacho_poilo_bhag_step_1.jpg/1920px-Dhonne-Fole_korpacho_poilo_bhag_step_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Dhonne-Fole_korpacho_poilo_bhag_step_1.jpg/500px-Dhonne-Fole_korpacho_poilo_bhag_step_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3120,
+          "height": 4160,
+          "title": "Dhonne-Fole korpacho poilo bhag step 1.jpg",
+          "author": "ChasingVel",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Dhonne-Fole_korpacho_poilo_bhag_step_1.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "jackfruit cooking pan"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Jackfruit_shreds.jpg/1920px-Jackfruit_shreds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Jackfruit_shreds.jpg/500px-Jackfruit_shreds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3000,
+          "height": 3000,
+          "title": "Jackfruit shreds.jpg",
+          "author": "Fumikas Sagisavas",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Jackfruit_shreds.jpg",
+          "source": "wikimedia",
+          "fit": 0.869,
+          "q": "shredded jackfruit"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Chakka_Vevichath.jpg/1920px-Chakka_Vevichath.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Chakka_Vevichath.jpg/500px-Chakka_Vevichath.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2250,
+          "height": 4000,
+          "title": "Chakka Vevichath.jpg",
+          "author": "Ronykattzz",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Chakka_Vevichath.jpg",
+          "source": "wikimedia",
+          "fit": 0.773,
+          "q": "shredded jackfruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/4360/36843957402_b1df385575_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/4227bc50-17bb-454b-8e08-7210197a38d9/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "THUM KA NOON 🍛",
+          "author": "anokarina",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/30760976@N04/36843957402",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "shredded jackfruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/3062/2900386615_ef07870a54_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/9b437d09-bd93-404f-9197-237aad35f1aa/thumb/",
+          "width": 1024,
+          "height": 767,
+          "title": "Pulled BBQ Baby Jackfruit",
+          "author": "yummysmellsca",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/14125170@N02/2900386615",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "shredded jackfruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/556/18588606405_259b0214bb_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/beb26bdc-1c2a-4e0f-8aad-2b5ed2e1083d/thumb/",
+          "width": 1024,
+          "height": 576,
+          "title": "Mutton curry, jackfruit curry, bitter melon sour salad, shredded cabbage with coconut, rice AUD8 - Ceylon Flavours, Forest Hill",
+          "author": "avlxyz",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/10559879@N00/18588606405",
+          "source": "openverse",
+          "fit": 0.506,
+          "q": "shredded jackfruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/7336/8867782440_1364af459d_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/b4927a1d-30dd-437f-9a14-b9b0dd91869a/thumb/",
+          "width": 1024,
+          "height": 686,
+          "title": "Vegan Carnitas",
+          "author": "Canadian Veggie",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/34962573@N00/8867782440",
+          "source": "openverse",
+          "fit": 0.536,
+          "q": "shredded jackfruit"
+        }
+      ],
+      "slot": "p06_s01_2",
+      "t0": 5.23,
+      "t1": 14.21
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "sid": "p08_s02",
+  "site": "chatgpt",
+  "at": "2026-12-10 21:50",
+  "segments": [
+    {
+      "text": "Here's what to look for. A ripe whole jackfruit usually has a noticeable sweet smell. Its skin should give slightly when pressed. Avoid fruit with large areas of soft, rotten flesh.",
+      "title": "Kiểm tra mít chín",
+      "desc": "Một người bán hàng tại chợ trái cây ở Hà Nội ngửi quả mít nguyên trái rồi nhẹ nhàng dùng ngón tay ấn vào lớp vỏ để kiểm tra độ chín.",
+      "queries": [
+        "seller checking fruit",
+        "ripe whole jackfruit",
+        "jackfruit market Vietnam"
+      ],
+      "query": "seller checking ripe whole jackfruit smell pressing skin Hanoi fruit market",
+      "short": "jackfruit seller",
+      "prompt": "A Vietnamese fruit seller inspecting a ripe whole jackfruit at a traditional outdoor fruit market in Hanoi, Vietnam, in the present day (2026). The seller, wearing ordinary everyday Vietnamese market clothing, gently presses the slightly bumpy greenish-yellow skin of a large mature jackfruit with their fingertips while bringing the fruit closer to smell its natural sweetness. Several whole jackfruits sit on a simple market stall in the background. Authentic Vietnamese street market surroundings, natural morning daylight, realistic fruit textures, medium close-up camera angle focused on the hand and jackfruit.",
+      "label": "Check the Skin",
+      "sub": "Sweet smell, slight softness",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Fruit_seller_on_the_street.jpg/1920px-Fruit_seller_on_the_street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Fruit_seller_on_the_street.jpg/500px-Fruit_seller_on_the_street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4564,
+          "height": 3456,
+          "title": "Fruit seller on the street.jpg",
+          "author": "Hind Mekki ElMardi",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Fruit_seller_on_the_street.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "seller checking fruit"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Fruit_seller_in_Mombasa.jpg/1920px-Fruit_seller_in_Mombasa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Fruit_seller_in_Mombasa.jpg/500px-Fruit_seller_in_Mombasa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2000,
+          "height": 1439,
+          "title": "Fruit seller in Mombasa.jpg",
+          "author": "Erasmus Kamugisha",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Fruit_seller_in_Mombasa.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "seller checking fruit"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/A_Fruit_seller_store.jpg/1920px-A_Fruit_seller_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/A_Fruit_seller_store.jpg/500px-A_Fruit_seller_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3096,
+          "height": 4128,
+          "title": "A Fruit seller store.jpg",
+          "author": "Oluwaseyi Ale",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:A_Fruit_seller_store.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "seller checking fruit"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Fruit_seller_in_Azad_Kashmir.jpg/1920px-Fruit_seller_in_Azad_Kashmir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Fruit_seller_in_Azad_Kashmir.jpg/500px-Fruit_seller_in_Azad_Kashmir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3024,
+          "height": 4032,
+          "title": "Fruit seller in Azad Kashmir.jpg",
+          "author": "Totoro258",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Fruit_seller_in_Azad_Kashmir.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "seller checking fruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/7752/27184402926_9ecc6548cf_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/624d72ae-d538-414b-8bfc-a4fc9440f717/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Mountain sweet pitcher plant flowers emerging at Riverbend CPA",
+          "author": "USFWS/Southeast",
+          "license": "CC PDM 1.0",
+          "page": "https://www.flickr.com/photos/41464593@N02/27184402926",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "seller checking fruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/7285/27149411031_f9cc286d86_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/0dc56ba7-b315-4073-8790-533252a40cfe/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Pair of mountain sweet pitcher plant flower heads at Riverbend CPA",
+          "author": "USFWS/Southeast",
+          "license": "CC PDM 1.0",
+          "page": "https://www.flickr.com/photos/41464593@N02/27149411031",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "seller checking fruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/7305/26529301944_e3fd4c46b9_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/b92bbf80-5390-4519-97ab-d6e1576d6cf8/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Soon-to-emerge mountain sweet pitcher plant flowers at Riverbend CPA",
+          "author": "USFWS/Southeast",
+          "license": "CC PDM 1.0",
+          "page": "https://www.flickr.com/photos/41464593@N02/26529301944",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "seller checking fruit"
+        },
+        {
+          "url": "https://live.staticflickr.com/7496/26860706230_3ac4ac373f_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/245992eb-fcf0-4fb3-83e0-17757e3c9b2b/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Mountain sweet pitcher plant pitcher at Riverbend CPA",
+          "author": "USFWS/Southeast",
+          "license": "CC PDM 1.0",
+          "page": "https://www.flickr.com/photos/41464593@N02/26860706230",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "seller checking fruit"
+        }
+      ],
+      "slot": "p08_s02",
+      "t0": 13.66,
+      "t1": 26.45
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "sid": "p04_s03",
+  "site": "chatgpt",
+  "at": "2026-12-10 17:12",
+  "segments": [
+    {
+      "text": "The answer begins with reproduction. Animals eat the sweet flesh, then help spread the seeds. The fruit is food, but it's also the tree's way of travelling. Pretty clever, right? And that brings us to an unusual growing habit.",
+      "title": "Động vật ăn quả",
+      "desc": "Một con khỉ hoang trong khu rừng nhiệt đới Nam Á đang ăn phần thịt vàng ngọt của quả mít chín.",
+      "queries": [
+        "monkey eating",
+        "wildlife jackfruit",
+        "ripe jackfruit"
+      ],
+      "query": "monkey eating ripe jackfruit tropical forest",
+      "short": "monkey jackfruit",
+      "prompt": "A wild macaque sitting on a low tree branch in a lush tropical forest in South Asia, around 2026, actively eating the golden-yellow flesh of a freshly opened ripe jackfruit. Clearly visible juicy fruit sections and the animal feeding naturally. Dense tropical vegetation, humid morning atmosphere, soft natural daylight, medium close-up from eye level. Realistic wildlife documentary photography.",
+      "label": "",
+      "sub": "",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Monkey_eating-E_317_A-IMG_4550-gradient.jpg/1920px-Monkey_eating-E_317_A-IMG_4550-gradient.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Monkey_eating-E_317_A-IMG_4550-gradient.jpg/500px-Monkey_eating-E_317_A-IMG_4550-gradient.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5000,
+          "height": 5000,
+          "title": "Monkey eating-E 317 A-IMG 4550-gradient.jpg",
+          "author": "Rama",
+          "license": "CC BY-SA 3.0 fr",
+          "page": "https://commons.wikimedia.org/wiki/File:Monkey_eating-E_317_A-IMG_4550-gradient.jpg",
+          "source": "wikimedia",
+          "fit": 0.869,
+          "q": "monkey eating"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Monkey_eating-E_317_F-IMG_4547-gradient.jpg/1920px-Monkey_eating-E_317_F-IMG_4547-gradient.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Monkey_eating-E_317_F-IMG_4547-gradient.jpg/500px-Monkey_eating-E_317_F-IMG_4547-gradient.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3000,
+          "height": 3000,
+          "title": "Monkey eating-E 317 F-IMG 4547-gradient.jpg",
+          "author": "Rama",
+          "license": "CC BY-SA 3.0 fr",
+          "page": "https://commons.wikimedia.org/wiki/File:Monkey_eating-E_317_F-IMG_4547-gradient.jpg",
+          "source": "wikimedia",
+          "fit": 0.869,
+          "q": "monkey eating"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Monkey_eating-E_317_A-IMG_4551-white.jpg/1920px-Monkey_eating-E_317_A-IMG_4551-white.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Monkey_eating-E_317_A-IMG_4551-white.jpg/500px-Monkey_eating-E_317_A-IMG_4551-white.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4500,
+          "height": 4500,
+          "title": "Monkey eating-E 317 A-IMG 4551-white.jpg",
+          "author": "Rama",
+          "license": "CC BY-SA 3.0 fr",
+          "page": "https://commons.wikimedia.org/wiki/File:Monkey_eating-E_317_A-IMG_4551-white.jpg",
+          "source": "wikimedia",
+          "fit": 0.869,
+          "q": "monkey eating"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Monkey_eating-E_317_A-IMG_4550-black.jpg/1920px-Monkey_eating-E_317_A-IMG_4550-black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Monkey_eating-E_317_A-IMG_4550-black.jpg/500px-Monkey_eating-E_317_A-IMG_4550-black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5000,
+          "height": 5000,
+          "title": "Monkey eating-E 317 A-IMG 4550-black.jpg",
+          "author": "Rama",
+          "license": "CC BY-SA 3.0 fr",
+          "page": "https://commons.wikimedia.org/wiki/File:Monkey_eating-E_317_A-IMG_4550-black.jpg",
+          "source": "wikimedia",
+          "fit": 0.869,
+          "q": "monkey eating"
+        },
+        {
+          "url": "https://live.staticflickr.com/7122/8156760351_cdf9ebb910_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/dda708f6-038c-45c5-a317-cf2262f49c02/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Squirrel monkey eating a red fruit",
+          "author": "Tambako the Jaguar",
+          "license": "CC BY-ND 2.0",
+          "page": "https://www.flickr.com/photos/8070463@N03/8156760351",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "monkey eating"
+        },
+        {
+          "url": "https://live.staticflickr.com/5027/5680057030_2e123394d0_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/4075621a-89af-463a-a396-f3529b530bad/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Squirrel monkey eating",
+          "author": "Tambako the Jaguar",
+          "license": "CC BY-ND 2.0",
+          "page": "https://www.flickr.com/photos/8070463@N03/5680057030",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "monkey eating"
+        },
+        {
+          "url": "https://live.staticflickr.com/3598/3338668749_62b37d5aa8_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/26d1b7f9-26ad-4dd2-a6a8-667b7400bff4/thumb/",
+          "width": 1024,
+          "height": 680,
+          "title": "Monkey Eating",
+          "author": "Paolo Camera",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/81265351@N00/3338668749",
+          "source": "openverse",
+          "fit": 0.534,
+          "q": "monkey eating"
+        },
+        {
+          "url": "https://live.staticflickr.com/3927/15337931937_c58d62e2d2_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2dd226aa-b840-4c04-9438-63a0c62cdae2/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Young Japanese Monkey Eating / 食事中のニホンザル",
+          "author": "Dakiny",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/55658968@N00/15337931937",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "monkey eating"
+        }
+      ],
+      "slot": "p04_s03",
+      "t0": 30.86,
+      "t1": 46.44
+    }
+  ]
+}

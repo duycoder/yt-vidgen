@@ -1,50 +1,892 @@
 {
   "style": "cinematic documentary illustration, painterly digital art, soft natural light, rich detail, muted earthy colours, 16:9, no text, no watermark",
   "scenes": {
-    "p01_s01": "Imagine standing in a market in southern India. It's early morning.",
-    "p01_s02": "You lean closer. Someone cuts it open.",
-    "p01_s03": "This is jackfruit. One fruit can weigh more than a small child.",
-    "p02_s01": "Our investigation begins in the forests of South and Southeast Asia. Long before supermarkets existed, jackfruit trees were already growing in warm, humid landscapes.",
-    "p02_s02": "From there, the fruit became familiar across nearby regions. Imagine a family walking through a village orchard centuries ago.",
-    "p02_s03": "And there's plenty inside. One mature jackfruit can feed several people.",
-    "p03_s01": "Picture a family preparing dinner in an Indian village. Someone brings home a mature jackfruit.",
-    "p03_s02": "You'd probably expect the seeds to be thrown away. But would you?",
-    "p04_s01": "Now imagine a trader visiting a coastal market in southwestern India. He hears locals talking about a fruit called *chakka*.",
-    "p04_s02": "Did you know that jackfruit probably got its English name from Portuguese? The English word jackfruit is believed to come from the Portuguese word jaca.",
-    "p04_s03": "But the traders weren't just collecting strange things for conversation. They were moving through busy ports, connecting distant markets.",
-    "p05_s01": "It's the sixteenth century. European ships are visiting ports along India's coastline.",
-    "p05_s02": "Why not just load hundreds onto a ship like sacks of rice? Because a ripe jackfruit is heavy, delicate once opened, and quick to spoil in hot weather.",
-    "p05_s03": "And sailors weren't the only people moving plants. Farmers and communities were doing something even more important: growing jackfruit in new places.",
-    "p06_s01": "Let's step into a tropical orchard just after sunrise. A farmer checks the trees.",
-    "p06_s02": "The fruit isn't hanging from the ends of thin branches. Jackfruit grows directly from the trunk and thicker branches.",
-    "p06_s03": "The farmer watches the young fruits develop over several months. Some will become enormous.",
-    "p07_s01": "A farmer holds two jackfruits side by side. One is young and green.",
-    "p07_s02": "Cook it with spices, and it absorbs their flavours. That's why it's popular in savoury dishes.",
-    "p07_s03": "One fruit, two very different ingredients. Would you expect that from something this ordinary-looking?",
-    "p08_s01": "Back in a food laboratory, a researcher places a ripe jackfruit sample under analysis. The smell is unmistakable.",
-    "p08_s02": "The answer lies in a mixture of natural aroma compounds called volatile compounds. No single molecule creates the entire jackfruit smell.",
-    "p08_s03": "Here's something interesting. The smell that attracts one person might send another person looking for fresh air.",
-    "p09_s01": "A nutrition researcher cuts open a ripe jackfruit bulb and examines its contents. There's water, natural sugar, dietary fibre, and several vitamins and minerals.",
-    "p09_s02": "Jackfruit isn't a complete replacement for every food. Its protein content is relatively low compared with beans, lentils, or meat.",
-    "p09_s03": "So why has this fruit attracted so much attention from food companies? The answer has less to do with miracle nutrition and more to do with something surprisingly simple: texture.",
-    "p10_s01": "Imagine a cook in a small restaurant preparing lunch for a customer who doesn't eat meat. On the counter sits a bowl of shredded green jackfruit.",
-    "p10_s02": "After cooking, the pieces become tender and absorb the seasoning. The result goes into a sandwich.",
-    "p10_s03": "But here's the important detail. Jackfruit doesn't naturally taste like barbecue.",
-    "p11_s01": "Walk into an Asian grocery store in an American city. You'll find something interesting in the canned food section.",
-    "p11_s02": "The answer is simple. Preservation makes it possible.",
+    "p01_s01": "Close-up documentary photograph of an adult Southeast Asian person taking a first bite of a ripe golden-yellow jackfruit bulb, holding the fruit naturally with their fingers. Traditional tropical home in South India, present day, natural daylight coming through an open window, intimate side camera angle focused on the mouth and fruit, realistic skin and food textures.",
+    "p01_s02": "A huge mature jackfruit growing directly from the thick trunk of a living jackfruit tree in a rural South Indian orchard, tropical India, present day. The enormous oval green fruit dominates the foreground, with smaller jackfruits and broad green leaves surrounding it. Natural tropical daylight, realistic agricultural environment, close low-angle photography emphasizing the extraordinary size of the fruit.",
+    "p01_s03": "A single enormous ripe jackfruit freshly cut open, revealing rich golden-yellow fleshy bulbs and its distinctive rough green spiky exterior. The fruit rests on a simple wooden table in a traditional rural South Indian kitchen, India, present day. Natural morning window light, intimate close-up from a slightly elevated camera angle, realistic fruit anatomy and natural colors.",
+    "p02_s01": "A documentary-accurate scene in the Western Ghats of southern India, present day, early morning. A local Indian male farmer wearing a simple traditional cotton shirt, lungi and sandals walks along a narrow earthen path beneath enormous mature jackfruit trees. Dense tropical evergreen vegetation surrounds him, with towering leafy canopies and filtered golden morning sunlight passing through the foliage. Wide establishing shot from slightly behind the farmer, emphasizing the immense scale of the trees and the lush natural environment of southern India's Western Ghats.",
+    "p02_s02": "A historically grounded documentary photograph of the Western Ghats mountain range in southern India, the widely considered likely homeland of jackfruit. Dense tropical evergreen forests cover the rolling mountain slopes, with a mature wild jackfruit tree visible among native vegetation in the foreground. No modern buildings or infrastructure. Natural humid morning atmosphere, soft sunlight filtering through the canopy, wide establishing shot from a slightly elevated viewpoint. Present-day landscape with authentic southern Indian tropical ecology.",
+    "p02_s03": "A mature jackfruit tree in a traditional rural Kerala farm in the Western Ghats of southern India, present day. The enormous tree has a thick trunk and abundant large green spiky jackfruits growing directly from its trunk and main branches. A local Indian farmer in simple traditional cotton clothing stands beside the tree, looking at its impressive harvest. Lush tropical vegetation, natural morning sunlight, realistic agricultural environment, medium-wide eye-level camera angle.",
+    "p03_s01": "Historically grounded scene of a busy maritime trading port in Southeast Asia during the 16th century, before European colonial dominance. Traditional wooden sailing vessels with regional Southeast Asian hull designs arrive at a tropical coastal harbor, carrying sacks of spices, folded textiles and baskets of food. Malay and other Southeast Asian merchants in historically appropriate loose cotton garments, sarongs and headcloths exchange goods along the waterfront. Tropical shoreline, wooden warehouses, palm trees and calm harbor water. Warm natural morning sunlight, realistic documentary photography, wide elevated camera angle showing ships and the active trading waterfront. No modern boats, engines or buildings.",
+    "p03_s02": "A historically grounded documentary photograph of a traditional fruit market in southern India, showing a local Indian vendor standing beside several large ripe jackfruits. The setting reflects traditional Indian food markets, with simple stalls, woven baskets, tropical produce and everyday rural clothing such as cotton dhotis and sarees. The jackfruits are clearly visible as the main subject, with their distinctive green spiky skins. Natural warm daylight, eye-level documentary camera angle, authentic Indian market atmosphere. The scene represents India's longstanding relationship with jackfruit, without suggesting a specific undocumented historical event.",
+    "p04_s01": "Documentary photograph of a traditional village kitchen in Kerala, southern India, in the present day. An Indian woman wearing a simple traditional cotton sari prepares lunch beside a large whole unripe green jackfruit resting on a worn wooden cutting board. The kitchen has traditional cooking utensils, earthen or metal pots, a rustic wooden work surface and natural household details. Warm natural daylight enters through an open window. Medium-wide eye-level camera angle, authentic everyday rural Kerala domestic environment, realistic documentary photography.",
+    "p04_s02": "A traditional village kitchen in Kerala, southern India, in the present day. An Indian woman cook wearing a simple traditional cotton sari stands beside a wood-fired cooking stove, adding pale pieces of young green jackfruit into a large metal cooking pot. Freshly grated coconut, green curry leaves, black mustard seeds and traditional Indian spices are arranged nearby. Close-up three-quarter camera angle focused on her hands and the ingredients entering the pot. Warm natural daylight enters through the kitchen window, authentic rural Kerala cooking environment.",
+    "p04_s03": "A wild macaque sitting on a low tree branch in a lush tropical forest in South Asia, around 2026, actively eating the golden-yellow flesh of a freshly opened ripe jackfruit. Clearly visible juicy fruit sections and the animal feeding naturally. Dense tropical vegetation, humid morning atmosphere, soft natural daylight, medium close-up from eye level. Realistic wildlife documentary photography.",
+    "p05_s01": "A contemporary food scientist in a modern food research laboratory carefully examining two fresh jackfruit samples arranged separately on a stainless steel laboratory bench. One sample is ripe golden-yellow jackfruit flesh with its distinctive juicy pods and seeds clearly visible. The researcher wears a white laboratory coat, protective gloves and safety glasses. Scientific equipment, sample trays and a clean laboratory environment in the background. Natural-looking bright laboratory lighting, medium close-up camera angle focused on the researcher and the ripe sample. Present-day food science research.",
+    "p05_s02": "Extreme close-up of cooked young green jackfruit flesh separated into long fibrous strands resembling pulled pork, displayed on a simple ceramic plate in a traditional Indian home kitchen, contemporary period, natural window light illuminating the moist fibrous texture, shallow depth of field, low three-quarter camera angle, realistic food photography.",
+    "p05_s03": "A mature jackfruit tree growing tall in a traditional tropical fruit orchard in South or Southeast Asia, present day. The tree has a sturdy trunk, broad green canopy, and several jackfruits growing directly from its trunk and thick branches. Lush tropical vegetation surrounds the tree, with warm humid morning sunlight filtering through the leaves. Wide documentary photography shot from slightly below eye level, emphasizing the tree's height, longevity, and healthy fruit production. Natural agricultural setting, realistic botanical details.",
+    "p06_s01": "A professional American restaurant kitchen in the mid-2020s, a cook wearing a white chef jacket and dark apron opens a plain unbranded metal can of young green jackfruit at a stainless steel preparation counter. Visible pale yellow-green jackfruit pieces inside the opened can, commercial kitchen equipment and cooking utensils in the background, natural overhead kitchen lighting, medium close-up camera angle focused on the cook's hands and the can.",
+    "p06_s02": "A close-up documentary photograph of an American vegan barbecue sandwich served in a casual American restaurant around 2018. A soft golden burger bun is filled generously with shredded young green jackfruit cooked in dark barbecue sauce, resembling pulled pork, and topped with crunchy creamy coleslaw. The fibrous jackfruit strands are clearly visible spilling slightly over the bun. The sandwich sits on a simple restaurant plate on a wooden table. Natural warm restaurant lighting, appetizing realistic food photography, three-quarter close-up camera angle. No meat is present.",
+    "p06_s03": "A clean educational food nutrition comparison card photographed in a modern American food science studio in the 2020s. Two simple side-by-side ingredient displays: fresh young green jackfruit pieces and raw lean chicken breast, with a clear visual emphasis on their different protein content. Minimal English infographic elements showing protein grams per 100 grams, with accurate nutritional proportions and restrained presentation. Straight-on camera angle, bright neutral lighting, uncluttered background.",
+    "p07_s01": "A contemporary Sri Lankan family preparing traditional polos curry in a modest home kitchen in Sri Lanka, around the 2020s. Family members wearing everyday South Asian clothing gather around a traditional cooking area, preparing young green jackfruit for a homemade meal. Authentic Sri Lankan domestic kitchen, stainless steel pots, fresh ingredients, warm natural daylight, documentary photography, medium-wide eye-level camera angle. Culturally accurate Sri Lankan environment and people.",
+    "p07_s02": "A realistic documentary photograph of a traditional outdoor fruit market in rural Bangladesh during the 2020s, featuring a local Bangladeshi fruit seller standing beside several enormous fresh green and yellow jackfruits displayed on a wooden market stall. The seller wears ordinary modest South Asian clothing appropriate to contemporary Bangladesh. Other tropical produce and a busy everyday market environment appear softly in the background. Warm natural daylight, authentic local atmosphere, eye-level medium-wide camera angle. Accurately represent Bangladesh's everyday food culture and jackfruit as its national fruit.",
+    "p07_s03": "A traditional Filipino halo-halo dessert served in a tall clear glass bowl in a local Filipino eatery in the Philippines, present day. Clearly visible golden-yellow strips of ripe jackfruit arranged among finely crushed ice, sweetened beans, colourful jellies, shaved ice and other traditional dessert ingredients. A Filipino food vendor in everyday casual clothing prepares the dessert at a modest neighbourhood food stall. Tropical daylight, natural food colours, close-up three-quarter camera angle focusing on the identifiable ripe jackfruit pieces and crushed ice. Authentic contemporary Filipino food culture.",
+    "p08_s01": "A Vietnamese fruit seller opening a large ripe jackfruit at a traditional outdoor fruit stall in Hanoi, Vietnam, in the present day (2020s). The seller is wearing ordinary everyday Vietnamese clothing, standing behind a fresh produce display. The jackfruit is split open, clearly revealing plump golden-yellow edible pods nestled inside a pale cream-colored fibrous centre. Several green whole jackfruits and other tropical fruits are visible naturally in the background. Authentic Hanoi street-market surroundings, soft natural morning daylight, close three-quarter camera angle focused on the freshly opened fruit and the seller's hands. Realistic details of Vietnamese fruit markets and jackfruit anatomy.",
+    "p08_s02": "A Vietnamese fruit seller inspecting a ripe whole jackfruit at a traditional outdoor fruit market in Hanoi, Vietnam, in the present day (2026). The seller, wearing ordinary everyday Vietnamese market clothing, gently presses the slightly bumpy greenish-yellow skin of a large mature jackfruit with their fingertips while bringing the fruit closer to smell its natural sweetness. Several whole jackfruits sit on a simple market stall in the background. Authentic Vietnamese street market surroundings, natural morning daylight, realistic fruit textures, medium close-up camera angle focused on the hand and jackfruit.",
+    "p08_s03": "A realistic documentary photograph inside a contemporary Asian grocery store in Hanoi, Vietnam, around 2025. A Vietnamese grocery shopper examines neatly packaged cleaned golden-yellow jackfruit pods in a refrigerated section, with bags of frozen jackfruit and plain cans of young jackfruit visible nearby on the shelves. Everyday Asian grocery environment, authentic food packaging without readable brand names or prominent foreign-language text, natural fluorescent supermarket lighting, eye-level medium shot, clear focus on the different forms of jackfruit available for purchase.",
+    "p09_s01": "A rural farming family in a small village in Sri Lanka gathering together beneath a mature jackfruit tree in their traditional home garden, around the present day. Include several generations of local Sri Lankan family members wearing everyday rural clothing, simple cotton shirts, skirts and sarongs. The large tropical tree provides natural shade, with a modest rural farmhouse and tropical vegetation in the background. Warm natural morning sunlight, authentic documentary photography, eye-level wide shot showing the family and the full tree.",
+    "p09_s02": "A realistic documentary photograph of a South Asian farmer standing beside a mature jackfruit tree in a rural agricultural village in Bangladesh or southern India, contemporary 2020s. Several enormous green jackfruits hang from the trunk, while the farmer examines the crop with a thoughtful expression. Traditional practical rural clothing, modest farmland surroundings, natural late afternoon sunlight, eye-level medium-wide camera shot. The image communicates that growing jackfruit alone cannot solve hunger.",
+    "p09_s03": "A mature, productive jackfruit tree in a rural Southeast Asian garden, covered with numerous large green jackfruits growing directly from its trunk and thick branches. A local farmer carefully harvests one ripe fruit while many others remain attached to the tree, demonstrating that the whole plant does not need to be harvested. Traditional tropical garden surroundings, lush green vegetation, warm humid daylight, realistic agricultural setting, medium-wide camera angle with the fruit-covered trunk clearly visible.",
+    "p10_s01": "An intimate documentary close-up of a person tasting a freshly cut piece of ripe jackfruit, their teeth gently breaking through the soft golden-yellow flesh. Set in a contemporary Southeast Asian home kitchen, with a freshly opened jackfruit and a simple wooden cutting board nearby. Natural window light illuminates the moist fruit and its distinctive fibrous texture. Camera positioned at mouth level, focusing sharply on the bite and the fruit. Authentic everyday food photography, realistic human hands and natural proportions.",
+    "p10_s02": "A realistic documentary photograph of an Indian woman preparing young unripe jackfruit for a traditional savoury curry in a rural Indian kitchen, circa present day. A large freshly cut green jackfruit sits on a wooden cutting board, revealing firm pale cream-coloured flesh and undeveloped fibrous sections. The woman wears a simple traditional cotton sari and carefully cuts the firm fruit with a kitchen knife. Traditional Indian cooking utensils and a modest home kitchen in the background. Natural window light, close three-quarter camera angle focused on the firm texture of the unripe jackfruit.",
+    "p10_s03": "A traditional rural family in Kerala, southern India, sharing a homemade meal featuring jackfruit prepared in different ways. Several generations sit together around a simple wooden dining table in a modest tropical village home. Traditional everyday Indian cotton clothing, natural relaxed expressions, freshly prepared jackfruit dishes served on banana leaves. Warm natural afternoon light entering through an open window, intimate documentary photography, eye-level medium-wide camera angle. Contemporary rural Indian setting, authentic food and cultural details.",
+    "p11_s01": "A realistic documentary photograph of a modern Asian grocery store in Southeast Asia in the present day, around 2026. A Vietnamese shopper in casual contemporary clothing stands in front of a fresh produce display, carefully examining three large whole jackfruits arranged on a market shelf. Other tropical fruits are subtly visible in the background. Natural supermarket lighting, eye-level medium-wide camera angle, authentic everyday shopping environment, realistic fruit textures and proportions.",
+    "p11_s02": "A realistic documentary photograph of young green jackfruit pieces packed in plain unbranded food cans and transparent food-grade packages, displayed on a shelf in a contemporary Asian grocery store. The packaging contains visible pale cream-coloured jackfruit chunks, clearly distinct from ripe yellow jackfruit pods. Modern supermarket interior, natural overhead lighting, eye-level close-up camera angle, authentic everyday grocery shopping environment, contemporary 2020s.",
     "p11_s03": "The international market is growing, but fresh jackfruit still has a practical problem. A whole fruit can be enormous.",
-    "p12_s01": "It's harvest season in a Vietnamese jackfruit orchard. A farmer walks between the trees, checking the fruits carefully.",
-    "p12_s02": "The farmer can't simply wait until every fruit becomes extremely soft. Timing matters.",
-    "p12_s03": "A sharp knife cuts the stem. The fruit is lowered carefully.",
-    "p13_s01": "A food researcher visits a rural community where farmers are discussing future crops. Someone points toward a mature jackfruit tree.",
-    "p13_s02": "Some people call it a potential crop for food security. But is it really a solution to world hunger?",
-    "p13_s03": "The potential is real, but so are the limits. And perhaps the most useful question isn't whether jackfruit can feed everyone.",
-    "p14_s01": "Now let's return to the market. You're standing in front of three jackfruits.",
-    "p14_s02": "For cooking, canned young jackfruit is often easier to handle. You can find it in Asian grocery stores and some larger supermarkets.",
-    "p14_s03": "Store ripe bulbs in an airtight container in the refrigerator. Freeze them for longer storage.",
-    "p15_s01": "Remember that woman in the market? The enormous green fruit on her wooden table?",
-    "p15_s02": "Its greatest strength is versatility. Next time you see one, don't judge it by its rough exterior.",
-    "p03_s03": "There's more. The seeds are edible too.",
-    "p15_s03": "Next time you see one, look for the sweet smell and slightly soft skin. Then try a piece."
+    "p12_s01": "Documentary photograph of a small family-owned farm in rural Bangladesh during the modern-day jackfruit harvest season, circa 2020s. Several mature jackfruit trees stand around a modest rural homestead, their thick branches carrying numerous large green and yellowish ripe jackfruits directly on the trunks and branches. A Bengali farming family, including adults wearing traditional modest rural clothing such as cotton shirts, lungis and colorful saris, stands beside the trees inspecting the harvest. Authentic Bangladeshi countryside, tropical vegetation, natural daylight, realistic agricultural setting, eye-level wide documentary photograph.",
+    "p12_s02": "A documentary photograph of a smallholder farmer in rural Bangladesh examining freshly harvested mature jackfruits beside a family farm. Several enormous green jackfruits are gathered near the farmer, illustrating the importance of jackfruit as a potential food source for rural households. Contemporary rural Bangladesh, 2020s, authentic Bengali rural clothing, traditional agricultural surroundings, natural late-afternoon daylight, eye-level medium-wide camera angle, realistic agricultural documentary photography.",
+    "p12_s03": "A rural Bangladeshi farmer transporting several freshly harvested large green jackfruits on a traditional wooden handcart along a village road toward a local agricultural market. Other jackfruits are stacked carefully on the cart. Contemporary rural Bangladesh, 2020s, authentic everyday farmer clothing, tropical village surroundings, modest market stalls visible in the distance, natural late-morning sunlight, documentary photography, eye-level medium-wide camera angle.",
+    "p13_s01": "A contemporary food research laboratory in Southeast Asia, around 2025. A food scientist wearing a clean white laboratory coat, protective gloves, and safety glasses carefully places several small dried jackfruit samples in transparent laboratory dishes beside a compact food analysis machine on a stainless steel workbench. The dried samples are clearly recognizable as golden-yellow jackfruit pieces. Modern scientific equipment, clean organized laboratory benches, subtle laboratory background. Natural cool-white overhead laboratory lighting. Medium close-up from a slightly elevated three-quarter camera angle, focusing on the scientist's hands, dried jackfruit samples, and analysis machine.",
+    "p13_s02": "A contemporary food preparation scene in South Asia during the 2020s. A local food processor wearing simple everyday cotton clothing carefully roasts freshly extracted jackfruit seeds in a traditional metal pan, with several boiled seeds and a small bowl of ground seed flour arranged nearby. The seeds are clearly recognizable, brown outer skins and pale interiors. Authentic working kitchen, natural daylight entering from the side, close-up three-quarter camera angle focused on the seeds and the roasting process.",
+    "p13_s03": "A contemporary Southeast Asian food preparation kitchen in 2026. A local chef wearing a simple clean apron uses both hands to pull apart cooked young jackfruit into fibrous strands that resemble shredded meat. A close-up clearly reveals the natural stringy texture of the pale golden jackfruit flesh on a wooden cutting board. Stainless steel kitchen counter, fresh ingredients nearby, warm natural window lighting, realistic documentary photography, eye-level close-up camera angle.",
+    "p14_s01": "A documentary photograph of a Southeast Asian roadside fruit market in the present day, showing a local middle-aged fruit seller struggling to lift and arrange several enormous whole green jackfruits covered in distinctive sharp spikes on a simple wooden market table. The seller wears ordinary casual clothing appropriate for a tropical Vietnamese or Southeast Asian market. Other tropical fruits and modest roadside stalls appear softly in the background. Natural tropical daylight, authentic everyday market atmosphere, medium-wide eye-level camera angle focused on the seller and oversized jackfruits.",
+    "p14_s02": "A single enormous mature jackfruit resting on a wooden weighing platform at a traditional outdoor fruit market in rural Southeast Asia, Vietnam, present day. The fruit is unusually large, with distinctive green spiky skin. A local male fruit seller wearing an ordinary short-sleeved shirt stands beside it to demonstrate its impressive scale. Other tropical fruits and a simple market stall in the background. Natural late-morning daylight, documentary photography, medium-wide eye-level camera angle.",
+    "p14_s03": "A contemporary jackfruit processing facility in southern India, around 2025. Indian factory workers wearing practical work clothes, aprons, and hairnets operate stainless steel food-processing equipment. Fresh golden jackfruit pods move along a clean production line toward vacuum-sealing and food packaging machines. Rows of neatly packaged jackfruit products ready for distribution are visible in the background. Realistic industrial environment, bright functional factory lighting, documentary photography, medium-wide camera angle showing both workers and machinery.",
+    "p15_s01": "A realistic documentary photograph of a traditional fruit seller in a busy outdoor market in southern India, contemporary 2020s. An Indian male vendor wearing a simple light cotton shirt and traditional lungi carefully places an enormous fresh green jackfruit covered in distinctive spikes onto a weathered wooden market table. Other tropical fruits and modest market stalls appear naturally in the background. Warm late-morning sunlight, authentic South Indian market environment, eye-level medium-wide camera angle, strong focus on the enormous jackfruit and the seller's hands.",
+    "p15_s02": "A rural South Indian farmer standing beside a mature jackfruit tree heavily laden with large green jackfruits, traditional agricultural village in Kerala, India, contemporary period around 2020, farmer wearing a simple cotton shirt and traditional white dhoti, lush tropical orchard with broad green leaves, natural warm morning sunlight filtering through the canopy, documentary-style realistic photography, medium-wide eye-level camera angle, emphasis on the abundance of fruit growing directly on the tree.",
+    "p03_s03": "A large mature jackfruit displayed prominently at a traditional outdoor fruit market in Southeast Asia, circa 2020s. Local Southeast Asian market vendors and shoppers in ordinary contemporary clothing stand naturally around the fruit stalls. Several recognizable whole green jackfruits with distinctive bumpy skins are visible among tropical produce. The jackfruit is the unmistakable central subject, showing how one familiar fruit belongs to many different communities across Asia. Natural tropical daylight, authentic everyday market atmosphere, eye-level documentary photography, medium shot.",
+    "p15_s03": "A contemporary traditional fruit market in southern India, a local Indian shopper wearing simple everyday cotton clothing carefully examining a large ripe green jackfruit on a wooden market stall, gently pressing its slightly soft outer skin and bringing it closer to smell its sweetness, freshly cut golden-yellow jackfruit pods visible nearby, warm tropical daylight, authentic Indian market environment, natural candid documentary photography, medium close-up camera angle focused on the interaction between the hands and the fruit.",
+    "p01_s01_2": "Extreme macro close-up of freshly opened ripe jackfruit flesh being gently pulled apart by two human hands, revealing soft golden-yellow edible bulbs and delicate fibrous strands. A freshly harvested jackfruit sits on a wooden kitchen table in a traditional South Indian home, present day, warm natural morning light, shallow depth of field, camera focused on the separated juicy fibres and realistic food texture.",
+    "p01_s02_2": "A traditional Southeast Asian home kitchen, present day, with a woman wearing simple everyday clothing preparing a sweet jackfruit dessert. Golden ripe jackfruit bulbs are clearly visible in a ceramic bowl alongside a freshly prepared bowl of creamy jackfruit dessert. Warm natural window light, intimate kitchen setting, close-up three-quarter camera angle emphasizing the vivid golden fruit and sweet dessert.",
+    "p01_s02_3": "Inside a contemporary American casual barbecue restaurant in the United States, present day, a freshly prepared barbecue sandwich made with pulled unripe jackfruit instead of meat. A close-up of the sandwich cut in half reveals clearly visible shredded jackfruit fibers coated in dark reddish barbecue sauce, served in a soft toasted bun with pickle slices and coleslaw. A casually dressed restaurant customer sits slightly out of focus in the background. Natural restaurant lighting, appetizing food photography, close eye-level three-quarter camera angle.",
+    "p01_s03_2": "A modern international supermarket produce section displaying several whole fresh jackfruits alongside tropical fruits. A supermarket shopper in contemporary casual clothing examines one large jackfruit. Clean commercial shelves, bright modern retail lighting, realistic contemporary setting, eye-level documentary photograph. Emphasize the contrast between an unusual tropical fruit and an ordinary modern shopping environment.",
+    "p01_s03_3": "A real-life rural jackfruit harvest in southern India in the present day. An Indian farmer wearing a simple cotton shirt and traditional dhoti stands beside a substantial harvest of large freshly picked jackfruits arranged on the ground. Mature jackfruit trees and lush tropical farmland surround him. Warm late-afternoon sunlight, natural earthy colors, wide documentary photograph, emphasizing the abundance and agricultural food potential of jackfruit.",
+    "p01_s03_4": "A contemporary Indian shopper standing in front of an enormous whole green jackfruit at a traditional tropical fruit market in southern India. The person looks closely at the unusually large spiky fruit with genuine curiosity and mild surprise. The jackfruit fills much of the foreground, with the shopper clearly visible beside it to communicate its impressive scale. Natural daylight, eye-level medium shot, candid documentary photography.",
+    "p02_s01_2": "A botanically accurate close documentary photograph of a mature jackfruit tree (Artocarpus heterophyllus) growing naturally in the Western Ghats of southern India, present day. Several enormous rough, green, densely spiked jackfruits grow directly out of the thick tree trunk, while other fruits hang from unusually low branches, almost touching the tropical forest floor. Clearly visible textured bark, thick branches and distinctive oval green fruits. Natural humid forest environment, soft early morning sunlight, realistic botanical details, medium close-up camera angle focused on the unusual fruit-growing pattern.",
+    "p02_s01_3": "A mature jackfruit tree in the humid Western Ghats of southern India, during a pre-modern historical period. Several enormous green jackfruits grow directly out of the thick main trunk and substantial lower branches, clearly demonstrating cauliflory. The rough tree bark and massive hanging fruits dominate the composition. Dense tropical forest vegetation in the background, natural diffused daylight, low-angle camera looking upward to emphasize the extraordinary size and unusual growth position of the fruits, realistic botanical details.",
+    "p02_s02_2": "A historically grounded archaeological excavation in southern India investigating ancient plant use, several thousand years ago. Indian archaeologists carefully examine dark soil layers and small preserved botanical remains, including ancient seed-like specimens arranged for examination on a simple archaeological work surface. Show historically appropriate excavation tools, earthen soil strata, and fragments of ancient pottery. Do not depict a specific archaeological site or claim that a particular recovered seed has been definitively identified as jackfruit. Natural daylight, close documentary camera angle focused on the archaeological evidence, realistic Indian landscape and working conditions.",
+    "p02_s02_3": "A scientifically accurate botanical study scene featuring three clearly distinguishable tropical plants belonging to the Moraceae family: a jackfruit tree (Artocarpus heterophyllus) with its large distinctive spiky green fruit, a fig branch with several recognizable figs, and a breadfruit branch with round textured breadfruits. Set in a traditional botanical research environment inspired by 19th-century botanical collections in India. Carefully arranged natural specimens with detailed leaves, fruits and branches. Soft natural daylight, muted botanical greens and earthy tones, close-up three-quarter camera angle. The jackfruit specimen is the main subject, with the figs and breadfruit visibly supporting the botanical family comparison. Scientifically accurate plant morphology.",
+    "p03_s01_2": "A historically grounded domestic scene in a traditional Southeast Asian coastal village, approximately 17th century. A local Southeast Asian woman wearing a simple cotton blouse and traditional wrapped sarong prepares a freshly harvested ripe jackfruit on a low wooden kitchen table. The large green-yellow fruit is cut open, revealing its distinctive golden edible bulbs and fibrous interior. Traditional clay cooking pots, woven baskets and simple wooden kitchen utensils surround her. A modest timber house with an open-air cooking area and tropical greenery in the background. Soft natural daylight entering from the side, intimate medium camera angle focused on the woman and jackfruit. Historically appropriate everyday domestic life, no modern kitchen appliances.",
+    "p03_s02_2": "A historically accurate documentary-style geographical scene showing Southeast Asia, with Malaysia, Indonesia, Thailand and Vietnam clearly identifiable through their real geographical positions on a detailed physical map. Include subtle visual emphasis on the tropical agricultural landscapes and jackfruit cultivation across the region. The map should accurately represent the mainland and maritime geography of Southeast Asia, including the Malay Peninsula, Indonesian islands, mainland Thailand and Vietnam. Warm natural lighting, viewed from a slightly elevated overhead camera angle. The historical context is centuries of regional agricultural cultivation and cultural exchange, rather than a specific dated expedition. Keep the geographical information visually clear and uncluttered.",
+    "p03_s03_2": "A historically accurate botanical documentation scene on the Malabar Coast of southwestern India, circa 1680. An established mature jackfruit tree grows beside a traditional Indian settlement, its thick trunk bearing several enormous distinctive jackfruits directly from the trunk and branches. A European naturalist associated with early Dutch East India Company botanical documentation carefully studies the tree while a local Indian knowledgeable about plants observes nearby. The naturalist wears authentic late 17th-century European travel clothing; the local man wears historically appropriate regional cotton garments. Tropical greenery, warm afternoon sunlight, authentic precolonial Indian landscape. Documentary historical realism, three-quarter view emphasizing the mature fruit-bearing tree. Inspired by the botanical documentation tradition represented by Hortus Malabaricus, published in the late 17th century.",
+    "p04_s01_2": "Close-up documentary photograph in a traditional village kitchen in Kerala, southern India, present day. An Indian home cook wearing a simple cotton sari applies cooking oil to both hands before handling a large unripe green jackfruit. A traditional kitchen knife beside the fruit has sticky white jackfruit latex visibly clinging to its blade. Show the oily hands, sticky white sap and knife clearly as the central subjects. Rustic wooden kitchen counter, natural daylight, authentic practical food preparation, tight close-up camera angle, realistic photographic detail.",
+    "p04_s02_2": "An authentic traditional chakka erissery dish from Kerala, southern India, in the present day. A freshly prepared bowl of young jackfruit curry cooked with grated coconut, curry leaves, mustard seeds and regional spices. The dish has a thick rustic texture with visible pieces of cooked jackfruit and a golden seasoning. Served in a traditional stainless steel bowl on a simple Kerala household dining table, with a banana leaf and everyday South Indian meal items nearby. Slightly elevated close-up food photography, soft natural window lighting, realistic colors and authentic regional presentation.",
+    "p05_s01_2": "A detailed close-up of two jackfruit samples side by side on a clean laboratory examination table in a contemporary food science laboratory. On the left, freshly cut young green jackfruit showing firm pale ivory flesh and immature fibrous pods. On the right, ripe jackfruit showing soft, glossy golden-yellow edible bulbs. A food researcher wearing white laboratory gloves carefully examines the samples. Accurate natural colors, realistic fruit anatomy, soft laboratory lighting, slightly elevated close-up camera angle. Present-day scientific food research.",
+    "p05_s02_2": "Fresh young green jackfruit cut into pale cream-colored chunks on a wooden cutting board beside bowls of Indian spices including turmeric, chili powder, cumin and coriander, inside a modest Indian home kitchen, contemporary period, Indian cook's hands preparing ingredients, warm natural daylight, overhead three-quarter camera angle, documentary food photography.",
+    "p05_s03_2": "A Southeast Asian jackfruit farmer carefully inspecting a large, still-developing jackfruit attached directly to the trunk of a mature tree in a rural tropical orchard, present day. The farmer wears practical everyday agricultural clothing, a simple long-sleeved shirt, and dark trousers. One hand gently touches the fruit while examining its maturity, waiting for the correct harvest time. Several smaller and larger jackfruits are visible naturally on the tree, showing different stages of development. Warm natural daylight, realistic tropical vegetation, medium documentary photography shot from the side, with the farmer and developing jackfruit as the clear central subjects.",
+    "p06_s01_2": "Inside a contemporary American restaurant kitchen in the mid-2020s, a restaurant cook in a white chef jacket and dark apron prepares vegan barbecue filling. Close-up of drained young green jackfruit pieces being separated into fibrous strands with a metal fork, then added to a hot stainless steel frying pan. Sliced onions are sizzling in the pan, minced garlic is being added, followed by smoked paprika, ground black pepper and thick barbecue sauce. Clearly visible cooking action, realistic commercial kitchen surroundings, warm practical kitchen lighting, three-quarter overhead close-up camera angle emphasizing the jackfruit texture and ingredients.",
+    "p06_s01_3": "A botanically accurate close-up scene in a tropical jackfruit orchard in South or Southeast Asia, illustrating the reproductive process of Artocarpus heterophyllus. Show small male flower clusters releasing fine pollen and a separate female flower structure attached directly to the rough tree trunk, with a newly developing small green jackfruit nearby. The flowers and young fruit must have realistic jackfruit anatomy and natural proportions. Soft natural daylight, humid tropical atmosphere, detailed macro photography, close camera angle emphasizing the flowers and early fruit development. No oversized flowers or scientifically inaccurate flower shapes.",
+    "p06_s02_2": "A realistic documentary photograph inside a contemporary American plant-based restaurant in approximately 2016. A small group of young adult American customers in everyday casual clothing are sitting around a wooden table enjoying colorful vegan meals, including vegetable dishes and plant-based sandwiches. The restaurant has a modern casual interior, simple wooden furniture and a relaxed urban atmosphere reflecting the growing popularity of plant-based eating in the United States during the 2010s. Natural window light, candid documentary photography, medium-wide eye-level camera angle. No visible brand logos or readable signs.",
+    "p06_s03_2": "A close-up documentary photograph of cooked young green jackfruit being pulled apart into thin fibrous strands with a metal fork. Modern American restaurant kitchen, 2020s. The jackfruit is soft, moist and visibly stringy, resting in a simple metal cooking pan. Only the cook's hands are visible, wearing a dark professional kitchen apron. Natural warm kitchen lighting, low three-quarter camera angle, sharp focus on the fibrous texture.",
+    "p07_s01_2": "An authentic finished pot of Sri Lankan polos curry simmering gently in a traditional home kitchen in Sri Lanka, present day. Tender chunks of young green jackfruit are surrounded by a thick, deep reddish-brown coconut curry sauce infused with spices. The sauce clings to the softened jackfruit pieces, with visible curry leaves and aromatic spices. Appetizing realistic food photography, gentle steam rising from the pot, warm natural kitchen lighting, close-up three-quarter angle, shallow depth of field.",
+    "p07_s02_2": "A Southeast Asian farmer harvesting a mature, heavy jackfruit in a tropical orchard in rural Vietnam, present day. Wearing practical long-sleeved farming clothes and working carefully beside a mature jackfruit tree, the farmer uses a traditional sharp harvesting knife to cut the thick fruit stalk while another worker supports the enormous fruit with both hands or a simple rope sling to prevent it from falling. The large green spiky jackfruit remains the central subject. Authentic orchard environment, natural early morning sunlight, realistic agricultural working conditions, documentary-style close medium shot capturing the careful cutting action.",
+    "p07_s03_2": "An authentic traditional gudeg preparation in Yogyakarta, Central Java, Indonesia, present day. A local Javanese cook wearing modest everyday Indonesian clothing slowly simmers chopped young green jackfruit in a traditional large earthenware clay pot over a low wood-fired stove. The jackfruit is visibly turning soft and reddish brown from hours of cooking with coconut milk, palm sugar, spices and teak leaves. Rustic traditional Indonesian kitchen, simple cooking utensils, gentle natural daylight mixed with warm firelight. Medium close-up from a slightly elevated angle showing the pot and its distinctive young jackfruit stew. Historically and culturally accurate contemporary Yogyakarta food preparation.",
+    "p08_s01_2": "A Vietnamese shopper examining a ripe whole jackfruit at a traditional fruit stall in Hanoi, Vietnam, in the present day (2020s). The shopper gently holds and inspects the large greenish-yellow jackfruit while a fruit seller stands nearby. An opened ripe jackfruit sits on the stall counter, displaying fragrant-looking golden-yellow pods and its pale fibrous interior. Fresh bananas and pineapples are naturally visible nearby, suggesting the sweet tropical aroma without artificial visual effects. Authentic Vietnamese market environment, everyday contemporary clothing, warm natural daylight, eye-level medium close-up camera angle, with the jackfruit as the clear central subject.",
+    "p08_s01_3": "A historically accurate early 16th-century Portuguese merchant sailing ship returning from the Malabar Coast of South India across the Indian Ocean toward Europe, circa 1500–1520. On the wooden deck, a Portuguese merchant in authentic period clothing writes observations in a handwritten travel journal, recalling the enormous jackfruit and its unusual taste. Other sailors work among ropes, wooden barrels and trade cargo. The ship has historically appropriate late medieval Portuguese rigging and sails. Deep blue ocean stretches toward the horizon, with warm afternoon sunlight illuminating the deck. A sense of discovery and the beginning of cultural exchange. Cinematic historical documentary realism, medium-wide three-quarter deck-level camera angle.",
+    "p08_s02_2": "A historically grounded 16th-century scene in the Malabar Coast of Kerala, India, illustrating the linguistic connection between Malayalam, Portuguese and English through the jackfruit trade. A mature jackfruit rests prominently on a wooden market stall. A local Malayalam-speaking Kerala merchant discusses the fruit with a Portuguese trader dressed in authentic early 1500s Portuguese maritime clothing. Behind them, traditional Kerala architecture and a distant Portuguese trading vessel suggest the historical contact between cultures. Authentic South Indian tropical environment, realistic clothing, natural daylight, detailed documentary-style historical photography, medium shot from slightly above market-stall level. Do not depict modern people, modern objects or invented historical inscriptions.",
+    "p08_s02_3": "A historically accurate 16th-century nautical chart viewed from directly above, showing the Indian Ocean, the Indian subcontinent and the maritime connections between South Asia, Portugal and distant overseas territories. Traditional Portuguese sailing ships with period-appropriate lateen and square sails travel across the ocean. The Indian subcontinent is the visual starting point of the journey. Authentic Renaissance-era cartographic details, aged parchment, hand-drawn coastlines, subtle compass decoration and realistic ocean navigation imagery. Warm natural parchment tones, clear geographical composition, overhead camera angle. No modern borders, modern ships or contemporary cartographic elements.",
+    "p08_s03_2": "A realistic food documentary photograph in a traditional Vietnamese home kitchen around 2025. An adult Vietnamese person wearing simple everyday clothing carefully separates the large brown seeds from ripe golden-yellow jackfruit pods on a wooden cutting board. A small bowl contains fresh peeled jackfruit pods ready to eat, while another bowl nearby holds properly boiled jackfruit seeds with their brown skins. Show the natural textures of the sticky golden fruit flesh and cooked seeds clearly. Warm natural daylight entering from a kitchen window, close three-quarter overhead camera angle, authentic everyday food preparation, uncluttered composition.",
+    "p08_s03_3": "A mature Asian jackfruit tree thriving in the Brazilian countryside during the late 18th century, with several enormous green jackfruits visibly growing directly from its trunk. A rural tropical Brazilian landscape with fertile ground, surrounding native vegetation and a simple colonial-era dirt road in the background. A small wooden ox cart traveling along the distant road suggests the slow transportation of an earlier age. No modern vehicles, buildings or equipment. Warm late-afternoon sunlight, natural documentary photography composition, eye-level wide shot, historically grounded tropical setting, emphasizing how an Asian fruit tree established itself in a distant new homeland.",
+    "p09_s01_2": "A mature jackfruit tree in a traditional Sri Lankan village farming garden in the present day. Several enormous green and yellow-green jackfruits grow directly from the thick trunk and sturdy branches, clearly showing their characteristic rough spiky skin. Dry fallen tropical leaves cover the earth beneath the tree. Other tropical plants appear naturally in the background. Soft filtered daylight, realistic botanical documentary photography, low-angle camera view emphasizing the size and abundance of the fruits.",
+    "p09_s01_3": "A traditional South Asian household food preparation scene in rural Sri Lanka, present day. A local woman in a simple cotton sari prepares a large freshly harvested jackfruit on a wooden cutting surface. Show both young green jackfruit suitable for savory cooking and ripe golden-yellow jackfruit flesh nearby, demonstrating how different maturity stages provide different foods. Traditional village kitchen surroundings, natural cooking utensils, authentic everyday clothing, warm natural daylight, documentary-style medium shot focused on the food preparation.",
+    "p09_s02_2": "A documentary photograph of South Asian agricultural workers harvesting mature jackfruits from large trees on a small commercial farm in Kerala, India, contemporary 2020s. One worker carefully supports a large green jackfruit while another prepares to collect it. Tropical growing conditions, lush green foliage, humid countryside, practical cotton work clothes, natural daylight, realistic agricultural environment, medium-wide side camera angle. Show the physical effort and practical requirements of harvesting a large fruit.",
+    "p09_s03_2": "A traditional rural Southeast Asian home garden, depicting a familiar mature jackfruit tree growing among other tropical fruit trees near a modest traditional wooden village house. Several large jackfruits hang naturally from the tree trunk and branches. The setting represents everyday village life in Southeast Asia during the late 19th to early 20th century, with lush tropical vegetation, humid atmosphere, natural morning sunlight, authentic rural surroundings, wide documentary photography camera angle.",
+    "p09_s03_3": "A historically grounded early modern maritime navigation scene illustrating the continued spread of jackfruit beyond Southeast Asia. An aged European nautical world map from the 17th or 18th century lies open on a wooden navigator's table, showing the Indian Ocean, Southeast Asia, the Atlantic Ocean and the Americas. A subtle hand-drawn maritime route connects Southeast Asia with distant continents. Beside the map sits a small tropical jackfruit, visually connecting the plant to global exploration and botanical exchange. Warm candlelight, wooden sailing ship cabin, authentic period navigation instruments, overhead three-quarter camera angle.",
+    "p10_s01_2": "An extremely detailed close-up of freshly opened ripe jackfruit, showing several golden-yellow edible bulbs being gently separated by human fingers. The delicate soft fibrous strands stretch apart naturally, revealing the rich, moist flesh inside. A few intact golden bulbs remain attached to the pale fibrous interior. Contemporary Southeast Asian food preparation setting, with the freshly cut fruit resting on a rustic wooden table. Warm natural daylight emphasizes the fruit's texture, freshness and ripeness. Macro documentary photography, slightly angled overhead camera, shallow depth of field, authentic botanical detail.",
+    "p10_s02_2": "A realistic contemporary food documentary photograph showing an American vegan barbecue meal featuring pulled jackfruit. A freshly prepared sandwich filled with shredded, tender jackfruit coated in dark barbecue sauce, served in a soft bun with a small portion of coleslaw. The jackfruit fibres are clearly visible, demonstrating the distinctive texture that made this traditional fruit popular in American plant-based cooking. A casual independent vegan barbecue restaurant in the United States, circa 2020s, with a cook in a plain apron preparing the sandwich behind the counter. Authentic American casual dining environment, warm restaurant lighting, close-up three-quarter camera angle focused on the jackfruit filling. No visible brands or logos.",
+    "p10_s03_2": "Close-up of a person in a contemporary South Indian home holding and tasting a freshly separated golden-yellow ripe jackfruit bulb. The opened jackfruit rests on a traditional wooden kitchen table, revealing its distinctive golden flesh and fibrous interior. Natural hands, realistic ripe fruit texture, juicy golden bulbs clearly visible. Soft tropical daylight, authentic everyday food experience, shallow depth of field, close eye-level camera angle. Present-day Kerala, India, culturally accurate domestic environment.",
+    "p10_s03_3": "A South Indian home cook preparing traditional raw green jackfruit curry in a large metal cooking pot. Clearly visible tender chunks of young green jackfruit simmer in a rich golden-brown curry with spices, onions and coconut-based gravy. The cook wears simple traditional Indian cotton clothing and stirs the curry with a wooden spoon. Authentic Kerala village kitchen with traditional cookware, warm natural window light, appetizing steam, close three-quarter camera angle. Contemporary India, realistic everyday cooking scene.",
+    "p11_s01_2": "A realistic close-up documentary photograph of three whole jackfruits displayed side by side on a wooden produce table inside a contemporary Asian fruit market in Vietnam, 2026. The first jackfruit has entirely green skin, the second has green skin with noticeable yellow patches indicating developing ripeness, and the third has mature yellowish-green skin suggesting full ripeness. A shopper's hand gently approaches the ripe fruit to smell it. Clear visual distinction between the three maturity stages, natural market lighting, slightly elevated camera angle, authentic botanical details.",
+    "p11_s01_3": "A realistic documentary photograph in a traditional Vietnamese fruit market in the present day, 2026. A middle-aged Vietnamese fruit shopper wearing an ordinary short-sleeved shirt carefully examines a mature whole jackfruit, looking closely at its yellowish-green outer skin to judge ripeness. The jackfruit is prominently framed, with its natural yellow-green colour and textured spikes clearly visible. Other produce stalls softly blurred in the background. Natural daylight entering the market, close medium camera angle, authentic everyday market atmosphere.",
+    "p11_s01_4": "A highly realistic close-up documentary photograph of a ripe jackfruit being examined by a Vietnamese fruit vendor at an outdoor Asian fruit market in Vietnam, present day 2026. One hand gently presses the mature jackfruit's outer skin to check its slight softness while the other hand points toward its naturally flatter, less sharply pointed surface spikes. Show the authentic yellowish-green rind, rounded spike tips and realistic fruit texture in sharp detail. Soft natural daylight, close-up side camera angle, shallow depth of field, accurate botanical appearance, practical fruit selection demonstration.",
+    "p11_s02_2": "A realistic documentary photograph inside a contemporary Asian supermarket in Southeast Asia, showing a shopper examining packaged young jackfruit products on a grocery shelf. The shopper wears ordinary modern casual clothing. Shelves contain generic unbranded canned and packaged foods, with no readable foreign-language signs or visible brand logos. Bright practical supermarket lighting, medium-wide eye-level camera angle, authentic everyday shopping atmosphere, present day 2020s.",
+    "p11_s02_3": "A realistic documentary photograph in a contemporary Southeast Asian home kitchen showing freshly separated golden-yellow ripe jackfruit flesh stored neatly inside a transparent airtight food container, with another container being placed into a modern refrigerator freezer. In the foreground, a small bowl of fresh sweet jackfruit pods suggests the sweet option, while a simple bowl of savoury cooked young jackfruit sits nearby, representing the alternative. One coherent kitchen scene, uncluttered composition, natural window light, close-up slightly elevated camera angle, authentic modern food preparation and storage, 2020s.",
+    "p12_s01_2": "Realistic documentary photograph inside the courtyard of a modest rural Bangladeshi family home during the contemporary jackfruit harvest season, circa 2020s. A large freshly harvested ripe jackfruit has been cut open, revealing abundant golden-yellow fleshy pods. A Bengali family member wearing everyday traditional cotton clothing sits nearby eating fresh jackfruit pods by hand. Several whole harvested jackfruits are visible in the background, suggesting an abundant household food supply. Authentic rural Bangladesh architecture and surroundings, warm natural afternoon sunlight, close medium camera angle emphasizing the golden fruit and fresh food.",
+    "p12_s01_3": "Documentary photograph of a Bengali woman preparing traditional jackfruit dishes in a modest rural Bangladeshi family kitchen during the contemporary harvest season, circa 2020s. She wears a simple cotton sari and cooks a traditional jackfruit curry in a metal pot over a practical household stove. On a nearby wooden preparation surface are cleaned jackfruit seeds carefully separated and saved for later cooking, alongside prepared jackfruit pieces. Authentic Bangladeshi home cooking environment, traditional kitchen utensils, natural window light mixed with warm cooking firelight, close three-quarter camera angle focusing on the curry preparation and saved seeds.",
+    "p12_s02_2": "A realistic documentary photograph of a smallholder farmer standing beside a modest jackfruit harvest on a rural family farm in Bangladesh. Only a limited number of harvested jackfruits are visible, with ordinary cultivated land and other crops in the background. The farmer looks thoughtfully at the harvest, conveying the practical limitations of relying on a single fruit crop for food security. Contemporary Bangladesh, 2020s, authentic everyday Bengali rural clothing, natural overcast daylight, eye-level medium-wide composition, understated observational documentary photography, historically and geographically accurate rural setting.",
+    "p12_s03_2": "A Bangladeshi agricultural scientist carefully examining a large green jackfruit growing directly on the trunk of a mature jackfruit tree in a rural agricultural research orchard. The researcher wears practical contemporary field clothing and holds a small notebook while inspecting the fruit's condition. Other mature jackfruit trees grow naturally in the background. Bangladesh, 2020s, authentic tropical agricultural environment, soft natural daylight, realistic documentary photography, medium shot from slightly below eye level.",
+    "p12_s03_3": "A Bangladeshi farming family standing together beside one mature, heavily fruiting jackfruit tree in their small rural homestead garden. Several enormous green jackfruits grow directly from the trunk and thick branches. The family members look at their abundant harvest, illustrating the importance of a single productive tree to household food supplies. Contemporary Bangladesh, 2020s, authentic rural clothing, traditional village home and tropical vegetation in the background, warm afternoon sunlight, natural documentary photography, wide eye-level shot with the entire tree and family clearly visible.",
+    "p13_s01_2": "A realistic contemporary food science research laboratory in Southeast Asia, around 2025. A food researcher wearing a white laboratory coat and disposable gloves examines jackfruit ingredients arranged separately on a clean laboratory workbench: pale golden jackfruit starch powder in a small glass dish, fibrous jackfruit flesh, several freshly extracted cream-colored jackfruit seeds, and a small sample of processed jackfruit flour. A compact food processing and testing machine stands nearby. The researcher carefully examines the ingredients as part of an investigation into the nutritional composition and processing potential of jackfruit. Clean modern laboratory environment, realistic scientific equipment, bright neutral laboratory lighting. Medium close-up at workbench height, with the ingredients clearly visible in the foreground and the researcher working in the background.",
+    "p13_s02_2": "A small-scale tropical fruit processing facility in South Asia in the 2020s. Workers wearing clean everyday food-processing clothes prepare ripe golden jackfruit flesh for commercial food products. One worker extracts fresh jackfruit juice while neatly arranged pieces of golden jackfruit are being prepared for drying on food-grade trays in the background. The ripe yellow flesh is the unmistakable main subject. Authentic modest food production environment, warm natural daylight, realistic food textures, medium close-up camera angle showing the preparation of juice and dried fruit.",
+    "p13_s03_2": "A real contemporary small-scale fruit processing facility in Southeast Asia, 2026. Workers wearing practical factory uniforms, hair covers and gloves carefully process fresh jackfruit flesh and fill plain unbranded metal cans on a simple production line. Stacks of sealed cans and fresh jackfruit are visible in the background. The scene communicates the labor, equipment and infrastructure needed to preserve and transport jackfruit commercially. Natural industrial lighting, documentary photography, medium-wide eye-level camera angle.",
+    "p13_s03_3": "A contemporary Southeast Asian food innovation workspace in 2026. A young local food entrepreneur wearing a practical apron examines freshly prepared jackfruit ingredients on a clean wooden worktable, considering new commercial food possibilities. A large opened jackfruit sits beside bowls of golden ripe flesh and prepared young jackfruit. The person is actively experimenting with the fruit, with a modest modern food development kitchen in the background. Soft daylight, realistic documentary photography, three-quarter medium shot, natural colors and believable everyday surroundings.",
+    "p14_s01_2": "A realistic documentary photograph at a contemporary roadside fruit market in Southeast Asia, showing two local adult customers standing beside a market table and carefully inspecting the sharp green spikes of an enormous whole jackfruit. One customer gestures toward the large fruit while discussing buying a smaller portion with the local seller. Everyday tropical market clothing, authentic Southeast Asian street market surroundings, natural daylight, candid human interaction, medium close-up camera angle emphasizing the customers examining the oversized fruit.",
+    "p14_s01_3": "A realistic documentary photograph at a present-day Southeast Asian roadside fruit market, showing a local fruit seller preparing a freshly opened enormous ripe jackfruit on a sturdy wooden cutting table. The seller uses a large kitchen knife to separate the bright golden-yellow edible jackfruit bulbs from the thick fibrous interior, with several small clear plastic bags already filled with golden fruit portions beside the cutting surface. The spiky green outer shell is visibly split open. The seller wears practical everyday market clothing. Natural tropical daylight, close three-quarter camera angle, sharp focus on the golden flesh and portioning process, authentic market environment.",
+    "p14_s02_2": "A realistic present-day tropical fruit market in Southeast Asia, Vietnam. A local male fruit vendor in practical everyday clothing struggles to cut open a very large ripe jackfruit on a wooden worktable. Thick white sticky latex stretches between the cut fruit, the large knife, and his hands. Green spiky rind and golden-yellow flesh are clearly visible. A slightly messy preparation area, natural daylight, close three-quarter camera angle emphasizing the sticky latex and difficult manual preparation.",
+    "p14_s02_3": "A modern small-scale tropical fruit processing facility in Southeast Asia, present day. Several food-processing workers wearing clean protective coats, hairnets, and gloves carefully handle prepared golden-yellow jackfruit flesh on a stainless-steel production table. One worker sorts cleaned jackfruit pieces while another operates a commercial food packaging machine. Visible stainless-steel equipment and separate containers of prepared fruit suggest frozen, dried, and canned food production. Bright hygienic industrial lighting, realistic documentary photography, slightly elevated medium-wide camera angle, focus on the actual jackfruit processing operation.",
+    "p14_s03_2": "A commercial fruit distribution warehouse in Kerala, southern India, in the present day, around 2025. Large fresh green jackfruits are carefully arranged in sturdy ventilated crates, alongside packaged jackfruit products prepared for transportation. Indian warehouse workers wearing ordinary modern work uniforms inspect the stored produce. The setting communicates the practical challenges of keeping and distributing a perishable tropical fruit at commercial scale. Natural industrial lighting, realistic documentary photography, eye-level wide camera angle focused on the crates and fruit.",
+    "p15_s01_2": "A highly realistic close-up documentary photograph of a freshly opened ripe jackfruit on a wooden cutting surface in a traditional South Indian home kitchen, contemporary 2020s. The thick green spiky outer rind is clearly visible, revealing rich golden-yellow edible flesh pods arranged naturally around large pale brown edible seeds. A few seeds and separated golden pods lie beside the fruit. Natural window light illuminates the moist golden flesh, overhead three-quarter camera angle, authentic food preparation setting, sharp botanical detail.",
+    "p15_s01_3": "A realistic natural-history documentary photograph of a mature jackfruit tree growing in a lush tropical South Asian forest in Kerala, India, present day. The tree has a substantial trunk, broad green leaves and several large spiky green jackfruits growing directly from its trunk and thick branches. Dense tropical vegetation surrounds the tree, with filtered humid daylight passing through the canopy. Authentic South Asian forest ecology, slightly low-angle camera view emphasizing the tree's size and fruit-bearing structure.",
+    "p15_s01_4": "A realistic documentary photograph of a contemporary tropical produce market in East Africa, 2020s, where local vendors sell large fresh green jackfruits alongside other regional produce. African market sellers wearing everyday contemporary clothing interact naturally with customers, examining and purchasing jackfruit. Several clearly recognizable spiky jackfruits are displayed prominently on a simple wooden stall. Warm tropical daylight, authentic local market architecture and atmosphere, eye-level documentary photography, natural colors and realistic human activity. The scene conveys how jackfruit has become integrated into food markets beyond its South Asian origins.",
+    "p15_s02_2": "A traditional South Indian village kitchen in Kerala, India, around 2020, showing three clearly distinguishable forms of food harvested from one jackfruit tree: an intact small immature green jackfruit, freshly opened ripe jackfruit with rich golden-yellow edible flesh pods, and several clean edible jackfruit seeds arranged naturally on a rustic wooden preparation table. A local Indian woman wearing a simple traditional cotton sari prepares the fruit in the background. Authentic tropical village kitchen, natural window light, warm daylight, close three-quarter camera angle focused sharply on the three food forms, realistic agricultural documentary photography.",
+    "p15_s03_2": "A mature jackfruit tree growing in a traditional tropical orchard in southern India in the present day, several enormous green jackfruits growing directly from the thick trunk and main branches, lush green leaves surrounding the heavy fruits, authentic rural agricultural landscape, warm late afternoon sunlight filtering through the canopy, realistic natural environment, wide documentary photography shot from slightly below eye level, clearly showing how food grows directly on a tree.",
+    "p03_s04": "A historically grounded documentary photograph of a traditional rural South Indian village kitchen around the late 19th century. Local Indian villagers preparing jackfruit as part of their everyday meal, with one cook handling freshly harvested jackfruit near a traditional wood-fired cooking area. Authentic regional clothing, simple cotton garments, rustic earthen walls, traditional cooking pots and natural household utensils. Warm natural daylight entering from a small doorway, candid documentary composition, eye-level medium shot. Historically authentic everyday food preparation, without modern appliances or objects.",
+    "p06_s04": "Still, its texture is useful. Would you guess this barbecue sandwich started as a giant tropical fruit?",
+    "p07_s04": "A realistic contemporary Southeast Asian food presentation featuring two distinct traditional jackfruit dishes arranged naturally on a wooden dining table: a colourful Filipino halo-halo dessert in a clear glass bowl, showing crushed ice, sweet ingredients and visible golden ripe jackfruit pieces, alongside an authentic Indonesian gudeg from Yogyakarta, featuring dark brown slow-cooked young jackfruit served with rice on a traditional plate. Both dishes are clearly identifiable and visually distinct. Authentic regional food presentation, natural restaurant setting, warm ambient daylight, slightly elevated three-quarter camera angle, detailed appetising food photography. Present-day Southeast Asia.",
+    "p08_s04": "A realistic documentary photograph inside a modern Asian grocery store in 2026. A shopper's hand holds an unbranded metal can of young green jackfruit packed in clear water or brine, with several pale yellow fibrous jackfruit pieces displayed in a small bowl beside it. Grocery shelves with ordinary canned vegetables softly visible in the background. Close-up three-quarter camera angle, natural supermarket lighting, authentic food photography, accurate appearance of canned young jackfruit.",
+    "p01_s01_3": "Documentary photograph of a freshly cut unripe green jackfruit resting on a wooden cutting board, showing its pale cream-white firm interior and undeveloped edible bulbs. Traditional Kerala, South India, present day, a local home cook's hands holding a large kitchen knife beside the fruit, rustic tropical kitchen, soft natural daylight, three-quarter close-up camera angle, accurate botanical appearance.",
+    "p01_s01_4": "Detailed food documentary photograph of pale cream-colored unripe jackfruit flesh arranged on a simple wooden kitchen surface, showing firm, dense pieces rather than soft golden ripe fruit. A traditional South Indian kitchen in Kerala, present day, no cooked sauces or added ingredients, soft neutral daylight, overhead close-up camera angle, authentic natural color and texture.",
+    "p02_s03_2": "A traditional household kitchen in rural Kerala, southern India, present day. An Indian woman wearing a simple traditional cotton sari cooks freshly collected jackfruit seeds in a large metal cooking pot over a traditional stove. Several peeled jackfruit seeds are visible beside the pot, showing how this useful fruit provides another source of food for the household. Warm natural light, authentic rural Indian kitchen, close three-quarter camera angle.",
+    "p02_s03_3": "A peaceful traditional family homestead in rural Kerala, southern India, present day. One enormous mature jackfruit tree grows prominently in the backyard beside a modest traditional Indian house, its dense green canopy providing generous shade. Several large jackfruits hang from the trunk. A local Indian family in everyday traditional cotton clothing enjoys the shaded courtyard. Lush tropical garden, warm late-afternoon sunlight, wide documentary photography shot from garden level.",
+    "p02_s03_4": "A historic Indian Ocean trading port on the southwestern coast of India during the premodern maritime trade era, approximately 15th century. A traditional wooden Indian merchant sailing vessel is preparing to depart from the busy coastal harbor. Indian sailors wearing historically appropriate simple cotton garments load baskets of tropical agricultural produce aboard the ship. Tropical coastline, wooden masts and sails, calm harbor water, warm early morning light, cinematic wide-angle documentary camera view. Historically grounded Indian maritime trade setting.",
+    "p03_s04_2": "A historically accurate botanical documentary photograph showing the contrasting stages of jackfruit ripeness in a traditional South Asian agricultural setting. A large freshly harvested green unripe jackfruit with firm pale interior beside a naturally opened mature ripe jackfruit revealing rich golden-yellow edible bulbs. Both fruits are placed on a simple rustic wooden surface in a rural Indian village. Natural tropical daylight, realistic botanical details, close-up three-quarter camera angle, authentic fruit textures and proportions. No modern packaging or manufactured objects.",
+    "p04_s01_3": "Detailed documentary food photograph of a freshly cut open unripe green jackfruit in a village kitchen in Kerala, southern India, present day. The cut surface clearly reveals pale ivory-white, firm immature flesh and tightly packed fibrous sections inside the thick green spiky rind. A traditional wooden cutting board sits underneath. Include a small separate ripe golden-yellow jackfruit section in the background for a natural visual contrast between immature and mature fruit. Soft natural window light, close-up three-quarter overhead camera angle, accurate botanical appearance, authentic Indian food preparation.",
+    "p04_s02_3": "A traditional family lunch in a rural Kerala household, southern India, present day. Three generations of an Indian family sit together around a simple dining area, enjoying a homemade meal. A banana leaf meal includes rice, traditional vegetable curries and a clearly visible serving of unripe jackfruit curry. Older and younger women wear modest traditional Kerala cotton saris, while the men wear simple shirts and mundu. The atmosphere feels everyday and authentic, emphasizing jackfruit as an established traditional vegetable rather than a modern meat replacement. Medium-wide documentary photography, natural daylight, eye-level camera angle.",
+    "p04_s02_4": "A close-up documentary photograph in a traditional Kerala home kitchen, southern India, present day. An Indian cook uses two simple metal forks to gently pull apart a piece of fully cooked young green jackfruit. The pale golden-beige flesh separates naturally into long, distinct fibrous strands, revealing a texture visually similar to shredded meat. A small metal cooking bowl containing more cooked jackfruit sits beneath the hands. Focus tightly on the separation of the fibers and their natural plant structure. Soft directional natural light, realistic food textures, close-up side angle, shallow depth of field.",
+    "p05_s01_3": "A realistic food science demonstration in a modern research kitchen, showing freshly cut unripe green jackfruit with firm pale ivory plant tissue and visible fibrous structure beside a stainless steel cooking pot containing pieces of jackfruit gently simmering in water. A food researcher wearing a white laboratory coat observes the cooking process. Steam rises naturally from the pot. The raw jackfruit looks dense and firm while the cooked pieces appear softer. Accurate contemporary laboratory kitchen equipment, natural overhead lighting, close-up documentary photography, eye-level camera angle. Present day.",
+    "p05_s01_4": "An authentic close-up of cooked young green jackfruit being pulled apart into long, soft fibrous strands by a cook's hands in a contemporary Indian home kitchen. The pale golden-ivory strands visibly separate into a texture resembling pulled meat and absorb a rich reddish-brown mixture of spices and sauce. A wooden cooking spoon and a simple metal pan sit nearby. The focus is entirely on the distinctive fibrous structure of the jackfruit and the way sauce clings to individual strands. Natural window light, realistic food textures, shallow depth of field, tight macro documentary camera angle. Present-day India.",
+    "p05_s02_3": "A freshly prepared American barbecue sandwich filled with shredded young jackfruit coated in thick smoky barbecue sauce, served in a casual contemporary American restaurant, soft burger bun, visible fibrous jackfruit filling, simple wooden table and subtle restaurant kitchen background, no recognizable brands, natural warm restaurant lighting, close-up three-quarter food photography.",
+    "p05_s02_4": "A contemporary American restaurant in the United States during the 2020s, several ordinary American diners of different ages sitting together enjoying plant-based meals, one diner eating a vegetable-based sandwich, plates of colorful vegetables and meat-free dishes on the table, casual modern clothing, relaxed expressions and natural conversation, bright contemporary restaurant interior, soft afternoon window lighting, medium-wide documentary photography from table height.",
+    "p06_s02_3": "A realistic documentary photograph of canned young green jackfruit being sold in an American supermarket around 2018. Several ordinary unbranded food cans containing young jackfruit are neatly displayed on a grocery shelf alongside a few fresh green jackfruit pieces. The cans have simple neutral packaging with no recognizable commercial logos. The scene illustrates how food companies began marketing young jackfruit specifically as a convenient ingredient for meat-free recipes. Bright but natural supermarket lighting, straight-on medium close-up camera angle, realistic everyday retail environment.",
+    "p06_s03_3": "A historically and geographically authentic documentary photograph of a Sri Lankan village market in the 2020s. A local Sri Lankan market vendor in modest everyday clothing stands beside several large freshly harvested young green jackfruits displayed on a wooden market stall. Tropical South Asian surroundings, leafy vegetation, simple traditional market structures and other fresh produce in the background. The vendor naturally handles one young jackfruit, showing its size and green spiky exterior. Soft natural daylight, eye-level documentary photography, realistic everyday atmosphere.",
+    "p07_s04_2": "A realistic documentary photograph of a traditional fresh fruit market in Southeast Asia in the present day, around 2026. A local fruit vendor in ordinary contemporary clothing stands behind a wooden market counter displaying several whole ripe jackfruits of different sizes alongside one freshly cut jackfruit revealing its golden-yellow flesh. The vendor's hands gesture toward the different fruits as if helping a customer choose which one to buy. Authentic tropical market surroundings, other fresh produce softly visible in the background, natural daylight, realistic fruit textures, medium close-up at eye level, documentary photography. No specific named cultivar or unsupported regional variety claims.",
+    "p08_s04_2": "A realistic documentary food photograph in a contemporary South Asian home kitchen in 2026. Two distinct preparations of jackfruit sit side by side on a simple wooden dining table: fresh ripe golden-yellow jackfruit pods in a ceramic bowl and young green jackfruit cooked into tender shredded meat-like pieces in a traditional curry dish. A South Asian family member's hands are visible near the dishes, suggesting two different ways to enjoy the enormous tropical fruit. Medium close-up from a slightly elevated angle, natural window light, authentic ingredients and cooking presentation.",
+    "p09_s01_4": "Agricultural researchers studying jackfruit as a potential food crop at a tropical research farm in Sri Lanka, present day. Two South Asian agricultural scientists wearing practical field clothing examine a freshly opened jackfruit and its large edible seeds on a simple outdoor worktable. A diverse farming system surrounds them, with mature jackfruit trees, banana plants, vegetables and other tropical crops growing together. Show the researchers carefully examining the fruit and recording observations in notebooks. Bright natural daylight, authentic agricultural documentary photography, medium-wide eye-level camera angle.",
+    "p09_s02_3": "A realistic close-up documentary photograph of a freshly opened enormous ripe jackfruit on a wooden preparation table in a traditional South Asian home kitchen, contemporary 2020s. The thick spiky green rind is split open, revealing golden-yellow edible pods, sticky white latex strands, and exposed fruit flesh. The fruit is partially prepared and left uncovered, illustrating the perishability of opened jackfruit. Natural window light, authentic rural kitchen surroundings, close three-quarter camera angle, detailed realistic food photography.",
+    "p09_s02_4": "A realistic contemporary food documentary photograph of a professional South Asian chef in a modern restaurant kitchen preparing young green jackfruit as a plant-based dish, 2020s. The chef wears a clean white chef jacket and carefully pulls apart cooked jackfruit fibres on a wooden cutting board. Stainless steel kitchen equipment, fresh ingredients, warm professional kitchen lighting, medium close-up from a three-quarter angle. Show the transformation of a traditional ancient staple into an ingredient embraced by modern food culture.",
+    "p10_s03_4": "A young South Asian adult sitting in a welcoming tropical home garden, holding a freshly opened ripe jackfruit and looking directly into the camera with a friendly, curious expression, as if asking the audience about their favorite way to eat jackfruit. The golden fruit flesh is clearly visible in the foreground. Casual contemporary cotton clothing, lush tropical greenery and a mature jackfruit tree softly visible in the background. Gentle late-afternoon sunlight, authentic documentary photography, natural eye-level medium close-up composition, present-day Kerala, India."
+  },
+  "queries": {
+    "p01_s01": "biting jackfruit",
+    "p01_s02": "jackfruit tree",
+    "p01_s03": "jackfruit ripe",
+    "p02_s01": "farmer, Western Ghats, jackfruit trees",
+    "p02_s02": "Western Ghats, jackfruit",
+    "p02_s03": "jackfruit tree",
+    "p03_s01": "Trading ships, Southeast Asia",
+    "p03_s02": "Indian market jackfruit",
+    "p03_s03": "Asian market jackfruit",
+    "p04_s01": "Kerala kitchen, green jackfruit",
+    "p04_s02": "Kerala cooking, green jackfruit",
+    "p04_s03": "monkey jackfruit",
+    "p05_s01": "food researcher, ripe jackfruit",
+    "p05_s02": "shredded jackfruit",
+    "p05_s03": "jackfruit tree, tropical orchard",
+    "p06_s01": "chef canned jackfruit",
+    "p06_s02": "jackfruit sandwich coleslaw",
+    "p06_s03": "protein comparison",
+    "p07_s01": "Sri Lanka polos curry",
+    "p07_s02": "Bangladesh jackfruit",
+    "p07_s03": "Halo-halo, ripe jackfruit",
+    "p08_s01": "Hanoi fruit stall jackfruit",
+    "p08_s02": "jackfruit seller",
+    "p08_s03": "Asian grocery jackfruit",
+    "p09_s01": "Sri Lanka jackfruit",
+    "p09_s02": "farmer jackfruit",
+    "p09_s03": "jackfruit harvesting",
+    "p10_s01": "person eating jackfruit",
+    "p10_s02": "green jackfruit",
+    "p10_s03": "family eating jackfruit",
+    "p11_s01": "grocery store jackfruit",
+    "p11_s02": "canned jackfruit",
+    "p12_s01": "Bangladesh jackfruit farm",
+    "p12_s02": "jackfruit harvest",
+    "p12_s03": "jackfruit transport market",
+    "p13_s01": "scientist laboratory",
+    "p13_s02": "jackfruit seeds",
+    "p13_s03": "young jackfruit",
+    "p14_s01": "jackfruit market",
+    "p14_s02": "giant jackfruit",
+    "p14_s03": "jackfruit processing",
+    "p15_s01": "Indian market jackfruit",
+    "p15_s02": "farmer jackfruit",
+    "p15_s03": "ripe jackfruit tasting",
+    "p03_s04": "village cooking jackfruit",
+    "p07_s04": "halo-halo gudeg",
+    "p08_s04": "canned jackfruit"
+  },
+  "shots": {
+    "p01_s01": 4,
+    "p01_s02": 3,
+    "p01_s03": 1,
+    "p02_s01": 2,
+    "p02_s02": 2,
+    "p02_s03": 4,
+    "p03_s01": 2,
+    "p03_s02": 2,
+    "p03_s03": 2,
+    "p04_s01": 3,
+    "p04_s02": 4,
+    "p04_s03": 1,
+    "p05_s01": 4,
+    "p05_s02": 4,
+    "p05_s03": 2,
+    "p06_s01": 2,
+    "p06_s02": 3,
+    "p06_s03": 3,
+    "p07_s01": 2,
+    "p07_s02": 1,
+    "p07_s03": 2,
+    "p08_s01": 2,
+    "p08_s02": 1,
+    "p08_s03": 2,
+    "p09_s01": 4,
+    "p09_s02": 4,
+    "p09_s03": 3,
+    "p10_s01": 2,
+    "p10_s02": 2,
+    "p10_s03": 4,
+    "p11_s01": 4,
+    "p11_s02": 3,
+    "p12_s01": 3,
+    "p12_s02": 2,
+    "p12_s03": 3,
+    "p13_s01": 2,
+    "p13_s02": 2,
+    "p13_s03": 3,
+    "p14_s01": 3,
+    "p14_s02": 3,
+    "p14_s03": 2,
+    "p15_s01": 4,
+    "p15_s02": 2,
+    "p15_s03": 2,
+    "p03_s04": 2,
+    "p07_s04": 2,
+    "p08_s04": 2
+  },
+  "shot_times": {
+    "p01_s01": [
+      0.0,
+      0.2337,
+      0.4461,
+      0.6713
+    ],
+    "p01_s02": [
+      0.0,
+      0.4444,
+      0.7102
+    ],
+    "p01_s03": [
+      0.0
+    ],
+    "p02_s01": [
+      0.0,
+      0.4474
+    ],
+    "p02_s02": [
+      0.0,
+      0.4242
+    ],
+    "p02_s03": [
+      0.0,
+      0.3117,
+      0.5587,
+      0.8316
+    ],
+    "p03_s01": [
+      0.0,
+      0.3725
+    ],
+    "p03_s02": [
+      0.0,
+      0.5357
+    ],
+    "p03_s03": [
+      0.0,
+      0.5031
+    ],
+    "p04_s01": [
+      0.0,
+      0.3333,
+      0.7387
+    ],
+    "p04_s02": [
+      0.0,
+      0.2414,
+      0.4318,
+      0.7931
+    ],
+    "p04_s03": [
+      0.0
+    ],
+    "p05_s01": [
+      0.0,
+      0.2167,
+      0.4429,
+      0.7
+    ],
+    "p05_s02": [
+      0.0,
+      0.2712,
+      0.5005,
+      0.7854
+    ],
+    "p05_s03": [
+      0.0,
+      0.3518
+    ],
+    "p06_s01": [
+      0.0,
+      0.3684
+    ],
+    "p06_s02": [
+      0.0,
+      0.4166,
+      0.7381
+    ],
+    "p06_s03": [
+      0.0,
+      0.4517,
+      0.8019
+    ],
+    "p07_s01": [
+      0.0,
+      0.6078
+    ],
+    "p07_s02": [
+      0.0
+    ],
+    "p07_s03": [
+      0.0,
+      0.5069
+    ],
+    "p08_s01": [
+      0.0,
+      0.5484
+    ],
+    "p08_s02": [
+      0.0
+    ],
+    "p08_s03": [
+      0.0,
+      0.4324
+    ],
+    "p09_s01": [
+      0.0,
+      0.1867,
+      0.3524,
+      0.6533
+    ],
+    "p09_s02": [
+      0.0,
+      0.2754,
+      0.5385,
+      0.7402
+    ],
+    "p09_s03": [
+      0.0,
+      0.2857,
+      0.6623
+    ],
+    "p10_s01": [
+      0.0,
+      0.4062
+    ],
+    "p10_s02": [
+      0.0,
+      0.5115
+    ],
+    "p10_s03": [
+      0.0,
+      0.2295,
+      0.4918,
+      0.7872
+    ],
+    "p11_s01": [
+      0.0,
+      0.1841,
+      0.426,
+      0.7226
+    ],
+    "p11_s02": [
+      0.0,
+      0.1762,
+      0.5975
+    ],
+    "p12_s01": [
+      0.0,
+      0.34,
+      0.6441
+    ],
+    "p12_s02": [
+      0.0,
+      0.7609
+    ],
+    "p12_s03": [
+      0.0,
+      0.2766,
+      0.746
+    ],
+    "p13_s01": [
+      0.0,
+      0.4057
+    ],
+    "p13_s02": [
+      0.0,
+      0.6799
+    ],
+    "p13_s03": [
+      0.0,
+      0.3246,
+      0.717
+    ],
+    "p14_s01": [
+      0.0,
+      0.3555,
+      0.6829
+    ],
+    "p14_s02": [
+      0.0,
+      0.3264,
+      0.6491
+    ],
+    "p14_s03": [
+      0.0,
+      0.4627
+    ],
+    "p15_s01": [
+      0.0,
+      0.3233,
+      0.5758,
+      0.7879
+    ],
+    "p15_s02": [
+      0.0,
+      0.4347
+    ],
+    "p15_s03": [
+      0.0,
+      0.4192
+    ],
+    "p03_s04": [
+      0.0,
+      0.5185
+    ],
+    "p07_s04": [
+      0.0,
+      0.5605
+    ],
+    "p08_s04": [
+      0.0,
+      0.4035
+    ]
+  },
+  "shot_text": {
+    "p01_s01": "One second after your teeth break through a piece of jackfruit,",
+    "p01_s01_2": "something interesting happens. Its soft fibres separate, releasing a sweet smell that fills your mouth.",
+    "p01_s02": "How can one fruit become two completely different foods? This is jackfruit, one of the largest fruits growing on trees.",
+    "p01_s02_2": "In one kitchen, it's a sweet dessert. In another, it's a spicy curry.",
+    "p01_s02_3": "And in a modern American restaurant, it's served inside a barbecue sandwich.",
+    "p01_s03": "One fruit. Two completely different identities. So how did this happen? Let's go back to where its story began.",
+    "p01_s03_2": "from tropical forests to supermarkets thousands of miles away?",
+    "p01_s03_3": "And why are people now calling it a food that could feed the world?",
+    "p01_s03_4": "Would you have guessed that from looking at it?",
+    "p02_s01": "Early one morning in the Western Ghats of southern India, a farmer walks beneath enormous green trees.",
+    "p02_s01_2": "Hanging from the branches are rough, spiky fruits. Some grow directly from the trunk. Others hang surprisingly close to the ground.",
+    "p02_s01_3": "Above him hang enormous fruits, growing straight from the trunk and thick branches. Not exactly convenient decoration.",
+    "p02_s02": "This is jackfruit country. The Western Ghats are widely considered the fruit's likely homeland,",
+    "p02_s02_2": "although its exact origin remains debated. Archaeological evidence suggests people in India were using jackfruit thousands of years ago.",
+    "p02_s02_3": "The tree belongs to the mulberry family, alongside figs and breadfruit. Its scientific name is Artocarpus heterophyllus.",
+    "p02_s03": "And there's a reason farmers valued this tree. One mature tree can produce a lot of food.",
+    "p03_s01": "Now move east, into the trading world of Southeast Asia. Ships carry spices, textiles, and food between coastal communities.",
+    "p03_s01_2": "Along these networks, jackfruit finds its way into new kitchens. Historians can't point to one journey that explains its spread. The evidence points to a much longer history of cultivation and exchange.",
+    "p03_s02": "And the names tell an interesting story. In India, you'll hear chakka, panasa, or kathal.",
+    "p03_s02_2": "In Malaysia and Indonesia, it's nangka. In Thailand, khanun. In Vietnam, it's mít.",
+    "p03_s03": "Different languages, familiar fruit. Have you noticed how many names one fruit can have?",
+    "p03_s03_2": "By the time European traders began documenting Asian foods, jackfruit was already well established across the region.",
+    "p04_s01": "In a village kitchen in Kerala, southern India, someone is preparing lunch. A green jackfruit sits on a wooden cutting board.",
+    "p04_s01_2": "Sticky white latex clings to the knife. The cook applies oil to their hands before cutting. That's practical knowledge — jackfruit latex can be stubborn.",
+    "p04_s02": "The pieces go into a pot with coconut, curry leaves, mustard seeds, and spices.",
+    "p04_s02_2": "In Kerala, jackfruit appears in dishes such as chakka erissery and other regional curries.",
+    "p04_s03": "The answer begins with reproduction. Animals eat the sweet flesh, then help spread the seeds. The fruit is food, but it's also the tree's way of travelling. Pretty clever, right? And that brings us to an unusual growing habit.",
+    "p05_s01": "A food researcher examines two samples in a laboratory. One is ripe jackfruit.",
+    "p05_s01_2": "The other is young and green. Under closer inspection, their differences become clear.",
+    "p05_s02": "The texture does the convincing, not the flavour. Jackfruit doesn't naturally taste like pork or chicken.",
+    "p05_s02_2": "Its young flesh has a mild flavour, which makes it useful in strongly seasoned dishes.",
+    "p05_s03": "The tree itself can grow tall and produce fruit for many years in suitable tropical conditions.",
+    "p05_s03_2": "But there's another challenge. A jackfruit doesn't appear overnight. Its development takes months, and the farmer must wait for the right moment to harvest it.",
+    "p06_s01": "In an American restaurant kitchen, a cook opens a can of young green jackfruit.",
+    "p06_s01_2": "The pieces are drained, separated with a fork, and dropped into a pan. Onions sizzle. Garlic follows. Then smoked paprika, pepper, and barbecue sauce.",
+    "p06_s01_3": "The male flowers release pollen. The female flowers develop into fruit after successful pollination.",
+    "p06_s02": "After cooking, the strands are piled onto a soft bun with crunchy coleslaw. It's vegan pulled pork.",
+    "p06_s02_2": "The idea gained attention as plant-based eating became more popular, particularly during the twenty-tens.",
+    "p06_s03": "But here's the catch. Jackfruit isn't nutritionally equal to meat. It's relatively low in protein, so you shouldn't treat it as a direct protein replacement.",
+    "p06_s03_2": "Still, its texture is useful. Would you guess this barbecue sandwich started as a giant tropical fruit?",
+    "p07_s01": "Travel to Sri Lanka, where a family prepares polos curry. They cut young jackfruit into pieces and slowly cook it with coconut milk, spices, and aromatics.",
+    "p07_s01_2": "The sauce turns deep and rich. The fruit becomes tender, soaking up all those flavours.",
+    "p07_s02": "Now let's head to Bangladesh. Jackfruit has a special place in everyday food culture. It's widely recognised as the national fruit. People eat both its ripe flesh and young green fruit.",
+    "p07_s02_2": "The farmer cuts the stalk carefully, sometimes using tools and support to handle the weight.",
+    "p07_s03": "In the Philippines, you'll find ripe jackfruit in sweet preparations, including halo-halo, a colourful dessert served with crushed ice.",
+    "p07_s03_2": "And in Indonesia, nangka can appear in gudeg, a slow-cooked young jackfruit dish associated with Yogyakarta.",
+    "p08_s01": "At a fruit stall in Hanoi, a seller opens a ripe jackfruit. Golden-yellow pods sit inside its pale, fibrous centre.",
+    "p08_s01_2": "The smell is sweet and strong, somewhere between banana, pineapple, and tropical candy. So, how do you choose a good one?",
+    "p08_s01_3": "They take stories of its unusual size and flavour back home.",
+    "p08_s02": "Here's what to look for. A ripe whole jackfruit usually has a noticeable sweet smell. Its skin should give slightly when pressed. Avoid fruit with large areas of soft, rotten flesh.",
+    "p08_s02_2": "The English word jackfruit comes from the Portuguese word jaca, which came from the Malayalam word chakka.",
+    "p08_s02_3": "Three languages, one fruit. Isn't that amazing? But how did a South Asian tree reach places so far away?",
+    "p08_s03": "You can also buy cleaned pods, frozen jackfruit, or canned young jackfruit in Asian grocery stores.",
+    "p08_s03_2": "For ripe fruit, remove the seeds and enjoy the pods fresh. The seeds are edible too, once properly boiled or roasted.",
+    "p08_s03_3": "And the tree found new homes. Can you imagine a fruit travelling that far before modern transport existed?",
+    "p09_s01": "In a small Sri Lankan farming community, a family gathers beneath a jackfruit tree.",
+    "p09_s01_2": "Several fruits hang from its branches, while fallen leaves cover the ground.",
+    "p09_s01_3": "For communities across South Asia, jackfruit has long provided an additional source of food. Its different stages can be eaten in different ways,",
+    "p09_s02": "But let's be careful. Jackfruit isn't a miracle solution to hunger.",
+    "p09_s02_2": "It needs suitable growing conditions, time to mature, and systems to harvest, process, and distribute the fruit.",
+    "p09_s03": "The tree also produces substantial fruit without needing the entire plant to be harvested.",
+    "p09_s03_2": "In parts of Southeast Asia, it had already become a familiar garden and orchard tree.",
+    "p09_s03_3": "Its journey wasn't finished. Not even close. Did you know jackfruit had travelled this far?",
+    "p10_s01": "Return to that first moment. Your teeth break through a piece of jackfruit.",
+    "p10_s01_2": "Its soft fibres separate, and that sweet smell reaches your nose. Now you know there's another story hidden inside.",
+    "p10_s02": "Before ripening, jackfruit is firm, mild, and useful in savoury cooking. After ripening, its golden flesh becomes sweet, fragrant, and ready for dessert.",
+    "p10_s02_2": "That's how an ancient Indian food became a familiar ingredient across Asia — and eventually, an unexpected star of American vegan barbecue. It was never trying to become meat.",
+    "p10_s03": "It was simply doing what jackfruit has always done: feeding people in different ways.",
+    "p10_s03_2": "Next time you see one, try both versions if you can. Taste the ripe golden flesh,",
+    "p10_s03_3": "then cook the young green fruit in a curry. One tree. Two very different experiences.",
+    "p11_s01": "You're standing in an Asian grocery store, looking at three whole jackfruits.",
+    "p11_s01_2": "One is green, another has started turning yellow, and the third smells sweet from several steps away.",
+    "p11_s01_3": "Which one should you buy? It depends on what you're cooking. For ripe fruit, look for a mature yellowish colour,",
+    "p11_s01_4": "a sweet aroma, and a slight softness. The spikes may become flatter as ripeness develops.",
+    "p11_s02": "For savoury cooking, young jackfruit is usually sold canned or packaged.",
+    "p11_s02_2": "You can find it in Asian supermarkets and some larger grocery stores. To prepare a whole fruit, oil your knife and hands before cutting. Remove the golden pods and seeds.",
+    "p11_s02_3": "Keep the fresh flesh refrigerated in an airtight container, or freeze it for longer storage. So, which would you choose: sweet or savoury?",
+    "p12_s01": "Return to a small farm in Bangladesh during harvest season. A family has several mature jackfruit trees.",
+    "p12_s01_2": "When the fruits ripen, the household has a large supply of food. Some are eaten fresh.",
+    "p12_s01_3": "Others become curries, snacks, or preserved ingredients. Seeds are saved for cooking too.",
+    "p12_s02": "This explains why jackfruit has attracted attention in conversations about food security. One mature tree can produce a substantial harvest under good growing conditions. It can also provide different foods at different stages of development.",
+    "p12_s02_2": "But let's be realistic. Jackfruit isn't a magic solution to hunger.",
+    "p12_s03": "Harvest timing, transport, storage, land, and local markets all matter. A giant fruit",
+    "p12_s03_2": "is only useful if people can actually get it. And that brings us to the scientists looking more closely at its potential.",
+    "p12_s03_3": "Could one tree really make a difference to a family's food supply?",
+    "p13_s01": "Inside a food research laboratory, a scientist places dried jackfruit samples beside a small machine.",
+    "p13_s01_2": "The goal is to understand how this fruit could be used more effectively. Researchers are studying its starch, fibre, seeds, and different processing methods.",
+    "p13_s02": "Why focus on the seeds? Because they're edible and contain useful nutrients, including starch and protein. They can be boiled, roasted, ground, or processed into flour.",
+    "p13_s02_2": "The ripe flesh also has potential for juices, dried snacks, and other food products.",
+    "p13_s03": "Meanwhile, young jackfruit is attracting interest as a meat alternative because of its texture.",
+    "p13_s03_2": "But there's a catch. Processing and transportation cost money, and fresh jackfruit doesn't travel as easily as a can.",
+    "p13_s03_3": "The future depends on more than biology. What would you make from this fruit?",
+    "p14_s01": "At a roadside market in Southeast Asia, a seller struggles to arrange several enormous jackfruits on a table.",
+    "p14_s01_2": "Customers stop, inspect the spikes, and ask for smaller portions.",
+    "p14_s01_3": "The seller cuts one open and divides it into bags of golden flesh.",
+    "p14_s02": "This reveals one of jackfruit's biggest problems. Its size is impressive, but inconvenient.",
+    "p14_s02_2": "A whole fruit can be difficult to transport, store, and sell before it spoils. The latex makes preparation messy, too.",
+    "p14_s02_3": "Processing companies can solve some of these problems by selling cleaned, frozen, dried, or canned jackfruit.",
+    "p14_s03": "Yet that requires equipment, packaging, and reliable markets. So can this giant really become a global food?",
+    "p14_s03_2": "Perhaps. But it won't happen simply because the fruit is big. Would you buy a whole one if you had the chance?",
+    "p15_s01": "Let's return to that market in southern India. The seller places the enormous green fruit on the wooden table.",
+    "p15_s01_2": "This time, you understand what you're looking at. Inside are golden pods, edible seeds, and centuries of farming knowledge.",
+    "p15_s01_3": "A tree that grew in South Asian forests became part of kitchens across Asia,",
+    "p15_s01_4": "Africa, and the Americas. It adapted to new climates, new recipes, and new markets.",
+    "p15_s02": "So why could jackfruit help feed the world? Not because it's a miracle food.",
+    "p15_s02_2": "It's because one tree offers several kinds of food, from young fruit to ripe flesh and edible seeds.",
+    "p15_s03": "Next time you see one, look for the sweet smell and slightly soft skin. Then try a piece.",
+    "p15_s03_2": "It's a giant with a surprisingly simple secret: food grows on trees. Have you ever eaten jackfruit? Tell me in the comments.",
+    "p01_s01_3": "But take the same fruit before it ripens, and the experience is completely different.",
+    "p01_s01_4": "No sweetness. No tropical candy flavour. Instead, you get something firm, mild, and surprisingly similar to shredded meat.",
+    "p02_s03_2": "Its fruit could feed a household. Its seeds could be cooked, and its timber had practical uses.",
+    "p02_s03_3": "Wouldn't you want a tree like that in your backyard? Honestly, it's quite a useful neighbour.",
+    "p02_s03_4": "But the fruit wasn't staying in India forever.",
+    "p03_s04": "But here's the interesting part. Different communities didn't just eat it the same way.",
+    "p03_s04_2": "They discovered different uses for different stages of ripeness. And that changed everything.",
+    "p04_s01_3": "Inside, the flesh is pale and firm. Nothing like the golden fruit you'd find in a dessert.",
+    "p04_s02_3": "This isn't a meat substitute. It's traditional food. For generations, cooks have treated unripe jackfruit as a vegetable.",
+    "p04_s02_4": "But why does it become so much like shredded meat after cooking?",
+    "p05_s01_3": "Unripe jackfruit contains firm plant tissue and plenty of starch. As it cooks, its structure softens.",
+    "p05_s01_4": "The flesh separates into strands that can hold sauces and seasonings. That's the secret behind its meat-like appearance.",
+    "p05_s02_3": "So why are American restaurants now using an ancient Indian ingredient to make barbecue sandwiches?",
+    "p05_s02_4": "The answer begins with a change in what people wanted from their food.",
+    "p06_s02_3": "Food companies also began selling young jackfruit specifically for meat-free recipes.",
+    "p06_s03_3": "And Americans weren't the only ones finding new ways to enjoy it.",
+    "p07_s04": "Same tree, very different meals. Which of these dishes would you try first?",
+    "p07_s04_2": "But what about the fruit itself? Which version should you actually buy?",
+    "p08_s04": "For cooking, choose young green jackfruit packed in water or brine, not syrup.",
+    "p08_s04_2": "Would you rather eat it sweet or cook it like meat? But there's another reason this enormous fruit matters.",
+    "p09_s01_4": "and its seeds are useful too. Researchers are now studying its potential as a food crop, including its role in more diverse and resilient farming systems.",
+    "p09_s02_3": "There's also a challenge: a huge fruit can spoil quickly once opened.",
+    "p09_s02_4": "So what makes this ancient staple suddenly interesting to modern food culture?",
+    "p10_s03_4": "Have you eaten jackfruit before? And how do you eat it? Tell me in the comments."
+  },
+  "shot_query": {
+    "p01_s01": "person eating",
+    "p01_s01_2": "jackfruit pulling",
+    "p01_s02": "jackfruit tree",
+    "p01_s02_2": "jackfruit dessert",
+    "p01_s02_3": "jackfruit sandwich",
+    "p01_s03": "jackfruit cut open",
+    "p01_s03_2": "jackfruit supermarket",
+    "p01_s03_3": "jackfruit farmer harvest",
+    "p01_s03_4": "woman examining jackfruit",
+    "p02_s01": "Indian farmer walking",
+    "p02_s01_2": "jackfruit tree trunk",
+    "p02_s01_3": "jackfruit trunk growing",
+    "p02_s02": "Western Ghats forest",
+    "p02_s02_2": "Indian archaeological excavation",
+    "p02_s02_3": "botanical specimen collection",
+    "p02_s03": "jackfruit harvesting",
+    "p03_s01": "Southeast Asian trading ships",
+    "p03_s01_2": "Asian woman cooking",
+    "p03_s02": "Indian fruit market",
+    "p03_s02_2": "Southeast Asia map",
+    "p03_s03": "Asian fruit market",
+    "p03_s03_2": "historic botanical engraving",
+    "p04_s01": "Kerala cooking",
+    "p04_s01_2": "jackfruit cutting",
+    "p04_s02": "cooking jackfruit",
+    "p04_s02_2": "chakka erissery",
+    "p04_s03": "monkey eating",
+    "p05_s01": "scientist food laboratory",
+    "p05_s01_2": "jackfruit comparison",
+    "p05_s02": "shredded jackfruit",
+    "p05_s02_2": "jackfruit spices",
+    "p05_s03": "jackfruit orchard",
+    "p05_s03_2": "farmer inspecting fruit",
+    "p06_s01": "chef opening can",
+    "p06_s01_2": "jackfruit cooking pan",
+    "p06_s01_3": "flower pollination",
+    "p06_s02": "jackfruit sandwich",
+    "p06_s02_2": "vegan restaurant",
+    "p06_s03": "protein nutrition chart",
+    "p06_s03_2": "shredded jackfruit",
+    "p07_s01": "Sri Lankan cooking",
+    "p07_s01_2": "curry simmering",
+    "p07_s02": "Bangladesh fruit market",
+    "p07_s02_2": "jackfruit harvesting",
+    "p07_s03": "halo halo dessert",
+    "p07_s03_2": "gudeg cooking",
+    "p08_s01": "seller cutting",
+    "p08_s01_2": "shopper choosing",
+    "p08_s01_3": "Portuguese merchant ship",
+    "p08_s02": "seller checking fruit",
+    "p08_s02_2": "Portuguese India trade",
+    "p08_s02_3": "historic trade map",
+    "p08_s03": "Asian grocery shopping",
+    "p08_s03_2": "jackfruit preparation",
+    "p08_s03_3": "Brazil jackfruit tree",
+    "p09_s01": "Sri Lanka farmers",
+    "p09_s01_2": "jackfruit tree",
+    "p09_s01_3": "South Asian cooking",
+    "p09_s02": "farmer jackfruit",
+    "p09_s02_2": "jackfruit harvesting",
+    "p09_s03": "jackfruit harvesting",
+    "p09_s03_2": "tropical home garden",
+    "p09_s03_3": "antique world map",
+    "p10_s01": "person eating",
+    "p10_s01_2": "jackfruit separating",
+    "p10_s02": "jackfruit curry cooking",
+    "p10_s02_2": "jackfruit barbecue sandwich",
+    "p10_s03": "family eating",
+    "p10_s03_2": "eating jackfruit",
+    "p10_s03_3": "cooking jackfruit",
+    "p11_s01": "Asian grocery shopping",
+    "p11_s01_2": "jackfruit ripeness comparison",
+    "p11_s01_3": "jackfruit inspection",
+    "p11_s01_4": "jackfruit ripeness test",
+    "p11_s02": "canned jackfruit",
+    "p11_s02_2": "Asian supermarket",
+    "p11_s02_3": "jackfruit storage",
+    "p12_s01": "Bangladesh jackfruit harvest",
+    "p12_s01_2": "jackfruit family eating",
+    "p12_s01_3": "jackfruit curry cooking",
+    "p12_s02": "jackfruit harvest",
+    "p12_s02_2": "small farm harvest",
+    "p12_s03": "jackfruit transport",
+    "p12_s03_2": "scientist examining fruit",
+    "p12_s03_3": "jackfruit family farm",
+    "p13_s01": "food scientist laboratory",
+    "p13_s01_2": "food science research",
+    "p13_s02": "jackfruit seeds roasting",
+    "p13_s02_2": "jackfruit juice making",
+    "p13_s03": "jackfruit cooking",
+    "p13_s03_2": "jackfruit canning",
+    "p13_s03_3": "jackfruit food research",
+    "p14_s01": "jackfruit market",
+    "p14_s01_2": "jackfruit customers",
+    "p14_s01_3": "jackfruit cutting",
+    "p14_s02": "giant jackfruit market",
+    "p14_s02_2": "jackfruit cutting",
+    "p14_s02_3": "jackfruit food processing",
+    "p14_s03": "jackfruit processing",
+    "p14_s03_2": "fruit cold storage",
+    "p15_s01": "Indian market seller",
+    "p15_s01_2": "jackfruit cutting",
+    "p15_s01_3": "jackfruit tree",
+    "p15_s01_4": "African fruit market",
+    "p15_s02": "farmer harvesting",
+    "p15_s02_2": "jackfruit preparation",
+    "p15_s03": "jackfruit seller",
+    "p15_s03_2": "jackfruit tree",
+    "p01_s01_3": "cutting jackfruit",
+    "p01_s01_4": "unripe jackfruit",
+    "p02_s03_2": "cooking jackfruit seeds",
+    "p02_s03_3": "Kerala backyard",
+    "p02_s03_4": "Indian trading ship",
+    "p03_s04": "village cooking",
+    "p03_s04_2": "jackfruit ripeness",
+    "p04_s01_3": "unripe jackfruit",
+    "p04_s02_3": "Kerala family eating",
+    "p04_s02_4": "shredding jackfruit",
+    "p05_s01_3": "jackfruit cooking",
+    "p05_s01_4": "shredding jackfruit",
+    "p05_s02_3": "jackfruit sandwich",
+    "p05_s02_4": "plant based dining",
+    "p06_s02_3": "jackfruit cans",
+    "p06_s03_3": "Sri Lanka market",
+    "p07_s04": "food comparison",
+    "p07_s04_2": "market fruit shopping",
+    "p08_s04": "canned jackfruit opening",
+    "p08_s04_2": "jackfruit food dishes",
+    "p09_s01_4": "agricultural researchers",
+    "p09_s02_3": "cutting jackfruit",
+    "p09_s02_4": "chef jackfruit",
+    "p10_s03_4": "eating jackfruit"
+  },
+  "callouts": {
+    "p02_s01": {
+      "text": "Western Ghats",
+      "sub": "Southern India"
+    },
+    "p03_s01": {
+      "text": "Southeast Asia",
+      "sub": "Maritime trade networks"
+    },
+    "p07_s01_2": {
+      "text": "Polos Curry",
+      "sub": "Sri Lankan Young Jackfruit"
+    },
+    "p08_s02_2": {
+      "text": "Three Languages",
+      "sub": "Malayalam · Portuguese · English"
+    },
+    "p08_s02_3": {
+      "text": "South Asia",
+      "sub": "A name crossing oceans"
+    },
+    "p09_s03_2": {
+      "text": "Southeast Asia",
+      "sub": ""
+    },
+    "p12_s01": {
+      "text": "Bangladesh",
+      "sub": "Jackfruit harvest season"
+    },
+    "p12_s02": {
+      "text": "Food Security",
+      "sub": ""
+    },
+    "p13_s02": {
+      "text": "Jackfruit Seeds",
+      "sub": "Starch and protein"
+    },
+    "p13_s02_2": {
+      "text": "Ripe Jackfruit",
+      "sub": "Juice and dried snacks"
+    },
+    "p13_s03": {
+      "text": "Plant-Based Alternative",
+      "sub": "Young jackfruit texture"
+    },
+    "p13_s03_2": {
+      "text": "Processing & Transport",
+      "sub": "Cost and preservation"
+    },
+    "p15_s01": {
+      "text": "Southern India",
+      "sub": "A giant fruit returns to market"
+    },
+    "p15_s01_2": {
+      "text": "Golden Flesh",
+      "sub": "Edible pods and seeds"
+    },
+    "p15_s01_3": {
+      "text": "South Asia",
+      "sub": "The jackfruit's homeland"
+    },
+    "p15_s01_4": {
+      "text": "Global Spread",
+      "sub": "New climates, recipes and markets"
+    },
+    "p15_s02_2": {
+      "text": "One Tree, Three Foods",
+      "sub": "Young fruit · Ripe flesh · Seeds"
+    },
+    "p01_s02": {
+      "text": "Giant Tree Fruit",
+      "sub": ""
+    },
+    "p01_s02_2": {
+      "text": "Sweet Dessert",
+      "sub": ""
+    },
+    "p01_s02_3": {
+      "text": "BBQ Sandwich",
+      "sub": ""
+    },
+    "p02_s02": {
+      "text": "Western Ghats",
+      "sub": "Southern India"
+    },
+    "p02_s02_2": {
+      "text": "Thousands of Years Ago",
+      "sub": "Ancient India"
+    },
+    "p02_s03_4": {
+      "text": "India",
+      "sub": ""
+    },
+    "p03_s02": {
+      "text": "India",
+      "sub": "Chakka • Panasa • Kathal"
+    },
+    "p03_s02_2": {
+      "text": "Southeast Asia",
+      "sub": "Nangka • Khanun • Mít"
+    },
+    "p04_s01": {
+      "text": "Kerala, India",
+      "sub": ""
+    },
+    "p04_s01_2": {
+      "text": "Jackfruit Latex",
+      "sub": "Oil prevents sticky sap"
+    },
+    "p04_s01_3": {
+      "text": "Unripe vs Ripe",
+      "sub": "Pale and firm, not sweet"
+    },
+    "p04_s02_2": {
+      "text": "Kerala",
+      "sub": "Chakka Erissery"
+    },
+    "p05_s01_3": {
+      "text": "Firm Plant Tissue",
+      "sub": "Starch-rich unripe flesh"
+    },
+    "p05_s01_4": {
+      "text": "Fibrous Strands",
+      "sub": "Sauce clings to the flesh"
+    },
+    "p06_s02": {
+      "text": "Vegan Pulled Pork",
+      "sub": ""
+    },
+    "p06_s03": {
+      "text": "Lower Protein",
+      "sub": "Not a meat equivalent"
+    },
+    "p06_s03_3": {
+      "text": "Sri Lanka",
+      "sub": ""
+    },
+    "p07_s01": {
+      "text": "Sri Lanka",
+      "sub": "Traditional Polos Curry"
+    },
+    "p07_s02": {
+      "text": "Bangladesh",
+      "sub": "National Fruit"
+    },
+    "p07_s03": {
+      "text": "Philippines",
+      "sub": "Halo-Halo"
+    },
+    "p07_s03_2": {
+      "text": "Yogyakarta, Indonesia",
+      "sub": "Gudeg"
+    },
+    "p08_s01": {
+      "text": "Hanoi, Vietnam",
+      "sub": ""
+    },
+    "p08_s02": {
+      "text": "Check the Skin",
+      "sub": "Sweet smell, slight softness"
+    },
+    "p08_s04": {
+      "text": "Young Jackfruit",
+      "sub": "Packed in water or brine"
+    },
+    "p10_s03_3": {
+      "text": "One Tree",
+      "sub": "Two Different Experiences"
+    }
   }
 }

@@ -1,0 +1,428 @@
+{
+  "title": "The History of Jackfruit: The Giant Fruit That Could Feed the World",
+  "fps": 30,
+  "frame_size": [
+    1920,
+    1080
+  ],
+  "video_codec": "H.264",
+  "audio_codec": "AAC",
+  "video_start_offset_seconds": 0.021354,
+  "frame_count": 15588,
+  "timeline_basis": "Zero-based source video frames. Ranges include start and exclude end. Timecodes are MM:SS:FF. The original video stream has a 0.021354s presentation offset relative to audio.",
+  "source_video": "output/video.mp4",
+  "output_video": "output/video_codex_v2.mp4",
+  "audio": {
+    "source": "output/video.mp4",
+    "stream": "0:a:0",
+    "operation": "Stream copy original mixed AAC with original timing, including the narration and playlist."
+  },
+  "timeline": [
+    {
+      "id": "vampire",
+      "kind": "still",
+      "start_frame": 0,
+      "end_frame": 161,
+      "in_timecode": "00:00:00",
+      "out_timecode": "00:05:11",
+      "source_shots": [
+        "p01_s01"
+      ],
+      "media": [
+        "pics/p01_s01.jpg"
+      ],
+      "description": "Retain the vampire pattern interrupt. Start on the lit image.",
+      "push": 0.023
+    },
+    {
+      "id": "opening-pods",
+      "kind": "still",
+      "start_frame": 161,
+      "end_frame": 240,
+      "in_timecode": "00:05:11",
+      "out_timecode": "00:08:00",
+      "source_shots": [
+        "p01_s01_2"
+      ],
+      "media": [
+        "pics/p01_s01_2.jpg"
+      ],
+      "description": "Ripe pods for the sweet smell and soft fibres.",
+      "push": 0.028
+    },
+    {
+      "id": "opening-half",
+      "kind": "still",
+      "start_frame": 240,
+      "end_frame": 323,
+      "in_timecode": "00:08:00",
+      "out_timecode": "00:10:23",
+      "source_shots": [
+        "p01_s01_3"
+      ],
+      "media": [
+        "pics/p01_s01_3.jpg"
+      ],
+      "description": "Limit the halved ripe-fruit hold to 2.77 seconds.",
+      "push": 0.021
+    },
+    {
+      "id": "opening-young",
+      "kind": "still",
+      "start_frame": 323,
+      "end_frame": 431,
+      "in_timecode": "00:10:23",
+      "out_timecode": "00:14:11",
+      "source_shots": [
+        "p01_s01_3",
+        "p01_s01_4"
+      ],
+      "media": [
+        "pics/p01_s01_4.jpg"
+      ],
+      "description": "Green rind and pale flesh on the shift to unripe fruit.",
+      "push": 0.025
+    },
+    {
+      "id": "opening-comparison",
+      "kind": "still",
+      "start_frame": 431,
+      "end_frame": 571,
+      "in_timecode": "00:14:11",
+      "out_timecode": "00:19:01",
+      "source_shots": [
+        "p01_s01_4"
+      ],
+      "media": [
+        "pics/p01_s01_2.jpg",
+        "pics/p01_s02_3.jpg"
+      ],
+      "description": "Put ripe pods and the existing BBQ sandwich together before 00:15."
+    },
+    {
+      "id": "opening-bbq",
+      "kind": "still",
+      "start_frame": 571,
+      "end_frame": 711,
+      "in_timecode": "00:19:01",
+      "out_timecode": "00:23:21",
+      "source_shots": [
+        "p01_s01_4"
+      ],
+      "media": [
+        "pics/p01_s02_3.jpg"
+      ],
+      "description": "Tighter BBQ shot emphasizes the pulled strands before the central question.",
+      "push": 0.037
+    },
+    {
+      "id": "original-1",
+      "kind": "original",
+      "start_frame": 711,
+      "end_frame": 5009,
+      "in_timecode": "00:23:21",
+      "out_timecode": "02:46:29",
+      "source_shots": [],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Resume the original on the giant fruit and retain Parts 02 and 03."
+    },
+    {
+      "id": "latex-detail",
+      "kind": "still",
+      "start_frame": 5009,
+      "end_frame": 5200,
+      "in_timecode": "02:46:29",
+      "out_timecode": "02:53:10",
+      "source_shots": [
+        "p04_s01_2"
+      ],
+      "media": [
+        "improve_codex/assets/latex.jpg",
+        "improve_codex/assets/cutting.jpg"
+      ],
+      "description": "Show fresh white sap on a cut stem next to actual young jackfruit preparation. Preserve both lines of the callout."
+    },
+    {
+      "id": "latex-cutting",
+      "kind": "still",
+      "start_frame": 5200,
+      "end_frame": 5287,
+      "in_timecode": "02:53:10",
+      "out_timecode": "02:56:07",
+      "source_shots": [
+        "p04_s01_2"
+      ],
+      "media": [
+        "improve_codex/assets/cutting.jpg"
+      ],
+      "description": "Give the cutting photo its own wider frame for the final latex sentence.",
+      "push": 0.021
+    },
+    {
+      "id": "original-2",
+      "kind": "original",
+      "start_frame": 5287,
+      "end_frame": 6102,
+      "in_timecode": "02:56:07",
+      "out_timecode": "03:23:12",
+      "source_shots": [],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Resume the labelled cross section and remaining Kerala sequence."
+    },
+    {
+      "id": "lab-leadin",
+      "kind": "still",
+      "start_frame": 6102,
+      "end_frame": 6127,
+      "in_timecode": "03:23:12",
+      "out_timecode": "03:24:07",
+      "source_shots": [
+        "p04_s02_4",
+        "p05_s01"
+      ],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Hold the outgoing curry through the pause and remove the orange dissolve.",
+      "source_frame_grab_seconds": 203.366667
+    },
+    {
+      "id": "lab-comparison",
+      "kind": "still",
+      "start_frame": 6127,
+      "end_frame": 6281,
+      "in_timecode": "03:24:07",
+      "out_timecode": "03:29:11",
+      "source_shots": [
+        "p05_s01"
+      ],
+      "media": [
+        "improve_codex/assets/ripe.jpg",
+        "improve_codex/assets/young1.jpg"
+      ],
+      "description": "Show labelled ripe and young jackfruit samples on the researcher cue."
+    },
+    {
+      "id": "lab-young",
+      "kind": "still",
+      "start_frame": 6281,
+      "end_frame": 6457,
+      "in_timecode": "03:29:11",
+      "out_timecode": "03:35:07",
+      "source_shots": [
+        "p05_s01_2"
+      ],
+      "media": [
+        "improve_codex/assets/young2.jpg"
+      ],
+      "description": "Closer view of the cut young pieces before the original plant tissue explanation.",
+      "push": 0.034
+    },
+    {
+      "id": "original-3",
+      "kind": "original",
+      "start_frame": 6457,
+      "end_frame": 7595,
+      "in_timecode": "03:35:07",
+      "out_timecode": "04:13:05",
+      "source_shots": [],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Resume the original tissue explanation and build to the American kitchen."
+    },
+    {
+      "id": "can-leadin",
+      "kind": "still",
+      "start_frame": 7595,
+      "end_frame": 7624,
+      "in_timecode": "04:13:05",
+      "out_timecode": "04:14:04",
+      "source_shots": [
+        "p05_s02_4",
+        "p06_s01"
+      ],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Hold the outgoing sandwich through the pause and remove the tree-bud dissolve.",
+      "source_frame_grab_seconds": 253.133333
+    },
+    {
+      "id": "can-demo",
+      "kind": "can-demo",
+      "start_frame": 7624,
+      "end_frame": 7756,
+      "in_timecode": "04:14:04",
+      "out_timecode": "04:18:16",
+      "source_shots": [
+        "p06_s01"
+      ],
+      "media": [
+        "improve_codex/assets/can_opener.ogv",
+        "pics/p08_s04.jpg"
+      ],
+      "description": "Show a labelled generic can-opening demonstration beside the existing photo of canned young jackfruit and its pieces.",
+      "demo_excerpt": {
+        "source_start_seconds": 13.6,
+        "presentation_rate": 1.2987012987012987,
+        "source_audio": "muted"
+      }
+    },
+    {
+      "id": "pan-leadin",
+      "kind": "still",
+      "start_frame": 7756,
+      "end_frame": 7785,
+      "in_timecode": "04:18:16",
+      "out_timecode": "04:19:15",
+      "source_shots": [
+        "p06_s01_2"
+      ],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Bring the original clean pan frame forward to the next sentence and bypass the blur from the tree buds.",
+      "source_frame_grab_seconds": 259.5
+    },
+    {
+      "id": "original-4",
+      "kind": "original",
+      "start_frame": 7785,
+      "end_frame": 10017,
+      "in_timecode": "04:19:15",
+      "out_timecode": "05:33:27",
+      "source_shots": [],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Resume original fork-shredding, BBQ, Sri Lankan curry and the first part of the Bangladesh dish shot."
+    },
+    {
+      "id": "market",
+      "kind": "still",
+      "start_frame": 10017,
+      "end_frame": 10139,
+      "in_timecode": "05:33:27",
+      "out_timecode": "05:37:29",
+      "source_shots": [
+        "p07_s02"
+      ],
+      "media": [
+        "improve_codex/assets/market.jpg"
+      ],
+      "description": "Cut to a documented jackfruit market in Khulna for the ripe-and-young line.",
+      "push": 0.021
+    },
+    {
+      "id": "original-5",
+      "kind": "original",
+      "start_frame": 10139,
+      "end_frame": 15004,
+      "in_timecode": "05:37:29",
+      "out_timecode": "08:20:04",
+      "source_shots": [],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Resume the Philippines and keep the regional dishes, Hanoi demonstration, farming and closing setup."
+    },
+    {
+      "id": "closing-pods",
+      "kind": "still",
+      "start_frame": 15004,
+      "end_frame": 15177,
+      "in_timecode": "08:20:04",
+      "out_timecode": "08:25:27",
+      "source_shots": [
+        "p10_s03_2"
+      ],
+      "media": [
+        "improve_codex/assets/ripe.jpg"
+      ],
+      "description": "Show distinct golden pods as the narrator invites viewers to try both versions.",
+      "push": 0.034
+    },
+    {
+      "id": "closing-taste",
+      "kind": "still",
+      "start_frame": 15177,
+      "end_frame": 15255,
+      "in_timecode": "08:25:27",
+      "out_timecode": "08:28:15",
+      "source_shots": [
+        "p10_s03_2"
+      ],
+      "media": [
+        "pics/p10_s03_3.jpg"
+      ],
+      "description": "Move the existing hand-held golden pod onto the tasting cue.",
+      "push": 0.022
+    },
+    {
+      "id": "closing-curry",
+      "kind": "still",
+      "start_frame": 15255,
+      "end_frame": 15323,
+      "in_timecode": "08:28:15",
+      "out_timecode": "08:30:23",
+      "source_shots": [
+        "p10_s03_3"
+      ],
+      "media": [
+        "improve_codex/assets/curry_alt.jpg"
+      ],
+      "description": "Show young jackfruit curry on the cooking cue.",
+      "push": 0.022
+    },
+    {
+      "id": "closing-comparison",
+      "kind": "still",
+      "start_frame": 15323,
+      "end_frame": 15429,
+      "in_timecode": "08:30:23",
+      "out_timecode": "08:34:09",
+      "source_shots": [
+        "p10_s03_3"
+      ],
+      "media": [
+        "pics/p10_s03_3.jpg",
+        "improve_codex/assets/curry_alt.jpg"
+      ],
+      "description": "Present both dishes together on “One tree. Two very different experiences.”"
+    },
+    {
+      "id": "comment-leadin",
+      "kind": "still",
+      "start_frame": 15429,
+      "end_frame": 15445,
+      "in_timecode": "08:34:09",
+      "out_timecode": "08:34:25",
+      "source_shots": [
+        "p10_s03_4"
+      ],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Introduce the original clean closing frame on the comment question.",
+      "source_frame_grab_seconds": 514.833333
+    },
+    {
+      "id": "original-6",
+      "kind": "original",
+      "start_frame": 15445,
+      "end_frame": 15588,
+      "in_timecode": "08:34:25",
+      "out_timecode": "08:39:18",
+      "source_shots": [],
+      "media": [
+        "output/video.mp4"
+      ],
+      "description": "Preserve the original comment-question image, narration and fade."
+    }
+  ]
+}

@@ -2138,17 +2138,26 @@ def get_ideas():
     k = keys()
     return {"ideas": read_json(studio.IDEAS_FILE, {}).get("ideas", []), "voices": studio.VOICES,
             "youtube_key": bool(k.get("YOUTUBE_API_KEY")), "done": done_all(),
+            "angles": {a: v[0] for a, v in studio.ANGLES.items()},
             "api_keys": {s: bool(k.get(n)) for s, n in studio.API_SITES.items()}}
 
 
 @app.post("/api/ideas")
-def suggest_ideas(site: str = Body("gemini", embed=True), n: int = Body(12, embed=True)):
+def suggest_ideas(site: str = Body("gemini", embed=True), n: int = Body(12, embed=True),
+                  fruit: str = Body("", embed=True), angle: str = Body("auto", embed=True)):
+    """✨ n ideas: different fruits, or (fruit given) n different videos about that one fruit; in the chosen angle."""
     if site not in AI_SITES:
         raise HTTPException(400, "site must be " + "/".join(AI_SITES))
+    fruit = (fruit or "").strip()
     def work(job, emit):
-        prompt = studio.IDEAS_PROMPT.format(n=n, done=", ".join(done_all()) or "none")
+        subject = (studio.IDEAS_ONE_FRUIT.format(fruit=fruit, n=n) if fruit else
+                   studio.IDEAS_ANY_FRUIT.format(n=n, done=", ".join(done_all()) or "none"))
+        prompt = studio.IDEAS_PROMPT.format(n=n, angle=studio.angle(angle)[1], subject=subject)
         text = studio.ask(site, prompt, keys(), log=emit)
         ideas = studio.parse_json_block(text)
+        for x in ideas:
+            if x.get("angle") not in studio.ANGLES:
+                x["angle"] = angle if angle in studio.ANGLES else "auto"
         write_json(studio.IDEAS_FILE, {"ideas": ideas, "site": site, "at": time.strftime("%Y-%m-%d %H:%M")})
         emit(f"{len(ideas)} gợi ý")
 
@@ -2197,7 +2206,8 @@ def research_idea(opts: dict = Body(...)):
             emit("⚠ chưa có YOUTUBE_API_KEY — AI tự tìm đối thủ bằng web search")
         comp = "\n".join(f"{v['views']:,} | {v['minutes']} | {v['date']} | {v['channel']} | {v['title']}"
                          for v in (yt or {}).get("competitors", [])) or "(no data - search YouTube yourself)"
-        prompt = studio.RESEARCH_PROMPT.format(fruit=fruit, competitors=comp, tmax=80)
+        prompt = studio.RESEARCH_PROMPT.format(fruit=fruit, competitors=comp, tmax=80,
+                                               angle=studio.angle(opts.get("angle"))[1])
         emit("AI phân tích đối thủ + đề xuất góc kể…")
         res = studio.parse_json_block(studio.ask(site, prompt, keys(), log=emit))
         r = res[0] if res else {}
@@ -2210,7 +2220,8 @@ def research_idea(opts: dict = Body(...)):
         idea = {"fruit": r.get("fruit") or fruit, "title": titles[0]["title"] if titles else "",
                 "hashtags": titles[0]["hashtags"] if titles else " ".join(hs), "titles": titles,
                 "hook": r.get("hook", ""), "why_now": r.get("why_now", ""), "covered": r.get("covered", ""),
-                "angle": r.get("angle", ""), "yt": yt, "researched": True}
+                "angle_note": r.get("angle", ""), "angle": opts.get("angle") if opts.get("angle") in studio.ANGLES else "auto",
+                "yt": yt, "researched": True}
         data = read_json(studio.IDEAS_FILE, {"ideas": []})
         low = idea["fruit"].lower()
         data["ideas"] = [idea] + [x for x in data.get("ideas", []) if (x.get("fruit") or "").lower() not in (low, fruit.lower())]
@@ -2236,9 +2247,13 @@ def script_prompt(p: Path, opts: dict):
         return studio.REVISE_PROMPT.format(topic=topic, request=req, script=f.read_text(encoding="utf-8").strip())
     next_line = ("one easy question the viewer can answer in the comments, about their own life (e.g. \"Which mango did you grow up with? Tell me in the comments.\"). "
                  "Do NOT mention any other video, fruit or episode.")
-    prompt = studio.SCRIPT_PROMPT.format(topic=topic, title=opts.get("title") or f"The History of {topic}",
+    ang = studio.angle(opts.get("angle"))
+    prompt = studio.SCRIPT_PROMPT.format(topic=topic, title=opts.get("title") or topic.title(),
+                                         angle=ang[1], coverage=ang[2],
                                          parts=int(opts.get("parts") or 10), minutes=int(opts.get("minutes") or 9),
-                                         next_line=next_line)
+                                         next_line=next_line,
+                                         hook_style=__import__("random").choice(studio.HOOK_STYLES),
+                                         used_openings=studio.used_openings(p.parent, skip=p.name))
     return prompt + (studio.REQUEST_BLOCK.format(request=req) if req else "")
 
 
