@@ -9,11 +9,15 @@ Sheet: {"parts": {"1": [{"text": "You cut into a mango. The knife slips through.
   change (commas, "...", "—", "?", "!").
 - speed: 0.85-1.15 (1.0 = the project's normal speed setting).
 - pause: silence after the line, in seconds (0-2.5).
+- pitch (optional): semitones up or down for this line, -2..+2 (0 = unchanged). Up = lighter, curious, excited;
+  down = heavier, serious, ominous. Kokoro has no emotion control; this (with speed, pauses and punctuation) is how the
+  delivery gets highs and lows. Done with ffmpeg rubberband, keeping the length and the voice's timbre (formants).
 - voice (optional): another Kokoro voice for a real quote or an old text read aloud (e.g. "bm_fable"). Rarely.
 """
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -70,9 +74,25 @@ def check(part, lines):
             return f"speed {x['speed']} out of range 0.8-1.2: {x['text'][:40]!r}"
         if not 0 <= float(x.get("pause", 0)) <= 3:
             return f"pause {x['pause']} out of range 0-3s: {x['text'][:40]!r}"
+        if not -2 <= float(x.get("pitch", 0)) <= 2:
+            return f"pitch {x['pitch']} out of range -2..+2 semitones: {x['text'][:40]!r}"
         if x.get("voice") and x["voice"] not in studio.VOICES:
             return f"unknown voice {x['voice']!r}: {x['text'][:40]!r}"
     return None
+
+
+def pitch_shift(audio, sr, semis):
+    """Shift one line's pitch by `semis` semitones, same length, formants kept (no chipmunk); 0 -> unchanged."""
+    import numpy as np
+    if not semis:
+        return audio
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0",
+                        "-af", f"rubberband=pitch={2 ** (semis / 12):.6f}:formant=preserved:pitchq=quality",
+                        "-f", "f32le", "-ar", str(sr), "-ac", "1", "pipe:1"],
+                       input=audio.astype(np.float32).tobytes(), capture_output=True)
+    if r.returncode:
+        raise RuntimeError(f"ffmpeg pitch shift failed: {r.stderr.decode(errors='replace')[-500:]}")
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
 
 
 def synth_lines(lines, cfg):
@@ -94,6 +114,7 @@ def synth_lines(lines, cfg):
         loud = np.flatnonzero(np.abs(audio) > 0.01)  # each call has its own lead/tail silence: keep 40 ms
         if loud.size:
             audio = audio[max(0, loud[0] - int(sr * 0.04)):loud[-1] + int(sr * 0.04)]
+        audio = pitch_shift(audio, sr, float(x.get("pitch", 0)))
         pieces += [audio, np.zeros(int(sr * float(x.get("pause", 0))), dtype=np.float32)]
     pieces.append(np.zeros(int(sr * cfg["pad_end"]), dtype=np.float32))
     return np.concatenate(pieces), sr

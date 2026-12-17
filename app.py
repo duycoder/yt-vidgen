@@ -1,5 +1,5 @@
 """
-vidgen GUI - local web app.  Run:  python app.py   then open http://127.0.0.1:8765
+vidgen GUI - local web app.  Run:  python app.py   then open http://127.0.0.1:18765
 Projects live as sub-folders of the parent directory (e.g. d:/Vibes/MMO/YT/monk fruit).
 """
 import io
@@ -21,6 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 import agents
+import anim
 import shorts
 import sources
 import studio
@@ -1396,6 +1397,55 @@ def agent_voices(name: str):
     return out
 
 
+@app.get("/api/projects/{name}/story_voice")
+def story_voice(name: str, src: str = "voices", gap: float = 1.5):
+    """The whole story as one audio track, voice only: every part's narration in order with `gap` seconds of
+    silence between parts. No plan, pictures or video needed. src = voices (in use) or voices_<agent>.
+    Cached in output/_story_<src>.m4a until a voice file or the gap changes."""
+    p = proj_dir(name)
+    if src != "voices" and src not in {agents.voice_dir(a) for a in agents.AGENTS}:
+        raise HTTPException(400, "unknown voice folder")
+    vdir = p / src
+    nums = sorted({int(m.group(1)) for f in (vdir.iterdir() if vdir.is_dir() else [])
+                   if f.suffix.lower() in vidgen.AUDIO_EXT for m in [re.search(r"part\s*0*(\d+)", f.stem, re.I)] if m})
+    files = [(n, vidgen.find_voice(vdir, n)) for n in nums]
+    if not files:
+        raise HTTPException(400, "chưa có giọng đọc nào — tạo giọng trước")
+    gap = max(0.0, min(5.0, gap))
+    titles = {}
+    md = sorted((p / "texts").glob("*.md"))
+    if md:
+        try:
+            titles = {x["num"]: x["title"] for x in vidgen.parse_script(md[0])}
+        except Exception:
+            pass
+    out = p / "output" / f"_story_{src}.m4a"
+    meta_f = out.with_suffix(".json")
+    key = [gap] + [[f.name, f.stat().st_mtime, f.stat().st_size] for _, f in files]
+    meta = read_json(meta_f, {})
+    if not (out.exists() and meta.get("key") == key):
+        out.parent.mkdir(exist_ok=True)
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+        for _, f in files:
+            cmd += ["-i", str(f)]
+        # same format for every part, then gap seconds of silence after each one but the last
+        chain = "".join(f"[{i}:a]aformat=sample_rates=44100:channel_layouts=mono"
+                        f"{f',apad=pad_dur={gap}' if i < len(files) - 1 else ''}[a{i}];" for i in range(len(files)))
+        chain += "".join(f"[a{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=0:a=1[a]"
+        r = vidgen.run(cmd + ["-filter_complex", chain, "-map", "[a]", "-c:a", "aac", "-b:a", "128k", str(out)])
+        if r.returncode:
+            raise HTTPException(500, r.stderr[-800:])
+        t, chapters = 0.0, []
+        for i, (n, f) in enumerate(files):
+            d = vidgen.duration(f)
+            chapters.append(dict(num=n, title=titles.get(n, ""), start=round(t, 2), secs=round(d, 1)))
+            t += d + (gap if i < len(files) - 1 else 0)
+        meta = dict(key=key, chapters=chapters, total=round(t, 1))
+        write_json(meta_f, meta)
+    return dict(url=f"/files/{name}/output/{out.name}?v={int(out.stat().st_mtime)}",
+                chapters=meta["chapters"], total=meta["total"], gap=gap, src=src)
+
+
 @app.post("/api/projects/{name}/voices/revert")
 def revert_voices(name: str, body: dict = Body(default={})):
     """Undo a voice change: the newest backup in voices/_old comes back, the current voice goes to voices/_old
@@ -1490,6 +1540,145 @@ def render(name: str, opts: dict = Body(default={})):
         write_credits(p, plan)
 
     return start_job("render", work, key=f"render:{name}")
+
+
+@app.get("/api/projects/{name}/anim")
+def anim_status(name: str):
+    """🎞 Animated version: styles, agents, and per part whether scenes / video exist."""
+    p = proj_dir(name)
+    plan = read_json(p / "output" / "plan.json", {})
+    f = anim.final_video(p)
+    return {"ok": anim.available(), "toondoc": str(anim.TD), "styles": anim.styles(), "parts": anim.status(p, plan),
+            "style": read_json(anim.anim_dir(p) / "settings.json", {}).get("style", "toondoc"),
+            "agents": anim_agent_choices(),
+            "video": f"output/{f.name}" if f.exists() else "", "video_at": f.stat().st_mtime if f.exists() else 0,
+            "parts_at": max([(anim.part_dir(p, pt["num"]) / "out.mp4").stat().st_mtime for pt in plan.get("parts", [])
+                             if (anim.part_dir(p, pt["num"]) / "out.mp4").exists()] or [0])}
+
+
+def anim_agent_choices():
+    """Every agent can be pasted by hand; Codex / Claude Code can also run in the background."""
+    out = {}
+    for a, n in agents.AGENTS.items():
+        if a in agents.HEADLESS:
+            out[a] = f"{n} (chạy nền)"
+        out[a + "_manual" if a in agents.HEADLESS else a] = f"{n} (dán lệnh tay)"
+    return out
+
+
+@app.post("/api/projects/{name}/anim/join")
+def anim_join(name: str):
+    """🎬 Only join: every part that has out.mp4, in order, into output/video_anim.mp4 (seconds, no re-render)."""
+    p = proj_dir(name)
+    plan = read_json(p / "output" / "plan.json", None)
+    if not plan:
+        raise HTTPException(400, "chưa có phân cảnh")
+    done = [pt["num"] for pt in plan["parts"] if (anim.part_dir(p, pt["num"]) / "out.mp4").exists()]
+    if not done:
+        raise HTTPException(400, "chưa part nào có video — bấm 🎞 Dựng hoạt hình trước")
+    logs = []
+    try:
+        anim.join(p.resolve(), done, logs.append)
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(500, f"ghép lỗi: {e}")
+    return {"ok": True, "parts": done, "missing": [pt["num"] for pt in plan["parts"] if pt["num"] not in done]}
+
+
+@app.post("/api/projects/{name}/anim")
+def anim_render(name: str, opts: dict = Body(default={})):
+    """🎞 For each chosen part: prepare voice/timing -> agent writes scenes (if missing or redo) -> toondoc renders
+    out.mp4 (if stale) -> join every rendered part into output/video_anim.mp4. The slideshow render is untouched."""
+    p = proj_dir(name)
+    if not anim.available():
+        raise HTTPException(400, f"chưa cài skill toondoc ({anim.TD})")
+    plan = read_json(p / "output" / "plan.json", None)
+    if not plan:
+        raise HTTPException(400, "chưa có giọng đọc / phân cảnh — tạo giọng đọc trước")
+    style = opts.get("style") if opts.get("style") in anim.STYLES else "toondoc"
+    k = keys()
+    agent = opts.get("agent") or agents.default_agent(k, "edit")
+    manual = agent.endswith("_manual") or agent not in agents.HEADLESS  # the user pastes the prompt into the agent
+    agent = agent.removesuffix("_manual")
+    if agent not in agents.AGENTS:
+        agent = "claude" if agents.find_claude(k) else "codex"
+    nums = [int(x) for x in (opts.get("parts") or [])] or [pt["num"] for pt in plan["parts"]]
+    parts = [pt for pt in plan["parts"] if pt["num"] in nums]
+    if not parts:
+        raise HTTPException(400, "không có part nào như vậy")
+    redo = bool(opts.get("redo"))
+    write_json(anim.anim_dir(p) / "settings.json", {"style": style, "agent": agent + ("_manual" if manual and agent in agents.HEADLESS else "")})
+    title = read_json(p / "youtube.json", {}).get("title") or p.name
+    if manual:  # prepare + briefs, (open Antigravity), the user pastes one line into the agent; render later
+        need = [pt for pt in parts if redo or not (anim.part_dir(p, pt["num"]) / "index.html").exists()]
+        if need:
+            anim.shared_files(p)
+            briefs = []
+            for pt in need:
+                d = anim.prepare(p, pt)
+                if redo:
+                    (d / "index.html").unlink(missing_ok=True)
+                (d / "ANIM_BRIEF.md").write_text(anim.brief(p, pt, style, title), encoding="utf-8")
+                briefs.append(f"{d.name}/ANIM_BRIEF.md")
+            folder = anim.anim_dir(p).resolve()
+            ask = (f"The working folder is {folder.as_posix()} . Do these animation briefs one after another, each one "
+                   f"completely (scenes + preview checks) before the next: " + ", ".join(f"{folder.as_posix()}/{b}" for b in briefs)
+                   + ". Do not render the full videos. When all are done, reply with a short summary.")
+            opened = ""
+            if agent == "antigravity":
+                try:
+                    agents.open_antigravity(folder, k)
+                    opened = "Antigravity"
+                except Exception as e:  # noqa: BLE001
+                    opened = f"(không mở được Antigravity: {e})"
+            return {"prompt_only": True, "opened": opened, "ask": ask, "parts": [pt["num"] for pt in need],
+                    "folder": str(folder), "agent": agent, "agent_name": agents.AGENTS[agent]}
+
+    def work(job, emit):
+        anim.shared_files(p)
+        emit(f"Kiểu: {anim.STYLES[style][0]} · agent: {agents.AGENTS[agent]}{' (dán tay)' if manual else ''} · {len(parts)} part")
+        failed = []
+        for i, part in enumerate(parts):
+            if job.get("cancel"):
+                emit("■ đã dừng theo yêu cầu — ghép các part đã xong")
+                break
+            emit(f"━━ Part {part['num']}. {part['title']}")
+            try:
+                one_part(job, emit, part)
+            except Exception as e:  # noqa: BLE001 — one bad part must not block the rest or the join
+                if job.get("cancel"):
+                    emit("■ đã dừng theo yêu cầu — ghép các part đã xong")
+                    break
+                failed.append(part["num"])
+                emit(f"  ✖ part {part['num']} lỗi: {str(e)[-600:]} — bỏ qua, làm part tiếp")
+            job["progress"] = (i + 1) / (len(parts) + 0.1)
+        done = [pt["num"] for pt in plan["parts"] if (anim.part_dir(p, pt["num"]) / "out.mp4").exists()]
+        if done:
+            anim.join(p, done, emit)
+        missing = [pt["num"] for pt in plan["parts"] if pt["num"] not in done]
+        if missing:
+            emit(f"⚠ chưa có hoạt hình cho part {', '.join(map(str, missing))} — video_anim.mp4 mới gồm {len(done)} part")
+        if failed:
+            raise RuntimeError(f"part {', '.join(map(str, failed))} lỗi (xem log ở trên); các part khác đã ghép")
+
+    def one_part(job, emit, part):
+            d = anim.prepare(p, part, emit)
+            if manual and not (d / "index.html").exists():
+                emit(f"  ⚠ chưa có cảnh ({agents.AGENTS[agent]} chưa viết xong) — bỏ qua part này")
+                return
+            if not manual and (redo or not (d / "index.html").exists()):
+                b = d / "ANIM_BRIEF.md"
+                b.write_text(anim.brief(p, part, style, title), encoding="utf-8")
+                emit(f"  {agents.AGENTS[agent]} viết cảnh (thường 10–30 phút)…")
+                agents.run_agent(agent, anim.anim_dir(p), anim.SKILLS, emit, job, k, task="anim",
+                                 text=f"Read {b.resolve().as_posix()} and do exactly what it says.",
+                                 want=f"{d.name}/index.html", reply=d / "agent_reply.md")
+            if anim.fresh(d):
+                emit("  video part này đã mới — bỏ qua dựng")
+            else:
+                emit("  toondoc dựng video…")
+                anim.build(d, emit, job)
+
+    return start_job("anim", work, key=f"anim:{name}")
 
 
 def long_holds(p: Path, plan, args, hook_s=30, hook_max=6, max_s=10):
@@ -2922,5 +3111,5 @@ if __name__ == "__main__":
     except Exception:  # noqa: BLE001
         pass
     logging.getLogger("uvicorn.access").addFilter(_QuietAccess())
-    print("vidgen GUI -> http://127.0.0.1:8765")
-    uvicorn.run(app, host="127.0.0.1", port=8765)
+    print("vidgen GUI -> http://127.0.0.1:18765")
+    uvicorn.run(app, host="127.0.0.1", port=18765)

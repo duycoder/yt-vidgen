@@ -467,6 +467,9 @@ pause or a speed change (a twist, a question, a punchline that must land alone).
   commas, "...", "—", "?", "!" (they shape the intonation). The tool refuses a sheet whose words differ.
 - `speed`: 0.85-1.15 (1.0 = the project's normal speed).
 - `pause`: silence after the line, in seconds.
+- `pitch` (optional): semitones, -2 to +2 (0 = normal). The voice has no emotion setting; pitch is how a line gets
+  **higher or lower** than its neighbours. Up (+0.5 to +1.5): curiosity, surprise, a light aside, a question.
+  Down (-0.5 to -1.5): a serious or ominous fact, a weighty conclusion. Leave most lines at 0.
 - `voice` (optional): a second voice, **only** for a real quote or an old text read aloud (an explorer's journal, an
   ancient poem, a proverb) that the script presents as someone else's words. Use `bm_fable`. At most a few lines per
   video; never for the narrator's own sentences.
@@ -485,7 +488,10 @@ explorer describing what's in front of him. He never hypes or rushes.
 5. **Questions to the viewer** end with "?" and get a 0.5-0.8s pause after them, as if waiting for an answer.
 6. **Sensory moments** (taste, smell, texture): slightly slower, with commas between the impressions.
 7. Normal sentence gaps 0.2-0.4s. Never the same pause three times in a row.
-8. Don't overdo it: most lines stay between 0.95 and 1.05. A few strong moments per part are enough.
+8. **Highs and lows with pitch:** lift the surprise or the question (+1), drop the heavy fact or the dark turn (-1),
+   then come back to 0. A twist often works as: slower and lower for the setup, a pause, then a short line at +1.
+   Never shift two lines in a row the same way; beyond ±1.5 the voice starts to sound processed.
+9. Don't overdo it: most lines stay between 0.95 and 1.05 speed and at pitch 0. A few strong moments per part are enough.
 
 ## Fixed constraints (the pictures depend on them)
 - Where the script has a `[pause 1s]` (or longer) marker, keep a pause of **at least 1.0s**; the video cuts to a new

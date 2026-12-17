@@ -540,7 +540,7 @@ def callout_filters(callouts, tmp: Path, tag, W, H, font):
                 continue
             tf = tmp / f"callout_{tag}_{k}_{j}.txt"
             tf.write_text(txt, encoding="utf-8")
-            out.append(f"drawtext=fontfile='{ff_escape(fnt)}':textfile='{ff_escape(str(tf))}':fontsize={size}:"
+            out.append(f"drawtext=fontfile='{ff_escape(fnt)}':textfile='{ff_escape(str(tf))}':expansion=none:fontsize={size}:"
                        f"fontcolor={color}:box=1:boxcolor=black@0.58:boxborderw={pad}:"
                        f"x=(w-tw)/2:y=h*{y:.3f}:{fade}")
     return out
@@ -631,7 +631,7 @@ def render_part(proj, part, pics, tmp: Path, args, effect_offset, scene=None, ou
         tf = tmp / f"title_{part['num']:02d}.txt"
         tf.write_text(f"Part {part['num']}. {part['title']}", encoding="utf-8")
         font = ff_escape(args.font)
-        fade += (f",drawtext=fontfile='{font}':textfile='{ff_escape(str(tf))}':fontsize={H//18}:"
+        fade += (f",drawtext=fontfile='{font}':textfile='{ff_escape(str(tf))}':expansion=none:fontsize={H//18}:"
                  f"fontcolor=white:borderw=2:bordercolor=black@0.5:box=1:boxcolor=black@0.45:boxborderw=18:x=(w-tw)/2:y=h*0.80:"
                  f"alpha='if(lt(t,0.6),t/0.6,if(lt(t,3.4),1,max(0,(4-t)/0.6)))':enable='lt(t,4)'")
     chains.append(f"[{last}]{fade}[vout]")
@@ -833,7 +833,7 @@ def main():
     ap.add_argument("--max-scene", type=float, default=25.0, help="split scenes longer than this (s) at an inner pause")
     ap.add_argument("--min-scene", type=float, default=12.0, help="merge consecutive scenes until each lasts this long (s)")
     ap.add_argument("--provider", default="pollinations", choices=["pollinations", "openai", "placeholder"])
-    ap.add_argument("--force", action="store_true", help="regenerate existing images")
+    ap.add_argument("--force", action="store_true", help="images: regenerate existing ones; render: re-render every part even if nothing changed")
     ap.add_argument("--width", type=int, default=1920)
     ap.add_argument("--height", type=int, default=1080)
     ap.add_argument("--fps", type=int, default=30)
@@ -844,7 +844,6 @@ def main():
     ap.add_argument("--seed", type=int, default=1, help="shuffle seed for random effects/transitions")
     ap.add_argument("--zoom", type=float, default=1.15, help="Ken Burns max zoom")
     ap.add_argument("--gap", type=float, default=0.5, help="extra seconds after each part")
-    ap.add_argument("--force", action="store_true", help="re-render every part even if nothing changed")
     ap.add_argument("--titles", action="store_true", help="show 'Part N. Title' at start of each part")
     ap.add_argument("--font", default="C:/Windows/Fonts/georgia.ttf")
     ap.add_argument("--parts", type=int, nargs="*", help="only (re)render these part numbers")

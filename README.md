@@ -7,7 +7,7 @@ Copy `settings.example.json` thành `settings.json` (hoặc nhập key trong tab
 
 ## GUI (khuyên dùng)
 
-Chạy `start.bat` (hoặc `python app.py`) rồi mở http://127.0.0.1:8765
+Chạy `start.bat` (hoặc `python app.py`) rồi mở http://127.0.0.1:18765
 
 Trong **Giọng đọc**, chế độ **Kể chuyện** đọc chậm hơn ở câu có cụm đánh dấu như `**the seed**`. **Nghe thử** phát WAV trực tiếp từ Kokoro. Khi lưu M4A, app dùng một mức âm lượng cho cả phần. Tạo giọng cần `kokoro-onnx` và `soundfile`.
 
