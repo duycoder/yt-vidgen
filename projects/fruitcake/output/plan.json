@@ -1,0 +1,449 @@
+{
+  "script": "script.md",
+  "parts": [
+    {
+      "num": 1,
+      "title": "The Cake That Refused to Die",
+      "voice": "part 1.m4a",
+      "duration": 51.633,
+      "scenes": [
+        {
+          "id": "p01_s01",
+          "start": 0.0,
+          "end": 15.204,
+          "text": "A man cuts into a Christmas fruitcake. The knife barely moves. He pushes harder, takes a bite, and discovers something unexpected. The cake is dry, heavy, and strangely bitter. Honestly, it's not a promising start."
+        },
+        {
+          "id": "p01_s02",
+          "start": 15.204,
+          "end": 35.769,
+          "text": "But here's the strange part. Somewhere in history, people deliberately made cakes like this. They packed them with dried fruit, soaked them in alcohol, and sometimes stored them for months. Some families even passed them down as Christmas gifts. So why would anyone make a cake that lasts longer than the holiday itself?"
+        },
+        {
+          "id": "p01_s03",
+          "start": 35.769,
+          "end": 51.633,
+          "text": "The answer begins nearly two thousand years ago. Long before Christmas fruitcake existed, people were already combining grains, honey, nuts, and preserved fruit into filling foods. And the results were stranger than you might expect."
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "title": "What Romans Actually Ate on Long Journeys",
+      "voice": "part 2.m4a",
+      "duration": 58.874833,
+      "scenes": [
+        {
+          "id": "p02_s01",
+          "start": 0.0,
+          "end": 23.706,
+          "text": "Imagine preparing food for a journey across the Roman Empire. Fresh fruit won't last forever. Bread can go stale. And you can't carry an entire kitchen with you. Roman soldiers and travelers needed practical food. They relied on things like grain, bread, dried fruit, nuts, and other preserved supplies. These ingredients were easier to transport than fresh produce."
+        },
+        {
+          "id": "p02_s02",
+          "start": 23.706,
+          "end": 47.999,
+          "text": "Roman writers also described a food called satura. It was a mixture of different ingredients, sometimes including grains, honey, and other foods. The word itself suggested something mixed or varied. But there's an important distinction. We don't have good evidence that Roman soldiers regularly carried satura as a standard military ration."
+        },
+        {
+          "id": "p02_s03",
+          "start": 47.999,
+          "end": 58.875,
+          "text": "Still, Roman food traditions reveal something important: preserved ingredients were already part of everyday survival. And one combination would eventually inspire something much sweeter."
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "title": "The Recipe Behind the Roman Legend",
+      "voice": "part 3.m4a",
+      "duration": 65.635,
+      "scenes": [
+        {
+          "id": "p03_s01",
+          "start": 0.0,
+          "end": 17.559,
+          "text": "A Roman household prepares food for a celebration. On the table are raisins, nuts, honey, and grains. These aren't luxury decorations. They're ingredients people already knew how to store. Dried grapes were especially useful."
+        },
+        {
+          "id": "p03_s02",
+          "start": 17.559,
+          "end": 35.3,
+          "text": "Remove much of their water, and they become smaller, sweeter, and easier to carry. Nuts added fat and texture. Honey brought sweetness and helped bind ingredients together. Some ancient Roman recipes included pomegranate seeds and pine nuts. The result was dense, sweet, and filling."
+        },
+        {
+          "id": "p03_s03",
+          "start": 35.3,
+          "end": 47.54,
+          "text": "But was this really the ancestor of modern fruitcake? Not necessarily. Historians can't prove a direct connection between one Roman recipe and today's Christmas cake."
+        },
+        {
+          "id": "p03_s04",
+          "start": 47.54,
+          "end": 65.635,
+          "text": "Food traditions rarely follow such a neat family tree. What we can say is that Romans already understood something important: preserved fruit could transform ordinary ingredients into something special. And Europe would take that idea in new directions."
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "title": "When Dried Fruit Became a Luxury",
+      "voice": "part 4.m4a",
+      "duration": 55.1445,
+      "scenes": [
+        {
+          "id": "p04_s01",
+          "start": 0.0,
+          "end": 20.225,
+          "text": "A medieval merchant unloads his goods at a European port. Among the sacks are raisins, dates, figs, and spices brought through long trading routes. For ordinary families, these ingredients weren't everyday purchases. Fresh fruit was seasonal. Sugar was expensive. Imported spices cost even more. But wealthy households could afford them."
+        },
+        {
+          "id": "p04_s02",
+          "start": 20.225,
+          "end": 35.91,
+          "text": "Their cooks started adding dried fruits and spices to richer puddings, breads, and festive dishes. Why spend so much on something you'd eat in just a few bites? Because these ingredients showed status."
+        },
+        {
+          "id": "p04_s03",
+          "start": 35.91,
+          "end": 55.145,
+          "text": "A table filled with expensive dried fruit told everyone its owner had money. Fruit became a sign of wealth, not just a source of sweetness. And this wasn't simply about taste. Every raisin and spice represented trade, distance, and money. Then one ingredient began changing the entire food industry: sugar."
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "title": "Sugar Changes the Entire Recipe",
+      "voice": "part 5.m4a",
+      "duration": 59.323667,
+      "scenes": [
+        {
+          "id": "p05_s01",
+          "start": 0.0,
+          "end": 18.914,
+          "text": "A European cook stands beside a wooden table during the sixteenth century. In front of her are raisins, candied citrus peel, spices, and something increasingly valuable: sugar. But sugar didn't suddenly become cheap. Its growing availability came from expanding trade networks and, increasingly, colonial plantations."
+        },
+        {
+          "id": "p05_s02",
+          "start": 18.914,
+          "end": 30.859,
+          "text": "European demand helped drive production on a much larger scale. And much of that production depended on the forced labour of enslaved Africans."
+        },
+        {
+          "id": "p05_s03",
+          "start": 30.859,
+          "end": 48.958,
+          "text": "This changed what wealthy kitchens could make. Sugar could draw water out of fruit and help preserve it in thick syrup. Citrus peel became colorful, chewy pieces. Cherries and other fruits could get the same treatment. The difference was huge. Fruit wasn't just dried anymore."
+        },
+        {
+          "id": "p05_s04",
+          "start": 48.958,
+          "end": 59.324,
+          "text": "It could be transformed into something sweet, bright, and luxurious. And those colorful pieces would eventually become a familiar sight inside fruitcake."
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "title": "From Porridge to Something You Could Slice",
+      "voice": "part 6.m4a",
+      "duration": 57.650667,
+      "scenes": [
+        {
+          "id": "p06_s01",
+          "start": 0.0,
+          "end": 17.698,
+          "text": "An English household prepares its Christmas meal. On the stove, a thick mixture of meat, grains, dried fruit, and spices slowly cooks. This sounds unusual today, but medieval English plum pottage combined ingredients that modern kitchens usually keep separate."
+        },
+        {
+          "id": "p06_s02",
+          "start": 17.698,
+          "end": 36.457,
+          "text": "Over time, some versions changed. Meat gradually disappeared from certain recipes. Others became sweeter, with more flour, eggs, butter, and sugar. There wasn't one universal recipe or a single moment when pudding became cake. Different households adapted their dishes in different ways."
+        },
+        {
+          "id": "p06_s03",
+          "start": 36.457,
+          "end": 57.651,
+          "text": "And what about the word plum? Here's a small surprise. Plum didn't always mean fresh plums. In British cooking, it often referred to raisins and other dried fruits. So a plum cake could contain no actual plums. And as these recipes evolved, another ingredient was becoming essential: candied fruit."
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "title": "The Fruit Behind the Colourful Pieces",
+      "voice": "part 7.m4a",
+      "duration": 58.237833,
+      "scenes": [
+        {
+          "id": "p07_s01",
+          "start": 0.0,
+          "end": 16.685,
+          "text": "A farmer walks through a citrus orchard at dawn. Orange trees stand in neat rows, their green leaves surrounding bright, fragrant fruit. Those oranges and lemons would eventually give fruitcake something important: candied peel. Here's how it works. First, workers remove the outer peel."
+        },
+        {
+          "id": "p07_s02",
+          "start": 16.685,
+          "end": 32.866,
+          "text": "They boil it to reduce bitterness, then cook it repeatedly in sugar syrup. Slowly, it becomes sweet, translucent, and chewy. Grapes take a different journey. They're dried in the sun or under controlled conditions until much of their water is gone."
+        },
+        {
+          "id": "p07_s03",
+          "start": 32.866,
+          "end": 45.967,
+          "text": "Two very different fruits, but both become long-lasting ingredients. And think about the journey involved. Citrus might grow in one region, be processed somewhere else, then travel hundreds or thousands of kilometres before reaching a kitchen."
+        },
+        {
+          "id": "p07_s04",
+          "start": 45.967,
+          "end": 58.238,
+          "text": "That's what made expanding trade so important. It connected orchards with Christmas tables around the world."
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "title": "How Fruitcake Crossed the Oceans",
+      "voice": "part 8.m4a",
+      "duration": 61.2995,
+      "scenes": [
+        {
+          "id": "p08_s01",
+          "start": 0.0,
+          "end": 17.428,
+          "text": "A merchant ship reaches an American port. Its cargo includes flour, sugar, dried grapes, spices, and preserved citrus peel. European settlers brought their cooking traditions across the Atlantic. They also brought recipes for rich cakes filled with dried fruit."
+        },
+        {
+          "id": "p08_s02",
+          "start": 17.428,
+          "end": 31.397,
+          "text": "But things didn't stay exactly the same. Local nuts, available fruits, and regional tastes found their way into different recipes. In Britain, fruitcakes remained closely linked with celebrations and special occasions."
+        },
+        {
+          "id": "p08_s03",
+          "start": 31.397,
+          "end": 43.849,
+          "text": "In America, recipes developed their own character. Some used local nuts and different sweeteners. Think about what was happening. Ingredients that once travelled along expensive trade routes were becoming part of local kitchens."
+        },
+        {
+          "id": "p08_s04",
+          "start": 43.849,
+          "end": 61.3,
+          "text": "Fruitcake was no longer one fixed recipe. It was becoming a family of cakes shaped by migration, trade, and local tastes. But there was another question: why did this cake become so closely connected with Christmas?"
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "title": "Queen Victoria and the Christmas Table",
+      "voice": "part 9.m4a",
+      "duration": 61.949,
+      "scenes": [
+        {
+          "id": "p09_s01",
+          "start": 0.0,
+          "end": 11.421,
+          "text": "In nineteenth-century Britain, a family gets ready for Christmas. The dining table is carefully arranged. There are decorations, rich foods, and a cake packed with dried fruit."
+        },
+        {
+          "id": "p09_s02",
+          "start": 11.421,
+          "end": 26.393,
+          "text": "During the Victorian era, Christmas celebrations became a bigger part of family life. Queen Victoria and Prince Albert helped popularize the decorated Christmas tree. Writers, new traditions, and changing family customs also shaped the holiday you know today."
+        },
+        {
+          "id": "p09_s03",
+          "start": 26.393,
+          "end": 50.939,
+          "text": "But fruitcake didn't begin with Queen Victoria. Rich cakes containing dried fruit already existed long before her reign. The Victorian era helped strengthen its place at the Christmas table. It looked expensive, could be prepared ahead, and was suitable for sharing with guests. Some versions were covered with marzipan and white icing. Others had elaborate decorations."
+        },
+        {
+          "id": "p09_s04",
+          "start": 50.939,
+          "end": 61.949,
+          "text": "And that image of a rich Christmas cake became familiar to generations. But its next reputation would be very different: the cake that could survive almost anything."
+        }
+      ]
+    },
+    {
+      "num": 10,
+      "title": "The Science of a Cake That Lasts",
+      "voice": "part 10.m4a",
+      "duration": 64.595667,
+      "scenes": [
+        {
+          "id": "p10_s01",
+          "start": 0.0,
+          "end": 19.134,
+          "text": "A baker opens a cupboard and checks a fruitcake wrapped in cloth. It's been resting for weeks. The smell is rich, sweet, and slightly alcoholic. So how can a cake last that long? The answer involves something called water activity."
+        },
+        {
+          "id": "p10_s02",
+          "start": 19.134,
+          "end": 30.97,
+          "text": "It's not simply how much water a food contains. It's how much water is available for microorganisms to use. Sugar binds some of that water. Drying removes moisture from fruit."
+        },
+        {
+          "id": "p10_s03",
+          "start": 30.97,
+          "end": 45.825,
+          "text": "Both can make it harder for many microbes to grow. Alcohol may also help limit microbial growth, depending on its concentration. But adding brandy doesn't automatically make a cake safe forever. A dense fruitcake can last longer than a moist sponge under suitable storage conditions."
+        },
+        {
+          "id": "p10_s04",
+          "start": 45.825,
+          "end": 64.596,
+          "text": "But it can still spoil. Fruitcake isn't immortal. Moisture, contamination, and poor storage can all cause problems. So why do some recipes recommend aging it for weeks? Because preservation isn't the only reason. Time can change the flavour, too."
+        }
+      ]
+    },
+    {
+      "num": 11,
+      "title": "The Strange Tradition of Feeding a Cake",
+      "voice": "part 11.m4a",
+      "duration": 56.3605,
+      "scenes": [
+        {
+          "id": "p11_s01",
+          "start": 0.0,
+          "end": 14.667,
+          "text": "In an English kitchen, a baker unwraps a Christmas fruitcake. She pours a little brandy over its surface, then carefully wraps it again. This practice is called feeding the cake. Small amounts of alcohol are added over several weeks."
+        },
+        {
+          "id": "p11_s02",
+          "start": 14.667,
+          "end": 27.659,
+          "text": "The liquid soaks into the dense mixture and helps develop its flavour. Brandy became a popular choice, although recipes also use rum, whisky, or other spirits."
+        },
+        {
+          "id": "p11_s03",
+          "start": 27.659,
+          "end": 40.316,
+          "text": "The result can taste quite different from a freshly baked cake. The fruit becomes softer. The spices blend together. The alcohol adds warmth and a deep aroma. And here's something interesting."
+        },
+        {
+          "id": "p11_s04",
+          "start": 40.316,
+          "end": 56.361,
+          "text": "This process isn't just about making the cake last longer. It's also about changing its taste and texture. Honestly, doesn't it sound like this cake gets better treatment than most houseplants? But remember: not every fruitcake contains alcohol. And modern versions can be surprisingly different."
+        }
+      ]
+    },
+    {
+      "num": 12,
+      "title": "Why Fruitcake Became a Joke",
+      "voice": "part 12.m4a",
+      "duration": 59.854833,
+      "scenes": [
+        {
+          "id": "p12_s01",
+          "start": 0.0,
+          "end": 13.837,
+          "text": "An American family opens its Christmas presents. Someone unwraps a heavy box. Inside is a fruitcake. There's a pause. Then someone jokes about giving it away next year. So how did an expensive celebration cake become an unwanted gift?"
+        },
+        {
+          "id": "p12_s02",
+          "start": 13.837,
+          "end": 31.829,
+          "text": "Part of the answer comes down to changing tastes. By the twentieth century, many people preferred lighter desserts. They wanted softer textures and less dried fruit. Commercial fruitcakes often relied heavily on candied fruit, sugar, and dense batter."
+        },
+        {
+          "id": "p12_s03",
+          "start": 31.829,
+          "end": 46.26,
+          "text": "Some became famous for how long they lasted, rather than how they tasted. And honestly, the joke practically wrote itself. Think about the contrast. Ingredients that once showed wealth and status were now making people laugh."
+        },
+        {
+          "id": "p12_s04",
+          "start": 46.26,
+          "end": 59.855,
+          "text": "Still, millions of people kept making fruitcake. They didn't all give up on it. Some families treasured old recipes, while others developed completely different versions. And that's where the story gets interesting again."
+        }
+      ]
+    },
+    {
+      "num": 13,
+      "title": "Every Country Has Its Own Festive Cake",
+      "voice": "part 13.m4a",
+      "duration": 61.039,
+      "scenes": [
+        {
+          "id": "p13_s01",
+          "start": 0.0,
+          "end": 15.581,
+          "text": "A baker in the Caribbean prepares a Christmas cake. The kitchen smells of cinnamon, nutmeg, and fruit that's been soaking in rum. This isn't exactly the British version. Caribbean black cake often uses deeply soaked dried fruits, blended into a dark mixture with spices and browning."
+        },
+        {
+          "id": "p13_s02",
+          "start": 15.581,
+          "end": 29.065,
+          "text": "Now travel to Germany. You'll find stollen, a festive bread filled with dried fruit and often marzipan. It has its own history and traditions."
+        },
+        {
+          "id": "p13_s03",
+          "start": 29.065,
+          "end": 41.606,
+          "text": "In Italy, panforte combines nuts, dried fruits, honey, and spices into a dense confection. Are all these foods fruitcakes? Not quite. They're related festive baking traditions, but each has its own identity, ingredients, and history."
+        },
+        {
+          "id": "p13_s04",
+          "start": 41.606,
+          "end": 61.039,
+          "text": "So why do they feel connected? Because different cultures found ways to celebrate with similar ingredients: dried fruit, nuts, spices, and sweetness. Fruitcake became a global idea, even when the recipes weren't the same."
+        }
+      ]
+    },
+    {
+      "num": 14,
+      "title": "Finding a Fruitcake Worth Eating",
+      "voice": "part 14.m4a",
+      "duration": 54.037333,
+      "scenes": [
+        {
+          "id": "p14_s01",
+          "start": 0.0,
+          "end": 23.038,
+          "text": "A baker places three fruitcakes on a wooden counter. One is pale and light. Another is dark and dense. The third is packed with colorful pieces of candied fruit. Which one would you choose? First, check the ingredients. Look for real dried fruit, nuts, and citrus peel. A good cake should smell of fruit and spices. It shouldn't smell like a mouthful of sugar."
+        },
+        {
+          "id": "p14_s02",
+          "start": 23.038,
+          "end": 38.237,
+          "text": "When you cut it, the texture should be moist, but not wet. The fruit should be spread throughout. You don't want it hiding in one sticky corner. You can find fruitcake in bakeries, specialty food stores, and supermarkets, especially around Christmas."
+        },
+        {
+          "id": "p14_s03",
+          "start": 38.237,
+          "end": 54.037,
+          "text": "Store it according to its packaging. Refrigerate homemade versions when needed. And here's a useful trick: let a slice reach room temperature before eating. Why? The flavours become easier to notice. Would you try one?"
+        }
+      ]
+    },
+    {
+      "num": 15,
+      "title": "Two Thousand Years in One Slice",
+      "voice": "part 15.m4a",
+      "duration": 51.550167,
+      "scenes": [
+        {
+          "id": "p15_s01",
+          "start": 0.0,
+          "end": 24.397,
+          "text": "Remember that man struggling to cut his Christmas fruitcake? The knife barely moved. He expected a terrible dessert. But now you know what's inside that stubborn slice. Its story reaches back to Roman mixtures of grains, honey, nuts, and preserved fruit. It passed through medieval kitchens, wealthy European households, colonial trade routes, and Victorian Christmas celebrations. The modern version isn't exactly the same as any ancient recipe."
+        },
+        {
+          "id": "p15_s02",
+          "start": 24.397,
+          "end": 37.108,
+          "text": "It's the result of centuries of ingredients, migration, and changing tastes. So next time you meet a fruitcake, try one small thing. Cut a thin slice, let it warm slightly, and notice the fruit before the sweetness."
+        },
+        {
+          "id": "p15_s03",
+          "start": 37.108,
+          "end": 51.55,
+          "text": "It's a piece of food history. Have you ever eaten fruitcake at Christmas? And did you actually enjoy it? Tell me in the comments."
+        }
+      ]
+    }
+  ]
+}

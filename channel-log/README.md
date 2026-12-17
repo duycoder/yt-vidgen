@@ -22,3 +22,4 @@ The thinking behind the fruit channel, kept as dated notes.
 - [2026-12-02 — Sea buckthorn: "AI slop" comments and the v2 re-edit](2026-12-02-sea-buckthorn-review.md)
 - [2026-12-02 — Mango: "slideshow feel" review, faster picture changes and labels](2026-12-02-mango-review.md)
 - [2026-12-04 — Thumbnail designer plan: preview first, app-drawn text, 12 templates (not built yet)](2026-12-04-thumbnail-designer-plan.md)
+- [2026-12-17 — Fruitcake: whole video illustrated in Google Flow, one style anchor, moving clips](2026-12-17-fruitcake-flow-illustrations.md)

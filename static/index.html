@@ -540,9 +540,10 @@ function renderData() {
   <div class="card"><h2>Ghép part ↔ voice</h2>
     ${st.parts.length ? `<table><tr><th>Part</th><th>Tiêu đề</th><th>Từ</th><th>Pause</th><th>Voice</th><th>Thời lượng</th></tr>
     ${st.parts.map(p => `<tr><td>${p.num}</td><td>${esc(p.title)}</td><td>${p.words}</td><td>${p.pauses}</td>
-      <td>${p.voice ? `<span class="tag ok">${esc(p.voice)}</span>` : '<span class="tag bad">thiếu</span>'}</td>
+      <td>${p.voice ? `<span class="tag ok">${esc(p.voice)}</span> <audio class="partVoice" controls preload="none" src="${voiceUrl(p.voice)}" style="height:28px;vertical-align:middle"></audio>` : '<span class="tag bad">thiếu</span>'}</td>
       <td>${p.duration ? fmt(p.duration) : '—'}</td></tr>`).join('')}</table>
     <div class="row" style="margin-top:12px"><b>Tổng: ${fmt(totalDur)}</b>
+      <button onclick="playAllVoices(this)" title="Nghe liền các part theo thứ tự, trước khi phân cảnh / render">▶ Nghe cả bài</button>
       <label class="muted">Cảnh mới tại pause ≥ <input id="splitPause" type="number" step="0.1" value="1" style="width:64px">s</label>
       <label class="muted">Cảnh tối đa <input id="maxScene" type="number" value="25" style="width:64px">s</label>
       <label class="muted">Cảnh tối thiểu <input id="minScene" type="number" value="12" style="width:64px">s</label>
@@ -819,6 +820,22 @@ async function removeShot(id, j) {
   catch (e) { toast(e.message); }
 }
 let segTimer;
+function voiceUrl(voice) { return `/files/${encodeURIComponent(S.project)}/voices/${encodeURIComponent(voice)}`; }
+function playAllVoices(btn) {
+  // the per-part players in the part <-> voice table, one after another; pressing again stops
+  const list = [...document.querySelectorAll('audio.partVoice')];
+  const playing = list.some(a => !a.paused);
+  list.forEach(a => { a.onended = null; a.pause(); });
+  if (playing && btn.dataset.on) { delete btn.dataset.on; btn.textContent = '▶ Nghe cả bài'; return; }
+  if (!list.length) return toast('Chưa có voice');
+  btn.dataset.on = 1; btn.textContent = '⏹ Dừng';
+  const play = i => {
+    if (i >= list.length) { delete btn.dataset.on; btn.textContent = '▶ Nghe cả bài'; return; }
+    list[i].currentTime = 0; list[i].onended = () => play(i + 1); list[i].play();
+    list[i].scrollIntoView({block: 'nearest'});
+  };
+  play(0);
+}
 function playSeg(voice, a, b) {
   const pl = $('#player'); clearTimeout(segTimer);
   pl.src = `/files/${encodeURIComponent(S.project)}/voices/${encodeURIComponent(voice)}`;

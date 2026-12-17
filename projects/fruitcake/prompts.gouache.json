@@ -1,0 +1,418 @@
+{
+  "style": "vintage 1960s gouache poster illustration, confident ink outlines, flat painted colour shapes, warm cream, ochre and burnt-sienna palette with muted red and olive accents, loose sketchy background, visible paper texture, mid-century magazine illustration, 16:9, no text, no letters, no logos, no watermark",
+  "scenes": {
+    "p01_s01": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak sits by a small campfire on a wet Roman road at dusk and lifts a piece of food to his mouth",
+    "p01_s02": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak wraps a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts in cloth and packs it into his leather marching bag",
+    "p01_s03": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak marches alone along a long stone road toward distant mountains, cloak blowing",
+    "p02_s01": "a Roman army cook with grey stubble, plain undyed wool tunic and a leather apron in a Roman army kitchen tent lays out sacks of grain, a jar of honey, dried figs, raisins and a bowl of nuts",
+    "p02_s02": "a Roman writer in a white toga writing on a wax tablet beside an oil lamp, scrolls on shelves",
+    "p02_s03": "a soft modern sponge birthday cake beside a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts on a plain table, playful comparison, figs and apricots drying on mats behind",
+    "p02_s04": "figs, grapes and apricots drying in the sun on woven mats on a Roman rooftop, a jar of honey beside them",
+    "p03_s01": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron in a medieval stone kitchen with a wide hearth, wooden table and hanging herbs frowning at a nearly empty plain clay pot of precious sugar",
+    "p03_s02": "a wealthy medieval great hall feast with nobles in rich robes around a long table and a tall dark fruit cake at the centre",
+    "p03_s03": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron looking thoughtfully at a finished fruit cake, snow falling outside the window of a medieval stone kitchen with a wide hearth, wooden table and hanging herbs",
+    "p04_s01": "a medieval English village family at a bare wooden table with plain bread and pottage during Advent fasting",
+    "p04_s02": "a round Christmas pudding boiled in a cloth hanging over a pot in an old English kitchen",
+    "p04_s03": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron adding an extra handful of dried fruit to a rich batter, generous and pleased",
+    "p05_s01": "European sailing ships loaded with barrels of sugar crossing the Atlantic ocean",
+    "p05_s02": "a sombre wide view of a Caribbean sugar cane plantation with a stone sugar mill and many distant labourers bent over the cane under a harsh sun, respectful and serious, no caricature",
+    "p05_s03": "close-up of glossy red candied cherries, green candied peel and orange pieces in a white bowl",
+    "p05_s04": "a crowded nineteenth-century grocer's shop with glass jars of candied peel and plain unmarked wooden crates of raisins, customers from many lands; crates and jars are completely blank with no labels",
+    "p06_s01": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap in a Victorian kitchen with a black iron range, copper pans and a scrubbed pine table preparing for Christmas, holly on the window",
+    "p06_s02": "three small vignettes: a sunny Australian homestead, a Caribbean veranda with palm trees, a snowy North American farmhouse, each with a fruitcake",
+    "p06_s03": "a family of three generations passing a cake tin from grandmother to granddaughter",
+    "p06_s04": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap brushing a wrapped fruitcake with brandy from a small glass, cake tins on a high pantry shelf behind her",
+    "p07_s01": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap wrapping a rich fruitcake in parchment and string",
+    "p07_s02": "a sceptical grandmother in an apron inspecting an old fruitcake on a pantry shelf through her glasses, gentle humour",
+    "p07_s03": "a mountain of raisins being poured into a bowl with only a little batter, humorous",
+    "p08_s01": "a baker's hands slicing a dark, dense Christmas fruitcake studded with raisins and bright red and green candied fruit with a long knife, close-up, dark dense interior",
+    "p08_s02": "flour, a block of butter, eggs and sugar arranged around a mixing bowl on a wooden table",
+    "p09_s01": "a woman in her thirties with dark wavy hair and a cream knit sweater reading a cake box label in a shop aisle",
+    "p09_s02": "a woman in her thirties with dark wavy hair and a cream knit sweater smelling a slice of fruitcake with eyes closed",
+    "p09_s03": "a woman in her thirties with dark wavy hair and a cream knit sweater smiling with a small piece of fruitcake on a saucer, satisfied",
+    "p10_s01": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak by his campfire on the wet Roman road holding a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts, calm and thoughtful",
+    "p10_s02": "close-up of a knife passing through raisins, candied cherries and spices in a fruitcake slice",
+    "p10_s03": "a woman in her thirties with dark wavy hair and a cream knit sweater offering a small slice of fruitcake toward the viewer, a steamship painting on the wall behind",
+    "p01_s01_2": "close-up of the same Roman legionary chewing hard with a comic grimace, holding a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts broken open to show grain, dried fruit and hard nuts",
+    "p01_s02_2": "a loaf of ordinary bread gone mouldy and hard beside a fresh-looking satura cake on a rough wooden board",
+    "p01_s03_2": "a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts resting on a rock beside a Roman helmet, like an artefact in warm light",
+    "p01_s03_3": "split composition: a Roman legionary with his ration on the left, a modern family Christmas table with a dark, dense Christmas fruitcake studded with raisins and bright red and green candied fruit on the right",
+    "p01_s03_4": "a Roman army camp of leather tents at sunrise, a cook fire and baskets of dried fruit",
+    "p02_s01_2": "a Roman army cook with grey stubble, plain undyed wool tunic and a leather apron pours golden honey over a pile of dried fruit and nuts in a wide clay bowl, a basket of wilting fresh fruit pushed aside",
+    "p02_s04_2": "a stylised map of the Mediterranean with Roman roads radiating from Rome and fading into medieval Europe, no lettering",
+    "p03_s01_2": "a small cone of precious sugar locked in a wooden box beside a pile of costly dried figs",
+    "p03_s01_3": "merchants unloading sacks and barrels of raisins, currants and figs at a busy medieval harbour",
+    "p03_s01_4": "a medieval spice merchant's stall with cinnamon sticks, nutmeg, cloves and coins on the counter",
+    "p03_s02_2": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron in a medieval stone kitchen with a wide hearth, wooden table and hanging herbs stirring a thick batter of flour, fat, spices and dried fruit in a large wooden bowl",
+    "p03_s02_3": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron smiling as he breathes in warm steam rising from a fruit cake fresh from the hearth oven",
+    "p03_s03_2": "a medieval church in snow at night with candlelit windows and villagers arriving for Christmas",
+    "p04_s01_2": "the same medieval English family smiling at a Christmas feast table full of rich foods, candles and greenery",
+    "p04_s01_3": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron in a medieval stone kitchen with a wide hearth, wooden table and hanging herbs pressing a dense mixture of dried fruit, grains and spices into a cloth",
+    "p04_s02_2": "one single wide view of a busy medieval village bakehouse where three different bakers each shape their own round fruit cake at one long table, one continuous scene, no panels",
+    "p04_s03_2": "a tall sailing ship and a camel caravan on a stylised trade route carrying spices and dried fruit, no lettering",
+    "p04_s03_3": "a ship's hold lantern-lit, a sailor guarding a small precious wooden chest of white sugar loaves while the ship rolls on a stormy sea, warm painted gouache",
+    "p05_s01_2": "a busy colonial port with sugar barrels stacked on the docks, sailing ships in the harbour",
+    "p05_s02_2": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap in a Victorian kitchen with a black iron range, copper pans and a scrubbed pine table opening a paper cone of sugar",
+    "p05_s02_3": "orange peel and cherries simmering in a copper pan of glossy syrup",
+    "p05_s03_2": "candied fruit pieces glowing like tiny jewels on a dark cloth, a faint solemn sugar plantation in the background",
+    "p05_s03_3": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap folding candied fruit into a rich cake batter",
+    "p06_s01_2": "a Victorian family boarding a steamship with a cake tin among their luggage",
+    "p06_s02_2": "a dark rum-soaked Caribbean black cake beside a bottle of rum and local dried fruit",
+    "p06_s03_2": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap wrapping a fruitcake in cloth in early autumn, falling leaves at the window",
+    "p07_s01_2": "a cool stone larder with wrapped cakes in tins on wooden shelves",
+    "p07_s01_3": "a fresh juicy grape beside a wrinkled dried raisin, a sugar bowl and a small glass of brandy, simple still life",
+    "p07_s02_2": "a fruitcake stored in a sealed tin in a cool dark cupboard beside one left out in a warm sunny window",
+    "p07_s03_2": "a woman in her thirties with dark wavy hair and a cream knit sweater in a cosy modern kitchen with warm lamp light and a wooden counter looking curiously at a fruitcake on a plate",
+    "p08_s01_2": "a thick slice of fruitcake full of raisins and red cherries with a cinnamon stick, citrus peel and a small glass of rum",
+    "p08_s01_3": "a light airy sponge cake next to a dense fruitcake, side by side comparison",
+    "p08_s01_4": "a balance scale with a big heap of dried fruit outweighing a small bowl of batter",
+    "p08_s02_2": "a light golden fruitcake beside a dark, heavily spiced fruitcake on a cake stand",
+    "p08_s02_3": "a woman in her thirties with dark wavy hair and a cream knit sweater at a small bakery counter looking at a fruitcake behind glass",
+    "p09_s01_2": "a hand gently pressing a moist fruitcake full of real raisins, cherries and nuts that holds its shape",
+    "p09_s02_2": "a woman in her thirties with dark wavy hair and a cream knit sweater in a cosy modern kitchen with warm lamp light and a wooden counter with a thin slice of fruitcake and a cup of tea",
+    "p09_s02_3": "a thin slice of fruitcake surrounded by orange peel, walnuts and cinnamon sticks",
+    "p09_s03_2": "a fruitcake wrapped tightly in a tin inside a cool cupboard and a second one in a refrigerator",
+    "p09_s03_3": "a Christmas table with an untouched fruitcake while relatives laugh and point at it, gentle humour",
+    "p10_s01_2": "a woman in her thirties with dark wavy hair and a cream knit sweater at a festive Christmas table cutting a dark, dense Christmas fruitcake studded with raisins and bright red and green candied fruit, family around her",
+    "p10_s02_2": "a row of four cakes from left to right: a Roman honey ration, a medieval fruit cake, a Victorian fruitcake, a modern iced fruitcake",
+    "p10_s03_2": "extreme close-up of a single candied cherry and raisin inside a fruitcake slice",
+    "p02_s02_2": "a rustic wooden bowl on a Roman table where dried figs, raisins, pomegranate seeds, pine nuts and barley grains are being mixed by hand",
+    "p02_s03_2": "a Roman soldier's open leather marching pack with a cloth-wrapped dark brick of honey cake beside dried meat and a water skin, ready for a long march",
+    "p06_s04_2": "cool dark Victorian pantry shelves where several cloth-wrapped fruitcakes rest in round tins for weeks, a thin beam of winter light",
+    "p10_s03_3": "a cosy family Christmas table at night with slices of dark fruitcake on small plates, teacups and candlelight, warm and inviting, nobody at the table yet"
+  },
+  "shots": {
+    "p01_s01": 2,
+    "p01_s02": 2,
+    "p01_s03": 4,
+    "p02_s01": 2,
+    "p02_s02": 2,
+    "p02_s03": 2,
+    "p02_s04": 2,
+    "p03_s01": 4,
+    "p03_s02": 3,
+    "p03_s03": 2,
+    "p04_s01": 3,
+    "p04_s02": 2,
+    "p04_s03": 3,
+    "p05_s01": 2,
+    "p05_s02": 3,
+    "p05_s03": 3,
+    "p05_s04": 1,
+    "p06_s01": 2,
+    "p06_s02": 2,
+    "p06_s03": 2,
+    "p06_s04": 2,
+    "p07_s01": 3,
+    "p07_s02": 2,
+    "p07_s03": 2,
+    "p08_s01": 4,
+    "p08_s02": 3,
+    "p09_s01": 2,
+    "p09_s02": 3,
+    "p09_s03": 3,
+    "p10_s01": 2,
+    "p10_s02": 2,
+    "p10_s03": 3
+  },
+  "shot_times": {
+    "p01_s01": [
+      0.0,
+      0.3082
+    ],
+    "p01_s02": [
+      0.0,
+      0.6779
+    ],
+    "p01_s03": [
+      0.0,
+      0.2038,
+      0.3797,
+      0.6901
+    ],
+    "p02_s01": [
+      0.0,
+      0.3725
+    ],
+    "p02_s02": [
+      0.0,
+      0.6633
+    ],
+    "p02_s03": [
+      0.0,
+      0.2931
+    ],
+    "p02_s04": [
+      0.0,
+      0.4931
+    ],
+    "p03_s01": [
+      0.0,
+      0.2709,
+      0.5469,
+      0.7959
+    ],
+    "p03_s02": [
+      0.0,
+      0.3523,
+      0.5678
+    ],
+    "p03_s03": [
+      0.0,
+      0.4533
+    ],
+    "p04_s01": [
+      0.0,
+      0.2466,
+      0.7085
+    ],
+    "p04_s02": [
+      0.0,
+      0.401
+    ],
+    "p04_s03": [
+      0.0,
+      0.3717,
+      0.7144
+    ],
+    "p05_s01": [
+      0.0,
+      0.4538
+    ],
+    "p05_s02": [
+      0.0,
+      0.2975,
+      0.5845
+    ],
+    "p05_s03": [
+      0.0,
+      0.237,
+      0.576
+    ],
+    "p05_s04": [
+      0.0
+    ],
+    "p06_s01": [
+      0.0,
+      0.6836
+    ],
+    "p06_s02": [
+      0.0,
+      0.5246
+    ],
+    "p06_s03": [
+      0.0,
+      0.5201
+    ],
+    "p06_s04": [
+      0.0,
+      0.3553
+    ],
+    "p07_s01": [
+      0.0,
+      0.2093,
+      0.5833
+    ],
+    "p07_s02": [
+      0.0,
+      0.3544
+    ],
+    "p07_s03": [
+      0.0,
+      0.4576
+    ],
+    "p08_s01": [
+      0.0,
+      0.2447,
+      0.5112,
+      0.8083
+    ],
+    "p08_s02": [
+      0.0,
+      0.2708,
+      0.7128
+    ],
+    "p09_s01": [
+      0.0,
+      0.3696
+    ],
+    "p09_s02": [
+      0.0,
+      0.3027,
+      0.7023
+    ],
+    "p09_s03": [
+      0.0,
+      0.2841,
+      0.5881
+    ],
+    "p10_s01": [
+      0.0,
+      0.4909
+    ],
+    "p10_s02": [
+      0.0,
+      0.3789
+    ],
+    "p10_s03": [
+      0.0,
+      0.3108,
+      0.5026
+    ]
+  },
+  "shot_text": {
+    "p01_s01": "A Roman soldier takes a bite of something that looks like bread.",
+    "p01_s01_2": "He expects a soft, fresh meal. Instead, he gets a dense mouthful of grain, dried fruit, and hard nuts. Not exactly a birthday cake.",
+    "p01_s02": "But there's a reason he's carrying it. This strange food can survive journeys that would ruin ordinary bread.",
+    "p01_s02_2": "It doesn't need a bakery nearby, and it doesn't spoil quickly.",
+    "p01_s03": "For a soldier marching far from home, that's rather useful.",
+    "p01_s03_2": "This was fruitcake's earliest ancestor. And it wasn't made for Christmas, celebrations, or dessert.",
+    "p01_s03_3": "So how did a tough Roman travel ration become something families place on their Christmas tables?",
+    "p01_s03_4": "The answer begins with an army, a very practical recipe, and a fruit that could travel.",
+    "p02_s01": "In ancient Rome, a cook prepares food for soldiers heading away from their homes.",
+    "p02_s01_2": "He has grain, honey, dried fruit, and whatever nuts are available. Fresh food won't last. But dried ingredients are another story.",
+    "p02_s02": "Roman writers described a preparation called *satura*, a mixture of ingredients that could include dried fruits, nuts, and grains.",
+    "p02_s03": "Would you recognise it as cake today? Probably not.",
+    "p02_s04": "Removing water from fruit helped it last longer, while honey added sweetness and helped hold ingredients together.",
+    "p02_s04_2": "And when Rome expanded, its food traditions travelled too. But the recipe was about to change.",
+    "p03_s01": "Centuries pass. Now we're in medieval Europe, where a baker faces a different problem.",
+    "p03_s01_2": "Dried fruit has become a prized ingredient, and sugar isn't something ordinary families use every day.",
+    "p03_s01_3": "Trade brings raisins, currants, figs, and other dried fruits into European kitchens.",
+    "p03_s01_4": "Spices arrive from distant regions. Each ingredient costs money.",
+    "p03_s02": "So a cake packed with them becomes a sign of wealth. Here's the catch. Fruitcake wasn't cheap everyday food anymore.",
+    "p03_s02_2": "A wealthy household might serve a rich, heavy cake during an important gathering.",
+    "p03_s02_3": "The baker mixes flour, fat, spices, and dried fruit into a thick batter. The smell is warm and sweet. Honestly, it sounds wonderful.",
+    "p03_s03": "But why did people begin connecting this expensive cake with Christmas?",
+    "p03_s03_2": "The answer involves fasting, feasting, and a surprising change in the calendar.",
+    "p04_s01": "In medieval England, Christmas marks a period of celebration after weeks of religious fasting.",
+    "p04_s01_2": "Families finally have a reason to enjoy richer foods. After weeks of plain meals, wouldn't you want something rich too?",
+    "p04_s01_3": "A cook prepares a dense mixture of dried fruit, grains, and spices.",
+    "p04_s02": "Similar festive dishes gradually develop into the Christmas puddings and cakes familiar in Britain.",
+    "p04_s02_2": "But let's be careful. Fruitcake didn't suddenly become a Christmas tradition overnight. Different regions had their own recipes.",
+    "p04_s03": "Some used more fat, others more dried fruit. Over time, cakes became richer as ingredients grew easier to obtain.",
+    "p04_s03_2": "And there's something interesting here. People weren't just eating cake. They were celebrating access to ingredients that once travelled enormous distances.",
+    "p04_s03_3": "Yet one ingredient would change everything: sugar. And its growing supply came with a much darker story.",
+    "p05_s01": "Across the Atlantic, European ships carry sugar between plantations and ports.",
+    "p05_s01_2": "In the early modern period, sugar production expands through colonial trade. And here's the hard truth:",
+    "p05_s02": "much of that wealth comes from enslaved people forced to work on plantations.",
+    "p05_s02_2": "Back in European kitchens, sugar becomes more available to wealthy households.",
+    "p05_s02_3": "Bakers can now preserve fruit in syrup, creating the sweet, colourful pieces often found inside fruitcake.",
+    "p05_s03": "Take a closer look. Red cherries, green peel, orange pieces.",
+    "p05_s03_2": "They're almost like tiny jewels. But those bright colours have a complicated history.",
+    "p05_s03_3": "Candied fruit's an easy way to add sweetness and colour to expensive cakes. It doesn't spoil fast, either.",
+    "p05_s04": "And as trade networks grow, more people encounter these ingredients. So how did a European celebration cake become a tradition across so many different countries?",
+    "p06_s01": "In the nineteenth century, a British household prepares for Christmas. A heavy cake sits on the kitchen table, packed with raisins, currants, candied peel, and spices.",
+    "p06_s01_2": "British migration and colonial trade help carry similar recipes around the world.",
+    "p06_s02": "In places like Australia, the Caribbean, and North America, fruitcake develops local versions.",
+    "p06_s02_2": "Some families add rum or brandy. Others use local dried fruits or nuts.",
+    "p06_s03": "The basic idea stays familiar, but the ingredients change. Fruitcake becomes a travelling family tradition.",
+    "p06_s03_2": "And here's a curious detail. In Britain, some recipes are prepared weeks or even months before Christmas.",
+    "p06_s04": "The cake is wrapped and occasionally fed with alcohol.",
+    "p07_s01": "A baker finishes a rich fruitcake and wraps it carefully.",
+    "p07_s01_2": "Instead of serving it immediately, the cake goes into storage. Why? Several ingredients help slow spoilage.",
+    "p07_s01_3": "Dried fruit contains less water than fresh fruit. Sugar binds water, while alcohol can add another layer of preservation.",
+    "p07_s02": "But don't confuse this with magic. A fruitcake isn't automatically safe forever.",
+    "p07_s02_2": "Its shelf life depends on the recipe, moisture, storage conditions, and handling. The dense texture also comes from the large amount of fruit compared with the flour.",
+    "p07_s03": "Sometimes, there's barely enough batter to hold everything together. Honestly, that's a lot of raisins.",
+    "p07_s03_2": "And that raises another question. What actually happens when you eat one? Let's investigate the cake itself.",
+    "p08_s01": "A baker cuts through a finished fruitcake. The knife moves slowly through a dark, dense interior.",
+    "p08_s01_2": "Raisins and cherries appear in every slice. The smell is sweet, with hints of spice, citrus, and sometimes rum.",
+    "p08_s01_3": "But what makes this cake different from an ordinary sponge cake? It's the balance between fruit and batter.",
+    "p08_s01_4": "Fruitcake often contains far more dried or candied fruit than a regular cake.",
+    "p08_s02": "Flour, butter, eggs, and sugar hold those pieces together. Some versions are light and golden.",
+    "p08_s02_2": "Others are dark, rich, and heavily spiced. So what should you look for if you want to try a good one?",
+    "p08_s02_3": "You don't need an expensive bakery. But a few details make a difference.",
+    "p09_s01": "You're standing in front of a slice of fruitcake. Before buying it, look at the ingredients.",
+    "p09_s01_2": "A good version should contain recognisable pieces of dried fruit, not just coloured bits of sugar. Choose a cake that feels moist but holds its shape.",
+    "p09_s02": "The aroma should be sweet and slightly spiced, without smelling stale.",
+    "p09_s02_2": "At home, try a thin slice with tea or coffee. The flavour develops slowly.",
+    "p09_s02_3": "First comes sweetness, then citrus, nuts, and warm spices.",
+    "p09_s03": "Some recipes taste slightly boozy. You don't need a huge piece. Fruitcake is surprisingly filling.",
+    "p09_s03_2": "For storage, follow the label. Keep it sealed, away from heat, and refrigerate it when the recipe requires it.",
+    "p09_s03_3": "But there's still one mystery. Why does this ancient food remain on Christmas tables when so many people joke about disliking it?",
+    "p10_s01": "Return to that Roman soldier. He's holding a dense piece of grain, dried fruit, and nuts.",
+    "p10_s01_2": "Back then, it was practical food for a difficult journey. Now, centuries later, someone cuts a Christmas fruitcake.",
+    "p10_s02": "The knife passes through raisins, candied cherries, and spices. The ingredients look different, but the basic idea remains surprisingly familiar.",
+    "p10_s02_2": "The fruitcake survived because it kept changing. It moved from Roman food traditions into European kitchens. It became a luxury through the sugar and spice trade.",
+    "p10_s03": "Then it travelled with families across oceans. So next time you meet one, try a small slice.",
+    "p10_s03_2": "Look at the fruit inside. Every piece represents a long journey.",
+    "p02_s02_2": "Historians sometimes connect it to the early history of fruitcake.",
+    "p02_s03_2": "It was closer to a dense energy food than the soft dessert you know. The secret wasn't the baking. It was the preservation.",
+    "p06_s04_2": "Would you wait that long to eat dessert? There's actually a practical reason behind the tradition.",
+    "p10_s03_3": "A cake with a history longer than most family traditions. And here's my question: Does your family eat fruitcake at Christmas, or does it stay untouched on the table?"
+  },
+  "callouts": {
+    "p01_s03_2": {
+      "text": "FRUITCAKE'S ANCESTOR",
+      "sub": "a Roman travel ration"
+    },
+    "p02_s01": {
+      "text": "ANCIENT ROME",
+      "sub": ""
+    },
+    "p02_s02": {
+      "text": "SATURA",
+      "sub": "dried fruit, nuts and grain"
+    },
+    "p02_s04": {
+      "text": "PRESERVATION",
+      "sub": ""
+    },
+    "p03_s01": {
+      "text": "MEDIEVAL EUROPE",
+      "sub": ""
+    },
+    "p03_s02": {
+      "text": "A SIGN OF WEALTH",
+      "sub": ""
+    },
+    "p04_s01": {
+      "text": "MEDIEVAL ENGLAND",
+      "sub": ""
+    },
+    "p04_s02": {
+      "text": "CHRISTMAS PUDDING",
+      "sub": ""
+    },
+    "p04_s03_3": {
+      "text": "SUGAR",
+      "sub": ""
+    },
+    "p05_s01": {
+      "text": "THE ATLANTIC",
+      "sub": ""
+    },
+    "p05_s02_3": {
+      "text": "CANDIED FRUIT",
+      "sub": ""
+    },
+    "p06_s01": {
+      "text": "1800s BRITAIN",
+      "sub": ""
+    },
+    "p06_s02": {
+      "text": "",
+      "sub": "Australia · Caribbean · North America"
+    },
+    "p06_s04": {
+      "text": "FEEDING THE CAKE",
+      "sub": ""
+    },
+    "p07_s01_3": {
+      "text": "LESS WATER",
+      "sub": ""
+    },
+    "p08_s02_2": {
+      "text": "LIGHT OR DARK",
+      "sub": ""
+    },
+    "p09_s01": {
+      "text": "CHECK THE INGREDIENTS",
+      "sub": ""
+    },
+    "p09_s03_2": {
+      "text": "KEEP IT SEALED",
+      "sub": ""
+    }
+  }
+}

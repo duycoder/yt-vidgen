@@ -30,6 +30,7 @@ from pathlib import Path
 
 AUDIO_EXT = {".m4a", ".mp3", ".wav", ".aac", ".ogg", ".flac"}
 IMG_EXT = [".png", ".jpg", ".jpeg", ".webp"]
+CLIP_EXT = [".mp4", ".webm", ".mov"]  # optional moving clip for a shot: pics/<shot>.mp4 next to its image
 DEFAULT_STYLE = ("cinematic documentary illustration, painterly digital art, soft natural light, "
                  "rich detail, muted earthy colours, 16:9, no text, no watermark")
 
@@ -404,6 +405,28 @@ def pick_effects(args, part_num, n, offset):
     return eff, trans
 
 
+def find_clip(pics: Path, sid: str):
+    """A moving clip for this shot (e.g. made in Flow from the shot's image), or None -> the image is used."""
+    for ext in CLIP_EXT:
+        f = pics / f"{sid}{ext}"
+        if f.exists():
+            return f
+    return None
+
+
+def clip_filter(i, clip, W, H, FPS, d):
+    """ffmpeg filter for a clip shot -> [v{i}] of exactly d seconds: fill the frame (crop to W:H),
+    slow it down a little (at most 1.3x) when the shot is longer, then hold its last frame."""
+    try:
+        cd = duration(clip)
+    except Exception:  # noqa: BLE001
+        cd = d
+    stretch = min(1.3, max(1.0, d / max(cd, 0.1)))
+    return (f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,"
+            f"setpts={stretch:.4f}*(PTS-STARTPTS),fps={FPS},tpad=stop_mode=clone:stop_duration={d + 1:.3f},"
+            f"trim=duration={d:.3f},setpts=PTS-STARTPTS,format=yuv420p[v{i}]")
+
+
 def ff_escape(path: str) -> str:
     return path.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
 
@@ -538,7 +561,7 @@ def part_timeline(proj, part, pics, args, effect_offset):
         sh["callout"] = callouts.get(sh["id"])
         img = find_image(pics, sh["id"])
         fr = framing.get(sh["id"]) or (default_framing(img, W, H) if img else {"fit": "cover"})
-        sh.update(end=shots[i + 1]["start"] if i + 1 < n else dur, image=img, framing=fr,
+        sh.update(end=shots[i + 1]["start"] if i + 1 < n else dur, image=img, framing=fr, clip=find_clip(pics, sh["id"]),
                   effect=fr.get("effect") or effects[i], transition=transitions[i - 1] if i else None)
     return dur, shots
 
@@ -552,7 +575,8 @@ def part_signature(proj, part, pics, args, effect_offset):
     data = {"args": {k: getattr(args, k, None) for k in keys}, "dur": dur, "title": part["title"],
             "voice": [voice.stat().st_size, voice.stat().st_mtime] if voice.exists() else None,
             "shots": [[sh["id"], round(sh["start"], 3), sh["effect"], sh["transition"], sh["framing"], sh.get("callout"),
-                       [sh["image"].name, sh["image"].stat().st_size, sh["image"].stat().st_mtime] if sh["image"] else None]
+                       [sh["image"].name, sh["image"].stat().st_size, sh["image"].stat().st_mtime] if sh["image"] else None,
+                       [sh["clip"].name, sh["clip"].stat().st_size, sh["clip"].stat().st_mtime] if sh.get("clip") else None]
                       for sh in shots]}
     return hashlib.sha1(json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()
 
@@ -587,6 +611,11 @@ def render_part(proj, part, pics, tmp: Path, args, effect_offset, scene=None, ou
         frames = max(2, round(d * FPS))
         fr = framing.get(sh["id"]) or default_framing(img, W, H)
         effect = fr.get("effect") or effects[i]  # per-image effect overrides the render setting
+        clip = find_clip(pics, sh["id"])
+        if clip:  # a moving clip replaces the still image for this shot
+            inputs += ["-i", str(clip)]
+            chains.append(clip_filter(j, clip, W, H, FPS, d))
+            continue
         inputs += ["-i", str(img)]
         chains.append(shot_filter(j, effect, fr, W, H, FPS, d, frames, args.zoom))
     last = "v0"
