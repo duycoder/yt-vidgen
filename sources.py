@@ -246,6 +246,11 @@ def _web(site):
     return fn
 
 
+def _flow(prompt, keys):
+    import flow_images
+    return flow_images.flow_image(prompt, keys)
+
+
 SOURCES = {
     "wikimedia": dict(label="Wikimedia Commons", kind="search", fn=wikimedia, key=None),
     "openverse": dict(label="Openverse (Flickr, CC)", kind="search", fn=openverse, key=None),
@@ -260,13 +265,14 @@ SOURCES = {
     "web_gemini":  dict(label="Gemini web (tài khoản của bạn)", kind="ai", fn=_web("gemini"), key=None, web=True),
     "web_chatgpt": dict(label="ChatGPT web (tài khoản của bạn)", kind="ai", fn=_web("chatgpt"), key=None, web=True),
     "web_grok":    dict(label="Grok web (tài khoản của bạn)", kind="ai", fn=_web("grok"), key=None, web=True),
+    "flow":      dict(label="Google Flow (Nano Banana 3, tài khoản của bạn)", kind="ai", fn=_flow, key=None, web=True),
     "openai":    dict(label="OpenAI API", kind="ai", fn=openai_image, key="OPENAI_API_KEY"),
     "gemini":    dict(label="Gemini API", kind="ai", fn=gemini_image, key="GEMINI_API_KEY"),
 }
 KEY_NAMES = ["GOOGLE_CSE_KEY", "GOOGLE_CSE_CX", "FLICKR_API_KEY", "PEXELS_API_KEY", "PIXABAY_API_KEY", "UNSPLASH_ACCESS_KEY", "OPENAI_API_KEY", "OPENAI_IMAGE_MODEL",
              "GEMINI_API_KEY", "GEMINI_IMAGE_MODEL", "BROWSER_CDP_PORT", "BROWSER_PATH",
              "BROWSER_USER_DATA_DIR", "BROWSER_PROFILE", "YOUTUBE_API_KEY",
-             "GEMINI_TEXT_MODEL", "OPENAI_TEXT_MODEL"] + [
+             "GEMINI_TEXT_MODEL", "OPENAI_TEXT_MODEL", "FLOW_GAP", "FLOW_MODEL"] + [
              f"{s}_{k}" for s in ("GEMINI", "CHATGPT", "GROK")
              for k in ("BROWSER_PATH", "CDP_PORT", "USER_DATA_DIR", "PROFILE")]
 

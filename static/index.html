@@ -471,10 +471,28 @@ async function renderVoiceCard(hasScript) {
       <span class="muted" style="font-size:12px">— chỉ giọng đọc, nối mọi part liền nhau, không cần ảnh hay dựng video</span>
       <div class="row" style="margin-top:6px">
         <label class="row" style="gap:4px">Bản giọng <select id="sv_src"><option value="voices">Đang dùng</option>${Object.entries(S.agents?.agents || {}).map(([a, l]) =>
-          `<option value="voices_${a}">Do ${esc(typeof l === 'string' ? l : (l.label || a))} chỉnh</option>`).join('')}</select></label>
+          `<option value="voices_${a}">Do ${esc(typeof l === 'string' ? l : (l.label || a))} chỉnh</option>`).join('')}<option value="voices_clipchamp">Clipchamp</option></select></label>
         <label class="row" style="gap:4px">Nghỉ giữa các part <input id="sv_gap" type="number" min="0" max="5" step="0.5" value="${localStorage.getItem('vg_svgap') || 1.5}" style="width:60px">s</label>
         <button class="primary" onclick="storyVoice()">▶ Nghe cả câu chuyện</button></div>
       <div id="storyVoice"></div></div>
+    <div style="margin-top:14px;padding:10px;border:1px dashed #8886;border-radius:8px">
+      <b style="font-size:13px">🎙 Đọc bằng Clipchamp</b> <span class="muted" style="font-size:12px">— giọng neural của Microsoft, có nhấn nhá hơn Kokoro, miễn phí</span>
+      <p class="muted" style="font-size:12px;margin:4px 0 8px">App tự mở Edge (profile của Flow), gõ từng part vào Clipchamp và lấy file giọng về <code>voices_clipchamp/</code>.
+        Lần đầu cần <b>đăng nhập Clipchamp</b> trong cửa sổ Edge đó. Trong lúc chạy đừng bấm vào cửa sổ Edge. ~30–45 giây mỗi part.
+        Chữ đọc nằm ở <code>voices_clipchamp/texts/part N.txt</code> (sửa tay được; xoá file để soạn lại). <b>Không đè giọng đang dùng</b>: nghe xong mới chọn ở khung so sánh bên dưới.</p>
+      <div class="row" style="align-items:center">
+        <label class="row" style="gap:4px">Giọng <input id="cc_voice" list="cc_voices" value="${esc(localStorage.getItem('vg_ccvoice') || 'Adam Multilingual')}" style="width:210px"></label>
+        <datalist id="cc_voices"></datalist>
+        <label class="row" style="gap:4px">Tốc độ <input id="cc_pace" type="number" min="0.5" max="2" step="0.05" value="${localStorage.getItem('vg_ccpace') || 1}" style="width:65px">x</label>
+        <label class="row" style="gap:4px" title="AI chỉ đặt lại dấu câu và xuống dòng (... , ? !) để giọng ngừng, lên xuống đúng chỗ; chữ giữ nguyên, AI đổi chữ thì giữ bản gốc">Nhấn nhá bằng
+          <select id="cc_polish"><option value="">— không (chữ gốc) —</option>${AI_TEXT_SITES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+        <label class="row" style="gap:4px">Chỉ part <input id="cc_parts" placeholder="trống = tất cả" style="width:100px"></label>
+        <label class="row" style="gap:4px" title="Đọc lại cả những part đã có file"><input id="cc_force" type="checkbox"> đọc lại</label></div>
+      <div class="row" style="margin-top:6px">
+        <button class="primary" onclick="clipchampVoices()" ${hasScript ? '' : 'disabled'}>🎙 Đọc cả bài bằng Clipchamp</button>
+        <button onclick="clipchampSamples()" title="Đọc đoạn ở ô nghe thử phía trên bằng vài giọng để chọn">▶ Nghe thử vài giọng</button>
+        <input id="cc_try" placeholder="giọng thử, cách nhau dấu phẩy" style="flex:1;min-width:200px" value="Adam Multilingual, Samuel Multilingual, Christopher Multilingual, Fable Turbo Multilingual"></div>
+      <div id="ccJob"></div><div id="ccSamples"></div></div>
     <div style="margin-top:14px;padding:10px;border:1px dashed #8886;border-radius:8px">
       <b style="font-size:13px">🤖 Nhờ AI agent đọc lại cho tự nhiên hơn</b>
       <p class="muted" style="font-size:12px;margin:4px 0 8px">Agent đọc cả kịch bản như một "thám tử ẩm thực" rồi quyết định: đọc liền mạch cụm 2–3 câu,
@@ -485,6 +503,7 @@ async function renderVoiceCard(hasScript) {
         <button onclick="renderAgentVoices()" title="Agent làm xong thì bấm để hiện bản giọng mới bên dưới">↻ Xem kết quả</button></div></div>
     <div id="agentVoiceJob"></div><div id="agentVoices"></div>`;
   renderAgentVoices();
+  api('/api/clipchamp').then(d => { const dl = $('#cc_voices'); if (dl) dl.innerHTML = d.voices.map(v => `<option value="${esc(v)}">`).join(''); }).catch(() => {});
   $('#v_agent').value = localStorage.getItem('vg_vagent') || '';
   $('#v_agent').addEventListener('change', e => localStorage.setItem('vg_vagent', e.target.value));
   $('#v_lang').value = c.lang; $('#v_loudness').value = String(Math.round(c.loudness)); $('#v_delivery').value = c.delivery;
@@ -523,6 +542,29 @@ async function playSample() {
     S.sampleAudio.onended = () => { if (id === S.sampleId && $('#v_stop')) $('#v_stop').hidden = true; };
     S.sampleAudio.play();
   } catch (e) { toast(e.message); if (id === S.sampleId && $('#v_stop')) $('#v_stop').hidden = true; }
+}
+async function clipchampVoices() {
+  if ($('#iScript') && $('#iScript').value.trim()) await saveScriptText();
+  const voice = $('#cc_voice').value.trim(), pace = +$('#cc_pace').value || 1;
+  localStorage.setItem('vg_ccvoice', voice); localStorage.setItem('vg_ccpace', pace);
+  try {
+    const job = await api(`${P()}/clipchamp/voices`, {method: 'POST', json: {voice, pace, polish: $('#cc_polish').value,
+      parts: $('#cc_parts').value.trim(), force: $('#cc_force').checked}});
+    watchJob(job, '#ccJob', () => { toast('Xong giọng Clipchamp → nghe so sánh bên dưới'); renderAgentVoices(); });
+  } catch (e) { toast(e.message); }
+}
+async function clipchampSamples() {
+  const voices = $('#cc_try').value.split(',').map(x => x.trim()).filter(Boolean);
+  const text = ($('#v_text') && $('#v_text').value.trim()) || 'What does a ripe mango smell like? Sweet, with a hint of flowers.';
+  $('#ccSamples').innerHTML = '';
+  try {
+    const job = await api(`${P()}/clipchamp/samples`, {method: 'POST', json: {voices, text}});
+    watchJob(job, '#ccJob', j => {
+      $('#ccSamples').innerHTML = `<table style="margin-top:6px">${(j.result || []).map(x => `<tr><td>${esc(x.voice)}</td>
+        <td><audio controls preload="none" src="${x.url}" style="height:30px;vertical-align:middle"></audio></td>
+        <td><button onclick="$('#cc_voice').value=${esc(JSON.stringify(x.voice))};localStorage.setItem('vg_ccvoice',$('#cc_voice').value);toast('Chọn ' + $('#cc_voice').value)">Dùng giọng này</button></td></tr>`).join('')}</table>`;
+    });
+  } catch (e) { toast(e.message); }
 }
 async function genVoices() {
   if ($('#iScript') && $('#iScript').value.trim()) await saveScriptText();
@@ -630,7 +672,18 @@ async function renderScenes() {
   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Hình ảnh: ${have}/${all.length} ảnh</h2>
     <div class="progress" style="flex:1;min-width:120px;max-width:300px;margin:0"><div style="width:${have / all.length * 100}%"></div></div></div>
     <div class="fields"><label>Style chung cho ảnh AI</label>
-      <input id="style" value="${esc(st.style)}" onchange="api('${P()}/style',{method:'PUT',json:{style:this.value}})"></div>
+      <div class="row" style="gap:6px;flex-wrap:nowrap;align-items:flex-start"><select id="stylePreset" onchange="pickStyle(this.value)" style="max-width:260px" title="Chọn style có sẵn, hoặc tự viết ở ô bên cạnh">
+        <option value="">— tự viết —</option></select>
+      <textarea id="style" rows="3" style="flex:1;min-width:0;resize:vertical;line-height:1.45" onchange="saveStyle(this.value)" placeholder="mô tả style bằng tiếng Anh, vd: vintage gouache poster, warm muted palette">${esc(st.style)}</textarea></div></div>
+    <div class="research" id="anchorBox" style="margin-top:8px">
+      <b>🎨 Ảnh mẫu style</b> <span class="muted" style="font-size:12px">— mọi ảnh <b>Google Flow</b> lấy ảnh này làm tham chiếu (màu, ánh sáng, nét vẽ) để cả video cùng một kiểu, nhân vật giữ dáng.
+        Tạo bằng Flow theo style ở trên, hoặc tải lên ảnh của anh (poster, khung hình phim…).</span>
+      <div class="row" style="margin-top:6px;align-items:flex-start"><div id="anchorImg"></div>
+        <div style="flex:1;min-width:240px"><input id="anchorSubj" placeholder="cảnh cho ảnh mẫu (trống = prompt cảnh đầu tiên)" style="width:100%">
+          <div class="row" style="margin-top:6px"><button onclick="makeAnchor()">🎨 Tạo ảnh mẫu bằng Flow</button>
+            <label style="cursor:pointer;padding:6px 12px;border:1px solid #8886;border-radius:6px;font-size:13px">⬆ Tải ảnh lên<input type="file" accept="image/*" hidden onchange="uploadAnchor(this.files[0])"></label>
+            <button id="anchorDel" onclick="delAnchor()" hidden>✕ Bỏ ảnh mẫu</button></div>
+          <div id="anchorJob"></div></div></div></div>
     <div class="research">
       <b>🔎 AI nghiên cứu cảnh</b> <span class="muted" style="font-size:12px">— AI đọc lời từng cảnh (có tìm web), viết lại
         <b>từ khoá tìm ảnh thật</b> + <b>prompt AI có đủ bối cảnh</b> (thời kỳ, nơi chốn, nhân vật, trang phục, ánh sáng).</span>
@@ -649,6 +702,11 @@ async function renderScenes() {
       ${Object.entries(src).map(([k, v]) => `<label title="${v.enabled ? '' : 'cần ' + v.needs.join(' + ')}">
         <input type="checkbox" class="autoSrc" value="${k}" ${!v.enabled ? 'disabled' : savedOrder.includes(k) ? 'checked' : ''}>
         ${esc(v.label)} ${v.enabled ? '' : keyLink(v.needs, v.label, 'async()=>{S.settings=await api(\'/api/settings\');refresh()}')}</label>`).join('')}
+      <div class="row" style="margin-top:8px"><button class="primary" onclick="flowFill()" ${src.flow ? '' : 'disabled'} title="Tạo mọi ảnh còn thiếu bằng Google Flow, theo style + ảnh mẫu. Nghỉ 40–80s giữa các ảnh, thỉnh thoảng nghỉ dài 5–15 phút như người dùng; lỗi đầu tiên là dừng">🍌 Tạo mọi ảnh thiếu bằng Flow</button>
+        <button onclick="flowRestyle()" ${src.flow ? '' : 'disabled'} title="Tạo lại MỌI ảnh bằng Flow theo style + ảnh mẫu hiện tại. Ảnh cũ được cất vào pics/_old/. Dừng giữa chừng rồi bấm lại thì làm tiếp, bỏ qua ảnh đã làm với style này">🍌 Tạo lại tất cả bằng Flow</button>
+        <span class="muted" style="font-size:12px">~1–2 phút mỗi ảnh (giãn nhịp để Flow không báo bất thường) · có thể để chạy và làm việc khác</span></div>
+      <div class="row" style="margin-top:6px"><button onclick="clipsPartStarts()" ${src.flow ? '' : 'disabled'} title="Flow (Veo) làm clip động 8s cho ảnh đầu tiên của mỗi part (chưa có clip). 5 credit mỗi clip">🎬 Clip động cho cảnh mở đầu mỗi part</button>
+        <span class="muted" style="font-size:12px">${st.plan.parts.length} part ≈ ${st.plan.parts.length * 5} credit · clip lẻ: nút 🎬 ở từng cảnh · ${all.filter(x => x.clip).length} ô đang có clip</span></div>
       <div class="row" style="margin-top:8px"><button class="primary" onclick="autofill(false)">⚡ Auto-fill ảnh thiếu</button>
       <button onclick="autofill(true)">Làm lại tất cả</button></div>
       <div class="row" style="margin-top:8px"><span class="muted">🧩 Chia ý + minh hoạ cho mọi cảnh, tự chọn ảnh thật tốt nhất:</span>
@@ -669,6 +727,7 @@ async function renderScenes() {
     ${p.scenes.map(s => sceneCard(p, s)).join('')}`).join('')}`;
   try { const v = localStorage.getItem('vg_rs'); if (v) $('#rsSite').value = v; } catch {}
   try { const v = localStorage.getItem('vg_sug'); if (v && $('#saSite')) $('#saSite').value = v; } catch {}
+  loadStyles();
 }
 const baseId = id => id.replace(/_\d+$/, '');
 S.sel = {};  // scene id -> selected image slot (1-based)
@@ -690,7 +749,7 @@ function sceneCard(p, s) {
         ondragleave="this.classList.remove('over')" ondrop="dropOnScene(event,'${sh.id}')"
         ${sh.image ? `onclick="viewImg('${sh.id}')" style="cursor:zoom-in"` : ''}>
         ${sh.image ? framedImg(sh) : 'chưa có ảnh<br><small>kéo thả / rê chuột vào + Ctrl+V</small>'}
-        <span class="sid">${sh.id}${sh.framing ? ' · ✂ ' + (FIT_LABEL[sh.framing.fit] || '') + (sh.framing.effect ? ' · ' + sh.framing.effect : '') : ''}</span>${n > 1 ? `<span class="badge">ảnh ${j}/${n} · ${per.toFixed(1)}s</span>` : ''}</div>
+        <span class="sid">${sh.clip ? '🎬 ' : ''}${sh.id}${sh.framing ? ' · ✂ ' + (FIT_LABEL[sh.framing.fit] || '') + (sh.framing.effect ? ' · ' + sh.framing.effect : '') : ''}</span>${n > 1 ? `<span class="badge">ảnh ${j}/${n} · ${per.toFixed(1)}s</span>` : ''}</div>
       <div class="strip">${s.shots.map((x, k) => `<button class="mini ${k + 1 === j ? 'on' : ''}" title="${x.id}"
           onclick="selShot('${s.id}',${k + 1})">${x.image ? `<img src="${x.image}" loading="lazy">` : k + 1}</button>`).join('')}
         <button class="mini add" title="Thêm 1 ảnh cho cảnh này (chia đều thời lượng)" onclick="addShot('${s.id}',${n})">＋</button></div>
@@ -719,6 +778,9 @@ function sceneCard(p, s) {
         <button onclick="uploadScene('${sh.id}')">⬆ Tải ảnh lên</button>
         ${sh.image ? `<button onclick="openFrame('${sh.id}')" title="Chọn vùng ảnh hiển thị, nền mờ, lia toàn ảnh, hiệu ứng riêng">✂ Khung hình</button>
           <button onclick="delImg('${sh.id}')">✕ Xoá ảnh</button>` : ''}
+        ${sh.image ? (sh.clip ? `<button onclick="window.open('${sh.clip}')" title="Clip động render sẽ dùng thay ảnh tĩnh">🎬 Xem clip</button>
+          <button onclick="clipShot('${sh.id}')" title="Làm lại clip (5 credit Flow)">↻ Clip</button><button onclick="delClip('${sh.id}')">✕ Bỏ clip</button>`
+          : `<button onclick="clipShot('${sh.id}')" title="Flow (Veo 3.1 Lite) biến ảnh này thành clip động 8s; render dùng clip thay ảnh tĩnh. 5 credit Flow">🎬 Clip động</button>`) : ''}
         ${n > 1 ? `<button onclick="removeShot('${s.id}',${j})" title="Bỏ ô ảnh này, cảnh còn ${n - 1} ảnh">− Bỏ ô ảnh ${j}</button>` : ''}
       </div></div></div>`;
 }
@@ -877,6 +939,63 @@ function uploadScene(sid) {
   inp.onchange = async () => { const fd = new FormData(); fd.append('file', inp.files[0]);
     await api(`${P()}/scene/${sid}/upload`, {method: 'POST', body: fd}); refreshScene(sid); };
   inp.click();
+}
+async function loadStyles() {
+  const sel = $('#stylePreset'); if (!sel) return;
+  S.imgStyles = S.imgStyles || await api('/api/image_styles').catch(() => []);
+  sel.innerHTML = '<option value="">— tự viết —</option>' + S.imgStyles.map(x => `<option value="${x.id}">${esc(x.label)}</option>`).join('');
+  const ta = $('#style'), fit = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 240) + 'px'; };
+  fit(); ta.oninput = fit;
+  const cur = $('#style').value.trim(), hit = S.imgStyles.find(x => x.style === cur);
+  sel.value = hit ? hit.id : '';
+  renderAnchor(await api(`${P()}/style_anchor`).catch(() => ({})));
+}
+async function saveStyle(v) { await api(`${P()}/style`, {method: 'PUT', json: {style: v}}); S.state.style = v; toast('Đã lưu style'); }
+function pickStyle(id) {
+  const x = (S.imgStyles || []).find(x => x.id === id); if (!x) return;
+  $('#style').value = x.style; $('#style').oninput && $('#style').oninput(); saveStyle(x.style);
+  toast('Đổi style → nên tạo lại ảnh mẫu cho khớp');
+}
+function renderAnchor(a) {
+  const box = $('#anchorImg'); if (!box) return;
+  box.innerHTML = a && a.exists ? `<a href="${a.url}" target="_blank"><img src="${a.url}" style="width:220px;border-radius:6px;display:block"></a>`
+    : '<div class="muted" style="width:220px;height:124px;border:1px dashed #8886;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px">chưa có ảnh mẫu</div>';
+  $('#anchorDel').hidden = !(a && a.exists);
+}
+async function makeAnchor() {
+  try { const job = await api(`${P()}/style_anchor/generate`, {method: 'POST', json: {subject: $('#anchorSubj').value.trim()}});
+        watchJob(job, '#anchorJob', j => { renderAnchor(j.result); toast('Xong ảnh mẫu style'); }); } catch (e) { toast(e.message); }
+}
+async function uploadAnchor(f) {
+  if (!f) return; const fd = new FormData(); fd.append('file', f);
+  const r = await fetch(`${P()}/style_anchor/upload`, {method: 'POST', body: fd});
+  if (!r.ok) return toast((await r.json().catch(() => ({}))).detail || 'Lỗi tải ảnh');
+  renderAnchor(await r.json()); toast('Đã đặt ảnh mẫu');
+}
+async function delAnchor() { renderAnchor(await api(`${P()}/style_anchor`, {method: 'DELETE'})); }
+async function clipShot(sid) {
+  const motion = prompt(`Chuyển động cho clip ${sid} (tiếng Anh, trống = camera đẩy chậm + chuyển động nhẹ). Tốn 5 credit Flow.`, '');
+  if (motion === null) return;
+  try { const job = await api(`${P()}/scene/${sid}/clip`, {method: 'POST', json: {motion}});
+        watchJob(job, '#jobBox', () => { toast('Xong clip ' + sid); renderAfter(); }); $('#jobBox').scrollIntoView({behavior: 'smooth', block: 'center'}); }
+  catch (e) { toast(e.message); }
+}
+async function delClip(sid) { await api(`${P()}/scene/${sid}/clip`, {method: 'DELETE'}); toast('Đã bỏ clip ' + sid); renderAfter(); }
+async function clipsPartStarts() {
+  const motion = prompt('Chuyển động chung cho các clip (tiếng Anh, trống = camera đẩy chậm + chuyển động nhẹ). Mỗi clip 5 credit Flow.', '');
+  if (motion === null) return;
+  try { const job = await api(`${P()}/clips`, {method: 'POST', json: {which: 'part_starts', motion}});
+        watchJob(job, '#jobBox', () => { toast('Xong clip'); renderAfter(); }); } catch (e) { toast(e.message); }
+}
+async function flowFill() {
+  try { const job = await api(`${P()}/autofill`, {method: 'POST', json: {sources: ['flow'], overwrite: false}});
+        watchJob(job, '#jobBox', () => { toast('Flow tạo ảnh xong'); renderAfter(); }); } catch (e) { toast(e.message); }
+}
+async function flowRestyle() {
+  const n = S.state.plan.parts.reduce((a, pt) => a + pt.scenes.reduce((b, s) => b + s.shots.length, 0), 0);
+  if (!confirm(`Tạo lại tất cả ${n} ảnh bằng Flow theo style hiện tại?\n~1–2 phút mỗi ảnh + nghỉ dài (≈ ${(n * 1.7 / 60).toFixed(1)} giờ). Ảnh cũ cất vào pics/_old/. Dừng được bất cứ lúc nào, bấm lại sẽ làm tiếp.`)) return;
+  try { const job = await api(`${P()}/autofill`, {method: 'POST', json: {sources: ['flow'], restyle: true}});
+        watchJob(job, '#jobBox', () => { toast('Flow tạo lại ảnh xong'); renderAfter(); }); } catch (e) { toast(e.message); }
 }
 async function autofill(overwrite) {
   const order = [...document.querySelectorAll('.autoSrc:checked')].map(i => i.value);
@@ -1976,7 +2095,7 @@ async function renderAgentVoices() {
   const box = $('#agentVoices'); if (!box || !S.project) return;
   const list = await api(`${P()}/agent_voices`);
   box.innerHTML = `<div id="voiceApplyState"></div>` + list.map(v => `<div style="margin-top:10px;padding:10px;border:1px solid #3333;border-radius:8px">
-      <b>Giọng do ${esc(v.label)} chỉnh</b> — nghe so sánh từng part rồi chọn
+      <b>${v.agent === 'clipchamp' ? 'Giọng Clipchamp' : `Giọng do ${esc(v.label)} chỉnh`}</b> — nghe so sánh từng part rồi chọn
       <div class="row" style="margin-top:6px">
         <button onclick="playAllVoices(this,'New','${v.agent}')" title="Nghe liền part 1 → hết bằng bản giọng mới">▶ Nghe cả bài (bản mới)</button>
         ${v.parts.some(x => x.current) ? `<button onclick="playAllVoices(this,'Cur','${v.agent}')" title="Nghe liền part 1 → hết bằng giọng đang dùng">▶ Nghe cả bài (đang dùng)</button>` : ''}</div>

@@ -1,5 +1,5 @@
 {
-  "style": "photorealistic cinematic film still, shot on 35mm film, natural light, realistic skin texture and fabric, authentic period costumes and props, shallow depth of field, warm natural colour grading, looks like a high-budget historical drama, 16:9, not a painting, not an illustration, not a 3D render, not CGI, no text, no letters, no logos, no watermark",
+  "style": "Flat 2D vector character illustration of [SUBJECT], modern Adobe Illustrator educational explainer style. Lineless outer silhouette with razor-sharp Bézier edges; thin, uniform dark interior lines strictly for garment pleats, trim motifs, and minimalist facial features. Solid flat color fills, matte finish, zero texture or gradients. Minimal hard-edged 2-tone cel shading only under the chin, along inner limbs, and inside layered drapery folds. Simplified cartoon proportions, symmetrical front-facing standing pose, small dark oval eyes, thick block eyebrows, minimal line nose and neutral mouth. Limited palette of deep crimson, dark maroon, flat gold, crisp white trim, and warm peach skin; full-body isolated on solid #FFFFFF white background, no cast shadow.",
   "scenes": {
     "p01_s01": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak sits by a small campfire on a wet Roman road at dusk and lifts a piece of food to his mouth",
     "p01_s02": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak wraps a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts in cloth and packs it into his leather marching bag",
@@ -103,7 +103,9 @@
     "p14_s03": "Store it according to its packaging. Refrigerate homemade versions when needed.",
     "p15_s01": "Remember that man struggling to cut his Christmas fruitcake? The knife barely moved.",
     "p15_s02": "It's the result of centuries of ingredients, migration, and changing tastes. So next time you meet a fruitcake, try one small thing.",
-    "p15_s03": "It's a piece of food history. Have you ever eaten fruitcake at Christmas?"
+    "p15_s03": "It's a piece of food history. Have you ever eaten fruitcake at Christmas?",
+    "p04_s04": "Fruit became a sign of wealth, not just a source of sweetness. And this wasn't simply about taste.",
+    "p14_s04": "Refrigerate homemade versions when needed. And here's a useful trick: let a slice reach room temperature before eating."
   },
   "shots": {
     "p01_s01": 2,
@@ -438,5 +440,6 @@
       "text": "KEEP IT SEALED",
       "sub": ""
     }
-  }
+  },
+  "queries": {}
 }

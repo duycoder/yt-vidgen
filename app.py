@@ -6,6 +6,7 @@ import io
 import sys
 import json
 import re
+import shutil
 import threading
 import time
 import traceback
@@ -21,6 +22,8 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 import agents
+import clipchamp
+import flow_images
 import anim
 import shorts
 import sources
@@ -96,6 +99,7 @@ def gen_prompt(pr, sid, topic=""):
     said = pr.get("shot_text", {}).get(sid, "").strip()
     idea = prompt_for(pr, sid).strip().rstrip(".")
     style = re.sub(r",?\s*\b16:9\b", "", pr["style"]).strip().rstrip(".")  # the shape is asked for separately
+    style = style.replace("[SUBJECT]", "the subject described here")
     if not said:
         return f"{idea}. Style: {style}. Sharp focus, highest resolution, landscape."
     base, k = (sid.rsplit("_", 1) if re.search(r"_s\d+_\d+$", sid) else (sid, "1"))
@@ -157,7 +161,7 @@ LOCK = threading.Lock()  # one heavy job at a time (vidgen.log is global)
 JOB_LABEL = {"plan": "phân cảnh", "generate": "tạo ảnh AI", "autofill": "auto-fill ảnh", "preview": "render nháp",
              "render": "render video", "ideas": "gợi ý chủ đề", "youtube": "kiểm tra YouTube", "script": "viết kịch bản",
              "prompts": "AI nghiên cứu cảnh", "suggest": "AI gợi ý ảnh", "segment": "chia ý", "voices": "tạo giọng đọc",
-             "thumbnail": "tạo thumbnail", "tags": "tạo tags", "director": "soạn chỉ đạo dựng", "agent": "AI agent", "short": "Shorts", "tiktok": "TikTok",
+             "thumbnail": "tạo thumbnail", "tags": "tạo tags", "director": "soạn chỉ đạo dựng", "agent": "AI agent", "clipchamp": "giọng Clipchamp", "short": "Shorts", "tiktok": "TikTok",
              "thumb_hooks": "gợi ý hook", "thumb_chars": "gợi ý nhân vật"}
 
 
@@ -324,6 +328,7 @@ def project_state(name: str):
                     s["shots"].append(dict(id=slot, prompt=pr["scenes"].get(slot, "") if slot != s["id"] else s["prompt"],
                                            image=f"/files/{name}/pics/{im.name}?v={int(im.stat().st_mtime)}" if im else None,
                                            credit=cr.get(slot) if im else None,
+                                           clip=(lambda c: f"/files/{name}/pics/{c.name}?v={int(c.stat().st_mtime)}" if c else None)(vidgen.find_clip(p / "pics", slot)),
                                            framing=pr.get("framing", {}).get(slot),
                                            auto=vidgen.default_framing(im, 1920, 1080) if im else None, **info))
     video = p / "output" / "video.mp4"
@@ -398,6 +403,118 @@ def run_plan(name: str, opts: dict = Body(default={})):
     p = proj_dir(name)
     args = SimpleNamespace(**{**PLAN_DEFAULTS, **{k: v for k, v in opts.items() if k in PLAN_DEFAULTS}})
     return start_job("plan", lambda job, emit: vidgen.cmd_plan(p, args))
+
+
+@app.post("/api/projects/{name}/scene/{slot}/clip")
+def make_clip(name: str, slot: str, body: dict = Body(default={})):
+    """Flow (Veo) turns the shot's picture into an 8 s moving clip -> pics/<slot>.mp4, used by the render. 5 credits."""
+    p = proj_dir(name)
+    if not vidgen.find_image(p / "pics", slot):
+        raise HTTPException(400, "ô này chưa có ảnh")
+    motion = str(body.get("motion") or "").strip()
+
+    def work(job, emit):
+        emit(f"{slot}: Flow (Veo) làm clip 8s từ ảnh — {motion or 'camera đẩy chậm, chuyển động nhẹ'}")
+        flow_images.make_clip(p, slot, motion, {**keys(), "_CANCEL": lambda: job["cancel"]}, emit,
+                              prompts_of(p).get("aspect") or "16:9")
+        emit(f"{slot}: ✓ clip đã lưu, render sẽ dùng clip thay ảnh tĩnh")
+
+    return start_job("generate", work, key=f"clip:{name}:{slot}", heavy=False)
+
+
+@app.post("/api/projects/{name}/clips")
+def make_clips(name: str, body: dict = Body(default={})):
+    """Clips for several shots in a row (opts.slots, or opts.which="part_starts": the first shot of every part)."""
+    p = proj_dir(name)
+    state = project_state(name)
+    if not state.get("plan"):
+        raise HTTPException(400, "chưa phân cảnh")
+    slots = [str(x) for x in body.get("slots") or []]
+    if body.get("which") == "part_starts":
+        slots = [part["scenes"][0]["shots"][0]["id"] for part in state["plan"]["parts"] if part["scenes"]]
+    slots = [x for x in slots if vidgen.find_image(p / "pics", x) and (body.get("redo") or not vidgen.find_clip(p / "pics", x))]
+    if not slots:
+        raise HTTPException(400, "không có ô nào cần làm clip (chưa có ảnh, hoặc đã có clip)")
+    motion = str(body.get("motion") or "").strip()
+
+    def work(job, emit):
+        emit(f"Flow (Veo) làm {len(slots)} clip, ~{5 * len(slots)} credit, nghỉ 40–80s giữa các clip: {', '.join(slots)}")
+        k = {**keys(), "_CANCEL": lambda: job["cancel"]}
+        for i, slot in enumerate(slots):
+            if job["cancel"]:
+                break
+            emit(f"{slot} ({i + 1}/{len(slots)})…")
+            flow_images.make_clip(p, slot, motion, k, emit, prompts_of(p).get("aspect") or "16:9")
+            emit(f"{slot}: ✓")
+            job["progress"] = (i + 1) / len(slots)
+
+    return start_job("generate", work, key=f"clips:{name}", heavy=False)
+
+
+@app.delete("/api/projects/{name}/scene/{slot}/clip")
+def delete_clip(name: str, slot: str):
+    p = proj_dir(name)
+    c = vidgen.find_clip(p / "pics", slot)
+    if c:
+        c.rename(c.with_name(f"{c.stem}.{int(time.time())}.bak{c.suffix}"))
+    return {"ok": True}
+
+
+@app.get("/api/image_styles")
+def image_styles():
+    return [dict(id=k, label=v[0], style=v[1]) for k, v in flow_images.STYLES.items()]
+
+
+def anchor_info(name, p):
+    f = flow_images.anchor_path(p)
+    return {"exists": f.exists(),
+            "url": f"/files/{name}/output/style_anchor.jpg?v={int(f.stat().st_mtime)}" if f.exists() else None}
+
+
+@app.get("/api/projects/{name}/style_anchor")
+def style_anchor(name: str):
+    return anchor_info(name, proj_dir(name))
+
+
+@app.post("/api/projects/{name}/style_anchor/generate")
+def style_anchor_generate(name: str, body: dict = Body(default={})):
+    """Flow makes one picture in the project's style; every later Flow picture uses it as the look reference."""
+    p = proj_dir(name)
+    pr = prompts_of(p)
+    subject = str(body.get("subject") or "").strip() or next(iter(pr.get("scenes", {}).values()), "") or p.name
+
+    def work(job, emit):
+        emit(f"Flow tạo ảnh mẫu style: {subject[:200]}")
+        flow_images.make_anchor(p, pr["style"], subject, {**keys(), "_CANCEL": lambda: job["cancel"]}, emit,
+                                pr.get("aspect") or "16:9")
+        job["result"] = anchor_info(name, p)
+        emit("✓ xong — mọi ảnh Flow sau sẽ theo ảnh mẫu này")
+
+    return start_job("generate", work, key=f"anchor:{name}")
+
+
+@app.post("/api/projects/{name}/style_anchor/upload")
+async def style_anchor_upload(name: str, file: UploadFile = File(...)):
+    """Your own picture as the style reference (a poster, a frame from a film...)."""
+    p = proj_dir(name)
+    from PIL import Image
+    import io
+    dest = flow_images.anchor_path(p)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        Image.open(io.BytesIO(await file.read())).convert("RGB").save(dest, quality=92)
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(400, f"không đọc được ảnh: {e}")
+    return anchor_info(name, p)
+
+
+@app.delete("/api/projects/{name}/style_anchor")
+def style_anchor_delete(name: str):
+    p = proj_dir(name)
+    f = flow_images.anchor_path(p)
+    if f.exists():
+        f.rename(f.with_name(f"style_anchor.{int(time.time())}.bak.jpg"))
+    return anchor_info(name, p)
 
 
 @app.put("/api/projects/{name}/style")
@@ -708,7 +825,7 @@ def generate(name: str, sid: str, source: str = Body(..., embed=True), aspect: s
     def work(job, emit):
         emit(f"{sid}: {source}, khổ {aspect}")
         emit(f"prompt: {prompt}")
-        data = sources.generate(source, prompt, {**keys(), "_ASPECT": aspect, "_CANCEL": lambda: job["cancel"]})
+        data = sources.generate(source, prompt, {**keys(), "_ASPECT": aspect, "_CANCEL": lambda: job["cancel"], "_PROJECT": p})
         save_image(p, sid, data, {"source": source, "title": "AI generated", "license": "AI generated",
                                   "prompt": prompt})
         emit(f"{sid}: saved")
@@ -759,6 +876,9 @@ def autofill(name: str, opts: dict = Body(...)):
     """For every scene without an image, try the chosen sources in order; take the first good landscape image."""
     p = proj_dir(name)
     order, overwrite = opts.get("sources", ["wikimedia", "openverse"]), opts.get("overwrite", False)
+    # "restyle": redo every image with the current style, skipping ones an AI already made in this style
+    # (so a stopped run resumes); replaced images are kept in pics/_old/
+    restyle = bool(opts.get("restyle"))
 
     def work(job, emit):
         state = project_state(name)
@@ -769,22 +889,33 @@ def autofill(name: str, opts: dict = Body(...)):
         k = keys()
         cache = {}  # (source, query) -> candidates, so extra slots of a scene take the next result
         k["_CANCEL"] = lambda: job["cancel"]
+        k["_PROJECT"] = p
         for i, (s, sh, j) in enumerate(slots):
             if job["cancel"]:
                 break
             job["progress"] = i / len(slots)
-            if sh["image"] and not overwrite:
+            if sh["image"] and restyle:
+                cr = credits_of(p).get(sh["id"], {})
+                if cr.get("source") in order and cr.get("style") == state["style"]:
+                    continue
+            elif sh["image"] and not overwrite:
                 continue
             done = False
             for src in order:
                 meta = sources.SOURCES[src]
                 try:
                     if meta["kind"] == "ai":
-                        prompt = f"{sh['prompt'] or s['prompt']}. {state['style']}"
+                        prompt = flow_images.with_style(sh['prompt'] or s['prompt'], state['style'])
                         if j > 1 and not sh["prompt"]:
                             prompt += " Different composition and camera angle from the previous shot."
-                        save_image(p, sh["id"], sources.generate(src, prompt, k),
-                                   {"source": src, "title": "AI generated", "license": "AI generated"})
+                        data = sources.generate(src, prompt, k)
+                        if restyle and sh["image"]:
+                            old = vidgen.find_image(p / "pics", sh["id"])
+                            if old:
+                                (p / "pics" / "_old").mkdir(exist_ok=True)
+                                shutil.copy2(old, p / "pics" / "_old" / old.name)
+                        save_image(p, sh["id"], data, {"source": src, "title": "AI generated",
+                                                       "license": "AI generated", "style": state["style"]})
                         emit(f"{sh['id']}: AI image from {src}")
                         done = True
                         break
@@ -801,6 +932,9 @@ def autofill(name: str, opts: dict = Body(...)):
                     emit(f"{sh['id']}: [{src}] {c['title'][:60]}")
                     done = True
                     break
+                except flow_images.FlowStop as e:
+                    emit(f"{sh['id']}: ■ {e}")
+                    raise
                 except Exception as e:  # noqa: BLE001
                     emit(f"{sh['id']}: {src} failed: {e}")
             if not done:
@@ -1373,12 +1507,16 @@ def tiktok_agent(name: str, eid: str, body: dict = Body(default={})):
     return start_job("agent", work, key=f"agent:tiktok:{name}:{eid}", heavy=False)
 
 
+# voices to compare and adopt: the agents' takes plus voices_clipchamp/ (Clipchamp text-to-speech)
+VOICE_SOURCES = {**agents.AGENTS, "clipchamp": "Clipchamp"}
+
+
 @app.get("/api/projects/{name}/agent_voices")
 def agent_voices(name: str):
     """Voices made by agents (voices_<agent>/part N.m4a) next to the current ones, to compare before adopting."""
     p = proj_dir(name)
     out = []
-    for a in agents.AGENTS:
+    for a in VOICE_SOURCES:
         d = p / agents.voice_dir(a)
         files = {int(m.group(1)): f for f in d.glob("part *.m4a") for m in [re.match(r"part (\d+)\.m4a$", f.name)] if m} if d.is_dir() else {}
         if not files:
@@ -1392,9 +1530,66 @@ def agent_voices(name: str):
                              secs=round(vidgen.duration(f), 1),
                              current=f"/files/{name}/voices/{cur.name}?v={int(cur.stat().st_mtime)}" if cur else None))
         notes = d / "notes.md"
-        out.append(dict(agent=a, label=agents.AGENTS[a], parts=rows,
+        out.append(dict(agent=a, label=VOICE_SOURCES[a], parts=rows,
                         notes=notes.read_text(encoding="utf-8")[:4000] if notes.exists() else ""))
     return out
+
+
+# ----------------------------------------------------------------- Clipchamp voices (voices_clipchamp/)
+@app.get("/api/clipchamp")
+def clipchamp_info():
+    return {"voices": clipchamp.VOICES, "default": clipchamp.DEFAULT_VOICE}
+
+
+@app.post("/api/projects/{name}/clipchamp/voices")
+def clipchamp_voices(name: str, opts: dict = Body(default={})):
+    """Clipchamp reads every part (or opts.parts "3" / "2-5") -> voices_clipchamp/part N.m4a, shown in the comparison."""
+    p = proj_dir(name)
+    if not (p / "texts").exists() or not any((p / "texts").glob("*.md")):
+        raise HTTPException(400, "chưa có kịch bản")
+    voice = str(opts.get("voice") or clipchamp.DEFAULT_VOICE).strip()
+    pace = float(opts["pace"]) if opts.get("pace") not in (None, "", 1, 1.0, "1") else None
+    if pace is not None and not 0.5 <= pace <= 2:
+        raise HTTPException(400, "pace 0.5-2")
+    site = opts.get("polish") or None
+    if site and site not in AI_SITES:
+        raise HTTPException(400, "polish must be " + "/".join(AI_SITES))
+    rng = None
+    if str(opts.get("parts") or "").strip():
+        m = re.fullmatch(r"\s*(\d+)\s*(?:-\s*(\d+))?\s*", str(opts["parts"]))
+        if not m:
+            raise HTTPException(400, "parts: 3 hoặc 2-5")
+        rng = (int(m.group(1)), int(m.group(2) or m.group(1)))
+    total = len(vidgen.parse_script(next((p / "texts").glob("*.md"))))
+    count = (rng[1] - rng[0] + 1) if rng else total
+
+    def work(job, emit):
+        def part_done(n):
+            job["progress"] = min(0.95, job["progress"] + 0.9 / max(1, count))
+        done = clipchamp.run(p, voice, rng, pace, site, {**keys(), "_CANCEL": lambda: job["cancel"]},
+                             bool(opts.get("force")), emit, lambda: job["cancel"], part_done)
+        emit(f"✓ xong {len(done)} file giọng trong voices_clipchamp/ — nghe và chọn ở khung so sánh bên dưới")
+
+    return start_job("clipchamp", work, key=f"clipchamp:{name}", heavy=False)
+
+
+@app.post("/api/projects/{name}/clipchamp/samples")
+def clipchamp_samples(name: str, body: dict = Body(default={})):
+    """One text read by several Clipchamp voices -> voices_clipchamp/samples/; the job result lists their URLs."""
+    p = proj_dir(name)
+    voices = [str(v).strip() for v in body.get("voices") or [] if str(v).strip()][:8] or [clipchamp.DEFAULT_VOICE]
+    text = str(body.get("text") or "").strip()[:1500]
+    if not text:
+        raise HTTPException(400, "cần đoạn chữ để đọc thử")
+
+    def work(job, emit):
+        emit(f"Clipchamp đọc thử {len(voices)} giọng…")
+        names = clipchamp.samples(p, voices, text, emit, lambda: job["cancel"])
+        job["result"] = [dict(voice=v, url=f"/files/{name}/{clipchamp.DIR}/samples/{f}?v={int(time.time())}")
+                         for v, f in zip(voices, names)]
+        emit("✓ xong — nghe bên dưới")
+
+    return start_job("clipchamp", work, key=f"clipchamp:{name}", heavy=False)
 
 
 @app.get("/api/projects/{name}/story_voice")
@@ -1403,7 +1598,7 @@ def story_voice(name: str, src: str = "voices", gap: float = 1.5):
     silence between parts. No plan, pictures or video needed. src = voices (in use) or voices_<agent>.
     Cached in output/_story_<src>.m4a until a voice file or the gap changes."""
     p = proj_dir(name)
-    if src != "voices" and src not in {agents.voice_dir(a) for a in agents.AGENTS}:
+    if src != "voices" and src not in {agents.voice_dir(a) for a in VOICE_SOURCES}:
         raise HTTPException(400, "unknown voice folder")
     vdir = p / src
     nums = sorted({int(m.group(1)) for f in (vdir.iterdir() if vdir.is_dir() else [])
@@ -1484,7 +1679,7 @@ def revert_voices(name: str, body: dict = Body(default={})):
 @app.post("/api/projects/{name}/agent_voices/{agent}/apply")
 def apply_agent_voices(name: str, agent: str, body: dict = Body(default={})):
     """Use the agent's voices: current ones go to voices/_old, then the scenes are re-planned on the new timing."""
-    if agent not in agents.AGENTS:
+    if agent not in VOICE_SOURCES:
         raise HTTPException(400, "unknown agent")
     p = proj_dir(name)
     d = p / agents.voice_dir(agent)
@@ -2985,10 +3180,13 @@ def generate_all(name: str, sid: str, opts: dict = Body(...)):
             prompt = gen_prompt(pr, slot, p.name)
             emit(f"{slot} ({i + 1}/{len(slots)}): {source}, khổ {aspect}")
             try:
-                data = sources.generate(source, prompt, {**keys(), "_ASPECT": aspect, "_CANCEL": lambda: job["cancel"]})
+                data = sources.generate(source, prompt, {**keys(), "_ASPECT": aspect, "_CANCEL": lambda: job["cancel"], "_PROJECT": p})
                 save_image(p, slot, data, {"source": source, "title": "AI generated", "license": "AI generated",
                                            "prompt": prompt})
                 emit(f"{slot}: ✓")
+            except flow_images.FlowStop as e:
+                emit(f"{slot}: ■ {e}")
+                raise
             except Exception as e:  # noqa: BLE001
                 emit(f"{slot}: lỗi — {e}")
             job["progress"] = (i + 1) / len(slots)
