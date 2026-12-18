@@ -1,8 +1,8 @@
 {
-  "voice": "am_onyx",
+  "voice": "bf_alice",
   "voice2": "",
   "mix": 0.3,
-  "lang": "en-us",
+  "lang": "en-gb",
   "speed": 1.0,
   "sentence_pause": 0.25,
   "clause_pause": 0.1,

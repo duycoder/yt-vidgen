@@ -1,58 +1,52 @@
-# Voice Directing Notes — `fruitcake`
+# Voice Direction Notes: `fruitcake`
 
 ## Overall Approach
-- **Persona (George, curious food detective):** Kept delivery calm, warm, and unhurried for both US and non-native English viewers in Southeast Asia. Most blocks stay in `0.95–1.05` speed (full range `0.89–1.06`) and at `pitch: 0` (68 of 111 lines unchanged).
-- **Thought blocks & contrast:** Replaced uniform `speed: 1.0` / `pause: 0.35s` lines with flowing 2–3 sentence thought blocks contrasted against isolated short turns, dry punchlines, and viewer questions.
-- **Pitch highs and lows:** Applied restrained semitone shifts (`-1.3` to `+1.1`, staying strictly inside `±1.5` so rubberband never sounds processed) to 2–3 key lines per part:
-  - **Up (`+0.6` to `+1.1`):** viewer questions, curious pivots, bright reveals, dry-wit surprises.
-  - **Down (`-0.5` to `-1.3`):** sober historical facts, myth-busting corrections, grounded sensory setups, weighty conclusions.
-  - **Never two lines in a row shifted in the same direction**; always returned to `0` or pivoted directly across a twist (`-` → `+` or `+` → `-`).
-- **Pauses & constraints:**
-  - `texts/script.md` has **no** `[pause 1s]` (or longer) markers (only `[pause 0.3s]` and `[pause 0.5s]`). All script pause markers were kept at block boundaries with equal or longer pauses, and **every pause across all 15 parts is strictly under `0.9s`** (max `0.75s`).
-  - No two consecutive pauses repeat within any part.
-  - All 15 parts rendered with zero word/range errors and landed within **±7.0%** of their current lengths (well inside ±10%).
-- **Second voice (`bm_fable`):** Not used. No part of the script presents a direct quote, journal excerpt, poem, or proverb read aloud as someone else's words.
+- **Persona:** George, a calm, curious food detective with dry wit. Scene-setting, background lists, and transitions move slightly brisker (`1.02–1.09`), while key historical turns, unfamiliar terms (`satura`, `plum pottage`, `water activity`, `stollen`, `panforte`), sensory descriptions, and viewer questions slow down (`0.89–0.96`) for clarity—especially for non-native English listeners.
+- **Thought blocks & contrast:** Re-grouped `init`'s mechanical 3-sentence chunks along semantic beats so flowing 2–3 sentence setup blocks alternate with standalone 1-sentence twists, punchlines, and viewer questions.
+- **Pause discipline:** Every part has varied pauses (never three identical pauses in a row). Because `texts/script.md` contains no `[pause 1s]` or longer markers (only `[pause 0.3s]` and `[pause 0.5s]`), every pause across all 15 parts is kept strictly under `0.9s` (max `0.75s`).
 
-## Duration Summary
+## Length Summary (All Parts Within ±10%, rendered with `bf_alice`)
 
-| Part | Current | Directed | Diff | % Change |
-|---:|---:|---:|---:|---:|
-| 1 | 48.6s | 45.8s | -2.8s | -5.8% |
-| 2 | 53.4s | 53.2s | -0.2s | -0.4% |
-| 3 | 61.3s | 57.0s | -4.3s | -7.0% |
-| 4 | 51.0s | 51.0s | 0.0s | 0.0% |
-| 5 | 52.2s | 53.0s | +0.8s | +1.5% |
-| 6 | 51.8s | 50.9s | -0.9s | -1.7% |
-| 7 | 52.6s | 50.3s | -2.3s | -4.4% |
-| 8 | 54.5s | 54.1s | -0.4s | -0.7% |
-| 9 | 56.7s | 56.6s | -0.1s | -0.2% |
-| 10 | 61.0s | 59.0s | -2.0s | -3.3% |
-| 11 | 51.6s | 50.6s | -1.0s | -1.9% |
-| 12 | 52.5s | 55.0s | +2.5s | +4.8% |
-| 13 | 57.3s | 55.0s | -2.3s | -4.0% |
-| 14 | 48.8s | 47.6s | -1.2s | -2.5% |
-| 15 | 46.2s | 46.6s | +0.4s | +0.9% |
+| Part | Target | Rendered | Delta | Lines | Speed Range | Max Pause |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 47.2s | 48.3s | +2.3% | 7 | 0.92–1.04 | 0.75s |
+| 2 | 52.9s | 56.9s | +7.6% | 6 | 0.92–1.04 | 0.70s |
+| 3 | 59.3s | 61.3s | +3.4% | 9 | 0.90–1.04 | 0.70s |
+| 4 | 49.7s | 54.2s | +9.1% | 8 | 0.93–1.07 | 0.65s |
+| 5 | 53.0s | 56.2s | +6.0% | 7 | 0.91–1.06 | 0.75s |
+| 6 | 52.1s | 56.8s | +9.0% | 8 | 0.91–1.05 | 0.70s |
+| 7 | 53.3s | 55.8s | +4.7% | 8 | 0.90–1.04 | 0.65s |
+| 8 | 54.9s | 58.9s | +7.3% | 8 | 0.90–1.04 | 0.65s |
+| 9 | 55.4s | 60.0s | +8.3% | 7 | 0.94–1.06 | 0.60s |
+| 10 | 59.6s | 63.6s | +6.7% | 10 | 0.89–1.03 | 0.70s |
+| 11 | 51.3s | 55.8s | +8.8% | 7 | 0.92–1.06 | 0.75s |
+| 12 | 54.1s | 58.1s | +7.4% | 10 | 0.94–1.09 | 0.65s |
+| 13 | 55.8s | 59.2s | +6.1% | 9 | 0.92–0.99 | 0.65s |
+| 14 | 49.9s | 52.3s | +4.8% | 8 | 0.91–1.06 | 0.75s |
+| 15 | 46.7s | 50.1s | +7.3% | 8 | 0.92–1.08 | 0.65s |
 
-## Changes Per Part
+## Per-Part Directing Breakdown
 
-- **Part 1 (The Cake That Refused to Die):** Slowed and lowered the dry sensory bite (`0.92`, `pitch -0.7`, `0.62s` pause) with an ellipsis beat (`Honestly...`). Returned to `0` for the strange history setup, lifted the central question (`0.92`, `pitch +1.0`, `0.75s` pause), slowed `"nearly two thousand years ago"` (`0.94`), and dropped the closing detective hook (`0.91`, `pitch -0.8`).
-- **Part 2 (What Romans Actually Ate on Long Journeys):** Kept the opening journey and ration list brisk (`1.04–1.05`, `pitch 0`). Lifted slightly on introducing `satura` (`0.95`, `pitch +0.6`, `0.60s`), dropped for the myth-busting distinction (`0.94`, `pitch -0.9`, `0.65s`), returned to `0` for the takeaway, and lifted gently on the closing teaser (`0.97`, `pitch +0.7`).
-- **Part 3 (The Recipe Behind the Roman Legend):** Kept the Roman pantry explanation calm (`0.98–0.99`, `pitch 0`). Used a `-` → `+` → `-` contour across the central twist: grounded sensory payoff `"dense, sweet, and filling"` (`0.91`, `pitch -0.6`, `0.72s`), curious question (`0.94`, `pitch +1.0`, `0.62s`), and isolated dry punchline `"Not necessarily."` (`0.90`, `pitch -0.9`, `0.55s`), then returned to `0`.
-- **Part 4 (When Dried Fruit Became a Luxury):** Contrasted brisk merchant setup (`1.04`) with slightly heavier scarcity (`0.98`, `pitch -0.6`). Lifted the viewer question (`0.94`, `pitch +1.0`, `0.65s`), returned to `0` for status, and dropped for the weighty conclusion `"Fruit became a sign of wealth, not just a source of sweetness."` (`0.91`, `pitch -0.9`, `0.60s`).
-- **Part 5 (Sugar Changes the Entire Recipe):** Added a `0.50s` pause after introducing sugar, then used the deepest, calmest drop in the episode (`0.89`, `pitch -1.3`, `0.72s` pause) for `"And much of that production depended on the forced labour of enslaved Africans."` Returned to `0` for kitchen chemistry, then lifted (`0.92`, `pitch +0.8`) for the bright sensory transformation (`"sweet, bright, and luxurious"`).
-- **Part 6 (From Porridge to Something You Could Slice):** Kept medieval pottage and recipe evolution flowing at `pitch 0` (`1.02–1.04`), paused `0.50s` at `[pause 0.3s]`, then lifted `"And what about the word plum?"` (`0.95`, `pitch +0.9`, `0.60s`), dipped slightly for the calm explanation (`0.93`, `pitch -0.5`), and lifted the dry punchline `"So a plum cake could contain no actual plums."` (`0.92`, `pitch +0.9`, `0.62s`).
-- **Part 7 (The Fruit Behind the Colourful Pieces):** Opened slower (`0.95`, `pitch 0`) for the dawn orchard, sped up slightly (`1.04`) for peel-boiling steps, then slowed and warmed (`0.90`, `pitch -0.6`, `0.55s`) for `"Slowly, it becomes sweet, translucent, and chewy."` Lifted the synthesis (`0.93`, `pitch +0.7`, `0.58s`), returned to `0` for the trade journey, and grounded the closing (`0.97`, `pitch -0.6`).
-- **Part 8 (How Fruitcake Crossed the Oceans):** Brisk cargo list (`1.05`) and transatlantic comparison (`1.00–1.03`) all at `pitch 0`, building to a `0.55s` pause before the weighty isolated turn `"Fruitcake was no longer one fixed recipe."` (`0.91`, `pitch -0.9`, `0.62s`). Returned to `0`, then lifted the closing bridge question (`0.94`, `pitch +0.9`).
-- **Part 9 (Queen Victoria and the Christmas Table):** Warm setup (`1.01`) and Victorian context (`1.04`, `0.52s`), then dropped for the myth-busting turn `"But fruitcake didn't begin with Queen Victoria."` (`0.92`, `pitch -0.9`). Lightened slightly on marzipan/icing visuals (`1.02`, `pitch +0.6`, `0.55s` at `[pause 0.3s]`), returned to `0`, and dropped for the ominous-curious teaser `"— the cake that could survive almost anything."` (`0.92`, `pitch -0.8`).
-- **Part 10 (The Science of a Cake That Lasts):** Slowed the sensory cupboard opening (`0.94`, `0.50s`), lifted the central question (`0.93`, `pitch +1.0`, `0.68s`), and kept the water-activity science clear at `pitch 0`. Paused `0.55s` before dropping the isolated reality check `"Fruitcake isn't immortal."` (`0.90`, `pitch -1.0`, `0.62s`), returned to `0`, lifted the follow-up question (`0.95`, `pitch +0.8`, `0.58s`), and landed warmly at `pitch 0`.
-- **Part 11 (The Strange Tradition of Feeding a Cake):** Measured concept intro (`0.96`) and brisk spirits list (`1.06`) at `pitch 0`, then slowed and deepened (`0.92`, `pitch -0.6`, `0.50s`) for the sensory tasting block (softer fruit, spices, warmth, aroma). Returned to `0`, lifted the dry-wit houseplant question (`0.95`, `pitch +1.1`, `0.72s`), and dropped back to a grounded closing reminder (`0.97`, `pitch -0.6`).
-- **Part 12 (Why Fruitcake Became a Joke):** Used `"There's a pause..."` (`0.95`, `0.55s`) for the awkward gift beat, lifted the central question (`0.94`, `pitch +1.0`, `0.68s`), and paired a lower commercial-cake setup (`1.01`, `pitch -0.6`, `0.52s`) directly with the lifted dry punchline `"And honestly, the joke practically wrote itself."` (`0.93`, `pitch +0.9`, `0.65s`), returning to `0` for the hopeful close.
-- **Part 13 (Every Country Has Its Own Festive Cake):** Kept the Caribbean sensory opening (`0.94`) and German/Italian tour (`0.96–0.98`) calm at `pitch 0`. Lifted `"Are all these foods fruitcakes?"` (`0.95`, `pitch +1.0`, `0.62s`), dropped the isolated dry answer `"Not quite."` (`0.91`, `pitch -0.9`, `0.50s`), returned to `0`, lifted `"So why do they feel connected?"` (`0.94`, `pitch +0.8`, `0.60s`), and closed at `0`.
-- **Part 14 (Finding a Fruitcake Worth Eating):** Visual setup (`1.02`, `0.48s`) into lifted viewer question `"Which one would you choose?"` (`0.93`, `pitch +1.0`, `0.68s`). Sensory buying checks (`0.95–0.96`) and brisk shopping/storage (`1.06`) stay at `pitch 0`. Lowered slightly for the calm insider room-temperature tip (`0.94`, `pitch -0.6`, `0.55s`), then lifted warmly on `"Would you try one?"` (`0.92`, `pitch +0.9`).
-- **Part 15 (Two Thousand Years in One Slice):** Warm callback (`1.01`, `0.48s`) into a gently lifted reveal (`0.94`, `pitch +0.7`, `0.42s`). Sweeping history list (`1.05`), modern nuance (`1.00`), and sensory invitation (`0.93`, `0.58s`) at `pitch 0`, followed by a weighty drop on the thesis `"It's a piece of food history."` (`0.90`, `pitch -1.0`, `0.65s`) and a warm lifted outro (`0.97`, `pitch +0.8`).
+- **Part 1 — The Cake That Refused to Die:** Brisk opening action (`1.03`), then slowed for the sensory payoff and dry aside (`0.95`, pause `0.65s`). Isolated the central viewer question (`"So why would anyone make a cake that lasts longer than the holiday itself?"`, `0.93`, pause `0.75s`) and let the closing tease (`0.92`) land alone.
+- **Part 2 — What Romans Actually Ate on Long Journeys:** Used an em-dash to connect the stale-bread / portable-kitchen thought into one flowing opening block (`1.04`). Slowed down for the Latin term `satura` (`0.94`, pause `0.65s`) and slowed further (`0.92`, pause `0.70s`) for the detective myth-bust on military rations.
+- **Part 3 — The Recipe Behind the Roman Legend:** Brisker explanation of drying grapes, nuts, and honey (`1.01–1.04`), then slowed for the sensory payoff (`"dense, sweet, and filling"`, `0.92`, pause `0.70s`). Separated the viewer question (`0.96`, pause `0.65s`) and isolated George's dry answer (`"Not necessarily."`, `0.90`, pause `0.55s`) for crisp contrast.
+- **Part 4 — When Dried Fruit Became a Luxury:** Brisker merchant scene and wealthy-kitchen list (`1.06–1.07`), with an em-dash tying the three cost contrasts cleanly together. Isolated the viewer question (`0.98`, pause `0.65s`), the thesis (`"Fruit became a sign of wealth..."`, `0.93`, pause `0.60s`), and the closing reveal (`"... sugar."`, `0.93`, using an ellipsis to let the reveal land).
+- **Part 5 — Sugar Changes the Entire Recipe:** Calm setup (`1.05`), then dropped pace (`0.91`, pause `0.75s`) to isolate the solemn historical sentence about enslaved Africans with appropriate weight. Returned to brisker flow for sugar preservation (`1.06`), softened for sensory candied-fruit imagery (`0.99`), and slowed (`0.94`) for `"The difference was huge."`
+- **Part 6 — From Porridge to Something You Could Slice:** Warm sensory stove opening (`0.97`), brisker evolution list (`1.05`), then a `0.65s` turn into the standalone viewer question (`"And what about the word plum?"`, `0.95`, pause `0.60s`). Slowed for the reveal (`0.94`) and let the dry-wit punchline (`"So a plum cake could contain no actual plums."`, `0.91`, pause `0.70s`) land on its own.
+- **Part 7 — The Fruit Behind the Colourful Pieces:** Slower, field-explorer pace on the dawn citrus orchard (`0.95`), brisker boiling/syrup steps (`1.04`), then dropped to `0.90` (pause `0.65s`) for the three-impression sensory line (`"Slowly, it becomes sweet, translucent, and chewy."`). Kept steady pacing for the global trade zoom-out.
+- **Part 8 — How Fruitcake Crossed the Oceans:** Brisker cargo list (`1.04`) and Britain-vs.-America comparison (`1.03`), then paused (`0.60s`) before isolating the core turn (`"Fruitcake was no longer one fixed recipe."`, `0.90`, pause `0.65s`). Closed deliberately (`0.93`) on the bridging question to Christmas.
+- **Part 9 — Queen Victoria and the Christmas Table:** Warm brisk setup (`1.04–1.06`), paused (`0.55s`) before the detective correction (`"But fruitcake didn't begin with Queen Victoria."`, `0.97`), kept marzipan/icing descriptive (`1.00`), and paused (`0.60s`) before the closing reputation twist (`0.94`).
+- **Part 10 — The Science of a Cake That Lasts:** Slower sensory cupboard opening (`0.95`), standalone viewer question (`0.95`, pause `0.70s`), and deliberate explanation of `water activity` (`0.92`). Brisker chemistry flow (`1.00–1.03`) contrasting with the deadpan standalone punchline (`"Fruitcake isn't immortal."`, `0.89`, pause `0.65s`). Split the second question (`0.96`, pause `0.60s`) before the flavour insight (`0.93`).
+- **Part 11 — The Strange Tradition of Feeding a Cake:** Calm ritual opening (`0.98`), brisker spirits list (`1.06`), then slowed (`0.92`) with an em-dash linking the sensory impressions (`"The fruit becomes softer — the spices blend together."`). Paused (`0.60s`) before the dry-wit houseplant question (`0.96`, pause `0.75s`), then closed calmly on the alcohol-free caveat (`0.94`).
+- **Part 12 — Why Fruitcake Became a Joke:** Brisk Christmas-unwrapping setup (`1.08`), then isolated `"There's a pause."` (`0.94`, pause `0.65s`) so the narration performs the beat before the regifting joke (`1.08`) and viewer question (`0.98`, pause `0.55s`). Kept the 20th-century commercial explanation flowing (`1.09`) so `"And honestly, the joke practically wrote itself."` (`0.96`, pause `0.55s`) pops cleanly.
+- **Part 13 — Every Country Has Its Own Festive Cake:** Slower sensory Caribbean opening (`0.94`), clear unhurried articulation around unfamiliar names (`stollen`, `panforte`, `marzipan`, `0.95–0.97`). Isolated both viewer questions (`"Are all these foods fruitcakes?"`, pause `0.65s`; `"So why do they feel connected?"`, pause `0.60s`) and slowed for the global takeaway (`0.92`).
+- **Part 14 — Finding a Fruitcake Worth Eating:** Connected the first two visual cake contrasts with an em-dash (`1.00`, pause `0.55s`) before isolating `"Which one would you choose?"` (`0.93`, pause `0.75s`). Slowed on smell and moist-not-wet texture guidance (`0.95–0.97`), sped up for shopping/storage logistics (`1.06`), and slowed for the room-temperature trick (`0.93`) and closing `"Would you try one?"` (`0.91`).
+- **Part 15 — Two Thousand Years in One Slice:** Warm callback (`1.06`, pause `0.50s`), isolated the turn (`"But now you know what's inside that stubborn slice."`, `0.97`), swept briskly through the historical recap (`1.08`), slowed for the sensory tasting invitation (`0.96`, pause `0.55s`), and gave `"It's a piece of food history."` (`0.92`, pause `0.65s`) space to land before the warm closing questions (`1.02`, pause `0.55s`) and CTA (`1.00`).
 
-## Uncertainties & Calm Defaults Chosen
-- **Pitch magnitude restraint:** Capped all non-zero shifts between `-1.3` and `+1.1` (instead of pushing near `±1.5` or `±2.0`) to avoid any processed rubberband artifacts while keeping clear highs and lows.
-- **End-of-part questions (Parts 8 and 14):** Kept their trailing `pause` at `0.0s` (matching `init` so `pad_end` handles the cut gap cleanly) while giving both a `+0.9` pitch lift so they still feel questioning at the end of the clip.
-- **Mid-block `"Why?"` (Part 14) and `"There's a pause..."` (Part 12):** Kept inside their surrounding thought blocks with punctuation (`—`, `...`) rather than splitting into 1–3 word Kokoro calls so intonation doesn't reset abruptly; easy to split if a sharper deadpan stop is preferred after listening.
-- **Part 6 dry punchline (`"So a plum cake could contain no actual plums."`):** Chose a lifted twist (`+0.9` after a `-0.5` setup) following the brief's twist pattern; if a deadpan drop (`-0.7`) fits better on ear check, swapping its sign is a single-line change.
+## Uncertain / Conservative Choices
+1. **Pause ceiling (`< 0.9s`):** The general directing guidelines suggest `0.6–1.0s` after a twist, while the fixed constraints require keeping pauses under `0.9s` everywhere there is no `[pause 1s]` marker. Because this script has no `[pause 1s]` markers, all pauses were capped at `0.75s` to strictly honor the picture-cut constraint.
+2. **No second voice (`bm_fable`):** None of the 15 parts contain an actual quote, poem, journal excerpt, or proverb presented as someone else's words, so `voice` was omitted throughout.
+3. **No `pitch` adjustments:** Although `voice_tool.py` supports an optional `pitch` field, `VOICE_BRIEF.md` specifies directing rhythm via `speed`, `pause`, and punctuation only. I chose the calmer option and did not apply pitch shifts.
+4. **Punctuation edits:** Only minimal punctuation adjustments were used—em-dashes in Parts 2, 4, 11, and 14 to keep short related sentences in a single natural breath, and an ellipsis (`"... sugar."`) at the end of Part 4 to shape intonation into the reveal.
+5. **Part 12 opening cadence:** Isolating `"There's a pause."` produces three short standalone lines before the main explanation (`"There's a pause."` / `"Then someone jokes..."` / `"So how did..."`). I kept them separated so the literal comic pause and the viewer question both land cleanly; with the updated `bf_alice` voice and target lengths, every part sits safely inside the ±10% window (`+2.3%` to `+9.1%`).
+6. **Part 15 closing questions:** Separated `"Have you ever eaten fruitcake at Christmas? And did you actually enjoy it?"` from `"Tell me in the comments."` with a `0.55s` pause so the viewer questions breathe naturally instead of running straight into the CTA.
