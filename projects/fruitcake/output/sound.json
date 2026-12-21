@@ -1,0 +1,354 @@
+{
+  "music": [
+    {
+      "chapter": "opening",
+      "track": "Classical/Satie - Gnossienne No 1.mp3",
+      "db": -19
+    },
+    {
+      "chapter": 1,
+      "track": "Ambient/Long Note Two.mp3",
+      "db": -18
+    },
+    {
+      "chapter": 2,
+      "track": "Classical/Bach - Cello Suite No 1 Prelude.mp3",
+      "db": -20
+    },
+    {
+      "chapter": 3,
+      "track": "Classical/Bach - Air on the G String.mp3",
+      "db": -19
+    },
+    {
+      "chapter": 4,
+      "track": "Classical/Satie - Gymnopedie No 1.mp3",
+      "db": -19
+    },
+    {
+      "chapter": 5,
+      "track": "Ambient/Lasting Hope.mp3",
+      "db": -18
+    }
+  ],
+  "cards": {
+    "file": "sounds/soft_whoosh.wav",
+    "db": -28
+  },
+  "sfx": [
+    {
+      "part": 1,
+      "at": 1.1,
+      "file": "sounds/knife_dense_cake.wav",
+      "kind": "spot",
+      "db": -17,
+      "why": "Knife presses into the dense Christmas fruitcake."
+    },
+    {
+      "part": 1,
+      "at": 4.9,
+      "file": "sounds/knife_scrape_plate.wav",
+      "kind": "spot",
+      "db": -22,
+      "why": "The blade scrapes as the man pushes harder."
+    },
+    {
+      "part": 1,
+      "at": 14.6,
+      "file": "sounds/hearth_fire.wav",
+      "kind": "ambient",
+      "db": -30,
+      "dur": 20,
+      "why": "A hearth sets the eighteenth-century farmhouse kitchen."
+    },
+    {
+      "part": 2,
+      "at": 0.5,
+      "file": "sounds/roman_road.wav",
+      "kind": "ambient",
+      "db": -28,
+      "dur": 20,
+      "why": "Gravel footfalls, wind and a distant cart suggest a long Roman journey."
+    },
+    {
+      "part": 2,
+      "at": 26.2,
+      "file": "sounds/clay_pots_table.wav",
+      "kind": "spot",
+      "db": -19,
+      "why": "A clay bowl lands as the Roman dish is introduced."
+    },
+    {
+      "part": 3,
+      "at": 0.5,
+      "file": "sounds/hearth_fire.wav",
+      "kind": "ambient",
+      "db": -31,
+      "dur": 17,
+      "why": "Low hearth crackle in the Roman home."
+    },
+    {
+      "part": 3,
+      "at": 3.9,
+      "file": "sounds/clay_pots_table.wav",
+      "kind": "spot",
+      "db": -18,
+      "why": "Earthenware is set down with the ingredients."
+    },
+    {
+      "part": 4,
+      "at": 0.3,
+      "file": "sounds/harbour.wav",
+      "kind": "ambient",
+      "db": -27,
+      "dur": 13,
+      "why": "Harbour water, gulls and dockside creaks under the merchant arrival."
+    },
+    {
+      "part": 4,
+      "at": 14.0,
+      "file": "sounds/market_murmur.wav",
+      "kind": "ambient",
+      "db": -32,
+      "dur": 12,
+      "why": "Distant market activity fills the trading scene."
+    },
+    {
+      "part": 4,
+      "at": 27.6,
+      "file": "sounds/coins.wav",
+      "kind": "spot",
+      "db": -20,
+      "why": "A small coin drop punctuates the cost of the luxury ingredients."
+    },
+    {
+      "part": 5,
+      "at": 11.5,
+      "file": "sounds/sugar_pour.wav",
+      "kind": "spot",
+      "db": -19,
+      "why": "Dry sugar pours as the narrator names it."
+    },
+    {
+      "part": 5,
+      "at": 30.0,
+      "file": "sounds/syrup_simmer.wav",
+      "kind": "ambient",
+      "db": -29,
+      "dur": 12,
+      "why": "Simmering begins after the cut back to the kitchen."
+    },
+    {
+      "part": 6,
+      "at": 0.5,
+      "file": "sounds/hearth_fire.wav",
+      "kind": "ambient",
+      "db": -30,
+      "dur": 17,
+      "why": "Fire under the Christmas pottage pot."
+    },
+    {
+      "part": 6,
+      "at": 19.0,
+      "file": "sounds/clay_pots_table.wav",
+      "kind": "spot",
+      "db": -20,
+      "why": "A light ceramic contact as the cook moves a plate."
+    },
+    {
+      "part": 7,
+      "at": 0.3,
+      "file": "sounds/orchard_dawn.wav",
+      "kind": "ambient",
+      "db": -25,
+      "dur": 13,
+      "why": "Birdsong and breeze establish the orchard at dawn."
+    },
+    {
+      "part": 7,
+      "at": 15.0,
+      "file": "sounds/syrup_simmer.wav",
+      "kind": "ambient",
+      "db": -29,
+      "dur": 12,
+      "why": "A low bubbling bed follows the demonstration of candied peel."
+    },
+    {
+      "part": 8,
+      "at": 0.3,
+      "file": "sounds/ship_sea.wav",
+      "kind": "ambient",
+      "db": -27,
+      "dur": 16,
+      "why": "Water, rigging and hull creaks accompany the sailing ship."
+    },
+    {
+      "part": 8,
+      "at": 29.8,
+      "file": "sounds/harbour.wav",
+      "kind": "ambient",
+      "db": -32,
+      "dur": 13,
+      "why": "A faint harbour callback under the discussion of trade and local ingredients."
+    },
+    {
+      "part": 9,
+      "at": 0.3,
+      "file": "sounds/bells_far.wav",
+      "kind": "ambient",
+      "db": -28,
+      "dur": 12,
+      "why": "Soft distant church bells place the Victorian family at Christmas."
+    },
+    {
+      "part": 9,
+      "at": 12.5,
+      "file": "sounds/clock_room.wav",
+      "kind": "ambient",
+      "db": -32,
+      "dur": 13,
+      "why": "A quiet ticking room under the Victorian celebration."
+    },
+    {
+      "part": 10,
+      "at": 1.7,
+      "file": "sounds/cupboard_open.wav",
+      "kind": "spot",
+      "db": -19,
+      "why": "The old cupboard latch and hinge move."
+    },
+    {
+      "part": 10,
+      "at": 4.0,
+      "file": "sounds/cloth_unwrap.wav",
+      "kind": "spot",
+      "db": -19,
+      "why": "Cloth moves around the stored cake."
+    },
+    {
+      "part": 10,
+      "at": 4.5,
+      "file": "sounds/clock_room.wav",
+      "kind": "ambient",
+      "db": -32,
+      "dur": 10,
+      "why": "Soft ticking suggests weeks passing in the kitchen."
+    },
+    {
+      "part": 11,
+      "at": 2.3,
+      "file": "sounds/cloth_unwrap.wav",
+      "kind": "spot",
+      "db": -18,
+      "why": "The baker unwraps the cake."
+    },
+    {
+      "part": 11,
+      "at": 4.4,
+      "file": "sounds/liquid_pour.wav",
+      "kind": "spot",
+      "db": -19,
+      "why": "The baker trickles a little brandy onto the cake."
+    },
+    {
+      "part": 11,
+      "at": 15.5,
+      "file": "sounds/kitchen_spice.wav",
+      "kind": "ambient",
+      "db": -31,
+      "dur": 13,
+      "why": "Soft kitchen activity beneath the flavour explanation."
+    },
+    {
+      "part": 12,
+      "at": 3.4,
+      "file": "sounds/gift_paper.wav",
+      "kind": "spot",
+      "db": -19,
+      "why": "The heavy Christmas gift is unwrapped and opened."
+    },
+    {
+      "part": 12,
+      "at": 32.5,
+      "file": "sounds/clock_room.wav",
+      "kind": "ambient",
+      "db": -32,
+      "dur": 14,
+      "why": "A faint tick under the untouched cake on the shelf."
+    },
+    {
+      "part": 13,
+      "at": 0.3,
+      "file": "sounds/kitchen_spice.wav",
+      "kind": "ambient",
+      "db": -30,
+      "dur": 16,
+      "why": "A quiet cooking bed under the Caribbean baker."
+    },
+    {
+      "part": 13,
+      "at": 17.2,
+      "file": "sounds/bells_far.wav",
+      "kind": "ambient",
+      "db": -28,
+      "dur": 11,
+      "why": "Far-off bells in the German Christmas bakery scene."
+    },
+    {
+      "part": 13,
+      "at": 28.6,
+      "file": "sounds/market_murmur.wav",
+      "kind": "ambient",
+      "db": -32,
+      "dur": 13,
+      "why": "Low street bustle outside the Siena bakery."
+    },
+    {
+      "part": 14,
+      "at": 1.5,
+      "file": "sounds/clay_pots_table.wav",
+      "kind": "spot",
+      "db": -20,
+      "why": "A muted serving-dish contact as cakes reach the counter."
+    },
+    {
+      "part": 14,
+      "at": 23.6,
+      "file": "sounds/knife_dense_cake.wav",
+      "kind": "spot",
+      "db": -18,
+      "why": "The knife demonstrates the cake texture."
+    },
+    {
+      "part": 15,
+      "at": 3.9,
+      "file": "sounds/knife_dense_cake.wav",
+      "kind": "spot",
+      "db": -18,
+      "why": "The opening knife sound returns on the barely moving blade."
+    },
+    {
+      "part": 15,
+      "at": 34.5,
+      "file": "sounds/hearth_fire.wav",
+      "kind": "ambient",
+      "db": -31,
+      "dur": 12,
+      "why": "A warm hearth bed closes the story quietly."
+    }
+  ],
+  "credits": [
+    "\"Cutting a sandwich.mp3\" by Caitlin_100, CC0 1.0, https://freesound.org/people/Caitlin_100/sounds/365548",
+    "\"knife on plate.wav\" by Eneasz, CC0 1.0, https://freesound.org/people/Eneasz/sounds/162267",
+    "\"Fire in the stove\" by mcmikai, CC0 1.0, https://freesound.org/people/mcmikai/sounds/532191",
+    "\"Footsteps Dirt Gravel\" by PotatokingXII, CC0 1.0, https://freesound.org/people/PotatokingXII/sounds/352870",
+    "\"Oceanwavescrushing.ogg\" by Luftrum, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg",
+    "\"Coin dropped on table 3\" by HoseNoseSounds, CC0 1.0, https://freesound.org/people/HoseNoseSounds/sounds/510732",
+    "\"Coin dropped on table 4\" by HoseNoseSounds, CC0 1.0, https://freesound.org/people/HoseNoseSounds/sounds/510731",
+    "\"Pouring particles like grain.ogg\" by stephan, Public domain, https://commons.wikimedia.org/wiki/File:Pouring_particles_like_grain.ogg",
+    "\"04-blackbird-morning-chorus.wav\" by Department of Conservation (NZ), CC BY 4.0, https://commons.wikimedia.org/wiki/File:04-blackbird-morning-chorus.wav",
+    "\"Ticking glass.ogg\" by Marble Toast, CC0 1.0, https://commons.wikimedia.org/wiki/File:Ticking_glass.ogg",
+    "\"Squeaky door.ogg\" by leonmire, Public domain, https://commons.wikimedia.org/wiki/File:Squeaky_door.ogg",
+    "\"St. Nicholas Cossack Cathedral church bells chiming - Zabuhailo.ogg\" by Zabuhailo, CC0 1.0, https://commons.wikimedia.org/wiki/File:St._Nicholas_Cossack_Cathedral_church_bells_chiming_-_Zabuhailo.ogg"
+  ]
+}

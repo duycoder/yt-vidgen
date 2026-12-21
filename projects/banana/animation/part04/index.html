@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c0830}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+<script src="../shared.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* The Banana Wars · Part 4 (Kurzgesagt Flat-Vector Edition) — "The Railway That Built an Empire"
+   Scenes: 1 Costa Rica 1870s railway vision (a1 a2 a3 a4) · 2 tropical hazards, worker toll & debt (b1 b2 b3)
+   · 3 land concessions deal & unexpected opportunity (c1 c2) · 4 bananas planted beside railway to Caribbean ports (c3 c4)
+   · 5 land + railway = foundation of a fruit empire (d1 d2 d3). */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+KZ.initDefs();
+
+const X = {
+  plan: 0,
+  toll: st('b1') - .25,
+  deal: st('c1') - .25,
+  rail: st('c3') - .25,
+  empire: st('d1') - .25,
+  end: TIMING.total
+};
+
+// ============ 1 · COSTA RICA 1870s RAILWAY VISION (a1 a2 a3 a4) ============
+{
+  const S = T.scene('plan').show(X.plan, X.toll + .45, .3, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'teal', 301, 55);
+  const L = S.layer(1);
+  T.grp(L, KZ.mapCA());
+
+  // Highlighted Costa Rica route: Interior -> Caribbean Coast
+  const line = prop(L, `<path d="M895,635 Q965,610 1030,585" fill="none" stroke="#ff3d6e" stroke-width="10" stroke-dasharray="14 10" stroke-linecap="round"/>` +
+    `<circle cx="895" cy="635" r="16" fill="#ffc93b"/><circle cx="1030" cy="585" r="16" fill="#3cf2a0"/>`, { op: 0 });
+  tw(line.s, { op: 1 }, st('a2') - .1, .45);
+
+  const ent = KZ.person(L, 'entrepreneur', castOpts('entrepreneur', { x: 310, y: 895, sc: .95, expr: 'happy', aR: 110 }));
+  const tr = prop(L, `<g transform="scale(.54)">${KZ.train()}</g>`, { x: 870, y: 560, sc: 0 });
+  T.popIn(tr.s, st('a2') + .2, .45);
+  tw(tr.s, { x: 1090, y: 510 }, st('a2') + .5, 6.0, 'io');
+
+  const crTag = prop(L, KZ.heroTag('★', 'COSTA RICA · LATE 1800s', '#ffc93b', '#210d42', '#ffc93b', 36, 0), { x: 960, y: 140, sc: 0 });
+  T.popIn(crTag.s, at('a1', 'Costa Rica') - .2, .45); fx(at('a1', 'Costa Rica') - .1, 'pop');
+
+  const pInt = prop(L, KZ.pill('INTERIOR', '#ffc93b', '#210d42', 26), { x: 760, y: 695, sc: 0 });
+  const pCst = prop(L, KZ.pill('CARIBBEAN COAST', '#3cf2a0', '#0b241d', 26), { x: 1210, y: 585, sc: 0 });
+  T.popIn(pInt.s, at('a2', 'interior') - .15, .4); T.popIn(pCst.s, at('a2', 'Caribbean') - .15, .4);
+
+  // a3: People, goods, exports
+  const p1 = prop(L, KZ.pill('PEOPLE', '#2f8cff', '#fff', 28), { x: 740, y: 270, sc: 0 });
+  const p2 = prop(L, KZ.pill('GOODS', '#8d7dff', '#fff', 28), { x: 980, y: 270, sc: 0 });
+  const p3 = prop(L, KZ.pill('EXPORTS', '#3cf2a0', '#0b241d', 28), { x: 1235, y: 270, sc: 0 });
+  T.popIn(p1.s, at('a3', 'people') - .15, .38); T.popIn(p2.s, at('a3', 'goods') - .15, .38); T.popIn(p3.s, at('a3', 'exports') - .15, .38);
+
+  // a4: Enormously difficult warning
+  const warn = prop(L, KZ.heroTag('!', 'ENORMOUSLY DIFFICULT', '#ff3d6e', '#ffc93b', '#210d42', 36, -2), { x: 960, y: 865, sc: 0 });
+  T.popIn(warn.s, st('a4') + .2, .45); fx(st('a4') + .25, 'impact', .7);
+  set(ent.s, { expr: 'worried', aR: 40 }, st('a4'));
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 540, z: 1.08 }, st('a2'), 8.0, 'io');
+}
+
+// ============ 2 · TROPICAL HAZARDS, WORKER TOLL & SOVEREIGN DEBT (b1 b2 b3) ============
+{
+  const S = T.scene('toll').show(X.toll, X.deal + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'crimson', 302, 65);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#2e1036', '#421748', 785));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#591f59', '#240b29', 855));
+
+  // Animated tropical rain streaks
+  const drops = Array.from({ length: 18 }, (_, i) => {
+    const x = 90 + i * 105, y0 = (i * 137) % 700;
+    return prop(L, `<line x1="0" y1="0" x2="-18" y2="52" stroke="#82d4ff" stroke-width="4" stroke-linecap="round" opacity=".35"/>`, { x, y: y0 });
+  });
+  T.drive(t => drops.forEach((d, i) => { d.s.y = ((i * 137 + t * 420) % 840); }));
+
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 300, y: 900, sc: .94, expr: 'sad', aL: 25, aR: 30 }));
+  const w2 = KZ.person(L, 'worker2', castOpts('worker2', { x: 520, y: 900, sc: .92, expr: 'worried', aL: 30, aR: 25 }));
+  const ent = KZ.person(L, 'entrepreneur', castOpts('entrepreneur', { x: 1010, y: 900, sc: .95, expr: 'worried', aL: 45, aR: 45 }));
+  const off = KZ.person(L, 'official', castOpts('official', { x: 1580, y: 900, sc: .95, flip: -1, expr: 'worried', aL: 95, op: 0 }));
+
+  // Shrinking money bag above entrepreneur
+  const bag = prop(L, KZ.moneyBag(), { x: 1010, y: 495, sc: 0 });
+  T.popIn(bag.s, at('b1', 'financial') - .15, .45);
+  tw(bag.s, { sc: .62 }, at('b2', 'strained') - .1, 1.4, 'io');
+
+  // Hazard pills across upper third (well clear of faces!)
+  const h1 = prop(L, KZ.pill('TROPICAL CONDITIONS', '#ff7a3d', '#fff', 28), { x: 420, y: 200, sc: 0 });
+  const h2 = prop(L, KZ.pill('DISEASE', '#ff3d6e', '#fff', 28), { x: 840, y: 200, sc: 0 });
+  const h3 = prop(L, KZ.pill('RISING COSTS', '#ffc93b', '#210d42', 28), { x: 1200, y: 200, sc: 0 });
+  T.popIn(h1.s, st('b1') + .15, .4); T.popIn(h2.s, at('b1', 'disease') - .15, .4); T.popIn(h3.s, at('b1', 'expensive') - .2, .4);
+
+  const dgr = prop(L, KZ.pill('DANGEROUS WORK', '#ff3d6e', '#fff', 30), { x: 410, y: 390, sc: 0 });
+  T.popIn(dgr.s, st('b2') + .2, .45); fx(st('b2') + .25, 'impact', .6);
+
+  // b3: Costa Rican government debt document
+  const tB3 = st('b3');
+  set(off.s, { op: 1 }, tB3 - .15);
+  const debtDoc = prop(L, `<g transform="scale(.72)">${KZ.document('DEBT', 'COSTA RICA', '#ff3d6e')}</g>`, { x: 1580, y: 455, sc: 0 });
+  T.popIn(debtDoc.s, tB3 + .1, .45); fx(tB3 + .15, 'bell_lo', .7);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.05 }, tB3, 3.0, 'io');
+}
+
+// ============ 3 · LAND CONCESSIONS DEAL & UNEXPECTED OPPORTUNITY (c1 c2) ============
+{
+  const S = T.scene('deal').show(X.deal, X.rail + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'slate', 303, 75);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a3f75', '#152042', 855));
+
+  const off = KZ.person(L, 'official', castOpts('official', { x: 380, y: 900, sc: .96, expr: 'neutral', aR: 110 }));
+  const ent = KZ.person(L, 'entrepreneur', castOpts('entrepreneur', { x: 1540, y: 900, sc: .96, flip: -1, expr: 'happy', aL: 110 }));
+
+  const doc = prop(L, KZ.document('LAND GRANT', 'CONCESSIONS', '#3cf2a0'), { x: 960, y: 500, sc: 0 });
+  T.popIn(doc.s, st('c1') + .2, .5); fx(st('c1') + .25, 'ding', .75);
+  const tGrant = prop(L, KZ.pill('EXTENSIVE LAND CONCESSIONS', '#2f8cff', '#fff', 34), { x: 960, y: 155, sc: 0 });
+  T.popIn(tGrant.s, at('c1', 'land') - .2, .45);
+
+  // c2: Unexpected business opportunity — golden banana halo blooms on either side of grant
+  const tC2 = st('c2');
+  const bL = prop(L, `<circle r="84" fill="#ffc93b" opacity=".24" filter="url(#kz-glow)"/><g transform="translate(0 -48) scale(.9)">${KZ.bananaBunch()}</g>`, { x: 670, y: 520, sc: 0 });
+  const bR = prop(L, `<circle r="84" fill="#3cf2a0" opacity=".22" filter="url(#kz-glow)"/><g transform="translate(0 70) scale(.42)">${KZ.palmTree(320, true)}</g>`, { x: 1250, y: 520, sc: 0 });
+  T.popIn(bL.s, tC2 + .2, .45); T.popIn(bR.s, tC2 + .4, .45);
+  T.drive(t => { bL.s.y = 520 + Math.sin(t * 2.4) * 8; bR.s.y = 520 + Math.sin(t * 2.4 + 1.2) * 8; });
+
+  tw(tGrant.s, { op: 0 }, at('c2', 'opportunity') - .35, .25);
+  const opp = prop(L, KZ.heroTag('★', 'UNEXPECTED OPPORTUNITY', '#ffc93b', '#210d42', '#ffc93b', 36, 0), { x: 960, y: 155, sc: 0 });
+  T.popIn(opp.s, at('c2', 'opportunity') - .2, .45); fx(at('c2', 'opportunity') - .15, 'shimmer', .85);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.06 }, tC2, 4.0, 'io');
+}
+
+// ============ 4 · BANANAS BESIDE RAILWAY -> CARIBBEAN PORTS (c3 c4) ============
+{
+  const S = T.scene('rail').show(X.rail, X.empire + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'emerald', 304, 70);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#0e4a3d', '#16634f', 735));
+  const L = S.layer(1);
+
+  T.grp(L, KZ.waves('#165a8a', '#2178b0', 815, 1150, 1400));
+  T.grp(L, KZ.ground('#248763', '#133d33', 790, -600, 1920));
+  // Glowing railway track bed
+  T.grp(L, `<rect x="-200" y="776" width="1460" height="16" rx="6" fill="#3a2f6e"/>` +
+    Array.from({ length: 24 }, (_, i) => `<rect x="${-160 + i * 60}" y="790" width="22" height="10" rx="3" fill="#1e1742"/>`).join(''));
+  T.grp(L, `<g transform="translate(1240 795)">${KZ.crane()}</g>`);
+
+  // Bananas planted right alongside the railway!
+  [180, 420, 660, 900].forEach((px, i) => {
+    const pl = prop(L, `<g transform="scale(.86)">${KZ.palmTree(330, true)}</g>`, { x: px, y: 785, sc: 0 });
+    T.popIn(pl.s, st('c3') + i * .15, .45);
+    T.drive(t => { pl.s.rot = Math.sin(t * 2 + i * .7) * 2.5; });
+  });
+
+  // Train chugs steadily from plantation to port crane
+  const tr = prop(L, `<g transform="scale(.74)">${KZ.train()}</g>`, { x: 260, y: 775 });
+  tw(tr.s, { x: 960 }, st('c4') - .2, 6.5, 'lin');
+  // Bobbing ship waiting at Caribbean port
+  const sh = prop(L, `<g transform="scale(.86)">${KZ.ship()}</g>`, { x: 1620, y: 810 });
+  T.drive(t => { sh.s.y = 810 + Math.sin(t * 2.6) * 9; });
+
+  const rTag = prop(L, KZ.heroTag('✓', 'PLANTATIONS → PORTS → WORLD', '#3cf2a0', '#181242', '#3cf2a0', 36, 0), { x: 960, y: 150, sc: 0 });
+  T.popIn(rTag.s, st('c4') + .25, .45); fx(st('c4') + .3, 'whoosh', .7);
+  S.cam.z = 1.0; S.camTo({ x: 990, y: 525, z: 1.06 }, st('c4'), 6.0, 'sine');
+}
+
+// ============ 5 · LAND + RAILWAY = FOUNDATION OF A FRUIT BUSINESS (d1 d2 d3) ============
+{
+  const S = T.scene('empire').show(X.empire, X.end, .5, .9);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 305, 85);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2b2369', '#140f3b', 855));
+
+  const g = KZ.narrator(L, 'george', { x: 220, y: 895, sc: .92, talk: 1, expr: 'happy', look: .8, aR: 115 });
+  const ent = KZ.person(L, 'entrepreneur', castOpts('entrepreneur', { x: 1700, y: 895, sc: .92, flip: -1, expr: 'happy', aL: 115 }));
+
+  // d1: Card 1 — Growing Space (Land)
+  const c1 = prop(L, KZ.card(460, 410, '#3cf2a0', 'THE LAND',
+    `<g transform="translate(-85 150) scale(.62)">${KZ.palmTree(320, true)}</g>` +
+    `<g transform="translate(85 150) scale(.62)">${KZ.palmTree(320, true)}</g>`), { x: 660, y: 505, sc: 0 });
+  T.popIn(c1.s, st('d1') + .15, .5); fx(st('d1') + .2, 'pop');
+
+  // d2: Card 2 — World Access (Railway + Globe)
+  const plus = prop(L, `<circle r="38" fill="#ffc93b"/><text y="14" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="48" fill="#210d42">+</text>`, { x: 960, y: 505, sc: 0 });
+  const c2 = prop(L, KZ.card(460, 410, '#2f8cff', 'THE RAILWAY',
+    `<g transform="translate(0 -30) scale(.66)">${KZ.planet(105, '#2f8cff', '#3cf2a0')}</g>` +
+    `<g transform="translate(-10 135) scale(.55)">${KZ.train()}</g>`), { x: 1260, y: 505, sc: 0 });
+  T.popIn(plus.s, st('d2') - .05, .35); T.popIn(c2.s, st('d2') + .15, .5); fx(st('d2') + .2, 'ding', .75);
+
+  // d3: Foundation of a Major Fruit Business hero banner
+  const fTag = prop(L, KZ.heroTag('★', 'FOUNDATION OF A FRUIT EMPIRE', '#ff3d6e', '#ffc93b', '#210d42', 38, 0), { x: 960, y: 155, sc: 0 });
+  T.popIn(fTag.s, at('d3', 'foundation') - .25, .5); fx(at('d3', 'foundation') - .2, 'shimmer', .9);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, st('d3'), 6.0, 'sine');
+}
+
+KZ.captions({ y: 1034, size: 38, maxChars: 68 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

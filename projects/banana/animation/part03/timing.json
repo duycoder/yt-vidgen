@@ -1,0 +1,59 @@
+{
+ "total": 54.463,
+ "segs": [
+  {
+   "id": "a1",
+   "text": "Bananas spread because people carried them.",
+   "start": 0.59,
+   "end": 3.07
+  },
+  {
+   "id": "a2",
+   "text": "From Southeast Asia and the Pacific, cultivation moved westward through trade and migration, eventually reaching India and Africa.",
+   "start": 3.53,
+   "end": 9.17
+  },
+  {
+   "id": "a3",
+   "text": "Different communities developed different kinds of bananas.",
+   "start": 9.45,
+   "end": 13.15
+  },
+  {
+   "id": "a4",
+   "text": "Some were sweet enough to eat fresh.",
+   "start": 13.33,
+   "end": 15.29
+  },
+  {
+   "id": "b1",
+   "text": "Others were starchy cooking bananas, harvested green and prepared like potatoes.",
+   "start": 15.608,
+   "end": 21.588
+  },
+  {
+   "id": "b2",
+   "text": "In many tropical societies, bananas and plantains became dependable everyday foods.",
+   "start": 21.668,
+   "end": 27.308
+  },
+  {
+   "id": "b3",
+   "text": "Then Portuguese traders and colonial networks carried bananas across the Atlantic to the Caribbean and tropical America.",
+   "start": 27.528,
+   "end": 35.508
+  },
+  {
+   "id": "b4",
+   "text": "One fruit family had become an entire collection of foods.",
+   "start": 35.808,
+   "end": 39.928
+  },
+  {
+   "id": "c1",
+   "text": "But the international business that followed depended on something far less romantic: getting fruit to distant customers before it spoiled.",
+   "start": 40.051,
+   "end": 53.263
+  }
+ ]
+}

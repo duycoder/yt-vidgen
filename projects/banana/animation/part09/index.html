@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c0830}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+<script src="../shared.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* The Banana Wars · Part 9 (Kurzgesagt Flat-Vector Edition) — "The Banana the World Almost Lost"
+   Scenes: 1 uniform conveyor & Gros Michel star (a1..a4) · 2 Gros Michel boom & weakness (b1 b2)
+   · 3 Panama disease soil fungus root attack (b3) · 4 infected soil & 1950s-60s shift (c1 c2 c3)
+   · 5 enter Cavendish & Gros Michel not extinct (d1 d2 d3) · 6 cardboard boxes & rebuilt cold chain (d4 e1 e2 e3)
+   · 7 genetically uniform clones domino wilt (f1 f2 f3) · 8 TR4 & ~50M tonnes data card (g1 g2 g3)
+   · 9 1,000+ banana varieties vs uniformity vulnerability (h1..h4). */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+KZ.initDefs();
+
+const X = {
+  uniform: 0,
+  gros: st('b1') - .25,
+  panama: st('b3') - .25,
+  damage: st('c1') - .25,
+  cav: st('d1') - .25,
+  boxes: st('d4') - .25,
+  clones: st('f1') - .25,
+  tr4: st('g1') - .25,
+  div: st('h1') - .25,
+  end: TIMING.total
+};
+
+// ============ 1 · INDUSTRIAL UNIFORMITY & GROS MICHEL STAR (a1..a4) ============
+{
+  const S = T.scene('uniform').show(X.uniform, X.gros + .45, .3, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'slate', 801, 80);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a3f75', '#152042', 775));
+
+  // Illuminated conveyor belt carrying identical golden bunches
+  T.grp(L, `<rect x="440" y="705" width="1520" height="52" rx="26" fill="#2b386b"/>` +
+    Array.from({ length: 10 }, (_, i) => `<circle cx="${500 + i * 145}" cy="731" r="13" fill="#52e3ff" opacity=".75"/>`).join(''));
+  const beltB = [0, 1, 2, 3, 4].map(i => prop(L, `<g transform="scale(.92)">${KZ.bananaBunch()}</g>`, { x: 520 + i * 290, y: 550 }));
+  T.drive(t => beltB.forEach((b, i) => { b.s.x = 500 + ((i * 290 + t * 145) % 1450); }));
+
+  const g = KZ.narrator(L, 'george', { x: 240, y: 905, sc: .95, talk: 1, expr: 'thinking', look: .8, aR: 110 });
+  set(g.s, { expr: 'happy', aL: 120 }, st('a4'));
+
+  const uTag = prop(L, KZ.pill('INDUSTRIAL UNIFORMITY', '#2f8cff', '#fff', 36), { x: 1080, y: 150, sc: 0 });
+  T.popIn(uTag.s, st('a1') + .25, .45);
+
+  // a4: Spotlight on GROS MICHEL star
+  const tGM = at('a4', 'Gros Michel');
+  tw(uTag.s, { op: 0 }, tGM - .3, .25);
+  const star = prop(L, `<circle r="165" fill="#ffc93b" opacity=".26" filter="url(#kz-glow)"/><circle r="142" fill="#181242" stroke="#ffc93b" stroke-width="8"/><g transform="translate(0 -75) scale(1.25)">${KZ.bananaBunch()}</g>`, { x: 1120, y: 390, sc: 0 });
+  T.popIn(star.s, tGM - .2, .5); fx(tGM - .15, 'shimmer', .9);
+  const gmTag = prop(L, KZ.heroTag('★', 'GROS MICHEL · PRE-1950s', '#ffc93b', '#210d42', '#ffc93b', 36, 0), { x: 1120, y: 145, sc: 0 });
+  T.popIn(gmTag.s, tGM + .05, .45);
+  S.cam.z = 1.0; S.camTo({ x: 1040, y: 525, z: 1.06 }, tGM - .3, 2.5, 'io');
+}
+
+// ============ 2 · GROS MICHEL EXPORT BOOM & WEAKNESS (b1 b2) ============
+{
+  const S = T.scene('gros').show(X.gros, X.panama + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'teal', 802, 70);
+  const L = S.layer(1);
+  T.grp(L, KZ.waves('#165a8a', '#2178b0', 835));
+  T.grp(L, KZ.ground('#248763', '#133d33', 805, -600, 1520));
+  T.grp(L, `<g transform="translate(860 808)">${KZ.crane()}</g>`);
+  const ship = prop(L, `<g transform="scale(.92)">${KZ.ship()}</g>`, { x: 1420, y: 845 });
+  T.drive(t => { ship.s.y = 845 + Math.sin(t * 2.4) * 9; });
+
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 380, y: 895, sc: .96, expr: 'happy', aR: 115 }));
+  const gmT = prop(L, KZ.heroTag('★', 'GROS MICHEL EXPORTS', '#3cf2a0', '#181242', '#3cf2a0', 36, 0), { x: 960, y: 150, sc: 0 });
+  T.popIn(gmT.s, st('b1') + .25, .45);
+
+  const warn = prop(L, `<circle r="105" fill="#ff3d6e" opacity=".28" filter="url(#kz-glow)"/><path d="M0,-78 L86,70 L-86,70Z" fill="#ffc93b"/><text y="48" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="84" fill="#ff3d6e">!</text>`, { x: 960, y: 445, sc: 0 });
+  T.popIn(warn.s, st('b2') + .15, .45); fx(st('b2') + .2, 'impact', .75);
+  set(w1.s, { expr: 'worried', aL: 95, aR: 95 }, st('b2') + .15);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.06 }, st('b2'), 2.0, 'io');
+}
+
+// ============ 3 · PANAMA DISEASE: SOIL FUNGUS ATTACKS ROOTS (b3) ============
+{
+  const S = T.scene('panama').show(X.panama, X.damage + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'crimson', 803, 75);
+  const L = S.layer(1);
+  // Cutaway soil
+  T.grp(L, `<rect x="-600" y="665" width="3120" height="32" rx="14" fill="#2cc982"/>` +
+    `<rect x="-600" y="697" width="3120" height="600" fill="#2b172e"/>` +
+    `<path d="M960,697 L915,838 M960,697 L965,868 M960,697 L1015,832 M935,765 L860,825 M990,765 L1070,820" stroke="#e0a458" stroke-width="11" stroke-linecap="round"/>`);
+
+  const healthy = prop(L, `<g transform="scale(1.14)">${KZ.palmTree(350, true)}</g>`, { x: 960, y: 678 });
+  const wilted = prop(L, `<g transform="scale(1.14)">${KZ.wiltedPalm(350)}</g>`, { x: 960, y: 678, op: 0 });
+
+  const tFun = at('b3', 'fungus'), tRt = at('b3', 'roots'), tKil = at('b3', 'killed');
+  const spores = [[740, 935], [960, 965], [1180, 930]].map(([sx, sy], i) => {
+    const sp = prop(L, KZ.spore('#ff3d6e', '#ff9bb3'), { x: sx, y: sy, sc: 0 });
+    T.popIn(sp.s, tFun - .2 + i * .15, .45, 'sc', .88);
+    tw(sp.s, { x: 900 + i * 60, y: 765 }, tRt - .4, 1.4, 'io');
+    return sp;
+  });
+  T.drive(t => spores.forEach((sp, i) => { sp.s.rot = Math.sin(t * 3 + i) * 16; }));
+  tw(wilted.s, { op: 1 }, tKil - .8, 1.1, 'sine');
+  tw(healthy.s, { op: 0 }, tKil - .5, .9, 'sine'); fx(tKil - .4, 'bell_lo', .7);
+
+  const panTag = prop(L, KZ.heroTag('!', 'PANAMA DISEASE', '#ff3d6e', '#ffc93b', '#210d42', 38, -3), { x: 1475, y: 205, sc: 0 });
+  T.popIn(panTag.s, st('b3') + .2, .45); fx(st('b3') + .25, 'impact', .75);
+
+  const sci = KZ.person(L, 'scientist', castOpts('scientist', { x: 400, y: 635, sc: .82, expr: 'worried', aR: 105 }));
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 575, z: 1.08 }, tRt - .3, 3.5, 'io');
+}
+
+// ============ 4 · INFECTED SOIL & 1950s-60s SHIFT (c1 c2 c3) ============
+{
+  const S = T.scene('damage').show(X.damage, X.cav + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'dusk', 804, 70);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#2d164f', '#422066', 765));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#592b52', '#261029', 845));
+
+  const xs = [360, 660, 960, 1260, 1560];
+  xs.forEach((px, i) => {
+    const h = prop(L, `<g transform="scale(.92)">${KZ.palmTree(330, true)}</g>`, { x: px, y: 855 });
+    const w = prop(L, `<g transform="scale(.92)">${KZ.wiltedPalm(330)}</g>`, { x: px, y: 855, op: 0 });
+    const t0 = st('c1') + i * 1.1;
+    tw(w.s, { op: 1 }, t0, .8, 'sine'); tw(h.s, { op: 0 }, t0 + .2, .7, 'sine');
+  });
+
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 240, y: 895, sc: .94, expr: 'sad', aL: 25, aR: 25 }));
+  const infTag = prop(L, KZ.pill('INFECTED PLANTATION SOIL', '#ff3d6e', '#fff', 36), { x: 960, y: 155, sc: 0 });
+  T.popIn(infTag.s, st('c1') + .25, .45);
+
+  const tSh = st('c3');
+  tw(infTag.s, { op: 0 }, tSh - .1, .3);
+  const shTag = prop(L, KZ.heroTag('→', '1950s–60s · SHIFTING VARIETIES', '#ffc93b', '#210d42', '#ffc93b', 36, 0), { x: 960, y: 155, sc: 0 });
+  T.popIn(shTag.s, tSh + .15, .45); fx(tSh + .2, 'ding', .75);
+  S.cam.z = 1.0; S.camTo({ x: 980, y: 530, z: 1.05 }, tSh, 4.0, 'io');
+}
+
+// ============ 5 · ENTER CAVENDISH & GROS MICHEL NOT EXTINCT (d1 d2 d3) ============
+{
+  const S = T.scene('cav').show(X.cav, X.boxes + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'emerald', 805, 80);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#218262', '#0d362d', 855));
+
+  const g = KZ.narrator(L, 'george', { x: 310, y: 900, sc: .96, talk: 1, expr: 'happy', look: .8, aR: 120 });
+  const cavB = prop(L, `<circle r="175" fill="#3cf2a0" opacity=".24" filter="url(#kz-glow)"/><circle r="145" fill="#131642" stroke="#3cf2a0" stroke-width="8"/><g transform="translate(0 -75) scale(1.25)">${KZ.bananaBunch()}</g>`, { x: 960, y: 475, sc: 0 });
+  T.popIn(cavB.s, at('d1', 'Cavendish') - .2, .5); fx(at('d1', 'Cavendish') - .15, 'shimmer', .85);
+  T.drive(t => { cavB.s.y = 475 + Math.sin(t * 2.1) * 8; });
+
+  const cTag = prop(L, KZ.heroTag('✓', 'CAVENDISH · THE REPLACEMENT', '#3cf2a0', '#181242', '#3cf2a0', 36, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(cTag.s, at('d1', 'Cavendish') + .05, .45);
+
+  // d2-d3: Gros Michel still grown (NOT EXTINCT)
+  const tExt = at('d2', 'extinct');
+  const vil = KZ.person(L, 'villager', castOpts('villager', { x: 1580, y: 895, sc: .94, flip: -1, expr: 'happy', aL: 115, op: 0 }));
+  const gmMini = prop(L, `<circle r="76" fill="#ffc93b" opacity=".2" filter="url(#kz-glow-sm)"/><g transform="translate(0 -45) scale(.84)">${KZ.bananaBunch()}</g>`, { x: 1380, y: 615, sc: 0 });
+  const neTag = prop(L, KZ.pill('GROS MICHEL: NOT EXTINCT', '#ffc93b', '#210d42', 28), { x: 1490, y: 310, sc: 0 });
+  set(vil.s, { op: 1 }, tExt - .2);
+  T.popIn(gmMini.s, tExt, .45); T.popIn(neTag.s, tExt + .1, .45); fx(tExt, 'ding', .75);
+  S.cam.z = 1.0; S.camTo({ x: 980, y: 525, z: 1.05 }, tExt, 3.5, 'io');
+}
+
+// ============ 6 · CARDBOARD BOXES & REBUILT COLD CHAIN (d4 e1 e2 e3) ============
+{
+  const S = T.scene('boxes').show(X.boxes, X.clones + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'slate', 806, 75);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a3f75', '#152042', 855));
+
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 340, y: 895, sc: .95, expr: 'happy', aR: 105 }));
+  const w2 = KZ.person(L, 'worker2', castOpts('worker2', { x: 1580, y: 895, sc: .95, flip: -1, expr: 'happy', aL: 105 }));
+
+  // Illuminated packing table right from d4
+  T.grp(L, `<rect x="610" y="765" width="700" height="28" rx="12" fill="#465896"/>` +
+    `<rect x="650" y="793" width="24" height="68" rx="6" fill="#2c3966"/>` +
+    `<rect x="1246" y="793" width="24" height="68" rx="6" fill="#2c3966"/>`);
+  const bunchMid = prop(L, `<g transform="scale(.95)">${KZ.bananaBunch()}</g>`, { x: 960, y: 635, sc: 0 });
+  T.popIn(bunchMid.s, st('d4') + .2, .45);
+  const scTag = prop(L, KZ.pill('REBUILDING THE SUPPLY CHAIN', '#2f8cff', '#fff', 36), { x: 960, y: 145, sc: 0 });
+  T.popIn(scTag.s, st('d4') + .25, .45);
+
+  const b1 = prop(L, KZ.box('CAVENDISH'), { x: 790, y: 765, sc: 0 });
+  const b2 = prop(L, KZ.box('CAVENDISH'), { x: 1130, y: 765, sc: 0 });
+  const b3 = prop(L, KZ.box('FRAGILE'), { x: 960, y: 635, sc: 0 });
+  const tBox = at('e1', 'cardboard'), tRef = st('e2');
+  tw(bunchMid.s, { op: 0 }, tBox - .2, .25); tw(scTag.s, { op: 0 }, tBox - .2, .25);
+  T.popIn(b1.s, st('e1') + .2, .45); fx(st('e1') + .2, 'pop');
+  T.popIn(b2.s, tBox - .1, .45); fx(tBox - .1, 'pop');
+  T.popIn(b3.s, tBox + .35, .45); fx(tBox + .35, 'impact', .5);
+  const bxTag = prop(L, KZ.heroTag('✓', 'CARDBOARD BOXES & COLD CHAIN', '#ffc93b', '#210d42', '#ffc93b', 36, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(bxTag.s, tBox + .1, .45);
+
+  // e2: Cold chain icons pop cleanly above boxes
+  const ic1 = prop(L, KZ.snowflake('#52e3ff'), { x: 640, y: 375, sc: 0 });
+  const ic2 = prop(L, `<g transform="scale(.42)">${KZ.ship()}</g>`, { x: 960, y: 395, sc: 0 });
+  const ic3 = prop(L, `<g transform="scale(.82)">${KZ.bananaBunch()}</g>`, { x: 1280, y: 325, sc: 0 });
+  T.popIn(ic1.s, at('e2', 'Refrigeration'), .45, 'sc', .9);
+  T.popIn(ic2.s, at('e2', 'transportation'), .45);
+  T.popIn(ic3.s, at('e2', 'ripening'), .45);
+  T.drive(t => { if (t > tRef) ic1.s.rot = (t - tRef) * 28; });
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, tRef, 3.5, 'io');
+}
+
+// ============ 7 · CLONED CAVENDISH SHOOTS & DOMINO THREAT (f1 f2 f3) ============
+{
+  const S = T.scene('clones').show(X.clones, X.tr4 + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'teal', 807, 75);
+  const L = S.layer(1);
+  T.grp(L, `<rect x="-600" y="668" width="3120" height="32" rx="14" fill="#2cc982"/>` +
+    `<rect x="-600" y="700" width="3120" height="600" fill="#18233d"/>`);
+
+  const cXs = [360, 660, 960, 1260, 1560];
+  cXs.slice(0, 4).forEach(rx => T.grp(L, `<g transform="translate(${rx} 755)">${KZ.rhizome(300)}</g>`));
+
+  const tDom = st('f3') + .35;
+  const plants = cXs.map((px, i) => {
+    const h = prop(L, `<g transform="scale(.95)">${KZ.palmTree(330, true)}</g>`, { x: px, y: 680 });
+    const w = prop(L, `<g transform="scale(.95)">${KZ.wiltedPalm(330)}</g>`, { x: px, y: 680, op: 0 });
+    const tW = tDom + i * .55;
+    tw(w.s, { op: 1 }, tW, .55, 'sine'); tw(h.s, { op: 0 }, tW + .15, .5, 'sine');
+    if (i < 4) {
+      const eq = prop(L, `<circle r="28" fill="#181242" stroke="#3cf2a0" stroke-width="5"/><text y="12" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="36" fill="#3cf2a0">=</text>`, { x: px + 150, y: 455, sc: 0 });
+      T.popIn(eq.s, st('f2') + .4 + i * .2, .35);
+    }
+    return { h, w };
+  });
+  T.drive(t => plants.forEach((p, i) => { const sw = Math.sin(t * 2.1 + i * .6) * 2.2; p.h.s.rot = sw; p.w.s.rot = sw * .4; }));
+
+  const sp = prop(L, KZ.spore('#ff3d6e', '#ff9bb3'), { x: 360, y: 860, sc: 0 });
+  T.popIn(sp.s, st('f3'), .35, 'sc', .95);
+  tw(sp.s, { x: 1560, y: 800 }, tDom, 2.7, 'lin'); fx(tDom, 'impact', .7);
+
+  const clTag = prop(L, KZ.pill('GENETICALLY UNIFORM CLONES', '#2f8cff', '#fff', 36), { x: 960, y: 145, sc: 0 });
+  T.popIn(clTag.s, st('f2') + .25, .45);
+  const thTag = prop(L, KZ.heroTag('!', 'ENTIRE PLANTATIONS AT RISK', '#ff3d6e', '#ffc93b', '#210d42', 36, 0), { x: 960, y: 255, sc: 0 });
+  T.popIn(thTag.s, st('f3') + .25, .45);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.05 }, tDom - .3, 3.0, 'io');
+}
+
+// ============ 8 · TR4 & ~50 MILLION TONNES DATA CARD (g1 g2 g3) ============
+{
+  const S = T.scene('tr4').show(X.tr4, X.div + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 808, 85);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a2266', '#140f3b', 860));
+
+  const sci = KZ.person(L, 'scientist', castOpts('scientist', { x: 310, y: 895, sc: .96, expr: 'worried', aR: 115 }));
+  const sp = prop(L, KZ.spore('#ff3d6e', '#ff9bb3'), { x: 740, y: 515, sc: 0 });
+  const mag = prop(L, KZ.magGlass(), { x: 740, y: 515, sc: 0 });
+  T.popIn(sp.s, st('g1') + .2, .5, 'sc', 1.65); T.popIn(mag.s, st('g1') + .4, .5, 'sc', 1.45);
+  T.drive(t => { sp.s.rot = Math.sin(t * 3) * 14; });
+
+  const trTag = prop(L, KZ.heroTag('!', 'TR4 · TROPICAL RACE FOUR', '#ff3d6e', '#ffc93b', '#210d42', 38, -2), { x: 960, y: 145, sc: 0 });
+  T.popIn(trTag.s, at('g1', 'TR4') - .2, .45); fx(at('g1', 'TR4') - .15, 'impact', .75);
+
+  const t50 = st('g3');
+  const stat = prop(L, KZ.card(580, 400, '#3cf2a0', 'GLOBAL CAVENDISH SHARE',
+    `<text y="-10" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="102" fill="#ffc93b">~50M</text>` +
+    `<text y="58" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="34" fill="#fff">TONNES / YEAR</text>` +
+    `<g transform="translate(0 132)">${KZ.pill('JUST UNDER HALF OF GLOBAL BANANAS', '#2f8cff', '#fff', 22)}</g>`), { x: 1385, y: 525, sc: 0 });
+  T.popIn(stat.s, t50 + .3, .55); fx(t50 + .35, 'ding', .8);
+  S.cam.z = 1.0; S.camTo({ x: 980, y: 525, z: 1.05 }, t50, 3.5, 'io');
+}
+
+// ============ 9 · 1,000+ VARIETIES VS UNIFORMITY VULNERABILITY (h1..h4) ============
+{
+  const S = T.scene('div').show(X.div, X.end, .5, .95);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'dusk', 809, 90);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#452159', '#1f0e33', 855));
+
+  const g = KZ.narrator(L, 'george', { x: 960, y: 900, sc: .98, talk: 1, expr: 'happy', aL: 120, aR: 120 });
+
+  const cols = [['#ffd447','#e09f1f'],['#ff3d6e','#b81d46'],['#3cf2a0','#1c9660'],['#ff7a3d','#c74c1c'],['#b47aff','#7c42d9'],['#52e3ff','#1d99b8']];
+  const divItems = cols.map(([c1, c2], i) => {
+    const x = i < 3 ? 250 + i * 215 : 1240 + (i - 3) * 215;
+    const y = 475 + (i % 2) * 110;
+    const p = prop(L, `<circle r="76" fill="${c1}" opacity=".2" filter="url(#kz-glow-sm)"/><circle r="68" fill="#181242" stroke="${c1}" stroke-width="5"/><g transform="translate(0 -42) scale(.75)">${KZ.bananaBunch(c1, c2)}</g>`, { x, y, sc: 0 });
+    T.popIn(p.s, st('h2') + i * .14, .45); fx(st('h2') + i * .14, 'pop', .5);
+    return { p, y0: y };
+  });
+  T.drive(t => divItems.forEach((d, i) => { d.p.s.y = d.y0 + Math.sin(t * 2.2 + i) * 8; }));
+
+  const dTag = prop(L, KZ.heroTag('★', '1,000+ BANANA VARIETIES', '#3cf2a0', '#181242', '#3cf2a0', 38, 0), { x: 960, y: 150, sc: 0 });
+  T.popIn(dTag.s, st('h2') + .15, .45); fx(at('h2', 'thousand'), 'shimmer', .85);
+
+  const tH3 = st('h3');
+  set(g.s, { expr: 'worried', aL: 35, aR: 115 }, tH3);
+  tw(dTag.s, { op: 0 }, tH3 - .1, .3);
+  const vTag = prop(L, KZ.heroTag('!', 'UNIFORMITY = VULNERABILITY', '#ff3d6e', '#ffc93b', '#210d42', 38, 0), { x: 960, y: 150, sc: 0 });
+  T.popIn(vTag.s, at('h4', 'vulnerable') - .25, .45); fx(at('h4', 'vulnerable') - .2, 'bell_lo', .75);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.06 }, tH3, 5.0, 'sine');
+}
+
+KZ.captions({ y: 1034, size: 38, maxChars: 68 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

@@ -16,9 +16,10 @@ HERE = Path(__file__).resolve().parent
 LOG = HERE / "channel-log"
 AGENTS = {"codex": "Codex", "claude": "Claude Code", "antigravity": "Antigravity"}
 HEADLESS = ("codex", "claude")  # run as a background job; Antigravity needs the prompt pasted by hand
-TASKS = {"voice": "Chỉnh giọng đọc", "edit": "Dựng video (hoạt hình, bản đồ)", "improve": "Sửa video theo nhận xét"}
-DEFAULTS = {"voice": "antigravity", "edit": "codex", "improve": "codex"}
-DEFAULT_KEY = {"voice": "AGENT_VOICE", "edit": "AGENT_EDIT", "improve": "AGENT_IMPROVE"}
+TASKS = {"voice": "Chỉnh giọng đọc", "edit": "Dựng video (hoạt hình, bản đồ)", "improve": "Sửa video theo nhận xét",
+         "chapters": "Chia chapter (màn tiêu đề + giọng giới thiệu)", "sound": "Nhạc nền + hiệu ứng âm thanh"}
+DEFAULTS = {"voice": "antigravity", "edit": "codex", "improve": "codex", "chapters": "codex", "sound": "codex"}
+DEFAULT_KEY = {"voice": "AGENT_VOICE", "edit": "AGENT_EDIT", "improve": "AGENT_IMPROVE", "chapters": "AGENT_CHAPTERS", "sound": "AGENT_SOUND"}
 
 
 def default_agent(k, task):
@@ -238,7 +239,8 @@ def _title(p: Path):
         return p.name
 
 
-BRIEF = {"edit": "EDIT_BRIEF.md", "voice": "VOICE_BRIEF.md", "improve": "IMPROVE_PROMPT.md"}
+BRIEF = {"edit": "EDIT_BRIEF.md", "voice": "VOICE_BRIEF.md", "improve": "IMPROVE_PROMPT.md",
+         "chapters": "CHAPTER_BRIEF.md", "sound": "SOUND_BRIEF.md"}
 _ASK = {
     "edit": ("edit this project into the finished animated video, following every rule in it. Write all outputs to "
              "the paths it gives. When you are done, reply with a short summary: what you built, the output paths, "
@@ -248,6 +250,12 @@ _ASK = {
     "voice": ("direct the voice-over of every part with the performance sheet and render it with the tool it "
               "describes. Write all outputs to the paths it gives. When you are done, reply with a short summary of "
               "what you changed and anything uncertain."),
+    "chapters": ("group the parts into chapters as it describes, write output/chapters.json, build the title cards "
+                 "and intro voices with the tool it gives, look at every card, and reply with the chapter list and "
+                 "anything uncertain."),
+    "sound": ("choose the music for each chapter and the sound effects for each part as it describes, get or make "
+              "the sound files, write output/sound.json, check and build it with the tool it gives, and reply with "
+              "the summary it asks for."),
 }
 
 
@@ -518,7 +526,231 @@ explorer describing what's in front of him. He never hypes or rushes.
     return f
 
 
+def write_chapter_brief(p: Path, agent: str):
+    """CHAPTER_BRIEF.md: group whole parts into story chapters, each opened by a title card and a spoken intro."""
+    import sys
+    sys.path.insert(0, str(HERE))
+    import chapters
+    plan = json.loads((p / "output" / "plan.json").read_text(encoding="utf-8"))
+    pp = p.resolve().as_posix()
+    tool = f'"{Path(sys.executable).as_posix()}" "{(HERE / "chapters.py").as_posix()}"'
+    rows = []
+    for pt in plan["parts"]:
+        words = " ".join(s["text"] for s in pt["scenes"]).split()
+        pics = sorted(f.name for f in (p / "pics").glob(f"p{pt['num']:02d}_s*.*")
+                      if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
+        rows.append(f"| {pt['num']} | {pt['title']} | {pt['duration']:.0f}s | {len(pics)} | "
+                    f"{' '.join(words[:18])}… |")
+    fonts = ", ".join(f"`{f}`" for f in chapters.FONTS)
+    st = chapters.STYLE
+    text = f"""# Chapter brief: {p.name}
+
+**Project folder:** `{pp}`. Work inside it; every relative path in this brief is relative to it (`cd` there first if
+your session started somewhere else). Work on your own: nobody can answer questions. When unsure, choose the simpler
+option and write it in `output/chapters_notes.md`.
+
+## Your task
+This documentary ("{_title(p)}") is told in {len(plan['parts'])} parts of about one minute each. Group them into
+**story chapters** so the viewer feels the big movements of the story (for example: the ancient beginnings, the
+medieval luxury years, how it reached England, the modern day). Each chapter opens with:
+1. a **title card**: only the chapter's title, centred, on a blurred and darkened picture from that chapter;
+2. a **spoken intro**: one short line read by the narrator's own voice over the card.
+
+The video opens on its **main title card** (silent, picture + title effect only), then the **opening**: the hook
+part(s) that pull the viewer in (usually part 1: a scene, a puzzle, "the answer begins two thousand years ago"), and
+only then the first chapter's card.
+
+## Rules
+- Read `texts/script.md` (the whole narration) first. Chapters follow the story's real turns, not equal sizes.
+- **Opening** (`opening`): the leading part(s) that work as the hook, usually just part 1 (take part 2 as well only if
+  part 1 alone doesn't reach the question the video answers). `title`: the video's main title, short and big (the
+  subject, e.g. "Fruitcake"); `subtitle`: the promise of the video in a few words (e.g. "The 2,000-Year Journey"),
+  taken from the YouTube title when it fits. `background`: a striking picture from the opening part(s). No voice.
+- Chapters hold **consecutive whole parts** after the opening; every part belongs to exactly one chapter, in order. Usually 3-6
+  chapters; a chapter has at least 2 parts unless the story clearly needs a short one (an opening or an ending).
+- **Title**: 2-5 words, evocative and specific to this story (like a documentary chapter: "The Roman Roots",
+  "A Taste of Empire"). **No numbering**: never "Chapter one", "Part 2", "I.", "1:". Title Case. No emoji.
+- **Intro** (`intro`): what the narrator says over the card: the title or a variation of it, then a short lead line
+  that makes the viewer curious about the chapter. 8-20 words in total, plain spoken English, no numbering, and it
+  must not repeat the first sentence of the chapter's first part. Example: "The Roman Roots. Where a soldier's snack
+  began a two-thousand-year story."
+- **Background** (`background`): one picture from `pics/` that belongs to the chapter's parts (files are named
+  `pNN_sMM*.jpg` by part number) and sums the chapter up; a clear, recognisable scene works best (it is blurred).
+- **Look**: by default every card uses the same look: `{st['font']}`, grey `{st['color']}`, on the picture blurred
+  ({st['blur']:g}) and darkened to {st['darkness']:g} brightness. Keep it unless the story's tone clearly asks for
+  another; then set it once in `style` (all chapters alike). Fonts available: {fonts}. Colours as `#rrggbb`; keep
+  strong contrast on the dark background.
+- Do **not** change or delete anything in `texts/`, `voices/`, `pics/`, `prompts.json` or `output/plan.json`.
+
+## The parts
+| Part | Title | Length | Pictures | Opening words |
+|---|---|---|---|---|
+{chr(10).join(rows)}
+
+## Output: `output/chapters.json`
+```json
+{{
+  "style": {{"font": "{st['font']}", "color": "{st['color']}", "size": {st['size']}, "blur": {st['blur']}, "darkness": {st['darkness']}}},
+  "opening": {{"parts": [1], "title": "Fruitcake", "subtitle": "The 2,000-Year Journey", "background": "pics/p01_s01.jpg"}},
+  "chapters": [
+    {{"title": "The Roman Roots", "parts": [2, 3], "background": "pics/p02_s01.jpg",
+      "intro": "The Roman Roots. Where a soldier's snack began a two-thousand-year story.",
+      "why": "one line: why these parts belong together"}}
+  ]
+}}
+```
+
+## Build and check
+```
+{tool} check "{pp}"     # validates chapters.json
+{tool} build "{pp}"     # writes output/chapters/ch_00.png (main title), ch_NN.png (cards), ch_NN.m4a (intros),
+                          # output/chapters_youtube.txt
+```
+Open `output/chapters/ch_00.png` and every `ch_NN.png` and look at it: the title must be readable, not cut, and the picture must fit
+the chapter. Fix `chapters.json` and build again until all cards are right. The build must end without errors.
+
+## Reply
+The opening (parts, title, subtitle), the chapter list (title, parts, intro) and anything uncertain.
+"""
+    f = p / "CHAPTER_BRIEF.md"
+    f.write_text(text, encoding="utf-8")
+    return f
+
+
+def write_sound_brief(p: Path, agent: str):
+    """SOUND_BRIEF.md: background music per chapter (from the shared library) + sound effects per scene."""
+    import sys
+    sys.path.insert(0, str(HERE))
+    import chapters
+    import sound
+    plan = json.loads((p / "output" / "plan.json").read_text(encoding="utf-8"))
+    pp = p.resolve().as_posix()
+    py = f'"{Path(sys.executable).as_posix()}"'
+    tool = f'{py} "{(HERE / "sound.py").as_posix()}"'
+    try:
+        pr = json.loads((p / "prompts.json").read_text(encoding="utf-8")).get("scenes", {})
+    except (OSError, ValueError):
+        pr = {}
+    b = chapters.built(p)
+    if b:
+        op = b.get("opening")
+        chap = ([f"| opening | {op['title']} (main title card + the hook) | {', '.join(map(str, op['parts']))} |"]
+                if op else []) + [f"| {c['num']} | {c['title']} | {c['parts'][0]}–{c['parts'][-1]} |" for c in b["chapters"]]
+        chap_txt = "| chapter | Title | Parts |\n|---|---|---|\n" + "\n".join(chap)
+    else:
+        chap_txt = "(no chapters built yet: stop and say so in your reply; chapters come first)"
+    try:
+        lib_credits = json.loads((sound.MUSIC_DIR / "credits.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        lib_credits = {}
+    import vidgen
+    lib = "\n".join(f"| `{t}` | {vidgen.duration(sound.MUSIC_DIR / t) / 60:.1f} min | "
+                    f"{(lib_credits.get(Path(t).name) or '').splitlines()[0] if lib_credits.get(Path(t).name) else ''} |"
+                    for t in sound.music_tracks())
+    parts = []
+    for pt in plan["parts"]:
+        rows = "\n".join(f"| {s['id']} | {s['start']:.1f}–{s['end']:.1f} | {s['text']} | "
+                          f"{(pr.get(s['id']) or '')[:140]} |" for s in pt["scenes"])
+        parts.append(f"### Part {pt['num']}: {pt['title']} ({pt['duration']:.1f}s)\n"
+                     f"| Scene | Seconds | Narration | Picture |\n|---|---|---|---|\n{rows}")
+    lo = sound.LIMITS
+    text = f"""# Sound brief: {p.name}
+
+**Project folder:** `{pp}`. Work inside it; every relative path in this brief is relative to it (`cd` there first if
+your session started somewhere else). Work on your own: nobody can answer questions. When unsure, choose the quieter,
+simpler option and write it in `output/sound_notes.md`.
+
+## Your task
+Give this documentary ("{_title(p)}") its sound: **background music for each story chapter** and **sound effects for
+the scenes**, so it feels like a real history documentary. The narration stays the star: nothing may cover the voice.
+
+## 1. Music: one track per chapter
+- Pick from the channel's music library only (below; the files are licensed and credited). One track for the
+  `opening` (the main title card + the hook) and one for every chapter. The track changes with a soft 3s crossfade
+  when the chapter's title card appears; it loops if the chapter is longer.
+- Match the chapter's mood and era: ancient/medieval chapters → calm, older-sounding pieces; festive chapters →
+  warm; a mystery or turning point → more tension. Neighbouring chapters should not use the same track; a track may
+  come back later (e.g. the ending echoes the opening).
+- `db` (optional, default {sound.DEFAULT_DB['music']:g}): music level under the voice, {lo['music'][0]:g} to {lo['music'][1]:g}. The
+  music is also pushed down automatically while the narrator speaks.
+
+| Track (`track` value) | Length | Credit |
+|---|---|---|
+{lib}
+
+## 2. Sound effects: medium density
+About **3 effects per part** (2-5; the tool refuses more than {sound.PER_PART}). Not every scene: choose the moments where a
+sound makes the picture feel real. Two kinds:
+- `ambient`: a quiet bed under a whole scene or most of it (sea and creaking ship, busy market, crackling kitchen
+  fire, wind, rain, church bells far away, a crowd at a feast). 6-20s, `dur` required, fades in and out by itself,
+  `db` {lo['ambient'][0]:g} to {lo['ambient'][1]:g} (default {sound.DEFAULT_DB['ambient']:g}).
+- `spot`: one short sound on an action the narration or the picture shows (a knife cutting the cake, a door, coins,
+  a pot lid, a horse, a cork, a page turning, a bell). Place `at` on the word or just after it; keep it under 3s;
+  `db` {lo['spot'][0]:g} to {lo['spot'][1]:g} (default {sound.DEFAULT_DB['spot']:g}).
+- `cards` (optional): one soft whoosh or low swell played on every title card, `db` {lo['card'][0]:g} to {lo['card'][1]:g}.
+- No cartoon sounds, no laughter, no music stings, nothing that sounds like speech or singing. Real-world sounds
+  that fit the era (no cars or phones in Roman scenes).
+- `at` is seconds inside the part (the "Seconds" column below is where each scene sits in its part). Inside a
+  scene the narrator speaks at an even pace, so a word's time ≈ scene start + (its position in the scene's words /
+  the number of words) × the scene's length.
+
+## 3. Where the sound files come from (in this order)
+1. **Real recordings with a free licence**, downloaded into `sounds/` (make the folder):
+   - Openverse audio API, no key: `https://api.openverse.org/v1/audio/?q=ocean%20waves&license=cc0,by&page_size=20`
+     (results have `url`, `title`, `creator`, `license`, `foreign_landing_url`).
+   - Wikimedia Commons audio (`https://commons.wikimedia.org/w/api.php`, search in File: namespace, CC0 / public
+     domain / CC BY only).
+   Only **CC0, public domain or CC BY**: never NC (non-commercial) or ND. Listen to nothing you can't check: read the
+   title and tags, and check the length. Convert to 48 kHz WAV with ffmpeg, cut silence and anything that doesn't fit,
+   keep files short (ambient ≤ 30s, spot ≤ 5s). Name files by what they are (`sounds/ship_creak_waves.wav`).
+   For every downloaded file add one line to `credits`: `"<title>" by <creator>, <licence>, <landing page URL>`.
+2. **Made in code** when nothing fitting is found: synthesize it with Python + numpy (soundfile is installed), for
+   example noise beds (wind, sea, fire, market murmur), whooshes, soft taps. A working example of such a generator:
+   `{(HERE / "data" / "mango-upgrade" / "sfx_engine.py").as_posix()}` (read it, copy what helps; don't import it).
+   Made sounds need no credit.
+
+## The story
+{chap_txt}
+
+{chr(10).join(parts)}
+
+## Output: `output/sound.json`
+```json
+{{
+  "music": [{{"chapter": "opening", "track": "Ambient/Healing.mp3"}},
+            {{"chapter": 1, "track": "Classical/Satie - Gnossienne No 1.mp3", "db": -19}}],
+  "cards": {{"file": "sounds/soft_whoosh.wav", "db": -16}},
+  "sfx": [{{"part": 2, "at": 3.2, "file": "sounds/sea_waves.wav", "kind": "ambient", "dur": 9, "db": -20,
+           "why": "ship crossing the sea"}},
+          {{"part": 2, "at": 14.6, "file": "sounds/knife_cut.wav", "kind": "spot", "db": -10, "why": "the knife"}}],
+  "credits": ["\"Sea waves\" by Someone, CC0, https://openverse.org/audio/..."]
+}}
+```
+
+## Check, build and listen
+```
+{tool} check   "{pp}"        # validates sound.json
+{tool} build   "{pp}"        # marks it ready for the render (must end without errors)
+{tool} preview "{pp}" 2      # output/sound/preview_p02.m4a: part 2 with its music + effects, and loudness numbers
+```
+Preview at least three parts with different kinds of sound. The mixed level should stay within about 1-2 dB of the
+voice alone; if an effect pushes it higher, lower that effect's `db`. Do **not** change or delete anything in
+`texts/`, `voices/`, `pics/`, `prompts.json`, `output/plan.json`, `output/chapters.json` or the music library.
+
+## Reply
+The music per chapter, how many effects per part, which sounds were downloaded vs made, and anything uncertain.
+"""
+    f = p / "SOUND_BRIEF.md"
+    f.write_text(text, encoding="utf-8")
+    (p / "sounds").mkdir(exist_ok=True)
+    return f
+
+
 def _want(agent, task):
+    if task == "chapters":
+        return "output/chapters/built.json"
+    if task == "sound":
+        return "output/sound/built.json"
     return outputs(agent, task)["video"] if task in ("edit", "improve") else f"{voice_dir(agent)}/part 1.m4a"
 
 
@@ -542,7 +774,7 @@ def run_agent(agent, p: Path, music_dir: Path, emit, job, k=None, task="edit", t
         cmd = claude_cmd(exe, music_dir)
     else:
         raise RuntimeError(f"{agent} không chạy nền được")
-    wait = {"voice": "khoảng 10–30 phút", "script": "thường 3–15 phút"}.get(task, "có thể mất 20–60 phút")
+    wait = {"voice": "khoảng 10–30 phút", "script": "thường 3–15 phút", "chapters": "thường 3–10 phút", "sound": "thường 15–40 phút"}.get(task, "có thể mất 20–60 phút")
     emit(f"▶ {AGENTS[agent]} ({wait}; xem log ở đây)")
     proc = subprocess.Popen(cmd, cwd=p, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, encoding="utf-8", errors="replace", creationflags=NOWIN)

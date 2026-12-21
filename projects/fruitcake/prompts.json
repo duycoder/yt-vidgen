@@ -1,172 +1,251 @@
 {
-  "style": "Flat 2D vector character illustration of [SUBJECT], modern Adobe Illustrator educational explainer style. Lineless outer silhouette with razor-sharp Bézier edges; thin, uniform dark interior lines strictly for garment pleats, trim motifs, and minimalist facial features. Solid flat color fills, matte finish, zero texture or gradients. Minimal hard-edged 2-tone cel shading only under the chin, along inner limbs, and inside layered drapery folds. Simplified cartoon proportions, symmetrical front-facing standing pose, small dark oval eyes, thick block eyebrows, minimal line nose and neutral mouth. Limited palette of deep crimson, dark maroon, flat gold, crisp white trim, and warm peach skin; full-body isolated on solid #FFFFFF white background, no cast shadow.",
+  "style": "photorealistic cinematic film still, shot on 35mm film, natural light, realistic skin texture and fabric, authentic period costumes and props, shallow depth of field, warm natural colour grading, looks like a high-budget historical drama, 16:9, not a painting, not an illustration, not a 3D render, not CGI, no text, no letters, no logos, no watermark",
   "scenes": {
-    "p01_s01": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak sits by a small campfire on a wet Roman road at dusk and lifts a piece of food to his mouth",
-    "p01_s02": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak wraps a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts in cloth and packs it into his leather marching bag",
-    "p01_s03": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak marches alone along a long stone road toward distant mountains, cloak blowing",
-    "p02_s01": "a Roman army cook with grey stubble, plain undyed wool tunic and a leather apron in a Roman army kitchen tent lays out sacks of grain, a jar of honey, dried figs, raisins and a bowl of nuts",
-    "p02_s02": "a Roman writer in a white toga writing on a wax tablet beside an oil lamp, scrolls on shelves",
-    "p02_s03": "a soft modern sponge birthday cake beside a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts on a plain table, playful comparison, figs and apricots drying on mats behind",
     "p02_s04": "figs, grapes and apricots drying in the sun on woven mats on a Roman rooftop, a jar of honey beside them",
-    "p03_s01": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron in a medieval stone kitchen with a wide hearth, wooden table and hanging herbs frowning at a nearly empty plain clay pot of precious sugar",
-    "p03_s02": "a wealthy medieval great hall feast with nobles in rich robes around a long table and a tall dark fruit cake at the centre",
-    "p03_s03": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron looking thoughtfully at a finished fruit cake, snow falling outside the window of a medieval stone kitchen with a wide hearth, wooden table and hanging herbs",
-    "p04_s01": "a medieval English village family at a bare wooden table with plain bread and pottage during Advent fasting",
-    "p04_s02": "a round Christmas pudding boiled in a cloth hanging over a pot in an old English kitchen",
-    "p04_s03": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron adding an extra handful of dried fruit to a rich batter, generous and pleased",
-    "p05_s01": "European sailing ships loaded with barrels of sugar crossing the Atlantic ocean",
-    "p05_s02": "a sombre wide view of a Caribbean sugar cane plantation with a stone sugar mill and many distant labourers bent over the cane under a harsh sun, respectful and serious, no caricature",
-    "p05_s03": "close-up of glossy red candied cherries, green candied peel and orange pieces in a white bowl",
-    "p05_s04": "a crowded nineteenth-century grocer's shop with glass jars of candied peel and plain unmarked wooden crates of raisins, customers from many lands; crates and jars are completely blank with no labels",
-    "p06_s01": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap in a Victorian kitchen with a black iron range, copper pans and a scrubbed pine table preparing for Christmas, holly on the window",
-    "p06_s02": "three small vignettes: a sunny Australian homestead, a Caribbean veranda with palm trees, a snowy North American farmhouse, each with a fruitcake",
-    "p06_s03": "a family of three generations passing a cake tin from grandmother to granddaughter",
+    "p06_s01": "a medieval English cook, a woman with fair hair under a white linen wimple, dark blue wool gown and brown apron, and two helpers busy preparing the Christmas meal in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight, a family at a long table in the background",
+    "p06_s02": "a medieval English cook, a woman with fair hair under a white linen wimple, dark blue wool gown and brown apron, pushing aside a plate of raw beef and keeping only the bowls of raisins, currants and grain on a wooden table in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight",
+    "p06_s03": "a medieval English cook, a woman with fair hair under a white linen wimple, dark blue wool gown and brown apron, looking curiously at a wooden bowl of fresh purple plums on the oak table in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight",
     "p06_s04": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap brushing a wrapped fruitcake with brandy from a small glass, cake tins on a high pantry shelf behind her",
-    "p07_s01": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap wrapping a rich fruitcake in parchment and string",
-    "p07_s02": "a sceptical grandmother in an apron inspecting an old fruitcake on a pantry shelf through her glasses, gentle humour",
-    "p07_s03": "a mountain of raisins being poured into a bowl with only a little batter, humorous",
-    "p08_s01": "a baker's hands slicing a dark, dense Christmas fruitcake studded with raisins and bright red and green candied fruit with a long knife, close-up, dark dense interior",
-    "p08_s02": "flour, a block of butter, eggs and sugar arranged around a mixing bowl on a wooden table",
-    "p09_s01": "a woman in her thirties with dark wavy hair and a cream knit sweater reading a cake box label in a shop aisle",
-    "p09_s02": "a woman in her thirties with dark wavy hair and a cream knit sweater smelling a slice of fruitcake with eyes closed",
-    "p09_s03": "a woman in her thirties with dark wavy hair and a cream knit sweater smiling with a small piece of fruitcake on a saucer, satisfied",
-    "p10_s01": "a Roman legionary with a short dark beard, bronze helmet with a red horsehair crest, segmented iron armour over a red tunic, red wool cloak by his campfire on the wet Roman road holding a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts, calm and thoughtful",
-    "p10_s02": "close-up of a knife passing through raisins, candied cherries and spices in a fruitcake slice",
-    "p10_s03": "a woman in her thirties with dark wavy hair and a cream knit sweater offering a small slice of fruitcake toward the viewer, a steamship painting on the wall behind",
-    "p01_s01_2": "close-up of the same Roman legionary chewing hard with a comic grimace, holding a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts broken open to show grain, dried fruit and hard nuts",
-    "p01_s02_2": "a loaf of ordinary bread gone mouldy and hard beside a fresh-looking satura cake on a rough wooden board",
-    "p01_s03_2": "a dense dark brick of honey cake studded with raisins, pomegranate seeds and pine nuts resting on a rock beside a Roman helmet, like an artefact in warm light",
-    "p01_s03_3": "split composition: a Roman legionary with his ration on the left, a modern family Christmas table with a dark, dense Christmas fruitcake studded with raisins and bright red and green candied fruit on the right",
-    "p01_s03_4": "a Roman army camp of leather tents at sunrise, a cook fire and baskets of dried fruit",
-    "p02_s01_2": "a Roman army cook with grey stubble, plain undyed wool tunic and a leather apron pours golden honey over a pile of dried fruit and nuts in a wide clay bowl, a basket of wilting fresh fruit pushed aside",
+    "p07_s01": "an old Mediterranean citrus farmer with a grey moustache, straw hat, white linen shirt with rolled sleeves and a brown waistcoat, walking between the trees with a wicker basket on his arm in a Sicilian citrus orchard with neat rows of orange and lemon trees on a gentle hillside, golden dawn light and soft mist",
+    "p07_s02": "a young confectioner woman with a black braid, red headscarf, white blouse and linen apron, peeling oranges and lemons in long strips with a small knife at a wooden table in an old Mediterranean confectioner's workshop with whitewashed walls, copper pans on charcoal stoves and wooden drying racks, warm window light, a heap of peel beside her",
+    "p07_s03": "an old Mediterranean citrus farmer with a grey moustache, straw hat, white linen shirt with rolled sleeves and a brown waistcoat, laying bunches of grapes on reed mats to dry in the sun on a hillside drying yard beside the orchard, some grapes already wrinkled into raisins, bright midday light",
+    "p08_s01": "a tall merchant sailing ship gliding up to the wharf in an eighteenth-century American colonial harbour with wooden wharves, red-brick warehouses and tall sailing ships, clear morning light",
+    "p08_s02": "an eighteenth-century American colonial woman with brown hair under a white mob cap, grey linen dress and white apron, stirring pecans, black walnuts and dried cranberries into a bowl of cake batter in a colonial American farmhouse kitchen with a wide brick hearth, pine plank table, pewter plates on a dresser and a window onto woods, baskets of local nuts and apples beside her",
     "p02_s04_2": "a stylised map of the Mediterranean with Roman roads radiating from Rome and fading into medieval Europe, no lettering",
-    "p03_s01_2": "a small cone of precious sugar locked in a wooden box beside a pile of costly dried figs",
-    "p03_s01_3": "merchants unloading sacks and barrels of raisins, currants and figs at a busy medieval harbour",
-    "p03_s01_4": "a medieval spice merchant's stall with cinnamon sticks, nutmeg, cloves and coins on the counter",
-    "p03_s02_2": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron in a medieval stone kitchen with a wide hearth, wooden table and hanging herbs stirring a thick batter of flour, fat, spices and dried fruit in a large wooden bowl",
-    "p03_s02_3": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron smiling as he breathes in warm steam rising from a fruit cake fresh from the hearth oven",
-    "p03_s03_2": "a medieval church in snow at night with candlelit windows and villagers arriving for Christmas",
-    "p04_s01_2": "the same medieval English family smiling at a Christmas feast table full of rich foods, candles and greenery",
-    "p04_s01_3": "a stout medieval baker with a ruddy face, brown wool tunic, white linen coif and a flour-dusted apron in a medieval stone kitchen with a wide hearth, wooden table and hanging herbs pressing a dense mixture of dried fruit, grains and spices into a cloth",
-    "p04_s02_2": "one single wide view of a busy medieval village bakehouse where three different bakers each shape their own round fruit cake at one long table, one continuous scene, no panels",
-    "p04_s03_2": "a tall sailing ship and a camel caravan on a stylised trade route carrying spices and dried fruit, no lettering",
-    "p04_s03_3": "a ship's hold lantern-lit, a sailor guarding a small precious wooden chest of white sugar loaves while the ship rolls on a stormy sea, warm painted gouache",
-    "p05_s01_2": "a busy colonial port with sugar barrels stacked on the docks, sailing ships in the harbour",
-    "p05_s02_2": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap in a Victorian kitchen with a black iron range, copper pans and a scrubbed pine table opening a paper cone of sugar",
-    "p05_s02_3": "orange peel and cherries simmering in a copper pan of glossy syrup",
-    "p05_s03_2": "candied fruit pieces glowing like tiny jewels on a dark cloth, a faint solemn sugar plantation in the background",
-    "p05_s03_3": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap folding candied fruit into a rich cake batter",
-    "p06_s01_2": "a Victorian family boarding a steamship with a cake tin among their luggage",
-    "p06_s02_2": "a dark rum-soaked Caribbean black cake beside a bottle of rum and local dried fruit",
-    "p06_s03_2": "a Victorian cook with auburn hair in a bun, dark green dress, white apron and lace cap wrapping a fruitcake in cloth in early autumn, falling leaves at the window",
-    "p07_s01_2": "a cool stone larder with wrapped cakes in tins on wooden shelves",
-    "p07_s01_3": "a fresh juicy grape beside a wrinkled dried raisin, a sugar bowl and a small glass of brandy, simple still life",
-    "p07_s02_2": "a fruitcake stored in a sealed tin in a cool dark cupboard beside one left out in a warm sunny window",
-    "p07_s03_2": "a woman in her thirties with dark wavy hair and a cream knit sweater in a cosy modern kitchen with warm lamp light and a wooden counter looking curiously at a fruitcake on a plate",
-    "p08_s01_2": "a thick slice of fruitcake full of raisins and red cherries with a cinnamon stick, citrus peel and a small glass of rum",
-    "p08_s01_3": "a light airy sponge cake next to a dense fruitcake, side by side comparison",
-    "p08_s01_4": "a balance scale with a big heap of dried fruit outweighing a small bowl of batter",
-    "p08_s02_2": "a light golden fruitcake beside a dark, heavily spiced fruitcake on a cake stand",
-    "p08_s02_3": "a woman in her thirties with dark wavy hair and a cream knit sweater at a small bakery counter looking at a fruitcake behind glass",
-    "p09_s01_2": "a hand gently pressing a moist fruitcake full of real raisins, cherries and nuts that holds its shape",
-    "p09_s02_2": "a woman in her thirties with dark wavy hair and a cream knit sweater in a cosy modern kitchen with warm lamp light and a wooden counter with a thin slice of fruitcake and a cup of tea",
-    "p09_s02_3": "a thin slice of fruitcake surrounded by orange peel, walnuts and cinnamon sticks",
-    "p09_s03_2": "a fruitcake wrapped tightly in a tin inside a cool cupboard and a second one in a refrigerator",
-    "p09_s03_3": "a Christmas table with an untouched fruitcake while relatives laugh and point at it, gentle humour",
-    "p10_s01_2": "a woman in her thirties with dark wavy hair and a cream knit sweater at a festive Christmas table cutting a dark, dense Christmas fruitcake studded with raisins and bright red and green candied fruit, family around her",
-    "p10_s02_2": "a row of four cakes from left to right: a Roman honey ration, a medieval fruit cake, a Victorian fruitcake, a modern iced fruitcake",
-    "p10_s03_2": "extreme close-up of a single candied cherry and raisin inside a fruitcake slice",
-    "p02_s02_2": "a rustic wooden bowl on a Roman table where dried figs, raisins, pomegranate seeds, pine nuts and barley grains are being mixed by hand",
-    "p02_s03_2": "a Roman soldier's open leather marching pack with a cloth-wrapped dark brick of honey cake beside dried meat and a water skin, ready for a long march",
     "p06_s04_2": "cool dark Victorian pantry shelves where several cloth-wrapped fruitcakes rest in round tins for weeks, a thin beam of winter light",
-    "p10_s03_3": "a cosy family Christmas table at night with slices of dark fruitcake on small plates, teacups and candlelight, warm and inviting, nobody at the table yet",
-    "p03_s04": "Food traditions rarely follow such a neat family tree. What we can say is that Romans already understood something important: preserved fruit could transform ordinary ingredients into something special.",
-    "p07_s04": "That's what made expanding trade so important. It connected orchards with Christmas tables around the world.",
-    "p08_s03": "In America, recipes developed their own character. Some used local nuts and different sweeteners.",
-    "p08_s04": "Fruitcake was no longer one fixed recipe. It was becoming a family of cakes shaped by migration, trade, and local tastes.",
-    "p09_s04": "And that image of a rich Christmas cake became familiar to generations. But its next reputation would be very different: the cake that could survive almost anything.",
-    "p10_s04": "But it can still spoil. Fruitcake isn't immortal.",
-    "p11_s01": "In an English kitchen, a baker unwraps a Christmas fruitcake. She pours a little brandy over its surface, then carefully wraps it again.",
-    "p11_s02": "The liquid soaks into the dense mixture and helps develop its flavour. Brandy became a popular choice, although recipes also use rum, whisky, or other spirits.",
-    "p11_s03": "The result can taste quite different from a freshly baked cake. The fruit becomes softer.",
-    "p11_s04": "This process isn't just about making the cake last longer. It's also about changing its taste and texture.",
-    "p12_s01": "An American family opens its Christmas presents. Someone unwraps a heavy box.",
-    "p12_s02": "Part of the answer comes down to changing tastes. By the twentieth century, many people preferred lighter desserts.",
-    "p12_s03": "Some became famous for how long they lasted, rather than how they tasted. And honestly, the joke practically wrote itself.",
-    "p12_s04": "Still, millions of people kept making fruitcake. They didn't all give up on it.",
-    "p13_s01": "A baker in the Caribbean prepares a Christmas cake. The kitchen smells of cinnamon, nutmeg, and fruit that's been soaking in rum.",
-    "p13_s02": "Now travel to Germany. You'll find stollen, a festive bread filled with dried fruit and often marzipan.",
-    "p13_s03": "In Italy, panforte combines nuts, dried fruits, honey, and spices into a dense confection. Are all these foods fruitcakes?",
-    "p13_s04": "So why do they feel connected? Because different cultures found ways to celebrate with similar ingredients: dried fruit, nuts, spices, and sweetness.",
-    "p14_s01": "A baker places three fruitcakes on a wooden counter. One is pale and light.",
-    "p14_s02": "When you cut it, the texture should be moist, but not wet. The fruit should be spread throughout.",
-    "p14_s03": "Store it according to its packaging. Refrigerate homemade versions when needed.",
-    "p15_s01": "Remember that man struggling to cut his Christmas fruitcake? The knife barely moved.",
-    "p15_s02": "It's the result of centuries of ingredients, migration, and changing tastes. So next time you meet a fruitcake, try one small thing.",
-    "p15_s03": "It's a piece of food history. Have you ever eaten fruitcake at Christmas?",
-    "p04_s04": "Fruit became a sign of wealth, not just a source of sweetness. And this wasn't simply about taste.",
-    "p14_s04": "Refrigerate homemade versions when needed. And here's a useful trick: let a slice reach room temperature before eating."
+    "p07_s04": "mule carts loaded with wooden crates and barrels winding down a dusty road from hillside orchards towards a harbour with sailing ships, Mediterranean coast, late afternoon",
+    "p08_s03": "close-up of the hands and grey linen sleeves of an eighteenth-century American colonial woman pouring dark molasses from a jug over a bowl of pecans and cake batter on a pine table in a colonial American farmhouse kitchen with a wide brick hearth, pine plank table, pewter plates on a dresser and a window onto woods",
+    "p08_s04": "a long wooden table with many different fruitcakes side by side: a light golden pecan cake, a dark British plum cake, a white-iced celebration cake, a rum-soaked black cake, a ring-shaped cake with candied fruit, warm light",
+    "p06_s01_2": "close-up of a big iron cauldron over the fire in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight, a thick brown bubbling mixture of beef chunks, barley, raisins, prunes and spices, steam rising, stirred with a wooden spoon by the hands and dark blue wool sleeves and brown apron of a medieval English cook woman",
+    "p06_s01_3": "a medieval English cook, a woman with fair hair under a white linen wimple, dark blue wool gown and brown apron, ladling thick brown plum pottage into wooden bowls in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight; on the table beside her lie raw beef, a bowl of raisins, prunes and a dish of spices",
+    "p06_s02_2": "close-up of the hands and dark blue wool sleeves and brown apron of a medieval English cook woman cracking eggs into a big bowl of flour, butter and dried fruit, a broken white sugar loaf beside it, on a floury oak table in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight",
+    "p06_s02_3": "a medieval English cook, a woman with fair hair under a white linen wimple, dark blue wool gown and brown apron, standing behind an old oak table in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight; on the table side by side: a round dark plum pudding boiled in a cloth and a baked dark fruit cake on a board",
+    "p06_s02_4": "a long trestle table at a village Christmas gathering in an old English hall with many different home-made fruit puddings and cakes, each a different shape and colour, villagers comparing them",
+    "p06_s03_2": "close-up of the hands and dark blue wool sleeves and brown apron of a medieval English cook woman sliding a few fresh plums aside to reveal a large heap of raisins and currants on an old oak table in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight",
+    "p06_s03_3": "close-up of the hands and dark blue wool sleeves and brown apron of a medieval English cook woman slicing a dark English plum cake on a wooden board, showing only raisins and currants inside, a single untouched fresh plum beside it, in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight",
+    "p06_s03_4": "a medieval English cook, a woman with fair hair under a white linen wimple, dark blue wool gown and brown apron, lifting glistening candied fruit - red cherries, green citron and orange peel - from a glass jar into a bowl in a medieval English manor kitchen with a stone hearth, a big iron cauldron over the fire, oak beams hung with dried herbs, holly on the mantel, warm firelight",
+    "p07_s01_2": "close-up of ripe bright oranges hanging among glossy green leaves with dew drops, neat rows of trees behind in a Sicilian citrus orchard with neat rows of orange and lemon trees on a gentle hillside, golden dawn light and soft mist",
+    "p07_s01_3": "an old Mediterranean citrus farmer with a grey moustache, straw hat, white linen shirt with rolled sleeves and a brown waistcoat, holding a ripe orange and a lemon in his weathered hands over a full basket in a Sicilian citrus orchard with neat rows of orange and lemon trees on a gentle hillside, golden dawn light and soft mist",
+    "p07_s02_2": "a young confectioner woman with a black braid, red headscarf, white blouse and linen apron, stirring strips of citrus peel in a copper pan of bubbling sugar syrup on a charcoal stove in an old Mediterranean confectioner's workshop with whitewashed walls, copper pans on charcoal stoves and wooden drying racks, warm window light, steam rising",
+    "p07_s02_3": "close-up of the hands of a young confectioner woman with a black braid, red headscarf, white blouse and linen apron, laying glowing translucent strips of candied orange and lemon peel on a wooden drying rack in an old Mediterranean confectioner's workshop with whitewashed walls, copper pans on charcoal stoves and wooden drying racks, warm window light",
+    "p07_s03_2": "a young confectioner woman with a black braid, red headscarf, white blouse and linen apron, setting a glass jar of candied citrus peel beside a jar of raisins on a wooden table in an old Mediterranean confectioner's workshop with whitewashed walls, copper pans on charcoal stoves and wooden drying racks, warm window light",
+    "p07_s04_2": "a candlelit Christmas table in a cosy home with a dark fruitcake full of candied peel and raisins at the centre, a family reaching for slices, snow outside the window",
+    "p08_s01_2": "dock workers unloading sacks of flour, white sugar loaves, barrels of raisins, spice chests and crates of candied peel onto the wharf in an eighteenth-century American colonial harbour with wooden wharves, red-brick warehouses and tall sailing ships, clear morning light",
+    "p08_s01_3": "an eighteenth-century American colonial woman with brown hair under a white mob cap, grey linen dress and white apron, stepping off the ship onto the wharf with her family and luggage, holding a cloth-wrapped cake tin and a worn recipe book in an eighteenth-century American colonial harbour with wooden wharves, red-brick warehouses and tall sailing ships, clear morning light",
+    "p08_s01_4": "an eighteenth-century American colonial woman with brown hair under a white mob cap, grey linen dress and white apron, turning the pages of a worn handwritten recipe book beside a rich dark fruit cake on the table in a colonial American farmhouse kitchen with a wide brick hearth, pine plank table, pewter plates on a dresser and a window onto woods",
+    "p08_s02_2": "a Georgian English family celebration in a candlelit drawing room, a tall white-iced fruitcake on a table, guests in eighteenth-century dress raising glasses",
+    "p08_s03_2": "an eighteenth-century American general store with shelves of sugar loaves, jars of raisins and spices, ordinary townsfolk buying them over a wooden counter",
+    "p08_s04_2": "a single dark fruitcake with a sprig of holly on a table, a glowing candlelit Christmas tree and falling snow outside the window behind it",
+    "p09_s01": "Wide establishing shot inside a prosperous middle-class British home in the 1850s. An unnamed Victorian British woman, approximately 38 years old, with fair skin, an oval face, gentle features, and dark brown hair neatly parted and gathered into a bun, wearing a deep burgundy Victorian day dress with a high collar, long sleeves, and a white lace-trimmed apron, carefully arranges a Christmas dining table. The dining room has dark oak furniture, carved wooden chairs, cream floral wallpaper, heavy burgundy curtains, a fireplace with a decorated mantel, polished silverware, porcelain plates, and warm candlelight. The table is being prepared for Christmas dinner. Historically accurate Victorian British interior and clothing, warm winter evening atmosphere.",
+    "p09_s01_2": "Close-up, low three-quarter angle of a richly decorated Victorian Christmas dining table inside a prosperous middle-class British home in the 1850s. The dining room has dark oak furniture, carved wooden chairs, cream floral wallpaper, heavy burgundy curtains, a fireplace with a decorated mantel, polished silverware, porcelain plates, and warm candlelight. A large round dark golden fruitcake sits prominently on a decorative porcelain serving plate, its cut surface revealing dense raisins, currants, candied orange peel, and other dried fruits. Around it are traditional Christmas decorations, polished silver serving dishes, roasted meats, seasonal vegetables, and burning candles. Authentic nineteenth-century British Christmas table setting. The fruitcake is the unmistakable central subject.",
+    "p09_s02": "Medium-wide interior shot of a Victorian Christmas celebration in an English middle-class family home during the 1850s. An unnamed Victorian British woman, approximately 38 years old, with fair skin, an oval face, gentle features, and dark brown hair neatly parted and gathered into a bun, wearing a deep burgundy Victorian day dress with a high collar, long sleeves, and a white lace-trimmed apron, stands beside a beautifully decorated Christmas tree. The dining room has dark oak furniture, carved wooden chairs, cream floral wallpaper, heavy burgundy curtains, a fireplace with a decorated mantel, polished silverware, porcelain plates, and warm candlelight. Traditional handmade ornaments, small candles, ribbons, and modest gifts decorate the tree. The woman looks at the festive preparations with quiet happiness. Historically accurate Victorian domestic Christmas atmosphere.",
+    "p09_s02_2": "Over-the-shoulder medium shot of an unnamed Victorian British woman, approximately 38 years old, with fair skin, an oval face, gentle features, and dark brown hair neatly parted and gathered into a bun, wearing a deep burgundy Victorian day dress with a high collar, long sleeves, and a white lace-trimmed apron. She carefully places a small handmade ornament onto a decorated Christmas tree. The dining room has dark oak furniture, carved wooden chairs, cream floral wallpaper, heavy burgundy curtains, a fireplace with a decorated mantel, polished silverware, porcelain plates, and warm candlelight. The tree features period-appropriate candles, ribbons, paper ornaments, and small wooden decorations. A few wrapped handmade gifts sit underneath. Focus on the growing tradition of family-centered Victorian Christmas celebrations. Do not depict Queen Victoria or Prince Albert. Historically accurate nineteenth-century British home.",
+    "p09_s03": "Close-up historical food composition showing a substantial dark fruitcake on a simple wooden serving board in an English household during the early nineteenth century, before Queen Victoria's reign. The cake has a rustic golden-brown crust and a dense interior visibly packed with raisins, currants, candied citrus peel, and dried fruits. Beside it sit a wooden bowl of dried currants, a small dish of raisins, and a traditional kitchen knife. Natural window light reveals the cake's texture and ingredients. Historically accurate pre-Victorian British baking environment, with no Victorian Christmas tree or modern kitchen equipment. The cake is the sole main subject.",
+    "p09_s03_2": "Medium shot of a large, impressive Victorian Christmas fruitcake being presented on a silver serving stand inside a prosperous middle-class British home in the 1850s. An unnamed Victorian British woman, approximately 38 years old, with fair skin, an oval face, gentle features, and dark brown hair neatly parted and gathered into a bun, wearing a deep burgundy Victorian day dress with a high collar, long sleeves, and a white lace-trimmed apron, carefully places the cake at the center of the dining table. The dining room has dark oak furniture, carved wooden chairs, cream floral wallpaper, heavy burgundy curtains, a fireplace with a decorated mantel, polished silverware, porcelain plates, and warm candlelight. The cake appears rich and substantial, surrounded by elegant tableware and carefully arranged Christmas dishes. Authentic nineteenth-century British hospitality.",
+    "p09_s03_3": "Extreme close-up of two distinct traditional Victorian Christmas fruitcakes displayed side by side on a polished dark oak dining table. The dining room has dark oak furniture, carved wooden chairs, cream floral wallpaper, heavy burgundy curtains, a fireplace with a decorated mantel, polished silverware, porcelain plates, and warm candlelight. One cake has a smooth white sugar icing covering a thick layer of marzipan, with delicate piped icing decorations. The second cake has a darker exposed fruitcake surface with elaborate period-appropriate decorative sugar work and carefully arranged candied fruits. Show fine craftsmanship, rich textures, and the contrast between the two decorating approaches. Historically plausible nineteenth-century British confectionery. No modern cake decorations.",
+    "p09_s04": "Wide, atmospheric composition of a traditional Victorian Christmas dining table in a prosperous middle-class British home in the late nineteenth century. The dining room has dark oak furniture, carved wooden chairs, cream floral wallpaper, heavy burgundy curtains, a fireplace with a decorated mantel, polished silverware, porcelain plates, and warm candlelight. At the center stands a magnificent decorated Christmas fruitcake on an ornate silver cake stand, covered in white icing with delicate traditional sugar decorations. A decorated Christmas tree glows softly in the background. The room feels warm, established, and full of family tradition. Emphasize the fruitcake as a recognizable centerpiece of British Christmas celebrations. Historically accurate period details.",
+    "p09_s04_2": "Dramatic close-up of a dense, dark Victorian-style fruitcake resting alone on an aged wooden kitchen table. The cake has a firm, richly browned crust, visible raisins and currants, and a slightly aged appearance. Behind it, softly out of focus, is a traditional nineteenth-century British kitchen with dark wooden cupboards, stone walls, ceramic storage jars, and dim natural winter light entering through a small window. A folded piece of clean linen cloth lies beside the cake, suggesting long-term storage. The composition feels mysterious and anticipates the remarkable keeping qualities of fruitcake. Historically accurate British kitchen setting, restrained dramatic lighting, one clear subject.",
+    "p10_s01": "Wide shot of a traditional English country kitchen in the late nineteenth century, with dark oak cupboards, a worn wooden worktable, stone walls, copper pans hanging beside a small window, ceramic bowls and warm natural morning light. An English baker, a woman in her early forties with fair skin, dark brown hair neatly pinned into a bun, a gentle round face, wearing a cream linen blouse, a dark forest-green wool skirt and a faded brown linen apron, opens an old wooden cupboard and carefully examines a round fruitcake wrapped in aged white linen cloth. Authentic household kitchen, natural candid action.",
+    "p10_s01_2": "Medium close-up inside the same traditional English country kitchen in the late nineteenth century, with dark oak cupboards, a worn wooden worktable, stone walls, copper pans hanging beside a small window, ceramic bowls and warm natural morning light. An English baker, a woman in her early forties with fair skin, dark brown hair neatly pinned into a bun, a gentle round face, wearing a cream linen blouse, a dark forest-green wool skirt and a faded brown linen apron, gently lifts the white linen wrapping around the fruitcake. Her fingers carefully reveal its dark, dense surface, studded with dried fruit. The cupboard behind her contains a few other wrapped baking preparations. Intimate close framing, realistic food details.",
+    "p10_s01_3": "Extreme close-up of the dark, rich surface of a traditional English fruitcake, with glossy raisins, candied orange peel, chopped dried fruit and a slightly moist, aged crust. The hands and brown linen sleeves of an English baker, a woman in her early forties with fair skin, dark brown hair neatly pinned into a bun, a gentle round face, wearing a cream linen blouse, a dark forest-green wool skirt and a faded brown linen apron, gently hold the cake near her face as she appreciates its aroma. The same traditional English country kitchen in the late nineteenth century, with dark oak cupboards, a worn wooden worktable, stone walls, copper pans hanging beside a small window, ceramic bowls and warm natural morning light. Sensory food photography, one clear subject.",
+    "p10_s02": "Overhead close-up of a traditional English fruitcake cut cleanly in half on a worn wooden worktable. Beside it sits a small ceramic bowl of sugar, another bowl of dried raisins and candied fruit, and a small clear glass dish containing water. The same traditional English country kitchen in the late nineteenth century, with dark oak cupboards, a worn wooden worktable, stone walls, copper pans hanging beside a small window, ceramic bowls and warm natural morning light. Carefully arranged ingredients visually introduce the difference between total moisture and available moisture. Historically authentic food preparation, simple uncluttered composition.",
+    "p10_s02_2": "Split-focus still life with two distinct food ingredients arranged naturally on a dark wooden kitchen worktable: coarse sugar crystals surrounding a few pieces of fruit on one side, and deeply wrinkled dried raisins and dried apricots on the other. Show the sugar crystals clinging to the fruit surface and the concentrated, shrunken appearance of dried fruit. The same traditional English country kitchen in the late nineteenth century, with dark oak cupboards, a worn wooden worktable, stone walls, copper pans hanging beside a small window, ceramic bowls and warm natural morning light. Close-up food photography, clear visual distinction between sugar and dried fruit.",
+    "p10_s03": "Detailed scientific macro visualization of a dried raisin surrounded by concentrated sugar crystals. A small number of microscopic microorganisms are visible nearby, with very little freely available water around them. The raisin appears dense, wrinkled and dry. Visually communicate an environment that makes microbial growth more difficult without suggesting that all microorganisms have disappeared. Realistic biological details, restrained natural colours, one clear subject.",
+    "p10_s03_2": "Extreme close-up of a small stream of amber brandy being poured from a simple clear glass bottle onto the dark surface of a traditional English fruitcake. The hands and brown linen sleeves of an English baker, a woman in her early forties with fair skin, dark brown hair neatly pinned into a bun, a gentle round face, wearing a cream linen blouse, a dark forest-green wool skirt and a faded brown linen apron, carefully control the pour. The same traditional English country kitchen in the late nineteenth century, with dark oak cupboards, a worn wooden worktable, stone walls, copper pans hanging beside a small window, ceramic bowls and warm natural morning light. Focus on the amber liquid soaking into the cake, historically appropriate bottle without labels.",
+    "p10_s03_3": "Wide overhead composition of two cakes on a worn wooden kitchen worktable: a compact, dark, dense traditional fruitcake packed with raisins and candied fruit, and a light golden sponge cake with a soft, airy interior visible in its cut slice. Place them on separate plain ceramic plates, with a simple covered storage tin behind the fruitcake. The same traditional English country kitchen in the late nineteenth century, with dark oak cupboards, a worn wooden worktable, stone walls, copper pans hanging beside a small window, ceramic bowls and warm natural morning light. Make the contrasting textures immediately obvious. Historically authentic ingredients and kitchen objects, no modern packaging.",
+    "p10_s04": "Tight macro close-up of an old fruitcake with a clearly visible patch of unwanted green and white mould growing across its dark crust. A few raisins and candied fruit pieces remain visible around the damaged area. The same traditional English country kitchen in the late nineteenth century, with dark oak cupboards, a worn wooden worktable, stone walls, copper pans hanging beside a small window, ceramic bowls and warm natural morning light. Realistic food spoilage, accurate mould texture, restrained documentary presentation, cake as the single main subject.",
+    "p10_s04_2": "Over-the-shoulder medium shot of an English baker, a woman in her early forties with fair skin, dark brown hair neatly pinned into a bun, a gentle round face, wearing a cream linen blouse, a dark forest-green wool skirt and a faded brown linen apron, carefully unwrapping a well-aged Christmas fruitcake on her wooden worktable. She examines its deep brown crust and rich dried fruit, with a small glass bottle of brandy and neatly folded white linen cloth beside it. The same traditional English country kitchen in the late nineteenth century, with dark oak cupboards, a worn wooden worktable, stone walls, copper pans hanging beside a small window, ceramic bowls and warm natural morning light. Intimate storytelling composition, warm atmosphere, emphasis on the aged cake and careful preparation.",
+    "p11_s01": "Medium wide interior shot of a traditional English country kitchen in the late nineteenth century, during the Christmas season. A woman baker, approximately forty-five years old, with fair skin, brown hair neatly pinned into a low bun, a gentle oval face and focused brown eyes, wearing a cream linen blouse, dark burgundy wool skirt and a faded brown apron. She stands at a heavy oak kitchen table, carefully unwrapping a dark, rich Christmas fruitcake from layers of parchment and cloth. Traditional wooden cupboards, copper cooking utensils, ceramic bowls and a brick fireplace establish the period. Soft winter daylight enters through a small window, complemented by warm firelight. The baker is the only person present.",
+    "p11_s01_2": "Tight close-up from slightly above of the same traditional English country kitchen in the late nineteenth century, during the Christmas season, with a heavy oak kitchen table, traditional wooden cupboards, copper cooking utensils, ceramic bowls and a brick fireplace, illuminated by soft winter window light and warm firelight. The hands and cream linen blouse sleeves of a woman baker, approximately forty-five years old, with fair skin, brown hair neatly pinned into a low bun, a gentle oval face and focused brown eyes, wearing a cream linen blouse, dark burgundy wool skirt and a faded brown apron. Her hands gently pour a small stream of amber brandy from a plain glass bottle onto the dark fruitcake, then begin wrapping it in fresh parchment. Emphasize the liquid soaking into the cake's surface and the careful domestic preparation. No other people.",
+    "p11_s01_3": "Over-the-shoulder medium shot in the same traditional English country kitchen in the late nineteenth century, during the Christmas season, with a heavy oak kitchen table, traditional wooden cupboards, copper cooking utensils, ceramic bowls and a brick fireplace, illuminated by soft winter window light and warm firelight. The same woman baker, approximately forty-five years old, with fair skin, brown hair neatly pinned into a low bun, a gentle oval face and focused brown eyes, wearing a cream linen blouse, dark burgundy wool skirt and a faded brown apron. She places the freshly wrapped fruitcake inside a traditional round metal cake tin beside a small plain glass brandy bottle and a handwritten household recipe book with no legible writing. Several small dated calendar pages arranged nearby subtly suggest the repeated process over several weeks. Keep the cake and her careful hands as the central subjects.",
+    "p11_s02": "Extreme close-up macro view of a traditional English Christmas fruitcake in the late nineteenth century. Show a freshly cut thick slice on a plain wooden kitchen board, revealing a dense interior packed with raisins, currants, candied citrus peel and nuts. A small amount of amber brandy has soaked through the dark crumb, leaving a subtle moist sheen around the dried fruit. Soft warm kitchen light highlights the rich texture and individual ingredients. No people visible. Historically appropriate ingredients and presentation.",
+    "p11_s02_2": "Close-up still life inside a traditional English country kitchen in the late nineteenth century. A dark Christmas fruitcake rests on a heavy oak kitchen table, surrounded by four small plain glass vessels containing different amber and golden spirits, representing brandy, rum and whisky. One bottle is slightly open with a small pouring glass beside it. Traditional wooden cupboards, copper cooking utensils and ceramic bowls form the softly blurred background. Warm firelight and gentle winter daylight illuminate the glass and rich cake surface. No labels, brands, people or modern packaging. One clear composition focused on the variety of spirits used in fruitcake recipes.",
+    "p11_s02_3": "Medium close-up comparison shot on a traditional English kitchen table in the late nineteenth century. Two individual fruitcake slices sit side by side on simple white ceramic plates. On the left, a freshly baked slice has a lighter, drier-looking crumb and clearly visible individual fruit pieces. On the right, an aged fruitcake slice has a darker, richer appearance, softer-looking crumb and glossy fruit distributed throughout. Traditional wooden kitchen cupboards and warm fireplace lighting in the background. No people visible. Make the textural contrast immediately understandable without using labels or graphic overlays.",
+    "p11_s03": "Extreme macro close-up of a cut slice of aged English Christmas fruitcake in a late nineteenth-century kitchen. Focus on plump, softened raisins, dark currants and candied orange peel embedded in the dense moist crumb. Subtle details of cinnamon and nutmeg powder are visible among the ingredients. A warm golden glow from a nearby traditional fireplace catches the glossy fruit and rich interior. The cake fills most of the frame, with a softly blurred wooden kitchen table behind it. No people, no modern objects.",
+    "p11_s03_2": "Intimate close-up of a thick slice of aged English Christmas fruitcake resting on a simple white ceramic plate in a traditional late nineteenth-century English kitchen. The same woman baker, approximately forty-five years old, with fair skin, brown hair neatly pinned into a low bun, a gentle oval face and focused brown eyes, wearing a cream linen blouse, dark burgundy wool skirt and a faded brown apron. She gently lifts the slice toward her face and appreciates its aroma, with a subtle satisfied expression. Soft curls of barely visible steam-like aromatic warmth rise from the cake without suggesting it is freshly hot. Warm fireplace light illuminates her face and the fruitcake.",
+    "p11_s03_3": "Medium shot inside the same traditional English country kitchen in the late nineteenth century, with a heavy oak kitchen table, traditional wooden cupboards, copper cooking utensils, ceramic bowls and a brick fireplace, illuminated by soft winter window light and warm firelight. The same woman baker, approximately forty-five years old, with fair skin, brown hair neatly pinned into a low bun, a gentle oval face and focused brown eyes, wearing a cream linen blouse, dark burgundy wool skirt and a faded brown apron. She stands beside the table holding a small piece of aged fruitcake, examining its texture thoughtfully. The wrapped cake tin and plain brandy bottle rest nearby. Her expression suggests she has discovered something beyond simple preservation. No other people.",
+    "p11_s03_4": "Extreme close-up of the same aged English Christmas fruitcake on a plain white ceramic plate in the late nineteenth-century kitchen. A small piece has been broken open, revealing a soft, moist and dense interior filled with plump raisins, currants, candied citrus peel and finely distributed spices. A silver dessert fork gently presses into the crumb, demonstrating its tender texture. Warm natural firelight highlights the glossy fruit and dark golden-brown crumb. Shallow depth of field, cake texture as the unmistakable main subject. No people or modern objects.",
+    "p11_s04": "Humorous medium-wide shot inside the same traditional English country kitchen in the late nineteenth century, with a heavy oak kitchen table, traditional wooden cupboards, copper cooking utensils, ceramic bowls and a brick fireplace, illuminated by soft winter window light and warm firelight. The same woman baker, approximately forty-five years old, with fair skin, brown hair neatly pinned into a low bun, a gentle oval face and focused brown eyes, wearing a cream linen blouse, dark burgundy wool skirt and a faded brown apron. She carefully tends to a precious wrapped fruitcake on the kitchen table, holding a small brandy bottle as if performing an important daily ritual. A slightly neglected leafy houseplant sits in a simple clay pot nearby, its leaves drooping humorously. Her concentrated expression creates gentle visual comedy. No other people.",
+    "p11_s04_2": "Medium close-up of a traditional English Christmas kitchen table in the late nineteenth century. Two clearly different homemade fruitcakes are displayed side by side on simple ceramic plates. One is a rich dark fruitcake with dried fruits and a small plain glass brandy bottle nearby. The other is a lighter golden fruitcake made with dried fruits, nuts and citrus, with a plain jug of fruit juice beside it instead of alcohol. Traditional wooden kitchen cupboards, copper utensils and soft winter window light establish the same historical setting. No people visible. Make the difference between alcoholic and alcohol-free recipes visually clear through the ingredients and accompanying vessels.",
+    "p11_s04_3": "Medium-wide contemporary Christmas kitchen scene, showing a modern fruitcake variation on a clean wooden dining table. A beautifully prepared golden fruitcake contains colorful dried cranberries, apricots, raisins, nuts and candied citrus, with a lightly glazed surface and a fresh decorative appearance. Beside it are small bowls of dried fruit and nuts, a simple mixing bowl and a modern ceramic cake stand. Soft natural daylight enters through a large kitchen window, with subtle Christmas greenery in the background. No people visible. The composition should clearly contrast with the earlier dark, traditionally aged English fruitcake, suggesting how modern recipes have evolved. No visible branding or packaging.",
+    "p12_s01": "Wide interior shot of an American middle-class family living room during Christmas in the late twentieth century, around the nineteen eighties. An unnamed American father, a man in his early forties with short brown hair, a clean-shaven face, wearing a forest-green knitted sweater and beige trousers, sits beside a Christmas tree as he watches a family member open a large wrapped present. A modest decorated Christmas tree, warm white lights, wrapped gifts, wooden furniture and a traditional fireplace establish the setting. Warm indoor lighting, authentic American Christmas decorations and period-appropriate furnishings.",
+    "p12_s01_2": "Close-up over-the-shoulder shot of the unnamed American father, a man in his early forties with short brown hair, a clean-shaven face, wearing a forest-green knitted sweater and beige trousers. His hands lift the lid of a large cardboard gift box to reveal a heavy, round traditional fruitcake with dark dense crumb and colorful candied fruit pieces. The same American middle-class living room during Christmas in the late twentieth century, around the nineteen eighties, with a decorated Christmas tree and warm white lights in the softly blurred background. His hands have stopped moving, suggesting surprise and an awkward silence. Warm indoor lighting.",
+    "p12_s01_3": "Medium reaction shot of the unnamed American father, a man in his early forties with short brown hair, a clean-shaven face, wearing a forest-green knitted sweater and beige trousers. He holds the heavy fruitcake box with a slightly amused, teasing expression, gesturing toward another family member outside the frame as if joking about passing the cake along next Christmas. The same American middle-class living room during Christmas in the late twentieth century, around the nineteen eighties, with the decorated Christmas tree, wrapped presents and wooden furniture. The fruitcake is clearly visible in the foreground. Warm domestic lighting, natural candid family moment.",
+    "p12_s02": "Wide interior shot of an American family dining room in the nineteen fifties. An unnamed American woman, a woman in her mid-thirties with neatly styled dark brown shoulder-length hair, a gentle oval face, wearing a pale blue short-sleeved dress with a fitted waist and white collar, stands beside a dining table presenting a delicate light sponge cake topped with fresh cream and strawberries. A modest mid-century dining room with wooden furniture, a white tablecloth, simple ceramic plates and a window with soft daylight. The scene communicates changing dessert preferences and a move toward lighter, softer cakes. Historically accurate American household details.",
+    "p12_s02_2": "Extreme close-up of the hands and pale blue sleeves of an American woman in her mid-thirties with neatly styled dark brown shoulder-length hair, a gentle oval face, wearing a pale blue short-sleeved dress with a fitted waist and white collar. She gently cuts through a light sponge cake with a silver cake knife, revealing an airy, soft interior with fresh cream and a few strawberries. A white tablecloth, delicate ceramic plate and soft natural window light are visible. American mid-century dining room, nineteen fifties. Focus on the contrast between the fluffy cake texture and the absence of dense dried fruit.",
+    "p12_s02_3": "Close-up overhead view of a commercial American fruitcake production kitchen in the mid-twentieth century. A large dark fruitcake sits freshly cut on a metal worktable, exposing its extremely dense brown batter packed with bright red and green candied cherries, orange peel and raisins. Nearby are bowls of candied fruit, a metal mixing bowl containing thick batter and a scoop of sugar. Industrial bakery equipment softly visible in the background. Historically appropriate nineteen fifties production environment, practical overhead lighting. The dense cake and abundant candied fruit are the unmistakable central subjects.",
+    "p12_s03": "Medium close-up of a traditional American fruitcake sitting untouched inside an old cardboard gift box on a wooden kitchen shelf. The dark, heavy cake has a thick candied-fruit surface and slightly dry appearance. Behind it, an old-fashioned kitchen calendar and vintage kitchen containers establish a mid-twentieth-century American household without readable writing. Soft afternoon window light, muted domestic atmosphere. The composition emphasizes a cake that has been kept for a long time rather than enjoyed. Historically appropriate period furnishings and objects.",
+    "p12_s03_2": "Medium shot of an unnamed American man in his early forties with short brown hair, a clean-shaven face, wearing a forest-green knitted sweater and beige trousers. He stands in a late twentieth-century American Christmas living room, holding a heavy fruitcake box with an exaggerated skeptical expression and a small amused smile. A decorated Christmas tree and warm household furnishings remain in the background. He looks at the cake as if struggling to understand why anyone would want it. Natural candid body language, warm indoor lighting, period-appropriate Christmas decorations.",
+    "p12_s03_3": "Detailed close-up of an elaborate traditional fruitcake displayed on an elegant Victorian-era British dining table, surrounded by expensive dried fruits, candied citrus peel, raisins, almonds and polished silver serving utensils. The cake is richly decorated and clearly represents the luxury of an earlier period. In the softly blurred background, elegant Victorian dining chairs, fine china and candlelight suggest an affluent household. No people visible. Historically accurate nineteenth-century British dining room, warm candlelit atmosphere. Emphasize the richness and expensive ingredients that once made fruitcake a symbol of wealth.",
+    "p12_s04": "Wide interior shot of a traditional American family kitchen during Christmas in the nineteen eighties. An unnamed American woman, a woman in her mid-fifties with short wavy gray-brown hair, a round friendly face, wearing a burgundy knitted cardigan over a cream blouse and a dark brown apron, carefully prepares a traditional fruitcake at a wooden kitchen counter. A large mixing bowl, wooden spoon, dried raisins, candied cherries and a round baking tin are arranged neatly nearby. Warm kitchen lighting, modest cabinets, Christmas decorations and a homey lived-in atmosphere. She works confidently, showing that the tradition remains alive.",
+    "p12_s04_2": "Over-the-shoulder close-up of the unnamed American woman, a woman in her mid-fifties with short wavy gray-brown hair, a round friendly face, wearing a burgundy knitted cardigan over a cream blouse and a dark brown apron. Her hands carefully hold an old handwritten family recipe notebook beside a traditional fruitcake on a wooden kitchen counter. The notebook contains faded handwritten lines and small food stains, but no readable text. A mixing bowl, raisins, candied cherries and baking utensils remain nearby. The same traditional American family kitchen during Christmas in the nineteen eighties, warm kitchen lighting and modest wooden cabinets.",
+    "p12_s04_3": "Close-up of a richly dark Caribbean-style fruitcake variation displayed on a wooden kitchen counter, its cut surface revealing deeply colored blended dried fruits and a moist, dense interior. Cinnamon sticks, whole nutmeg, raisins, dark soaked fruits and a small bowl of deep brown fruit mixture surround the cake. Warm tropical daylight enters through a nearby kitchen window. A Caribbean home kitchen during the late twentieth century, with wooden surfaces and subtle tropical greenery outside. The composition introduces a different fruitcake tradition, visually distinct from the American and British versions, suggesting the next chapter of the documentary.",
+    "p13_s01": "Medium-wide shot of an unnamed Caribbean woman baker, approximately 45 years old, with warm brown skin, dark curly hair tied back in a simple bun, a round face and focused dark eyes, wearing a cream linen blouse with rolled sleeves, a deep burgundy skirt and a dark brown apron. She prepares a traditional Caribbean Christmas cake at a large wooden worktable, surrounded by bowls of cinnamon, whole nutmeg, dried fruits and traditional baking ingredients. A traditional Caribbean home kitchen with pale turquoise wooden walls, dark wooden cabinets, an old-fashioned clay oven, a large wooden worktable, hanging copper cooking utensils and small bowls of spices, illuminated by warm late-afternoon sunlight entering through wooden shutters. Historically grounded traditional Caribbean domestic setting, no modern appliances. She carefully measures spices into a large mixing bowl.",
+    "p13_s01_2": "Close-up of the hands and cream linen sleeves of an unnamed Caribbean woman baker, approximately 45 years old, with warm brown skin, dark curly hair tied back in a simple bun, a round face and focused dark eyes, wearing a cream linen blouse with rolled sleeves, a deep burgundy skirt and a dark brown apron. Her hands lift a handful of deeply rum-soaked raisins, currants and chopped dried fruits from a large ceramic bowl. Dark liquid glistens on the fruit. Cinnamon sticks and whole nutmeg sit nearby. A traditional Caribbean home kitchen with pale turquoise wooden walls, dark wooden cabinets, an old-fashioned clay oven, a large wooden worktable, hanging copper cooking utensils and small bowls of spices, illuminated by warm late-afternoon sunlight entering through wooden shutters. Intimate food photography, emphasis on the soaked fruit and its rich texture.",
+    "p13_s01_3": "Over-the-shoulder close-up of an unnamed Caribbean woman baker, approximately 45 years old, with warm brown skin, dark curly hair tied back in a simple bun, a round face and focused dark eyes, wearing a cream linen blouse with rolled sleeves, a deep burgundy skirt and a dark brown apron. She stirs a thick, almost black fruit mixture in a large traditional ceramic mixing bowl, combining finely blended rum-soaked dried fruits, cinnamon, nutmeg and dark browning. A wooden spoon is coated in the rich mixture. A traditional Caribbean home kitchen with pale turquoise wooden walls, dark wooden cabinets, an old-fashioned clay oven, a large wooden worktable, hanging copper cooking utensils and small bowls of spices, illuminated by warm late-afternoon sunlight entering through wooden shutters. Focus on the distinctive dark consistency and traditional preparation.",
+    "p13_s02": "Wide establishing shot inside a traditional German bakery during the Christmas season, late nineteenth century. An unnamed German male baker, approximately 50 years old, with fair skin, short sandy-grey hair, a neatly trimmed grey beard and a broad face, wearing a white linen shirt, a dark green waistcoat, brown trousers and a flour-dusted white apron. He stands behind a heavy wooden bakery counter, preparing traditional German stollen loaves filled with raisins and candied citrus peel. Several characteristic elongated, folded loaves rest on wooden baking boards. A traditional German bakery with whitewashed plaster walls, dark oak ceiling beams, a large brick oven, wooden shelves, flour sacks and simple baking equipment, illuminated by warm golden light from the oven and small windows. Historically accurate German Christmas baking environment.",
+    "p13_s02_2": "Extreme close-up of a freshly cut traditional German stollen on a dark wooden bakery counter. The sliced bread clearly reveals its soft golden interior, scattered raisins, candied citrus peel and a distinct central strip of pale almond marzipan. A delicate coating of powdered sugar covers the crust. In the softly blurred background, a traditional German bakery with whitewashed plaster walls, dark oak ceiling beams, a large brick oven, wooden shelves, flour sacks and simple baking equipment, illuminated by warm golden light from the oven and small windows. A realistic historical food detail, one loaf as the clear central subject, natural crumb texture and accurate traditional ingredients.",
+    "p13_s03": "Medium shot inside a traditional Italian bakery in Siena, Tuscany, during the late nineteenth century. An unnamed Italian woman baker, approximately 40 years old, with olive skin, dark brown hair tied into a neat bun, an oval face and dark expressive eyes, wearing a white linen blouse, a muted rust-red bodice, a long dark brown skirt and a cream linen apron. She carefully presses a thick mixture of almonds, hazelnuts, dried fruits, honey and spices into a shallow round baking pan. Bowls of whole nuts, dried figs, candied citrus peel and honey surround her on the wooden counter. A traditional Tuscan bakery with warm ochre plaster walls, exposed wooden ceiling beams, a stone oven, wooden shelves and rustic ceramic bowls, illuminated by soft golden sunlight entering through a small window. Historically accurate Italian confectionery preparation.",
+    "p13_s03_2": "Close-up three-quarter view of a single traditional Italian panforte resting on a wooden bakery counter, freshly cut into a thick wedge. Its dense cross-section clearly reveals whole almonds, hazelnuts, dried fruits and candied citrus pieces held together in a rich honey-and-spice mixture. A light dusting of powdered sugar covers the top. A traditional Tuscan bakery with warm ochre plaster walls, exposed wooden ceiling beams, a stone oven, wooden shelves and rustic ceramic bowls, illuminated by soft golden sunlight entering through a small window. The composition emphasizes the unique dense texture and distinctive identity of panforte rather than suggesting it is identical to British fruitcake.",
+    "p13_s04": "Overhead close-up of a carefully arranged traditional festive baking preparation on a large rustic wooden table. Four distinct groups of ingredients are clearly visible: golden raisins and dark dried currants, whole almonds and hazelnuts, cinnamon sticks and grated nutmeg, and a small ceramic bowl of golden honey. A few pieces of candied citrus peel complete the arrangement. The ingredients are naturally arranged with space between them, each clearly identifiable as a separate subject. Warm natural sunlight falls across the wooden surface, creating gentle shadows. Historically grounded traditional European and Caribbean baking ingredients, no packaging or modern kitchen objects. The visual communicates how different cultures share similar ingredients in festive baking.",
+    "p13_s04_2": "Wide cinematic overhead view of a large rustic wooden table displaying three distinct traditional festive baked goods from different cultures: a dark Caribbean black cake with a rich fruit-filled cut surface, a powdered-sugar-covered German stollen with its marzipan center visible in a sliced piece, and a dense Italian panforte showing whole nuts and candied fruits. Each cake occupies its own clearly separated area of the table, with a few relevant dried fruits, nuts and spices arranged naturally beside it. Warm golden light illuminates all three creations equally. The composition communicates the worldwide spread of festive fruit-and-spice baking while preserving the distinct appearance and identity of each traditional cake. No people, no labels, no modern packaging.",
+    "p14_s01": "Medium-wide shot inside a traditional independent British bakery during the Christmas season, early twenty-first century. An adult male British baker, approximately 45 years old, short brown hair with slight grey at the temples, clean-shaven round face, wearing a white cotton baker's jacket, dark green apron and white trousers, carefully places three distinctly different fruitcakes on a long dark wooden counter. The first cake is pale golden and relatively light, with a simple surface. Warm bakery lighting, wooden shelves and traditional baking equipment in the background. The three cakes are clearly visible and separated.",
+    "p14_s01_2": "Close-up from a slightly elevated angle of three individual fruitcakes arranged in a row on the same dark wooden counter inside a traditional independent British bakery during the Christmas season, early twenty-first century. The first is a dark brown, dense traditional fruitcake with a firm surface. The second is a richly packed cake with clearly visible colorful red, green and orange candied fruit pieces embedded throughout its golden-brown interior. The third is pale and light. Warm bakery lighting, shallow depth of field, realistic differences in cake density, color and ingredients. Focus on the contrasting appearances.",
+    "p14_s02": "Extreme close-up of a freshly cut traditional British fruitcake on a dark wooden bakery counter. The exposed interior clearly reveals whole raisins, chopped dates, dried currants, pieces of orange and lemon peel, almonds and small traces of warm spices. A few individual ingredients are arranged naturally beside the slice for identification. Soft warm bakery lighting illuminates the fruit's natural textures, the nuts and the moist brown crumb. No artificial decorations. The ingredients are the unmistakable main subject.",
+    "p14_s02_2": "Tight side-angle close-up of an adult male British baker, approximately 45 years old, short brown hair with slight grey at the temples, clean-shaven round face, wearing a white cotton baker's jacket, dark green apron and white trousers, gently cutting a traditional fruitcake with a small serrated cake knife. His face is partially visible as he inspects the slice. The exposed cake has a moist, compact crumb with distinct dried fruit and nuts, holding its shape cleanly without dripping or looking soggy. A few loose crumbs rest on the wooden counter. Warm bakery lighting, realistic food texture.",
+    "p14_s03": "Extreme macro close-up of a thick slice of traditional British fruitcake standing upright on a wooden cutting board. Its cross-section shows raisins, currants, chopped dates, almonds and candied citrus peel evenly distributed from top to bottom and from edge to edge. The cake is being examined with a small silver dessert fork beside it. The moist brown crumb is clearly visible between the ingredients, with no large empty section or concentrated sticky fruit pocket. Soft warm bakery lighting, simple uncluttered composition, realistic food details.",
+    "p14_s03_2": "Wide interior shot of a traditional British independent bakery during December in the early twenty-first century. An adult male British baker, approximately 45 years old, short brown hair with slight grey at the temples, clean-shaven round face, wearing a white cotton baker's jacket, dark green apron and white trousers, stands behind a wooden display counter presenting several traditional fruitcakes on simple ceramic plates. A modest evergreen Christmas decoration hangs in the background. The cakes are the main focus, with a welcoming neighborhood bakery atmosphere, warm natural and interior lighting.",
+    "p14_s04": "Medium shot inside a clean, modern British home kitchen during the Christmas season. An adult male home baker, approximately 40 years old, short dark brown hair, lightly bearded face, wearing a burgundy knitted sweater and dark grey trousers, carefully places a homemade fruitcake inside a transparent airtight food container on a refrigerator shelf. The cake is fully covered and protected. White refrigerator interior, neatly arranged ordinary food containers in the background, cool refrigerator lighting contrasting with the warmer kitchen light. Natural practical household scene.",
+    "p14_s04_2": "Close-up at table level inside the same clean, modern British home kitchen during the Christmas season. An adult male home baker, approximately 40 years old, short dark brown hair, lightly bearded face, wearing a burgundy knitted sweater and dark grey trousers, sits at a wooden kitchen table examining a thick slice of fruitcake that has been allowed to reach room temperature. He gently lifts the slice with a small silver dessert fork. The cake has a rich brown interior filled with raisins, nuts and candied citrus peel. A simple ceramic plate and a cup of tea sit nearby. Warm natural window light, intimate and appetizing composition.",
+    "p15_s01": "Medium shot of an unnamed modern man, approximately 35 years old, with short dark brown hair, a slightly round clean-shaven face, wearing a dark green knitted Christmas sweater and dark trousers, struggling to push a kitchen knife through a dense traditional Christmas fruitcake. His expression shows mild frustration and disbelief. The setting is a modest modern family dining room, with a wooden dining table, a cream-coloured wall, a softly decorated Christmas tree in the background, warm yellow Christmas lights, and a ceramic plate beside the cake. The knife is visibly stuck halfway through the cake. Natural, believable domestic moment, warm evening lighting.",
+    "p15_s01_2": "Close-up overhead view of an ancient Roman food preparation on a rough wooden table inside a Roman household kitchen. A simple round loaf made from coarse grains, honey, chopped nuts, and preserved dried fruits sits in the centre. Beside it are small clay bowls containing wheat grains, honey, walnuts, raisins, and dried figs. A wooden mixing spoon and a rustic clay vessel complete the scene. Authentic first-century Roman domestic cooking environment, historically appropriate food ingredients and utensils, soft natural light entering from a small window. No modern baking equipment.",
+    "p15_s01_3": "A cinematic close-up of a richly decorated Victorian Christmas fruitcake on an elegant wooden dining table in a nineteenth-century English family dining room. The cake has a dense dark brown interior, visible candied cherries, raisins, almonds, and a traditional layer of white icing. Evergreen branches, candles, antique silver serving utensils, and simple Christmas decorations surround it. In the softly blurred background, an unnamed Victorian household gathers around the festive table. Warm candlelight illuminates the cake, suggesting the long journey of fruitcake into Christmas tradition. Historically accurate nineteenth-century English domestic setting and tableware.",
+    "p15_s02": "Close-up three-quarter view of a contemporary traditional fruitcake freshly cut in half on a simple wooden kitchen table. Its interior clearly reveals colourful candied citrus peel, raisins, currants, almonds, and other dried fruits embedded in a rich dark cake. Around it sit a few small ceramic bowls containing different ingredients, including dried grapes, candied orange peel, almonds, and spices. The composition communicates the blending of ingredients and culinary traditions across centuries without showing a literal collage or timeline. Soft natural afternoon light, realistic modern home kitchen background, one clear central subject.",
+    "p15_s02_2": "Over-the-shoulder medium shot of an unnamed modern man, approximately 35 years old, with short dark brown hair, a slightly round clean-shaven face, wearing a dark green knitted Christmas sweater and dark trousers, sitting at a wooden dining table and looking thoughtfully at a whole traditional fruitcake placed on a white ceramic serving plate. One hand rests beside a simple kitchen knife, preparing to serve a piece. The setting is a modest modern family dining room, with a wooden dining table, a cream-coloured wall, a softly decorated Christmas tree in the background, warm yellow Christmas lights, and a ceramic plate beside the cake. Gentle warm evening lighting, relaxed and inviting atmosphere.",
+    "p15_s03": "Extreme close-up of the hands and dark green sleeves of an unnamed modern man, approximately 35 years old, with short dark brown hair, a slightly round clean-shaven face, wearing a dark green knitted Christmas sweater and dark trousers, carefully cutting a thin slice from a traditional fruitcake with a small kitchen knife. The exposed cross-section shows distinct raisins, candied orange peel, red cherries, and chopped almonds. The thin slice rests on a plain white ceramic plate, with a few crumbs visible. The setting is a modest modern family dining room, with a wooden dining table, a cream-coloured wall, a softly decorated Christmas tree in the background, warm yellow Christmas lights, and a ceramic plate beside the cake. Warm, intimate evening lighting, emphasis on the colourful fruit inside the cake.",
+    "p15_s03_2": "Beautiful close-up still life of a single thin slice of traditional fruitcake resting on a small white ceramic plate. The slice is shown from a low three-quarter angle, revealing its dense, moist brown interior packed with colourful raisins, candied cherries, orange peel, and nuts. A delicate silver dessert fork rests beside the plate. In the softly blurred background, warm Christmas tree lights and subtle evergreen decorations suggest a modern Christmas dining room. The cake is the unmistakable central subject, presented as an ordinary festive food with a remarkable historical past. Warm golden lighting, inviting atmosphere, realistic food details.",
+    "p15_s03_3": "Medium close-up of an unnamed modern man, approximately 35 years old, with short dark brown hair, a slightly round clean-shaven face, wearing a dark green knitted Christmas sweater and dark trousers, sitting at the dining table and holding a small fork with a bite-sized piece of fruitcake. He looks directly toward the camera with a friendly, slightly amused expression, as if inviting the viewer to share an opinion. The setting is a modest modern family dining room, with a wooden dining table, a cream-coloured wall, a softly decorated Christmas tree in the background, warm yellow Christmas lights, and a ceramic plate beside the cake. A partially eaten slice of fruitcake remains visible on the plate. Natural, warm Christmas evening lighting, intimate documentary closing shot.",
+    "p01_s01": "Extreme close-up of the hands and dark green knitted sleeves of an unnamed middle-aged English man, approximately 45 years old, with short dark brown hair, a slightly receding hairline, tired brown eyes, a broad face with light stubble, wearing a dark green knitted Christmas sweater over a white collared shirt. His hands grip a kitchen knife and struggle to push its blade through an unusually dense, dark brown Christmas fruitcake. The cake visibly resists the blade, with compressed dried fruit and nuts around the cutting edge. Wooden dining table and ceramic plate underneath, warm indoor Christmas lighting, realistic food details.",
+    "p01_s01_2": "Tight close-up of an unnamed middle-aged English man, approximately 45 years old, with short dark brown hair, a slightly receding hairline, tired brown eyes, a broad face with light stubble, wearing a dark green knitted Christmas sweater over a white collared shirt. He holds a small piece of dark fruitcake near his mouth after taking a bite. His eyebrows rise and his expression changes from curiosity to surprise as he realizes the cake tastes unexpectedly unpleasant. Softly blurred Christmas dining room behind him, warm lamp light, authentic facial expression.",
+    "p01_s01_3": "Over-the-shoulder medium shot of an unnamed middle-aged English man, approximately 45 years old, with short dark brown hair, a slightly receding hairline, tired brown eyes, a broad face with light stubble, wearing a dark green knitted Christmas sweater over a white collared shirt. He leans back slightly in disappointment, looking down at the untouched remainder of a dense dark fruitcake on his plate. A knife and fork rest beside it. Modest English Christmas dining room, wooden table, subtle evergreen decorations, warm yellow lamp light, understated humorous atmosphere.",
+    "p01_s02": "Wide interior shot of a modest English farmhouse kitchen during the eighteenth century. An unnamed English woman, approximately 40 years old, with dark brown hair tucked beneath a simple white linen cap, a long oval face, pale skin and focused eyes, wearing a dark burgundy wool dress with a cream linen blouse and a brown linen apron, stands beside a heavy wooden worktable. On the table sits a deliberately dense, dark baked fruitcake surrounded by bowls of dried fruit, nuts and flour. Traditional stone fireplace, wooden shelves, iron cooking utensils and candlelight establish the historical setting. No modern objects.",
+    "p01_s02_2": "Close-up of the hands and burgundy wool sleeves of an unnamed English woman, approximately 40 years old, with dark brown hair tucked beneath a simple white linen cap, a long oval face, pale skin and focused eyes, wearing a dark burgundy wool dress with a cream linen blouse and a brown linen apron. She carefully pours a small amount of dark distilled spirit from a simple glass bottle over a rich, densely packed fruitcake. Visible raisins, currants, candied peel and chopped nuts cover the cake. The cake rests on a wooden worktable in an eighteenth-century English farmhouse kitchen. Soft candlelight and fireplace glow, historically appropriate glassware and utensils.",
+    "p01_s02_3": "Medium close-up of an eighteenth-century English family Christmas gathering in a modest farmhouse dining room. An unnamed English woman, approximately 40 years old, with dark brown hair tucked beneath a simple white linen cap, a long oval face, pale skin and focused eyes, wearing a dark burgundy wool dress with a cream linen blouse and a brown linen apron, presents a carefully wrapped fruitcake to an older family member whose hands reach out to receive it. The cake is wrapped in plain linen and tied with simple natural twine. Wooden table, candlelight, evergreen branches and modest seasonal decorations. Intimate, historically accurate family tradition.",
+    "p01_s02_4": "Wide atmospheric shot of a quiet eighteenth-century English farmhouse dining room after Christmas celebrations. A single dark, dense fruitcake remains on a wooden table, partially wrapped in linen, beside an extinguished candle and a few evergreen branches beginning to dry. Empty wooden chairs surround the table. Through a small window, winter darkness and falling snow are visible. The cake is the central subject, suggesting that it has survived long after the festivities. Warm fading fireplace light, thoughtful historical atmosphere, no people present.",
+    "p01_s03": "Wide establishing shot of an ancient Roman military settlement in the Mediterranean world during the first century AD. An unnamed Roman male soldier, approximately 30 years old, with short dark curly hair, a weathered angular face, brown eyes and light stubble, wearing a muted red wool tunic, a dark leather belt, a weathered brown military cloak and simple leather sandals, stands beside a wooden supply table. Behind him are a modest timber-and-stone military building, canvas tents, clay storage jars and wooden crates. Mediterranean hills under a pale morning sky. Historically accurate Roman provincial military environment, natural sunlight.",
+    "p01_s03_2": "Close-up of the hands and muted red wool sleeves of an unnamed Roman male soldier, approximately 30 years old, with short dark curly hair, a weathered angular face, brown eyes and light stubble, wearing a muted red wool tunic, a dark leather belt, a weathered brown military cloak and simple leather sandals. His hands mix coarse grain, chopped nuts, dried figs, raisins and golden honey in a large rough clay bowl using a simple wooden spoon. The ingredients are clearly distinguishable and historically plausible for the ancient Roman world. Rough wooden supply table, clay vessels and natural daylight inside a first-century Roman military settlement.",
+    "p01_s03_3": "Three-quarter close-up of a rustic ancient Roman grain-and-fruit cake resting on a rough wooden board. The dense, irregular round cake contains visible whole grains, crushed nuts, dried figs and raisins bound together with honey. A broken section reveals its heavy, compact interior. Nearby are a small clay bowl of honey, a few dried figs and scattered grains. First-century Roman military settlement, rough timber surfaces and softly illuminated clay storage vessels in the background. Natural Mediterranean daylight, historically grounded ancient food preparation, cake as the single clear subject.",
+    "p02_s01": "A Roman traveler preparing for a long journey across the Roman Empire, an unnamed adult Roman man, approximately 35 years old, with short dark brown wavy hair, a neatly trimmed dark beard, weathered olive-toned face, wearing a simple beige linen tunic, dark brown wool cloak and worn leather sandals. He stands beside a wooden travel table, examining a small collection of food and supplies before departure. Roman provincial roadside settlement visible beyond the doorway. Morning sunlight, historically accurate first-century Roman Empire, practical everyday objects, no modern elements.",
+    "p02_s01_2": "Close-up still life of a Roman traveler's food supplies arranged on a rough wooden table: fresh figs beginning to soften, a bruised apple, and several pieces of hard bread with dry cracked surfaces. An unnamed Roman man, approximately 35 years old, with short dark brown wavy hair, a neatly trimmed dark beard, weathered olive-toned face, wearing a simple beige linen tunic, dark brown wool cloak and worn leather sandals, examines the food with a concerned expression. Inside a modest first-century Roman provincial home, natural daylight entering through a small window, historically accurate food and pottery.",
+    "p02_s01_3": "Wide view of a first-century Roman military roadside encampment. An unnamed Roman soldier, approximately 30 years old, with short dark brown hair, clean-shaven angular face, wearing a muted red wool tunic, dark leather belt, simple iron helmet and worn leather sandals, sits beside a compact travel bundle containing a wooden bowl, small cloth food bags and a waterskin. He prepares his modest supplies for a journey, with a simple military tent and distant Roman road behind him. Bright natural daylight, historically accurate Roman provincial setting, practical atmosphere.",
+    "p02_s01_4": "Overhead close-up of practical Roman travel provisions arranged neatly on a rough wooden surface: a small sack of wheat grain, coarse round bread, dark dried grapes, walnuts, hazelnuts, dried figs and a simple clay container of preserved food. A pair of the hands and muted red wool sleeves of an unnamed Roman soldier, approximately 30 years old, with short dark brown hair, clean-shaven angular face, wearing a muted red wool tunic, dark leather belt, simple iron helmet and worn leather sandals, carefully sorts the supplies. Historically accurate first-century Roman food, natural sunlight, realistic textures.",
+    "p02_s01_5": "Medium side view of an unnamed Roman soldier, approximately 30 years old, with short dark brown hair, clean-shaven angular face, wearing a muted red wool tunic, dark leather belt, simple iron helmet and worn leather sandals, tying small cloth bags of grain, dried grapes and nuts securely onto a compact leather travel pack. A few fresh figs sit separately on the table, contrasting with the compact preserved supplies. First-century Roman military roadside camp, wooden tent poles and dusty landscape, warm late-afternoon sunlight, historically accurate equipment and clothing.",
+    "p02_s02": "Close-up historical food reconstruction of an ancient Roman mixed preparation called satura, showing grains, nuts, dried fruit and small amounts of honey combined in a shallow handmade clay bowl. A wooden spoon rests beside the mixture. The food is the single clear subject, with a softly blurred first-century Roman household interior in the background. Natural window light reveals the different ingredients and their textures. Historically grounded Roman ingredients and handmade pottery, no modern utensils.",
+    "p02_s02_2": "Over-the-shoulder medium shot of an unnamed Roman household cook, approximately 40 years old, with dark curly hair tied back, a round face and olive-toned skin, wearing a faded ochre linen tunic and dark brown wool apron. The cook stirs a varied mixture of cooked grains, honey, chopped nuts and dried fruit in a shallow clay bowl. The setting is a modest first-century Roman household kitchen with a stone counter, clay storage jars, wooden utensils and a small charcoal hearth, lit by warm daylight and firelight. Historically accurate domestic cooking.",
+    "p02_s02_3": "Wide documentary-style view of an unnamed Roman soldier, approximately 30 years old, with short dark brown hair, clean-shaven angular face, wearing a muted red wool tunic, dark leather belt, simple iron helmet and worn leather sandals. He checks a modest military food ration consisting of coarse bread, grain and dried provisions beside a Roman military tent. A separate mixed bowl of satura is visible on a nearby household-style wooden table, clearly not part of his standard packed ration. First-century Roman frontier encampment, historically accurate architecture and military equipment, neutral daylight, restrained composition.",
+    "p02_s03": "Medium shot inside a modest first-century Roman household kitchen. An unnamed Roman household cook, approximately 40 years old, with dark curly hair tied back, a round face and olive-toned skin, wearing a faded ochre linen tunic and dark brown wool apron, carefully places dried grapes, nuts and grain into separate handmade clay storage jars. The stone counter, clay storage jars, wooden utensils and small charcoal hearth establish the same household kitchen. Warm natural morning light, authentic Roman domestic food preparation, focus on the practical preservation of ingredients.",
+    "p02_s03_2": "Extreme close-up of dark dried grapes, chopped nuts, golden honey and coarse grain gathered together in a shallow ancient Roman clay bowl. A thin stream of honey falls onto the mixture, catching a beam of warm sunlight. The ingredients fill the frame, suggesting the early foundations of a much sweeter food tradition. Historically accurate first-century Roman ingredients and handmade pottery, softly blurred modest Roman kitchen in the background, cinematic natural lighting, no modern objects.",
+    "p03_s01": "Wide establishing shot of an ancient Roman household preparing a festive meal in the first century AD, inside a modest Roman domestic kitchen in Pompeii. A Roman housewife, a woman about 35 years old with dark brown hair tied back in a simple bun, an oval face, brown eyes, wearing a cream linen tunic with a muted red wool shawl and a brown leather belt, stands beside a wooden preparation table arranging bowls of raisins, whole nuts, golden honey, and coarse grains. Clay storage jars, wooden utensils, woven baskets, and a small charcoal hearth establish the setting. Warm natural daylight enters through the open courtyard.",
+    "p03_s01_2": "Medium over-the-shoulder shot inside an ancient Roman household kitchen in first-century Pompeii. The same Roman housewife, a woman about 35 years old with dark brown hair tied back in a simple bun, an oval face, brown eyes, wearing a cream linen tunic with a muted red wool shawl and a brown leather belt, carefully places dried fruit and nuts into ordinary clay storage vessels. Several woven baskets and sealed ceramic containers sit on wooden shelves. The emphasis is on practical household food preservation rather than wealth or luxury. Soft daylight illuminates the work area.",
+    "p03_s01_3": "Extreme close-up of a Roman household woman's hands and muted red shawl sleeves, belonging to a woman about 35 years old with dark brown hair tied back in a simple bun, an oval face, brown eyes, wearing a cream linen tunic with a muted red wool shawl and a brown leather belt. Her fingers compare plump fresh grapes with wrinkled dark raisins spread across a rough wooden table. A shallow woven basket filled with dried grapes sits beside a small clay dish. The contrast between fresh and dried fruit is unmistakable. Ancient Pompeii, first century AD, warm directional sunlight revealing the texture and concentrated sweetness of the raisins.",
+    "p03_s02": "Medium close-up inside an ancient Roman kitchen in first-century Pompeii. The same Roman housewife, a woman about 35 years old with dark brown hair tied back in a simple bun, an oval face, brown eyes, wearing a cream linen tunic with a muted red wool shawl and a brown leather belt, crushes pine nuts in a stone mortar beside a shallow ceramic bowl. Thick golden honey is being poured over a mixture of crushed nuts, raisins, and coarse grain. The ingredients begin forming a sticky, dense mixture. Wooden spoons, a small clay honey pot, and woven food baskets are visible. Warm sunlight falls across the preparation table.",
+    "p03_s02_2": "Top-down close-up of an ancient Roman wooden preparation table in a first-century Pompeii household kitchen. Two small clay bowls contain ruby-red pomegranate seeds and ivory-colored pine nuts. Nearby are raisins, a wooden spoon, a stone mortar, and a little honey in a ceramic dish. The ingredients are arranged as a practical cooking preparation, with the pomegranate seeds and pine nuts clearly dominating the composition. Warm natural light highlights the rich natural colors and realistic food textures. No people visible.",
+    "p03_s03": "Medium shot of a rustic ancient Roman honey-and-fruit preparation on a terracotta plate in the foreground, with an ornate but authentic Victorian-era Christmas fruitcake visible farther behind it on a separate wooden surface, suggesting a historical comparison across centuries. The Roman food has an irregular dense shape with raisins, pine nuts, and pomegranate seeds; the Victorian fruitcake is darker, taller, and covered with dried fruit. Carefully separated objects and lighting distinguish the two historical periods without blending their settings. No people visible. A visual question about the relationship between two different foods.",
+    "p03_s03_2": "Overhead shot of a historian's research table in a modern historical study. An open archaeological reference book displays photographs of excavated Roman pottery and ancient food remains alongside a separate photograph of a traditional Christmas fruitcake. Beside the book are a small Roman-style clay dish containing dried fruit and a preserved historical recipe manuscript. The materials are clearly separate, with no connecting family tree or direct lineage diagram. Soft neutral daylight, restrained scholarly atmosphere, realistic paper and archaeological object details. No readable foreign-language writing.",
+    "p03_s03_3": "Wide shot of a historical museum exhibition table displaying different preserved fruit preparations from separate European periods: an ancient Roman honey-and-nut mixture in a terracotta dish, a medieval dried-fruit pastry, and a later European Christmas fruitcake. Each item is presented independently in its own historical context, without a connecting diagram. The objects vary visibly in ingredients, shape, and preparation. Warm museum lighting and a dark neutral background create a contemplative sense of historical distance. No people visible, no modern commercial packaging.",
+    "p03_s04": "Wide shot of the same ancient Roman household kitchen in first-century Pompeii. The same Roman housewife, a woman about 35 years old with dark brown hair tied back in a simple bun, an oval face, brown eyes, wearing a cream linen tunic with a muted red wool shawl and a brown leather belt, stands beside her wooden preparation table, examining a collection of preserved ingredients. Clay jars, woven baskets, dried grapes, nuts, honey, and grains are arranged around her. The domestic courtyard and small charcoal hearth remain visible. Late afternoon sunlight enters from the courtyard, creating a thoughtful and reflective atmosphere.",
+    "p03_s04_2": "Extreme close-up of a rustic Roman food mixture being served from a shallow terracotta dish. Dark wrinkled raisins, golden honey, pale pine nuts, crushed grains, and ruby pomegranate seeds are clearly visible together in a compact sweet preparation. A wooden spoon rests beside the dish, and a softly blurred clay storage jar appears behind it. Ancient Pompeii, first century AD. Warm golden side lighting makes the preserved fruit look rich and appealing. Focus entirely on the transformation of simple stored ingredients into a special prepared food. No people visible.",
+    "p03_s04_3": "Wide cinematic historical transition showing a medieval European merchant's wooden trading vessel arriving at a busy European port during the late Middle Ages. Sailors unload large woven sacks and wooden chests containing dried grapes, dates, figs, and spices. The merchant, a man about 45 years old with shoulder-length dark brown hair, a short beard, a broad weathered face, wearing a dark green wool tunic, a brown leather belt, and a faded burgundy cloak, supervises the unloading. Stone waterfront warehouses, timber-framed buildings, and a crowded stone quay establish the medieval European setting. Cool morning daylight, realistic maritime atmosphere. Clearly distinct from ancient Rome.",
+    "p04_s01": "Wide establishing shot of a busy medieval European trading port in the late Middle Ages. A medieval European merchant, a man in his early forties with shoulder-length dark brown hair, a short thick beard, weathered olive skin, a dark burgundy wool tunic, brown leather belt, dark green cloak and worn brown boots, supervises the unloading of wooden cargo crates and heavy burlap sacks from a merchant vessel. Several sacks are open, revealing dark raisins, dried dates and dried figs. Medieval wooden sailing ships, stone harbor buildings, ropes and wooden barrels in the background. Overcast coastal daylight. Historically accurate European maritime trade, natural muted colors.",
+    "p04_s01_2": "Close-up from a slightly elevated angle of the medieval European merchant's hands arranging valuable imported goods on a rough wooden cargo table: raisins, dried dates, figs, cinnamon sticks, peppercorns and small tied cloth spice bundles. The medieval European merchant, a man in his early forties with shoulder-length dark brown hair, a short thick beard, weathered olive skin, a dark burgundy wool tunic, brown leather belt, dark green cloak and worn brown boots, is partially visible behind the goods. The medieval European port has wooden merchant ships, stone harbor buildings, ropes and wooden barrels in the background, under soft overcast coastal daylight. Emphasize the precious nature and variety of imported provisions.",
+    "p04_s02": "Intimate close-up of a medieval European market stall displaying a small quantity of fresh seasonal apples and pears beside a precious wooden sugar container and tiny bowls of imported cinnamon, pepper and exotic spices. A medieval European cook, a woman in her late thirties with dark brown hair tucked beneath a cream linen head covering, a narrow oval face, fair skin, a dark blue wool gown and a brown linen apron, carefully examines the expensive ingredients. Wooden market stalls and stone buildings in the softly blurred background. Cool natural daylight. Historically accurate late medieval European market, emphasizing scarcity and high value rather than abundance.",
+    "p04_s02_2": "Medium over-the-shoulder shot inside a wealthy late medieval European household kitchen. A medieval European cook, a woman in her late thirties with dark brown hair tucked beneath a cream linen head covering, a narrow oval face, fair skin, a dark blue wool gown and a brown linen apron, carefully measures raisins, dried figs, cinnamon and pepper into a large wooden mixing bowl. Valuable ingredients are arranged in small ceramic bowls on a sturdy wooden table. Behind her, a large stone fireplace burns gently, with hanging iron cooking utensils and wooden shelves holding pottery. Warm firelight mixes with soft daylight from a small window. Historically accurate medieval European domestic kitchen.",
+    "p04_s02_3": "Detailed close-up of a medieval European cook's wooden worktable displaying the results of wealthy household cooking: a dark rich pudding filled with raisins and dried figs, a freshly baked dense fruit bread, and a large festive dish decorated with dried fruit and aromatic spices. The medieval European cook, a woman in her late thirties with dark brown hair tucked beneath a cream linen head covering, a narrow oval face, fair skin, a dark blue wool gown and a brown linen apron, places the finished pudding carefully onto the table. Medieval ceramic bowls, wooden spoons and a small open fire in the background. Warm golden firelight, realistic medieval European food preparation.",
+    "p04_s03": "Wide interior shot of a wealthy late medieval European dining hall during an elaborate private feast. A richly dressed but unnamed medieval European household owner, a man in his early fifties with neatly trimmed graying hair, a clean-shaven face, a deep crimson velvet robe with fur-trimmed collar and a gold belt, sits at the head of a long wooden table. Expensive dried fruits, spiced puddings, decorated breads and elaborate dishes are arranged prominently before him. Stone walls, wooden ceiling beams, carved furniture and candlelight establish wealth and privilege. Other diners remain indistinct in the distant background. Historically accurate late medieval European aristocratic dining.",
+    "p04_s03_2": "Extreme close-up of an elaborate medieval European banquet table, focusing on a lavish silver serving dish overflowing with golden raisins, dark raisins, dried figs and dates, beside a richly decorated fruit pudding and small bowls of expensive spices. In the softly blurred background, the wealthy medieval European household owner, a man in his early fifties with neatly trimmed graying hair, a clean-shaven face, a deep crimson velvet robe with fur-trimmed collar and a gold belt, sits proudly at the head of the table. The wealthy late medieval European dining hall has stone walls, wooden ceiling beams, carved furniture and candlelight. Emphasize abundance, precious ingredients and visible social status.",
+    "p04_s04": "Medium shot inside the wealthy late medieval European dining hall. A wealthy medieval European household owner, a man in his early fifties with neatly trimmed graying hair, a clean-shaven face, a deep crimson velvet robe with fur-trimmed collar and a gold belt, proudly presents an elaborate feast to his guests. The foreground features a prominent silver platter filled with expensive dried raisins, dates and figs beside a richly prepared fruit pudding. Stone walls, wooden ceiling beams, carved furniture and warm candlelight. The composition emphasizes the connection between expensive food and social prestige rather than the act of eating. Historically accurate late medieval European aristocratic household.",
+    "p04_s04_2": "Macro close-up of a medieval European merchant's precious imported ingredients carefully arranged on a wooden counting table: individual raisins, dried figs, dates, cinnamon sticks, peppercorns and small weighed portions of exotic spices. A medieval European merchant, a man in his early forties with shoulder-length dark brown hair, a short thick beard, weathered olive skin, a dark burgundy wool tunic, brown leather belt, dark green cloak and worn brown boots, examines the spices beside a small balance scale and scattered silver coins. The medieval European port has wooden merchant ships, stone harbor buildings, ropes and wooden barrels in the background, under soft overcast coastal daylight. Historically accurate medieval trade, emphasizing distance, rarity and commercial value.",
+    "p04_s04_3": "Dramatic close-up of a small wooden bowl filled with precious white refined sugar crystals on a medieval European merchant's wooden table. Beside it rests a small metal spoon, a sealed parchment-wrapped sugar parcel and a few scattered sugar grains. A medieval European merchant, a man in his early forties with shoulder-length dark brown hair, a short thick beard, weathered olive skin, a dark burgundy wool tunic, brown leather belt, dark green cloak and worn brown boots, stands softly out of focus behind the table, looking toward the sugar. The medieval European port has wooden merchant ships, stone harbor buildings, ropes and wooden barrels in the background, under soft overcast coastal daylight. Historically grounded medieval sugar trade, with the white sugar crystals as the unmistakable central subject.",
+    "p05_s01": "Medium-wide interior shot of a sixteenth-century European kitchen. A European cook, a woman around 40 years old with fair skin, dark brown hair tucked beneath a white linen coif, a slightly rounded face, wearing a dark burgundy wool gown, cream linen apron and white linen sleeves, stands beside a heavy wooden preparation table. She looks down at carefully arranged bowls of dark raisins, golden candied citrus peel, cinnamon sticks, cloves, nutmeg and a small precious mound of white refined sugar in a ceramic dish. Her expression shows curiosity and appreciation for the expensive ingredient. A sixteenth-century European kitchen with dark exposed oak beams, rough stone walls, a large open hearth, copper cooking pots hanging above the fire, wooden shelves holding earthenware bowls, a heavy wooden preparation table and a small leaded-glass window admitting soft daylight. Historically accurate sixteenth-century European domestic kitchen, natural warm hearth lighting.",
+    "p05_s02": "Wide establishing shot of a sixteenth-century Portuguese sugar plantation on São Tomé island in the Gulf of Guinea. Vast green sugarcane fields stretch toward a tropical coastline where a wooden sailing merchant ship waits offshore. Near the shoreline stands a large early sugar mill with timber machinery, wooden rollers and smoke rising from its boiling-house chimney. Several workers appear as small figures in the distance, conveying the scale of production. No European cook or European domestic kitchen. Historically accurate sixteenth-century Atlantic sugar trade setting, tropical vegetation, wooden sailing vessels, humid atmosphere and strong natural sunlight. The landscape and sugar mill are the main subjects.",
+    "p05_s02_2": "Respectful documentary medium-wide view of enslaved African men and women forcibly working in a sixteenth-century Portuguese sugar plantation on São Tomé island. Show their exhausting labour cutting mature sugarcane by hand and carrying heavy bundles toward a wooden sugar mill. Their clothing consists of simple, historically appropriate coarse linen and cotton garments. Their expressions and body language communicate the harsh reality of forced labour without sensationalism. The sugarcane field and early wooden sugar mill remain visible behind them, with tropical vegetation and humid sunlight. Historically grounded depiction of the Atlantic slave economy, human dignity preserved, no romanticization of plantation life, no modern machinery.",
+    "p05_s03": "Over-the-shoulder medium shot inside a sixteenth-century European kitchen. A European cook, a woman around 40 years old with fair skin, dark brown hair tucked beneath a white linen coif, a slightly rounded face, wearing a dark burgundy wool gown, cream linen apron and white linen sleeves, carefully stirs a small copper cooking pot containing fruit pieces immersed in thick, glossy sugar syrup. She watches the mixture closely while holding a long wooden spoon. Raisins, fresh citrus fruit and a small bowl of sugar sit nearby. A sixteenth-century European kitchen with dark exposed oak beams, rough stone walls, a large open hearth, copper cooking pots hanging above the fire, wooden shelves holding earthenware bowls, a heavy wooden preparation table and a small leaded-glass window admitting soft daylight. Historically accurate period cooking equipment, warm firelight reflecting on the syrup.",
+    "p05_s03_2": "Extreme close-up of a wooden preparation board covered with freshly candied fruit. Show translucent golden-orange citrus peel strips, deep red preserved cherries and small colorful pieces of candied fruit glistening with thick sugar syrup. A wooden spoon rests beside them, with a shallow ceramic bowl containing more syrup-soaked fruit. The hands and cream linen sleeves of a European cook, a woman around 40 years old with fair skin, dark brown hair tucked beneath a white linen coif, a slightly rounded face, wearing a dark burgundy wool gown, cream linen apron and white linen sleeves, gently arrange the sticky pieces on the board. A sixteenth-century European kitchen with dark exposed oak beams, rough stone walls, a large open hearth, copper cooking pots hanging above the fire, wooden shelves holding earthenware bowls, a heavy wooden preparation table and a small leaded-glass window admitting soft daylight. Historically accurate food preparation, rich natural highlights on the translucent fruit.",
+    "p05_s04": "Medium shot of a European cook proudly examining a shallow wooden tray of newly candied fruit. A European cook, a woman around 40 years old with fair skin, dark brown hair tucked beneath a white linen coif, a slightly rounded face, wearing a dark burgundy wool gown, cream linen apron and white linen sleeves, gently lifts a translucent piece of golden candied citrus peel between her fingers. The tray contains colorful red cherries, golden citrus peel and glossy preserved fruit, contrasting with a smaller bowl of ordinary dark dried raisins nearby. A sixteenth-century European kitchen with dark exposed oak beams, rough stone walls, a large open hearth, copper cooking pots hanging above the fire, wooden shelves holding earthenware bowls, a heavy wooden preparation table and a small leaded-glass window admitting soft daylight. Historically accurate sixteenth-century European domestic setting, warm natural light, visual contrast between plain dried fruit and luxurious candied fruit.",
+    "p05_s04_2": "Beautiful close-up of an early European rich fruit cake on a wooden serving board, its surface cut open to reveal a dense interior filled with colorful candied citrus peel, red preserved cherries, raisins and dark dried fruit embedded in a rich golden-brown cake. In the softly blurred background, a European cook, a woman around 40 years old with fair skin, dark brown hair tucked beneath a white linen coif, a slightly rounded face, wearing a dark burgundy wool gown, cream linen apron and white linen sleeves, stands beside the wooden preparation table, looking toward the finished cake. A sixteenth-century European kitchen with dark exposed oak beams, rough stone walls, a large open hearth, copper cooking pots hanging above the fire, wooden shelves holding earthenware bowls, a heavy wooden preparation table and a small leaded-glass window admitting soft daylight. Historically grounded early European baking ingredients and equipment, intimate warm lighting, the colorful fruit-filled cake is the clear central subject."
   },
   "shots": {
-    "p01_s01": 2,
-    "p01_s02": 2,
-    "p01_s03": 4,
-    "p02_s01": 2,
-    "p02_s02": 2,
+    "p01_s01": 3,
+    "p01_s02": 4,
+    "p01_s03": 3,
+    "p02_s01": 5,
+    "p02_s02": 3,
     "p02_s03": 2,
     "p02_s04": 2,
-    "p03_s01": 4,
-    "p03_s02": 3,
-    "p03_s03": 2,
-    "p04_s01": 3,
-    "p04_s02": 2,
-    "p04_s03": 3,
-    "p05_s01": 2,
-    "p05_s02": 3,
-    "p05_s03": 3,
-    "p05_s04": 1,
-    "p06_s01": 2,
-    "p06_s02": 2,
-    "p06_s03": 2,
+    "p03_s01": 3,
+    "p03_s02": 2,
+    "p03_s03": 3,
+    "p04_s01": 2,
+    "p04_s02": 3,
+    "p04_s03": 2,
+    "p05_s01": 1,
+    "p05_s02": 2,
+    "p05_s03": 2,
+    "p05_s04": 2,
+    "p06_s01": 3,
+    "p06_s02": 4,
+    "p06_s03": 4,
     "p06_s04": 2,
     "p07_s01": 3,
-    "p07_s02": 2,
+    "p07_s02": 3,
     "p07_s03": 2,
     "p08_s01": 4,
-    "p08_s02": 3,
+    "p08_s02": 2,
     "p09_s01": 2,
-    "p09_s02": 3,
+    "p09_s02": 2,
     "p09_s03": 3,
-    "p10_s01": 2,
+    "p10_s01": 3,
     "p10_s02": 2,
-    "p10_s03": 3
+    "p10_s03": 3,
+    "p03_s04": 3,
+    "p04_s04": 3,
+    "p07_s04": 2,
+    "p08_s03": 2,
+    "p08_s04": 2,
+    "p09_s04": 2,
+    "p10_s04": 2,
+    "p11_s01": 3,
+    "p11_s02": 3,
+    "p11_s03": 4,
+    "p11_s04": 3,
+    "p12_s01": 3,
+    "p12_s02": 3,
+    "p12_s03": 3,
+    "p12_s04": 3,
+    "p13_s01": 3,
+    "p13_s02": 2,
+    "p13_s03": 2,
+    "p13_s04": 2,
+    "p14_s01": 2,
+    "p14_s02": 2,
+    "p14_s03": 2,
+    "p14_s04": 2,
+    "p15_s01": 3,
+    "p15_s02": 2,
+    "p15_s03": 3
   },
   "shot_times": {
     "p01_s01": [
       0.0,
-      0.3082
+      0.4276,
+      0.657
     ],
     "p01_s02": [
       0.0,
-      0.6779
+      0.2461,
+      0.4483,
+      0.7358
     ],
     "p01_s03": [
       0.0,
-      0.2038,
-      0.3797,
-      0.6901
+      0.208,
+      0.6571
     ],
     "p02_s01": [
       0.0,
-      0.3725
+      0.1773,
+      0.3421,
+      0.5984,
+      0.8274
     ],
     "p02_s02": [
       0.0,
-      0.6633
+      0.2696,
+      0.5606
     ],
     "p02_s03": [
       0.0,
-      0.2931
+      0.628
     ],
     "p02_s04": [
       0.0,
@@ -174,61 +253,62 @@
     ],
     "p03_s01": [
       0.0,
-      0.2709,
-      0.5469,
-      0.7959
+      0.3772,
+      0.5768
     ],
     "p03_s02": [
       0.0,
-      0.3523,
-      0.5678
+      0.3883
     ],
     "p03_s03": [
       0.0,
-      0.4533
+      0.2324,
+      0.7439
     ],
     "p04_s01": [
       0.0,
-      0.2466,
-      0.7085
+      0.5312
     ],
     "p04_s02": [
       0.0,
-      0.401
+      0.3636,
+      0.7879
     ],
     "p04_s03": [
       0.0,
-      0.3717,
-      0.7144
+      0.5806
     ],
     "p05_s01": [
-      0.0,
-      0.4538
+      0.0
     ],
     "p05_s02": [
       0.0,
-      0.2975,
-      0.5845
+      0.5938
     ],
     "p05_s03": [
       0.0,
-      0.237,
-      0.576
+      0.5307
     ],
     "p05_s04": [
-      0.0
+      0.0,
+      0.6104
     ],
     "p06_s01": [
       0.0,
-      0.6836
+      0.1782,
+      0.5014
     ],
     "p06_s02": [
       0.0,
-      0.5246
+      0.1622,
+      0.4265,
+      0.8
     ],
     "p06_s03": [
       0.0,
-      0.5201
+      0.1634,
+      0.5888,
+      0.7962
     ],
     "p06_s04": [
       0.0,
@@ -236,209 +316,489 @@
     ],
     "p07_s01": [
       0.0,
-      0.2093,
-      0.5833
+      0.2244,
+      0.6076
     ],
     "p07_s02": [
       0.0,
-      0.3544
+      0.3144,
+      0.6492
     ],
     "p07_s03": [
       0.0,
-      0.4576
+      0.4814
     ],
     "p08_s01": [
       0.0,
-      0.2447,
-      0.5112,
-      0.8083
+      0.2027,
+      0.5248,
+      0.7179
     ],
     "p08_s02": [
       0.0,
-      0.2708,
-      0.7128
+      0.6589
     ],
     "p09_s01": [
       0.0,
-      0.3696
+      0.5481
     ],
     "p09_s02": [
       0.0,
-      0.3027,
-      0.7023
+      0.412
     ],
     "p09_s03": [
       0.0,
-      0.2841,
-      0.5881
+      0.3044,
+      0.7402
     ],
     "p10_s01": [
       0.0,
-      0.4909
+      0.4093,
+      0.6448
     ],
     "p10_s02": [
       0.0,
-      0.3789
+      0.4933
     ],
     "p10_s03": [
       0.0,
-      0.3108,
-      0.5026
+      0.1963,
+      0.4667
+    ],
+    "p03_s04": [
+      0.0,
+      0.304,
+      0.6909
+    ],
+    "p04_s04": [
+      0.0,
+      0.5012,
+      0.7297
+    ],
+    "p07_s04": [
+      0.0,
+      0.5676
+    ],
+    "p08_s03": [
+      0.0,
+      0.4805
+    ],
+    "p08_s04": [
+      0.0,
+      0.5766
+    ],
+    "p09_s04": [
+      0.0,
+      0.3987
+    ],
+    "p10_s04": [
+      0.0,
+      0.383
+    ],
+    "p11_s01": [
+      0.0,
+      0.2878,
+      0.6022
+    ],
+    "p11_s02": [
+      0.0,
+      0.2976,
+      0.7279
+    ],
+    "p11_s03": [
+      0.0,
+      0.2403,
+      0.435,
+      0.8012
+    ],
+    "p11_s04": [
+      0.0,
+      0.4933,
+      0.7213
+    ],
+    "p12_s01": [
+      0.0,
+      0.3377,
+      0.5236
+    ],
+    "p12_s02": [
+      0.0,
+      0.4624,
+      0.6664
+    ],
+    "p12_s03": [
+      0.0,
+      0.3271,
+      0.6919
+    ],
+    "p12_s04": [
+      0.0,
+      0.3535,
+      0.7555
+    ],
+    "p13_s01": [
+      0.0,
+      0.3336,
+      0.5887
+    ],
+    "p13_s02": [
+      0.0,
+      0.6446
+    ],
+    "p13_s03": [
+      0.0,
+      0.3572
+    ],
+    "p13_s04": [
+      0.0,
+      0.419
+    ],
+    "p14_s01": [
+      0.0,
+      0.3974
+    ],
+    "p14_s02": [
+      0.0,
+      0.5317
+    ],
+    "p14_s03": [
+      0.0,
+      0.4286
+    ],
+    "p14_s04": [
+      0.0,
+      0.373
+    ],
+    "p15_s01": [
+      0.0,
+      0.3308,
+      0.7321
+    ],
+    "p15_s02": [
+      0.0,
+      0.7125
+    ],
+    "p15_s03": [
+      0.0,
+      0.407,
+      0.7146
     ]
   },
   "shot_text": {
-    "p01_s01": "A Roman soldier takes a bite of something that looks like bread.",
-    "p01_s01_2": "He expects a soft, fresh meal. Instead, he gets a dense mouthful of grain, dried fruit, and hard nuts. Not exactly a birthday cake.",
-    "p01_s02": "But there's a reason he's carrying it. This strange food can survive journeys that would ruin ordinary bread.",
-    "p01_s02_2": "It doesn't need a bakery nearby, and it doesn't spoil quickly.",
-    "p01_s03": "For a soldier marching far from home, that's rather useful.",
-    "p01_s03_2": "This was fruitcake's earliest ancestor. And it wasn't made for Christmas, celebrations, or dessert.",
-    "p01_s03_3": "So how did a tough Roman travel ration become something families place on their Christmas tables?",
-    "p01_s03_4": "The answer begins with an army, a very practical recipe, and a fruit that could travel.",
-    "p02_s01": "In ancient Rome, a cook prepares food for soldiers heading away from their homes.",
-    "p02_s01_2": "He has grain, honey, dried fruit, and whatever nuts are available. Fresh food won't last. But dried ingredients are another story.",
-    "p02_s02": "Roman writers described a preparation called *satura*, a mixture of ingredients that could include dried fruits, nuts, and grains.",
-    "p02_s03": "Would you recognise it as cake today? Probably not.",
     "p02_s04": "Removing water from fruit helped it last longer, while honey added sweetness and helped hold ingredients together.",
     "p02_s04_2": "And when Rome expanded, its food traditions travelled too. But the recipe was about to change.",
-    "p03_s01": "Centuries pass. Now we're in medieval Europe, where a baker faces a different problem.",
-    "p03_s01_2": "Dried fruit has become a prized ingredient, and sugar isn't something ordinary families use every day.",
-    "p03_s01_3": "Trade brings raisins, currants, figs, and other dried fruits into European kitchens.",
-    "p03_s01_4": "Spices arrive from distant regions. Each ingredient costs money.",
-    "p03_s02": "So a cake packed with them becomes a sign of wealth. Here's the catch. Fruitcake wasn't cheap everyday food anymore.",
-    "p03_s02_2": "A wealthy household might serve a rich, heavy cake during an important gathering.",
-    "p03_s02_3": "The baker mixes flour, fat, spices, and dried fruit into a thick batter. The smell is warm and sweet. Honestly, it sounds wonderful.",
-    "p03_s03": "But why did people begin connecting this expensive cake with Christmas?",
-    "p03_s03_2": "The answer involves fasting, feasting, and a surprising change in the calendar.",
-    "p04_s01": "In medieval England, Christmas marks a period of celebration after weeks of religious fasting.",
-    "p04_s01_2": "Families finally have a reason to enjoy richer foods. After weeks of plain meals, wouldn't you want something rich too?",
-    "p04_s01_3": "A cook prepares a dense mixture of dried fruit, grains, and spices.",
-    "p04_s02": "Similar festive dishes gradually develop into the Christmas puddings and cakes familiar in Britain.",
-    "p04_s02_2": "But let's be careful. Fruitcake didn't suddenly become a Christmas tradition overnight. Different regions had their own recipes.",
-    "p04_s03": "Some used more fat, others more dried fruit. Over time, cakes became richer as ingredients grew easier to obtain.",
-    "p04_s03_2": "And there's something interesting here. People weren't just eating cake. They were celebrating access to ingredients that once travelled enormous distances.",
-    "p04_s03_3": "Yet one ingredient would change everything: sugar. And its growing supply came with a much darker story.",
-    "p05_s01": "Across the Atlantic, European ships carry sugar between plantations and ports.",
-    "p05_s01_2": "In the early modern period, sugar production expands through colonial trade. And here's the hard truth:",
-    "p05_s02": "much of that wealth comes from enslaved people forced to work on plantations.",
-    "p05_s02_2": "Back in European kitchens, sugar becomes more available to wealthy households.",
-    "p05_s02_3": "Bakers can now preserve fruit in syrup, creating the sweet, colourful pieces often found inside fruitcake.",
-    "p05_s03": "Take a closer look. Red cherries, green peel, orange pieces.",
-    "p05_s03_2": "They're almost like tiny jewels. But those bright colours have a complicated history.",
-    "p05_s03_3": "Candied fruit's an easy way to add sweetness and colour to expensive cakes. It doesn't spoil fast, either.",
-    "p05_s04": "And as trade networks grow, more people encounter these ingredients. So how did a European celebration cake become a tradition across so many different countries?",
-    "p06_s01": "In the nineteenth century, a British household prepares for Christmas. A heavy cake sits on the kitchen table, packed with raisins, currants, candied peel, and spices.",
-    "p06_s01_2": "British migration and colonial trade help carry similar recipes around the world.",
-    "p06_s02": "In places like Australia, the Caribbean, and North America, fruitcake develops local versions.",
-    "p06_s02_2": "Some families add rum or brandy. Others use local dried fruits or nuts.",
-    "p06_s03": "The basic idea stays familiar, but the ingredients change. Fruitcake becomes a travelling family tradition.",
-    "p06_s03_2": "And here's a curious detail. In Britain, some recipes are prepared weeks or even months before Christmas.",
     "p06_s04": "The cake is wrapped and occasionally fed with alcohol.",
-    "p07_s01": "A baker finishes a rich fruitcake and wraps it carefully.",
-    "p07_s01_2": "Instead of serving it immediately, the cake goes into storage. Why? Several ingredients help slow spoilage.",
-    "p07_s01_3": "Dried fruit contains less water than fresh fruit. Sugar binds water, while alcohol can add another layer of preservation.",
-    "p07_s02": "But don't confuse this with magic. A fruitcake isn't automatically safe forever.",
-    "p07_s02_2": "Its shelf life depends on the recipe, moisture, storage conditions, and handling. The dense texture also comes from the large amount of fruit compared with the flour.",
-    "p07_s03": "Sometimes, there's barely enough batter to hold everything together. Honestly, that's a lot of raisins.",
-    "p07_s03_2": "And that raises another question. What actually happens when you eat one? Let's investigate the cake itself.",
-    "p08_s01": "A baker cuts through a finished fruitcake. The knife moves slowly through a dark, dense interior.",
-    "p08_s01_2": "Raisins and cherries appear in every slice. The smell is sweet, with hints of spice, citrus, and sometimes rum.",
-    "p08_s01_3": "But what makes this cake different from an ordinary sponge cake? It's the balance between fruit and batter.",
-    "p08_s01_4": "Fruitcake often contains far more dried or candied fruit than a regular cake.",
-    "p08_s02": "Flour, butter, eggs, and sugar hold those pieces together. Some versions are light and golden.",
-    "p08_s02_2": "Others are dark, rich, and heavily spiced. So what should you look for if you want to try a good one?",
-    "p08_s02_3": "You don't need an expensive bakery. But a few details make a difference.",
-    "p09_s01": "You're standing in front of a slice of fruitcake. Before buying it, look at the ingredients.",
-    "p09_s01_2": "A good version should contain recognisable pieces of dried fruit, not just coloured bits of sugar. Choose a cake that feels moist but holds its shape.",
-    "p09_s02": "The aroma should be sweet and slightly spiced, without smelling stale.",
-    "p09_s02_2": "At home, try a thin slice with tea or coffee. The flavour develops slowly.",
-    "p09_s02_3": "First comes sweetness, then citrus, nuts, and warm spices.",
-    "p09_s03": "Some recipes taste slightly boozy. You don't need a huge piece. Fruitcake is surprisingly filling.",
-    "p09_s03_2": "For storage, follow the label. Keep it sealed, away from heat, and refrigerate it when the recipe requires it.",
-    "p09_s03_3": "But there's still one mystery. Why does this ancient food remain on Christmas tables when so many people joke about disliking it?",
-    "p10_s01": "Return to that Roman soldier. He's holding a dense piece of grain, dried fruit, and nuts.",
-    "p10_s01_2": "Back then, it was practical food for a difficult journey. Now, centuries later, someone cuts a Christmas fruitcake.",
-    "p10_s02": "The knife passes through raisins, candied cherries, and spices. The ingredients look different, but the basic idea remains surprisingly familiar.",
-    "p10_s02_2": "The fruitcake survived because it kept changing. It moved from Roman food traditions into European kitchens. It became a luxury through the sugar and spice trade.",
-    "p10_s03": "Then it travelled with families across oceans. So next time you meet one, try a small slice.",
-    "p10_s03_2": "Look at the fruit inside. Every piece represents a long journey.",
-    "p02_s02_2": "Historians sometimes connect it to the early history of fruitcake.",
-    "p02_s03_2": "It was closer to a dense energy food than the soft dessert you know. The secret wasn't the baking. It was the preservation.",
     "p06_s04_2": "Would you wait that long to eat dessert? There's actually a practical reason behind the tradition.",
-    "p10_s03_3": "A cake with a history longer than most family traditions. And here's my question: Does your family eat fruitcake at Christmas, or does it stay untouched on the table?"
+    "p05_s02_4": "And much of that production depended on the forced labour of enslaved Africans.",
+    "p06_s01": "An English household prepares its Christmas meal.",
+    "p06_s01_2": "On the stove, a thick mixture of meat, grains, dried fruit, and spices slowly cooks.",
+    "p06_s01_3": "This sounds unusual today, but medieval English plum pottage combined ingredients that modern kitchens usually keep separate. Over time, some versions changed.",
+    "p06_s02": "Meat gradually disappeared from certain recipes.",
+    "p06_s02_2": "Others became sweeter, with more flour, eggs, butter, and sugar.",
+    "p06_s02_3": "There wasn't one universal recipe or a single moment when pudding became cake.",
+    "p06_s02_4": "Different households adapted their dishes in different ways.",
+    "p06_s03": "And what about the word plum? Here's a small surprise.",
+    "p06_s03_2": "Plum didn't always mean fresh plums. In British cooking, it often referred to raisins and other dried fruits.",
+    "p06_s03_3": "So a plum cake could contain no actual plums.",
+    "p06_s03_4": "And as these recipes evolved, another ingredient was becoming essential: candied fruit.",
+    "p07_s01": "A farmer walks through a citrus orchard at dawn.",
+    "p07_s01_2": "Orange trees stand in neat rows, their green leaves surrounding bright, fragrant fruit.",
+    "p07_s01_3": "Those oranges and lemons would eventually give fruitcake something important: candied peel.",
+    "p07_s02": "Here's how it works. First, workers remove the outer peel.",
+    "p07_s02_2": "They boil it to reduce bitterness, then cook it repeatedly in sugar syrup.",
+    "p07_s02_3": "Slowly, it becomes sweet, translucent, and chewy. Grapes take a different journey.",
+    "p07_s03": "They're dried in the sun or under controlled conditions until much of their water is gone.",
+    "p07_s03_2": "Two very different fruits, but both become long-lasting ingredients. And think about the journey involved.",
+    "p07_s04": "Citrus might grow in one region, be processed somewhere else, then travel hundreds or thousands of kilometres before reaching a kitchen.",
+    "p07_s04_2": "That's what made expanding trade so important. It connected orchards with Christmas tables around the world.",
+    "p08_s01": "A merchant ship reaches an American port.",
+    "p08_s01_2": "Its cargo includes flour, sugar, dried grapes, spices, and preserved citrus peel.",
+    "p08_s01_3": "European settlers brought their cooking traditions across the Atlantic.",
+    "p08_s01_4": "They also brought recipes for rich cakes filled with dried fruit.",
+    "p08_s02": "But things didn't stay exactly the same. Local nuts, available fruits, and regional tastes found their way into different recipes.",
+    "p08_s02_2": "In Britain, fruitcakes remained closely linked with celebrations and special occasions.",
+    "p08_s03": "In America, recipes developed their own character. Some used local nuts and different sweeteners.",
+    "p08_s03_2": "Think about what was happening. Ingredients that once travelled along expensive trade routes were becoming part of local kitchens.",
+    "p08_s04": "Fruitcake was no longer one fixed recipe. It was becoming a family of cakes shaped by migration, trade, and local tastes.",
+    "p08_s04_2": "But there was another question: why did this cake become so closely connected with Christmas?",
+    "p09_s01": "In nineteenth-century Britain, a family gets ready for Christmas. The dining table is carefully arranged.",
+    "p09_s01_2": "There are decorations, rich foods, and a cake packed with dried fruit.",
+    "p09_s02": "During the Victorian era, Christmas celebrations became a bigger part of family life.",
+    "p09_s02_2": "Queen Victoria and Prince Albert helped popularize the decorated Christmas tree. Writers, new traditions, and changing family customs also shaped the holiday you know today.",
+    "p09_s03": "But fruitcake didn't begin with Queen Victoria. Rich cakes containing dried fruit already existed long before her reign.",
+    "p09_s03_2": "The Victorian era helped strengthen its place at the Christmas table. It looked expensive, could be prepared ahead, and was suitable for sharing with guests.",
+    "p09_s03_3": "Some versions were covered with marzipan and white icing. Others had elaborate decorations.",
+    "p09_s04": "And that image of a rich Christmas cake became familiar to generations.",
+    "p09_s04_2": "But its next reputation would be very different: the cake that could survive almost anything.",
+    "p10_s01": "A baker opens a cupboard and checks a fruitcake wrapped in cloth.",
+    "p10_s01_2": "It's been resting for weeks. The smell is rich, sweet,",
+    "p10_s01_3": "and slightly alcoholic. So how can a cake last that long?",
+    "p10_s02": "The answer involves something called water activity. It's not simply how much water a food contains.",
+    "p10_s02_2": "It's how much water is available for microorganisms to use. Sugar binds some of that water. Drying removes moisture from fruit.",
+    "p10_s03": "Both can make it harder for many microbes to grow.",
+    "p10_s03_2": "Alcohol may also help limit microbial growth, depending on its concentration.",
+    "p10_s03_3": "But adding brandy doesn't automatically make a cake safe forever. A dense fruitcake can last longer than a moist sponge under suitable storage conditions.",
+    "p10_s04": "But it can still spoil. Fruitcake isn't immortal. Moisture, contamination, and poor storage can all cause problems.",
+    "p10_s04_2": "So why do some recipes recommend aging it for weeks? Because preservation isn't the only reason. Time can change the flavour, too.",
+    "p11_s01": "In an English kitchen, a baker unwraps a Christmas fruitcake.",
+    "p11_s01_2": "She pours a little brandy over its surface, then carefully wraps it again.",
+    "p11_s01_3": "This practice is called feeding the cake. Small amounts of alcohol are added over several weeks.",
+    "p11_s02": "The liquid soaks into the dense mixture and helps develop its flavour.",
+    "p11_s02_2": "Brandy became a popular choice, although recipes also use rum, whisky, or other spirits.",
+    "p11_s02_3": "The result can taste quite different from a freshly baked cake.",
+    "p11_s03": "The fruit becomes softer. The spices blend together.",
+    "p11_s03_2": "The alcohol adds warmth and a deep aroma.",
+    "p11_s03_3": "And here's something interesting. This process isn't just about making the cake last longer.",
+    "p11_s03_4": "It's also about changing its taste and texture.",
+    "p11_s04": "Honestly, doesn't it sound like this cake gets better treatment than most houseplants?",
+    "p11_s04_2": "But remember: not every fruitcake contains alcohol.",
+    "p11_s04_3": "And modern versions can be surprisingly different.",
+    "p12_s01": "An American family opens its Christmas presents. Someone unwraps a heavy box.",
+    "p12_s01_2": "Inside is a fruitcake. There's a pause.",
+    "p12_s01_3": "Then someone jokes about giving it away next year. So how did an expensive celebration cake become an unwanted gift?",
+    "p12_s02": "Part of the answer comes down to changing tastes. By the twentieth century, many people preferred lighter desserts.",
+    "p12_s02_2": "They wanted softer textures and less dried fruit.",
+    "p12_s02_3": "Commercial fruitcakes often relied heavily on candied fruit, sugar, and dense batter.",
+    "p12_s03": "Some became famous for how long they lasted, rather than how they tasted.",
+    "p12_s03_2": "And honestly, the joke practically wrote itself. Think about the contrast.",
+    "p12_s03_3": "Ingredients that once showed wealth and status were now making people laugh.",
+    "p12_s04": "Still, millions of people kept making fruitcake. They didn't all give up on it.",
+    "p12_s04_2": "Some families treasured old recipes, while others developed completely different versions.",
+    "p12_s04_3": "And that's where the story gets interesting again.",
+    "p13_s01": "A baker in the Caribbean prepares a Christmas cake. The kitchen smells of cinnamon, nutmeg,",
+    "p13_s01_2": "and fruit that's been soaking in rum. This isn't exactly the British version.",
+    "p13_s01_3": "Caribbean black cake often uses deeply soaked dried fruits, blended into a dark mixture with spices and browning.",
+    "p13_s02": "Now travel to Germany. You'll find stollen, a festive bread filled with dried fruit",
+    "p13_s02_2": "and often marzipan. It has its own history and traditions.",
+    "p13_s03": "In Italy, panforte combines nuts, dried fruits, honey, and spices into a dense confection.",
+    "p13_s03_2": "Are all these foods fruitcakes? Not quite. They're related festive baking traditions, but each has its own identity, ingredients, and history.",
+    "p13_s04": "So why do they feel connected? Because different cultures found ways to celebrate with similar ingredients:",
+    "p13_s04_2": "dried fruit, nuts, spices, and sweetness. Fruitcake became a global idea, even when the recipes weren't the same.",
+    "p14_s01": "A baker places three fruitcakes on a wooden counter. One is pale and light.",
+    "p14_s01_2": "Another is dark and dense. The third is packed with colorful pieces of candied fruit. Which one would you choose? First, check the ingredients.",
+    "p14_s02": "Look for real dried fruit, nuts, and citrus peel. A good cake should smell of fruit and spices.",
+    "p14_s02_2": "It shouldn't smell like a mouthful of sugar. When you cut it, the texture should be moist, but not wet.",
+    "p14_s03": "The fruit should be spread throughout. You don't want it hiding in one sticky corner.",
+    "p14_s03_2": "You can find fruitcake in bakeries, specialty food stores, and supermarkets, especially around Christmas. Store it according to its packaging.",
+    "p14_s04": "Refrigerate homemade versions when needed. And here's a useful trick:",
+    "p14_s04_2": "let a slice reach room temperature before eating. Why? The flavours become easier to notice. Would you try one?",
+    "p15_s01": "Remember that man struggling to cut his Christmas fruitcake? The knife barely moved. He expected a terrible dessert.",
+    "p15_s01_2": "But now you know what's inside that stubborn slice. Its story reaches back to Roman mixtures of grains, honey, nuts, and preserved fruit.",
+    "p15_s01_3": "It passed through medieval kitchens, wealthy European households, colonial trade routes, and Victorian Christmas celebrations.",
+    "p15_s02": "The modern version isn't exactly the same as any ancient recipe. It's the result of centuries of ingredients, migration, and changing tastes.",
+    "p15_s02_2": "So next time you meet a fruitcake, try one small thing.",
+    "p15_s03": "Cut a thin slice, let it warm slightly, and notice the fruit before the sweetness.",
+    "p15_s03_2": "It's a piece of food history. Have you ever eaten fruitcake at Christmas?",
+    "p15_s03_3": "And did you actually enjoy it? Tell me in the comments.",
+    "p01_s01": "A man cuts into a Christmas fruitcake. The knife barely moves. He pushes harder,",
+    "p01_s01_2": "takes a bite, and discovers something unexpected.",
+    "p01_s01_3": "The cake is dry, heavy, and strangely bitter. Honestly, it's not a promising start.",
+    "p01_s02": "But here's the strange part. Somewhere in history, people deliberately made cakes like this.",
+    "p01_s02_2": "They packed them with dried fruit, soaked them in alcohol,",
+    "p01_s02_3": "and sometimes stored them for months. Some families even passed them down as Christmas gifts.",
+    "p01_s02_4": "So why would anyone make a cake that lasts longer than the holiday itself?",
+    "p01_s03": "The answer begins nearly two thousand years ago.",
+    "p01_s03_2": "Long before Christmas fruitcake existed, people were already combining grains, honey, nuts, and preserved fruit",
+    "p01_s03_3": "into filling foods. And the results were stranger than you might expect.",
+    "p02_s01": "Imagine preparing food for a journey across the Roman Empire.",
+    "p02_s01_2": "Fresh fruit won't last forever. Bread can go stale.",
+    "p02_s01_3": "And you can't carry an entire kitchen with you. Roman soldiers and travelers needed practical food.",
+    "p02_s01_4": "They relied on things like grain, bread, dried fruit, nuts, and other preserved supplies.",
+    "p02_s01_5": "These ingredients were easier to transport than fresh produce.",
+    "p02_s02": "Roman writers also described a food called satura. It was a mixture of different ingredients,",
+    "p02_s02_2": "sometimes including grains, honey, and other foods. The word itself suggested something mixed or varied.",
+    "p02_s02_3": "But there's an important distinction. We don't have good evidence that Roman soldiers regularly carried satura as a standard military ration.",
+    "p02_s03": "Still, Roman food traditions reveal something important: preserved ingredients were already part of everyday survival.",
+    "p02_s03_2": "And one combination would eventually inspire something much sweeter.",
+    "p03_s01": "A Roman household prepares food for a celebration. On the table are raisins, nuts, honey, and grains.",
+    "p03_s01_2": "These aren't luxury decorations. They're ingredients people already knew how to store.",
+    "p03_s01_3": "Dried grapes were especially useful. Remove much of their water, and they become smaller, sweeter, and easier to carry.",
+    "p03_s02": "Nuts added fat and texture. Honey brought sweetness and helped bind ingredients together.",
+    "p03_s02_2": "Some ancient Roman recipes included pomegranate seeds and pine nuts. The result was dense, sweet, and filling.",
+    "p03_s03": "But was this really the ancestor of modern fruitcake?",
+    "p03_s03_2": "Not necessarily. Historians can't prove a direct connection between one Roman recipe and today's Christmas cake.",
+    "p03_s03_3": "Food traditions rarely follow such a neat family tree.",
+    "p03_s04": "What we can say is that Romans already understood something important:",
+    "p03_s04_2": "preserved fruit could transform ordinary ingredients into something special.",
+    "p03_s04_3": "And Europe would take that idea in new directions.",
+    "p04_s01": "A medieval merchant unloads his goods at a European port. Among the sacks are raisins, dates, figs,",
+    "p04_s01_2": "and spices brought through long trading routes. For ordinary families, these ingredients weren't everyday purchases.",
+    "p04_s02": "Fresh fruit was seasonal. Sugar was expensive. Imported spices cost even more.",
+    "p04_s02_2": "But wealthy households could afford them. Their cooks started adding dried fruits and spices",
+    "p04_s02_3": "to richer puddings, breads, and festive dishes.",
+    "p04_s03": "Why spend so much on something you'd eat in just a few bites? Because these ingredients showed status.",
+    "p04_s03_2": "A table filled with expensive dried fruit told everyone its owner had money.",
+    "p04_s04": "Fruit became a sign of wealth, not just a source of sweetness. And this wasn't simply about taste.",
+    "p04_s04_2": "Every raisin and spice represented trade, distance, and money.",
+    "p04_s04_3": "Then one ingredient began changing the entire food industry: sugar.",
+    "p05_s01": "A European cook stands beside a wooden table during the sixteenth century. In front of her are raisins, candied citrus peel, spices, and something increasingly valuable: sugar. But sugar didn't suddenly become cheap.",
+    "p05_s02": "Its growing availability came from expanding trade networks and, increasingly, colonial plantations. European demand helped drive production on a much larger scale.",
+    "p05_s02_2": "And much of that production depended on the forced labour of enslaved Africans.",
+    "p05_s03": "This changed what wealthy kitchens could make. Sugar could draw water out of fruit and help preserve it in thick syrup.",
+    "p05_s03_2": "Citrus peel became colorful, chewy pieces. Cherries and other fruits could get the same treatment.",
+    "p05_s04": "The difference was huge. Fruit wasn't just dried anymore. It could be transformed into something sweet, bright, and luxurious.",
+    "p05_s04_2": "And those colorful pieces would eventually become a familiar sight inside fruitcake."
   },
   "callouts": {
-    "p01_s03_2": {
-      "text": "FRUITCAKE'S ANCESTOR",
-      "sub": "a Roman travel ration"
-    },
-    "p02_s01": {
-      "text": "ANCIENT ROME",
-      "sub": ""
-    },
-    "p02_s02": {
-      "text": "SATURA",
-      "sub": "dried fruit, nuts and grain"
-    },
     "p02_s04": {
       "text": "PRESERVATION",
       "sub": ""
-    },
-    "p03_s01": {
-      "text": "MEDIEVAL EUROPE",
-      "sub": ""
-    },
-    "p03_s02": {
-      "text": "A SIGN OF WEALTH",
-      "sub": ""
-    },
-    "p04_s01": {
-      "text": "MEDIEVAL ENGLAND",
-      "sub": ""
-    },
-    "p04_s02": {
-      "text": "CHRISTMAS PUDDING",
-      "sub": ""
-    },
-    "p04_s03_3": {
-      "text": "SUGAR",
-      "sub": ""
-    },
-    "p05_s01": {
-      "text": "THE ATLANTIC",
-      "sub": ""
-    },
-    "p05_s02_3": {
-      "text": "CANDIED FRUIT",
-      "sub": ""
-    },
-    "p06_s01": {
-      "text": "1800s BRITAIN",
-      "sub": ""
-    },
-    "p06_s02": {
-      "text": "",
-      "sub": "Australia · Caribbean · North America"
     },
     "p06_s04": {
       "text": "FEEDING THE CAKE",
       "sub": ""
     },
-    "p07_s01_3": {
-      "text": "LESS WATER",
+    "p06_s01_3": {
+      "text": "PLUM POTTAGE",
+      "sub": "medieval England"
+    },
+    "p06_s03": {
+      "text": "PLUM?",
       "sub": ""
+    },
+    "p06_s03_2": {
+      "text": "PLUMS = RAISINS",
+      "sub": "in old British cooking"
+    },
+    "p06_s03_4": {
+      "text": "CANDIED FRUIT",
+      "sub": ""
+    },
+    "p07_s01_3": {
+      "text": "CANDIED PEEL",
+      "sub": ""
+    },
+    "p08_s01": {
+      "text": "AMERICA",
+      "sub": "18th century"
     },
     "p08_s02_2": {
-      "text": "LIGHT OR DARK",
+      "text": "BRITAIN",
       "sub": ""
     },
-    "p09_s01": {
-      "text": "CHECK THE INGREDIENTS",
+    "p08_s04_2": {
+      "text": "WHY CHRISTMAS?",
       "sub": ""
     },
-    "p09_s03_2": {
-      "text": "KEEP IT SEALED",
+    "p10_s02": {
+      "text": "Water Activity",
       "sub": ""
+    },
+    "p10_s03_3": {
+      "text": "Dense vs Moist",
+      "sub": "Different storage behaviour"
+    },
+    "p10_s04_2": {
+      "text": "Aged for Weeks",
+      "sub": ""
+    },
+    "p11_s01_2": {
+      "text": "Feeding the Cake",
+      "sub": ""
+    },
+    "p11_s02_2": {
+      "text": "Brandy, Rum & Whisky",
+      "sub": ""
+    },
+    "p11_s04_2": {
+      "text": "Alcohol-Free Recipes",
+      "sub": ""
+    },
+    "p11_s04_3": {
+      "text": "Modern Fruitcake",
+      "sub": ""
+    },
+    "p12_s02": {
+      "text": "1950s America",
+      "sub": ""
+    },
+    "p12_s03_3": {
+      "text": "A Symbol of Wealth",
+      "sub": ""
+    },
+    "p12_s04_2": {
+      "text": "Family Recipes",
+      "sub": ""
+    },
+    "p13_s01": {
+      "text": "Caribbean",
+      "sub": "Christmas baking traditions"
+    },
+    "p13_s01_3": {
+      "text": "Caribbean Black Cake",
+      "sub": "Rum-soaked fruit and spices"
+    },
+    "p13_s02": {
+      "text": "Germany",
+      "sub": "Traditional Christmas Stollen"
+    },
+    "p13_s02_2": {
+      "text": "Marzipan",
+      "sub": "Inside traditional stollen"
+    },
+    "p13_s03": {
+      "text": "Italy",
+      "sub": "Traditional Panforte"
+    },
+    "p13_s03_2": {
+      "text": "Different Traditions",
+      "sub": "Similar ingredients, distinct histories"
+    },
+    "p13_s04": {
+      "text": "Shared Ingredients",
+      "sub": "Fruit, nuts, spices, sweetness"
+    },
+    "p13_s04_2": {
+      "text": "A Global Tradition",
+      "sub": "Different recipes, shared celebration"
+    },
+    "p14_s02": {
+      "text": "Real Ingredients",
+      "sub": ""
+    },
+    "p15_s01_2": {
+      "text": "Roman Origins",
+      "sub": ""
+    },
+    "p15_s01_3": {
+      "text": "Victorian Christmas",
+      "sub": ""
+    },
+    "p15_s03_2": {
+      "text": "Food History",
+      "sub": ""
+    },
+    "p01_s03": {
+      "text": "1st Century AD",
+      "sub": "Roman Empire"
+    },
+    "p01_s03_3": {
+      "text": "Roman Food",
+      "sub": "Grain, honey and dried fruit"
+    },
+    "p02_s01": {
+      "text": "Roman Empire",
+      "sub": "Nearly 2,000 years ago"
+    },
+    "p02_s02": {
+      "text": "Satura",
+      "sub": "Ancient Roman mixed food"
+    },
+    "p02_s02_3": {
+      "text": "Military Rations",
+      "sub": "Satura was not confirmed standard fare"
+    },
+    "p03_s01_3": {
+      "text": "Dried Grapes",
+      "sub": "Smaller, sweeter, easier to store"
+    },
+    "p03_s02_2": {
+      "text": "Pomegranate & Pine Nuts",
+      "sub": ""
+    },
+    "p03_s04_3": {
+      "text": "Medieval Europe",
+      "sub": "Trade transforms festive food"
     }
   },
   "queries": {}

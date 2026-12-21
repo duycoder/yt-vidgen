@@ -1,0 +1,251 @@
+{
+  "sid": "p03_s01",
+  "site": "chatgpt",
+  "at": "2026-12-13 15:19",
+  "segments": [
+    {
+      "text": "Bananas spread because people carried them. From Southeast Asia and the Pacific,",
+      "title": "Hành trình vượt đại dương",
+      "desc": "Người đi biển Austronesia vận chuyển cây chuối non và chồi chuối trên những chiếc thuyền gỗ giữa các đảo Đông Nam Á và Thái Bình Dương.",
+      "queries": [
+        "canoe islanders",
+        "Austronesian voyagers",
+        "banana suckers"
+      ],
+      "query": "Austronesian seafarers carrying banana plants wooden sailing canoe Southeast Asian Pacific islands",
+      "short": "Austronesian voyagers",
+      "prompt": "Historically grounded reconstruction of early Austronesian maritime migration in the Pacific and island Southeast Asia, approximately 2000 BCE to 1000 CE. Several Austronesian islanders transport young banana plants and carefully wrapped banana suckers aboard a traditional wooden outrigger sailing canoe. Men and women wear historically plausible woven plant-fiber clothing. Tropical islands, dense green vegetation, calm blue ocean, distant coastline. Bright natural tropical daylight, viewed from a slightly elevated side angle showing both the people and the transported plants.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Aukam_canoe_belonging_to_Elu_Family%2C_Saibai%2C_Torres_Strait_Island%2C_June_1931.jpg/1920px-Aukam_canoe_belonging_to_Elu_Family%2C_Saibai%2C_Torres_Strait_Island%2C_June_1931.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Aukam_canoe_belonging_to_Elu_Family%2C_Saibai%2C_Torres_Strait_Island%2C_June_1931.jpg/500px-Aukam_canoe_belonging_to_Elu_Family%2C_Saibai%2C_Torres_Strait_Island%2C_June_1931.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3000,
+          "height": 1998,
+          "title": "Aukam canoe belonging to Elu Family, Saibai, Torres Strait Island, June 1931.jpg",
+          "author": "Queensland State Archives",
+          "license": "PDM-owner",
+          "page": "https://commons.wikimedia.org/wiki/File:Aukam_canoe_belonging_to_Elu_Family,_Saibai,_Torres_Strait_Island,_June_1931.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "canoe islanders"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Dauarti_canoe_belonging_to_Bamaga_Family%2C_Saibai%2C_Torres_Strait_Island%2C_June_1931.jpg/1920px-Dauarti_canoe_belonging_to_Bamaga_Family%2C_Saibai%2C_Torres_Strait_Island%2C_June_1931.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Dauarti_canoe_belonging_to_Bamaga_Family%2C_Saibai%2C_Torres_Strait_Island%2C_June_1931.jpg/500px-Dauarti_canoe_belonging_to_Bamaga_Family%2C_Saibai%2C_Torres_Strait_Island%2C_June_1931.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3000,
+          "height": 2000,
+          "title": "Dauarti canoe belonging to Bamaga Family, Saibai, Torres Strait Island, June 1931.jpg",
+          "author": "Queensland State Archives",
+          "license": "PDM-owner",
+          "page": "https://commons.wikimedia.org/wiki/File:Dauarti_canoe_belonging_to_Bamaga_Family,_Saibai,_Torres_Strait_Island,_June_1931.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "canoe islanders"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Canoe_Island%2C_Sugar_Creek%2C_Shades_State_Park.png",
+          "thumb": "https://api.openverse.org/v1/images/b9632d5a-002d-4649-bb85-ec80d244fc7c/thumb/",
+          "width": 2048,
+          "height": 1536,
+          "title": "Canoe Island, Sugar Creek, Shades State Park",
+          "author": "MrBook",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=31267784",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "canoe islanders"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/ISOGAMI_%E9%A4%83%E5%AD%90%E3%83%90%E3%83%AB_TOMAKO_%E7%A5%9E%E6%88%B8%E5%B8%82_Dec_10%2C_2026.jpg/1920px-ISOGAMI_%E9%A4%83%E5%AD%90%E3%83%90%E3%83%AB_TOMAKO_%E7%A5%9E%E6%88%B8%E5%B8%82_Dec_10%2C_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/ISOGAMI_%E9%A4%83%E5%AD%90%E3%83%90%E3%83%AB_TOMAKO_%E7%A5%9E%E6%88%B8%E5%B8%82_Dec_10%2C_2026.jpg/500px-ISOGAMI_%E9%A4%83%E5%AD%90%E3%83%90%E3%83%AB_TOMAKO_%E7%A5%9E%E6%88%B8%E5%B8%82_Dec_10%2C_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3008,
+          "height": 4016,
+          "title": "ISOGAMI 餃子バル TOMAKO 神戸市 Dec 10, 2026.jpg",
+          "author": "Ivan P",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:ISOGAMI_%E9%A4%83%E5%AD%90%E3%83%90%E3%83%AB_TOMAKO_%E7%A5%9E%E6%88%B8%E5%B8%82_Dec_10,_2026.jpg",
+          "source": "wikimedia",
+          "fit": 0.814,
+          "q": "canoe islanders"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Head-hunting_canoe_from_Ysabel._Detail_of_bow._%28Canoes_of_the_British_Solomon_Islands%2C_1909%29.jpg/1920px-Head-hunting_canoe_from_Ysabel._Detail_of_bow._%28Canoes_of_the_British_Solomon_Islands%2C_1909%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Head-hunting_canoe_from_Ysabel._Detail_of_bow._%28Canoes_of_the_British_Solomon_Islands%2C_1909%29.jpg/500px-Head-hunting_canoe_from_Ysabel._Detail_of_bow._%28Canoes_of_the_British_Solomon_Islands%2C_1909%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2271,
+          "height": 3206,
+          "title": "Head-hunting canoe from Ysabel. Detail of bow. (Canoes of the British Solomon Islands, 1909).jpg",
+          "author": "Woodford, C. M.",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Head-hunting_canoe_from_Ysabel._Detail_of_bow._(Canoes_of_the_British_Solomon_Islands,_1909).jpg",
+          "source": "wikimedia",
+          "fit": 0.805,
+          "q": "canoe islanders"
+        },
+        {
+          "url": "https://live.staticflickr.com/2045/2408361593_c217169501_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/ed5c4349-1e06-4748-9018-f9c032b43c66/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Cano Island View from beach",
+          "author": "GregGilbert1",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/8063840@N02/2408361593",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "canoe islanders"
+        },
+        {
+          "url": "https://live.staticflickr.com/3695/12030386176_47a01c0773_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/f90df1ce-91fb-4a1e-aaa8-5a5e51034bd7/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "cano island 034",
+          "author": "chaiwalla",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/46372436@N00/12030386176",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "canoe islanders"
+        },
+        {
+          "url": "https://live.staticflickr.com/5288/5320571399_9f1f2190ea_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/6ce863e1-f277-496e-b9fd-c7de4402a844/thumb/",
+          "width": 1024,
+          "height": 681,
+          "title": "Cano Island Costa Rica Coconut HDR",
+          "author": "jbarnesflickr",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/39921779@N04/5320571399",
+          "source": "openverse",
+          "fit": 0.534,
+          "q": "canoe islanders"
+        }
+      ],
+      "slot": "p03_s01",
+      "t0": 0.0,
+      "t1": 5.48
+    },
+    {
+      "text": "cultivation moved westward through trade and migration, eventually reaching India and Africa. Different communities developed different kinds of bananas. Some were sweet enough to eat fresh.",
+      "title": "Từ châu Á đến châu Phi",
+      "desc": "Những thương nhân trên tuyến đường thương mại Ấn Độ Dương vận chuyển cây chuối và nông sản giữa Nam Á và bờ biển Đông Phi.",
+      "queries": [
+        "Indian Ocean traders",
+        "ancient Indian port",
+        "East African dhow"
+      ],
+      "query": "Indian Ocean maritime trade ancient merchants banana cultivation",
+      "short": "Indian Ocean trade",
+      "prompt": "Historically accurate reconstruction of Indian Ocean trade and migration, approximately 500–1000 CE. Indian Ocean merchants at a busy coastal trading port in western India exchange agricultural goods and transport young banana plants for cultivation. Traditional wooden sailing vessels are anchored beside the harbor. Indian merchants wear historically appropriate cotton garments and wrapped turbans, while East African traders wear locally appropriate coastal clothing. Wooden crates, woven baskets, tropical vegetation and a busy harbor establish the trading environment. Warm late-afternoon sunlight, wide documentary-style camera angle.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Slave-catching_in_the_Indian_Ocean_%281873%29_%2814760875981%29.jpg/1920px-Slave-catching_in_the_Indian_Ocean_%281873%29_%2814760875981%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Slave-catching_in_the_Indian_Ocean_%281873%29_%2814760875981%29.jpg/500px-Slave-catching_in_the_Indian_Ocean_%281873%29_%2814760875981%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2800,
+          "height": 1564,
+          "title": "Slave-catching in the Indian Ocean (1873) (14760875981).jpg",
+          "author": "Colomb, Philip Howard, 1831-1899",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Slave-catching_in_the_Indian_Ocean_(1873)_(14760875981).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian Ocean traders"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Ocean_to_ocean_on_horseback%3B_being_the_story_of_a_tour_in_the_saddle_from_the_Atlantic_to_the_Pacific%3B_with_especial_reference_to_the_early_history_and_development_of_cities_and_towns_along_the_route%3B_%2814790782563%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Ocean_to_ocean_on_horseback%3B_being_the_story_of_a_tour_in_the_saddle_from_the_Atlantic_to_the_Pacific%3B_with_especial_reference_to_the_early_history_and_development_of_cities_and_towns_along_the_route%3B_%2814790782563%29.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3024,
+          "height": 1776,
+          "title": "Ocean to ocean on horseback; being the story of a tour in the saddle from the Atlantic to the Pacific; with especial reference to the early history and development of cities and towns along the route; (14790782563).jpg",
+          "author": "Glazier, Willard W., 1841-1905",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Ocean_to_ocean_on_horseback;_being_the_story_of_a_tour_in_the_saddle_from_the_Atlantic_to_the_Pacific;_with_especial_reference_to_the_early_history_and_development_of_cities_and_towns_along_the_route;_(14790782563).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian Ocean traders"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Slaves_ruvuma.jpg/1920px-Slaves_ruvuma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Slaves_ruvuma.jpg/500px-Slaves_ruvuma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3984,
+          "height": 2405,
+          "title": "Slaves ruvuma.jpg",
+          "author": "Unknown authorUnknown author",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Slaves_ruvuma.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian Ocean traders"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Reports_of_explorations_and_surveys%2C_to_ascertain_the_most_practicable_and_economical_route_for_a_railroad_from_the_Mississippi_River_to_the_Pacific_Ocean_%281855%29_%2814759874415%29.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Reports_of_explorations_and_surveys%2C_to_ascertain_the_most_practicable_and_economical_route_for_a_railroad_from_the_Mississippi_River_to_the_Pacific_Ocean_%281855%29_%2814759874415%29.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3785,
+          "height": 2608,
+          "title": "Reports of explorations and surveys, to ascertain the most practicable and economical route for a railroad from the Mississippi River to the Pacific Ocean (1855) (14759874415).jpg",
+          "author": "United States. War Dept;\nHenry, Joseph, 1797-1878;\nBaird, Spencer Fullerton, 1823-1887;\n\nUnited States. Army. Corps of Engineers",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Reports_of_explorations_and_surveys,_to_ascertain_the_most_practicable_and_economical_route_for_a_railroad_from_the_Mississippi_River_to_the_Pacific_Ocean_(1855)_(14759874415).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "Indian Ocean traders"
+        },
+        {
+          "url": "https://live.staticflickr.com/8372/8571823324_2a11ca741a_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/c40ce41a-1a94-4849-93d3-697080826cba/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "2013_03_16_Somalia_Fishing h",
+          "author": "AMISOM Public Information",
+          "license": "CC CC0 1.0",
+          "page": "https://www.flickr.com/photos/61765479@N08/8571823324",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "Indian Ocean traders"
+        },
+        {
+          "url": "https://live.staticflickr.com/8385/8571820890_63816c328d_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/0a7788f2-9455-40f5-89b4-e8441967d49b/thumb/",
+          "width": 1024,
+          "height": 690,
+          "title": "2013_03_16_Somalia_Fishing o",
+          "author": "AMISOM Public Information",
+          "license": "CC CC0 1.0",
+          "page": "https://www.flickr.com/photos/61765479@N08/8571820890",
+          "source": "openverse",
+          "fit": 0.537,
+          "q": "Indian Ocean traders"
+        },
+        {
+          "url": "https://live.staticflickr.com/8228/8571819768_48018bdd61_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/b0d17937-635c-4cba-b904-cf7e74e95ec0/thumb/",
+          "width": 1024,
+          "height": 701,
+          "title": "2013_03_16_Somalia_Fishing m",
+          "author": "AMISOM Public Information",
+          "license": "CC CC0 1.0",
+          "page": "https://www.flickr.com/photos/61765479@N08/8571819768",
+          "source": "openverse",
+          "fit": 0.54,
+          "q": "Indian Ocean traders"
+        },
+        {
+          "url": "https://live.staticflickr.com/8529/8570729243_931b376804_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d856c251-f9df-457c-a6f5-c755954812cd/thumb/",
+          "width": 1024,
+          "height": 724,
+          "title": "2013_03_16_Somalia_Fishing n",
+          "author": "AMISOM Public Information",
+          "license": "CC CC0 1.0",
+          "page": "https://www.flickr.com/photos/61765479@N08/8570729243",
+          "source": "openverse",
+          "fit": 0.546,
+          "q": "Indian Ocean traders"
+        }
+      ],
+      "slot": "p03_s01_2",
+      "t0": 5.48,
+      "t1": 15.16
+    }
+  ]
+}

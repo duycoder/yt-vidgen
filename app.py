@@ -22,6 +22,8 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 import agents
+import chapters
+import sound
 import clipchamp
 import flow_images
 import anim
@@ -48,7 +50,8 @@ app = FastAPI(title="vidgen")
 RENDER_DEFAULTS = dict(width=1920, height=1080, fps=30, xfade=0.8, transition="fade", effects="random", seed=1,
                        zoom=1.15, gap=0.5,
                        titles=False, font="C:/Windows/Fonts/georgia.ttf", parts=None, preset="medium",
-                       crf=20, output="video.mp4", force=False, music="", music_db=-18.0, music_mode="playlist")
+                       crf=20, output="video.mp4", force=False, music="", music_db=-18.0, music_mode="playlist",
+                       chapter_cards=True, chapter_voice=True, sound="agent")
 MUSIC_DIR = HERE / "music"  # shared background tracks for every project
 PLAN_DEFAULTS = dict(split_pause=1.0, max_scene=25.0, min_scene=12.0)
 
@@ -165,6 +168,10 @@ JOB_LABEL = {"plan": "phân cảnh", "generate": "tạo ảnh AI", "autofill": "
              "thumb_hooks": "gợi ý hook", "thumb_chars": "gợi ý nhân vật"}
 
 
+_THREAD_JOB = threading.local()  # the job the current thread is running (so deep AI calls can see ■ Dừng)
+studio.JOB_CANCEL = lambda: bool(getattr(_THREAD_JOB, "job", None) and _THREAD_JOB.job.get("cancel"))
+
+
 def start_job(kind, fn, key=None, heavy=True):
     """Background job. Heavy jobs run one at a time (LOCK); others wait in line and say so.
     key: the same key already running/waiting -> return that job instead of starting a duplicate.
@@ -180,12 +187,14 @@ def start_job(kind, fn, key=None, heavy=True):
     def emit(*a, **k):
         line = " ".join(str(x) for x in a)
         job["logs"].append(line)
+        line = time.strftime("[%H:%M:%S] ") + line  # clock in the console window, to follow long jobs
         try:
-            print(line)
+            print(line, flush=True)
         except UnicodeEncodeError:
-            print(line.encode("ascii", "replace").decode())
+            print(line.encode("ascii", "replace").decode(), flush=True)
 
     def runner():
+        _THREAD_JOB.job = job
         if not heavy:
             job["started"] = True
             try:
@@ -334,6 +343,7 @@ def project_state(name: str):
     video = p / "output" / "video.mp4"
     return dict(name=name, texts=[t.name for t in texts], voices=[v.name for v in voices], parts=parts,
                 parse_error=parse_error, plan=plan, style=pr["style"], aspect=pr.get("aspect", "16:9"),
+                chapters=get_chapters(name, timing=False) if plan else None,
                 video=f"/files/{name}/output/video.mp4?v={int(video.stat().st_mtime)}" if video.exists() else None,
                 agent_videos=[dict(agent=a, label=agents.AGENTS[a] + (" (bản sửa)" if t == "improve" else ""),
                                    path=agents.outputs(a, t)["video"], notes=agents.outputs(a, t)["notes"],
@@ -411,7 +421,7 @@ def make_clip(name: str, slot: str, body: dict = Body(default={})):
     p = proj_dir(name)
     if not vidgen.find_image(p / "pics", slot):
         raise HTTPException(400, "ô này chưa có ảnh")
-    motion = str(body.get("motion") or "").strip()
+    motion = str(body.get("motion") or "").strip() or flow_images.shot_motion(p, slot)
 
     def work(job, emit):
         emit(f"{slot}: Flow (Veo) làm clip 8s từ ảnh — {motion or 'camera đẩy chậm, chuyển động nhẹ'}")
@@ -432,6 +442,9 @@ def make_clips(name: str, body: dict = Body(default={})):
     slots = [str(x) for x in body.get("slots") or []]
     if body.get("which") == "part_starts":
         slots = [part["scenes"][0]["shots"][0]["id"] for part in state["plan"]["parts"] if part["scenes"]]
+    if body.get("part"):  # every shot of one part (the per-part clip button)
+        slots = [sh["id"] for part in state["plan"]["parts"] if part["num"] == int(body["part"])
+                 for sc in part["scenes"] for sh in sc["shots"]]
     slots = [x for x in slots if vidgen.find_image(p / "pics", x) and (body.get("redo") or not vidgen.find_clip(p / "pics", x))]
     if not slots:
         raise HTTPException(400, "không có ô nào cần làm clip (chưa có ảnh, hoặc đã có clip)")
@@ -443,12 +456,23 @@ def make_clips(name: str, body: dict = Body(default={})):
         for i, slot in enumerate(slots):
             if job["cancel"]:
                 break
-            emit(f"{slot} ({i + 1}/{len(slots)})…")
-            flow_images.make_clip(p, slot, motion, k, emit, prompts_of(p).get("aspect") or "16:9")
+            m = motion or flow_images.shot_motion(p, slot)  # one motion for all, else each shot's own
+            emit(f"{slot} ({i + 1}/{len(slots)}): {m or 'camera đẩy chậm, chuyển động nhẹ'}")
+            flow_images.make_clip(p, slot, m, k, emit, prompts_of(p).get("aspect") or "16:9")
             emit(f"{slot}: ✓")
             job["progress"] = (i + 1) / len(slots)
 
     return start_job("generate", work, key=f"clips:{name}", heavy=False)
+
+
+@app.post("/api/projects/{name}/flow/open")
+def open_flow(name: str):
+    """Bring the Flow window (the Edge profile the app drives) to the front, on this project's Flow project."""
+    p = proj_dir(name)
+    try:
+        return flow_images.open_flow(p, keys())
+    except flow_images.FlowStop as e:
+        raise HTTPException(400, str(e))
 
 
 @app.delete("/api/projects/{name}/scene/{slot}/clip")
@@ -883,8 +907,12 @@ def autofill(name: str, opts: dict = Body(...)):
     def work(job, emit):
         state = project_state(name)
         # every image slot of every scene (a scene can have several shots)
-        slots = [(s, sh, j) for part in state["plan"]["parts"] for s in part["scenes"]
-                 for j, sh in enumerate(s["shots"], 1)]
+        only = {int(x) for x in opts.get("parts") or []}  # e.g. [1]: just part 1 (the per-part Flow button)
+        slots = [(s, sh, j) for part in state["plan"]["parts"] if not only or part["num"] in only
+                 for s in part["scenes"] for j, sh in enumerate(s["shots"], 1)]
+        if not slots:
+            emit("Không có ô ảnh nào trong part đã chọn")
+            return
         used = {c.get("url") for c in credits_of(p).values()}
         k = keys()
         cache = {}  # (source, query) -> candidates, so extra slots of a scene take the next result
@@ -1125,6 +1153,102 @@ def agents_action(agent: str, action: str):
     raise HTTPException(400, "unknown action")
 
 
+@app.get("/api/projects/{name}/chapters")
+def get_chapters(name: str, timing: bool = True):
+    """The story chapters (output/chapters.json) and whether their cards/intros are built and current.
+    timing: also each chapter's start in the final video (reads every rendered part's length)."""
+    p = proj_dir(name)
+    try:
+        data = chapters.load(p)
+    except ValueError as e:
+        return {"chapters": [], "built": False, "errors": [f"chapters.json lỗi JSON: {e}"]}
+    if not data:
+        return {"chapters": [], "built": False, "errors": []}
+    b = chapters.built(p)
+    rows, _ = chapters.starts(p, gap=RENDER_DEFAULTS["gap"]) if b and timing else ([], False)
+    at = {c["num"]: t for c, t in rows}
+    mode = chapters.voice_on(p)  # True spoken intro, False silent card, None no cards
+    out = []
+    for i, ch in enumerate(data.get("chapters") or [], 1):
+        bc = (b or {}).get("chapters", [None] * i)[i - 1] if b else None
+        v = int((p / bc["card"]).stat().st_mtime) if bc else 0
+        out.append({"num": i, "title": ch.get("title", ""), "parts": ch.get("parts", []), "intro": ch.get("intro", ""),
+                    "why": ch.get("why", ""), "card": f"/files/{name}/{bc['card']}?v={v}" if bc else "",
+                    "voice": f"/files/{name}/{bc['voice']}?v={v}" if bc else "", "secs": chapters.secs_of(bc, mode is not False) if bc else 0,
+                    "time": ts(at[i]) if i in at else ""})
+    op, bo = data.get("opening"), (b or {}).get("opening")
+    opening = None
+    if op:  # hook parts first, then the video's main title card (silent), then the first chapter
+        opening = {"title": op.get("title", ""), "subtitle": op.get("subtitle", ""), "parts": op.get("parts", []),
+                   "card": f"/files/{name}/{bo['card']}?v={int((p / bo['card']).stat().st_mtime)}" if bo else "",
+                   "secs": chapters.MAIN, "time": "0:00", "title_at": "start" if chapters.title_first(op) else "after"}
+    return {"chapters": out, "opening": opening, "built": bool(b), "errors": chapters.check(p, data),
+            "mode": {True: "voice", False: "silent", None: "off"}[mode]}
+
+
+@app.get("/api/projects/{name}/sound")
+def get_sound(name: str):
+    """The agent's sound plan (output/sound.json): music per chapter, effects per part, and whether it is ready."""
+    p = proj_dir(name)
+    try:
+        data = sound.load(p)
+    except ValueError as e:
+        return {"music": [], "parts": [], "built": False, "errors": [f"sound.json lỗi JSON: {e}"]}
+    if not data:
+        return {"music": [], "parts": [], "built": False, "errors": []}
+    b = chapters.built(p) or {"chapters": []}
+    titles = {c["num"]: c["title"] for c in b["chapters"]}
+    music = [{"chapter": m.get("chapter"), "title": "Mở đầu" if m.get("chapter") == "opening" else titles.get(m.get("chapter"), "?"),
+              "track": m.get("track", ""), "db": m.get("db", sound.DEFAULT_DB["music"])}
+             for m in sorted(data.get("music") or [], key=lambda m: -1 if m.get("chapter") == "opening" else m.get("chapter") or 0)]
+    per = {}
+    for s in data.get("sfx") or []:
+        per.setdefault(s.get("part"), []).append({"at": s.get("at"), "kind": s.get("kind"), "dur": s.get("dur"),
+                                                  "db": s.get("db"), "why": s.get("why", ""),
+                                                  "file": s.get("file", ""), "url": f"/files/{name}/{s.get('file', '')}"})
+    parts = [{"num": n, "sfx": sorted(v, key=lambda x: x["at"] or 0)} for n, v in sorted(per.items(), key=lambda kv: kv[0] or 0)]
+    pv = {int(f.stem[9:]): f"/files/{name}/output/sound/{f.name}?v={int(f.stat().st_mtime)}"
+          for f in sound.out_dir(p).glob("preview_p*.m4a")}
+    for x in parts:
+        x["preview"] = pv.get(x["num"], "")
+    return {"music": music, "parts": parts, "cards": data.get("cards"), "credits": data.get("credits") or [],
+            "built": bool(sound.built(p)), "errors": sound.check(p, data)}
+
+
+@app.post("/api/projects/{name}/sound/build")
+def build_sound(name: str):
+    p = proj_dir(name)
+
+    def work(job, emit):
+        sound.build(p, emit)
+
+    return start_job("sound", work, key=f"sound:{name}")
+
+
+@app.post("/api/projects/{name}/sound/preview")
+def preview_sound(name: str, body: dict = Body(...)):
+    """One part with its chapter's music + its effects -> output/sound/preview_pNN.m4a, to listen to."""
+    p = proj_dir(name)
+    num = int(body.get("part") or 0)
+
+    def work(job, emit):
+        f = sound.preview(p, num, emit)
+        job["result"] = f"/files/{name}/output/sound/{f.name}?v={int(f.stat().st_mtime)}"
+
+    return start_job("sound", work, key=f"sound:{name}:{num}", heavy=False)
+
+
+@app.post("/api/projects/{name}/chapters/build")
+def build_chapters(name: str):
+    """Rebuild the title cards and intro voices from output/chapters.json (after editing it by hand)."""
+    p = proj_dir(name)
+
+    def work(job, emit):
+        chapters.build(p, emit)
+
+    return start_job("chapters", work, key=f"chapters:{name}")
+
+
 @app.post("/api/projects/{name}/agent/{task}")
 def run_agent(name: str, task: str, body: dict = Body(default={})):
     """Hand the project to an AI agent for one task (voice | edit | improve). Codex runs headless as a job; Antigravity is
@@ -1156,6 +1280,12 @@ def run_agent(name: str, task: str, body: dict = Body(default={})):
         (p / agents.outputs(agent, "improve")["work"]).mkdir(exist_ok=True)
     elif task == "edit":
         brief = agents.write_brief(p, agent, music, ro)
+    elif task == "chapters":
+        brief = agents.write_chapter_brief(p, agent)
+    elif task == "sound":
+        if not chapters.built(p):
+            raise HTTPException(400, "chia chapter trước (📚 Chapter) — nhạc nền đi theo chapter")
+        brief = agents.write_sound_brief(p, agent)
     else:
         brief = agents.write_voice_brief(p, agent)
     if body.get("prompt_only") or agent not in agents.HEADLESS:  # the prompt to paste into the agent by hand
@@ -1171,6 +1301,10 @@ def run_agent(name: str, task: str, body: dict = Body(default={})):
 
     def work(job, emit):
         emit(f"✓ Đã viết {brief.name}")
+        if task == "chapters":  # the agent must build again: an old built.json can't count as its result
+            (chapters.out_dir(p) / "built.json").unlink(missing_ok=True)
+        if task == "sound":
+            (sound.out_dir(p) / "built.json").unlink(missing_ok=True)
         agents.run_agent(agent, p, music, emit, job, k, task, text=full)
 
     return start_job("agent", work, key=f"agent:{task}:{name}", heavy=False)
@@ -1584,7 +1718,7 @@ def clipchamp_samples(name: str, body: dict = Body(default={})):
 
     def work(job, emit):
         emit(f"Clipchamp đọc thử {len(voices)} giọng…")
-        names = clipchamp.samples(p, voices, text, emit, lambda: job["cancel"])
+        names = clipchamp.samples(p, voices, text, emit, lambda: job["cancel"], keys())
         job["result"] = [dict(voice=v, url=f"/files/{name}/{clipchamp.DIR}/samples/{f}?v={int(time.time())}")
                          for v, f in zip(voices, names)]
         emit("✓ xong — nghe bên dưới")
@@ -1713,6 +1847,8 @@ def render(name: str, opts: dict = Body(default={})):
     args.music = [str(music_file(m)) for m in ms if m][:20]
     yt = read_json(p / "youtube.json", {})  # remember the tracks -> their credits go into the description
     yt["music"] = [Path(m).name for m in args.music]
+    if args.sound == "agent" and sound.built(p):  # the agent's music per chapter is what plays -> its credits
+        yt["music"] = sound.track_names(p)
     write_json(p / "youtube.json", yt)
     plan = read_json(p / "output" / "plan.json", None)
     if not plan:
@@ -2070,7 +2206,12 @@ def ts(sec: float) -> str:
 
 
 def chapters_of(p: Path, plan, titles: dict):
-    """Chapter start = sum of the real rendered part lengths before it (falls back to plan duration + gap)."""
+    """Chapter start = sum of the real rendered part lengths before it (falls back to plan duration + gap).
+    With story chapters built (output/chapters.json), those are the YouTube chapters, title cards counted."""
+    rows, measured = chapters.starts(p, plan, RENDER_DEFAULTS["gap"])
+    if rows:
+        return [{"num": c["parts"][0], "t": t, "time": ts(t), "auto": c["title"], "title": c["title"], "story": True}
+                for c, t in rows], measured
     out, t, measured = [], 0.0, True
     for part in plan["parts"]:
         out.append({"num": part["num"], "t": t, "time": ts(t), "auto": part["title"],
@@ -2134,6 +2275,9 @@ def get_youtube(name: str):
           **read_json(p / "youtube.json", {})}
     chapters, measured = chapters_of(p, plan, yt["chapters"])
     credits = compact_credits(p, plan)
+    sfx = sound.credits_text(p) if read_json(p / "render.json", {}).get("o_sound", "agent") == "agent" else ""
+    if sfx:  # downloaded sound effects (CC BY must be credited)
+        credits = (credits.strip() + "\n\nSound effects:\n" + sfx).strip()
     return {**yt, "chapter_list": chapters, "measured": measured, "text": youtube_text(yt, chapters, credits)}
 
 
@@ -2434,6 +2578,77 @@ def thumb_hooks(name: str, opts: dict = Body(default={})):
 def thumb_characters(name: str, opts: dict = Body(default={})):
     """🧑 4-6 people from the script who could stand next to the fruit, surprising ones marked."""
     return _thumb_ask(name, opts, thumbs.CHARACTERS_PROMPT, "thumb_chars", "nhân vật")
+
+
+def paint_thumb_bgs(p: Path, name: str, site: str, tpl: dict, character: str, n: int, job, emit):
+    """AI paints n thumbnail backgrounds for a template (no text) -> output/thumb_bg/ai_*.jpg; returns their urls."""
+    import browser_ai
+    prompt = thumbs.bg_prompt(tpl, p.name, character)
+    made = []
+    for i in range(n):
+        if job["cancel"]:
+            break
+        emit(f"nền {i + 1}/{n}: {site}…")
+        try:
+            if THUMB_SITES[site]:
+                web = THUMB_SITES[site]
+                data = browser_ai.generate(web, prompt, log=emit, raw=True, aspect="16:9",
+                                           cancel=lambda: job["cancel"], **browser_ai.cfg(keys(), web))
+            else:
+                data = sources.generate(site, prompt, {**keys(), "_ASPECT": "16:9"})
+            data = thumbs.clean_background(data, crop_watermark=site in ("web_gemini", "gemini"))
+            f = p / "output" / "thumb_bg" / f"ai_{time.strftime('%Y%m%d_%H%M%S')}_{i + 1}.jpg"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(data)
+            made.append(f"/files/{name}/output/thumb_bg/{f.name}?v={int(f.stat().st_mtime)}")
+            emit(f"✓ {f.name}")
+        except Exception as e:  # noqa: BLE001
+            emit(f"lỗi: {e}")
+        job["progress"] = (i + 1) / n
+    return made
+
+
+@app.post("/api/projects/{name}/thumb_auto")
+def thumb_auto(name: str, opts: dict = Body(default={})):
+    """✨ The whole thumbnail in one click: the text AI (Gemini by default) reads the story and picks 5 hooks, the
+    layout and a surprising character; then the image AI paints n backgrounds for that layout. The page then puts the
+    best hook on every background with the real fonts and saves them (output/thumbnails)."""
+    p = proj_dir(name)
+    site, img_site = opts.get("site", "gemini"), opts.get("img_site", "web_gemini")
+    if site not in AI_SITES or img_site not in THUMB_SITES:
+        raise HTTPException(400, "AI không hợp lệ")
+    plan = read_json(p / "output" / "plan.json", None)
+    if not plan:
+        raise HTTPException(400, "chưa có kịch bản / giọng đọc")
+    yt = read_json(p / "youtube.json", {})
+    tpls = thumbs.load_templates()
+    listing = "\n".join(f"   - {t['id']}: {t['name']} (best for: {t.get('best', '')})"
+                         f"{' [shows a person]' if t.get('character') not in (None, 'none') else ''}" for t in tpls)
+    story = "\n".join(f"Part {pt['num']} ({pt['title']}): " + " ".join(s["text"] for s in pt["scenes"])[:420]
+                       for pt in plan["parts"])
+    prompt = thumbs.PLAN_PROMPT.format(title=yt.get("title") or f"The History of {p.name}", topic=p.name,
+                                       templates=listing, story=story)
+    n = max(1, min(4, int(opts.get("n") or 2)))
+
+    def work(job, emit):
+        emit(f"1/2 {site}: chọn hook, mẫu và nhân vật (đọc cả kịch bản)…")
+        res = studio.parse_json_block(studio.ask(site, prompt, {**keys(), "_CANCEL": lambda: job["cancel"]}, log=emit))
+        if not isinstance(res, dict) or not res.get("hooks"):
+            raise RuntimeError("AI không trả về hook")
+        tpl = next((t for t in tpls if t["id"] == res.get("template")), None) or tpls[0]
+        hooks = [h for h in res["hooks"] if isinstance(h, dict) and h.get("hook")][:5]
+        char = (res.get("character") or "").strip() if tpl.get("character") not in (None, "none") else ""
+        emit(f"✓ hook: {hooks[0]['hook']} · mẫu: {tpl['name']}" + (f" · nhân vật: {char[:80]}" if char else ""))
+        if res.get("why"):
+            emit("  " + res["why"])
+        emit(f"2/2 {img_site}: vẽ {n} nền…")
+        made = paint_thumb_bgs(p, name, img_site, tpl, char, n, job, emit)
+        if not made:
+            raise RuntimeError("không vẽ được nền nào (xem log)")
+        job["result"] = {"hooks": hooks, "hook": hooks[0]["hook"], "template": tpl["id"], "character": char,
+                         "made": made, "items": thumb_bgs(name)}
+
+    return start_job("thumbnail", work, key=f"thumbauto:{name}")
 
 
 @app.post("/api/projects/{name}/thumb_bg/ai")
@@ -3111,6 +3326,155 @@ def segment(name: str, sid: str, opts: dict = Body(default={})):
     return start_job("segment", work, key=f"segment:{name}:{base}")
 
 
+def _norm_words(s):
+    return re.sub(r"[^a-z0-9' ]", " ", s.lower().replace("’", "'")).split()
+
+
+def storyboard_rows(p: Path, part, scene, rows, min_len=2.8):
+    """AI segments of one scene -> (rows, start fractions). Checks the words match the narration, times each segment
+    by its words (snapped to a pause in the voice) and glues segments shorter than min_len seconds onto a neighbour."""
+    rows = [r for r in rows if (r.get("text") or "").strip()]
+    if not rows:
+        raise ValueError("AI không trả về ý nào")
+    words = scene["text"].split()
+    if _norm_words(" ".join(r["text"] for r in rows)) != _norm_words(scene["text"]):
+        # the AI changed a few words ("it's" -> "it is"): find where each of its segments starts in the real
+        # narration and cut the narration itself there
+        import difflib
+        nar = [" ".join(_norm_words(w)) for w in words]
+        ai, seg_of = [], []
+        for j, r in enumerate(rows):
+            for w in _norm_words(r["text"]):
+                ai.append(w)
+                seg_of.append(j)
+        sm = difflib.SequenceMatcher(None, ai, nar, autojunk=False)
+        if sm.ratio() < 0.8:
+            raise ValueError(f"chữ của các ý khác lời đọc quá nhiều ({sm.ratio():.0%} giống)")
+        to_nar = {}
+        for a, b, n in sm.get_matching_blocks():
+            for x in range(n):
+                to_nar[a + x] = b + x
+        starts = [0]
+        for j in range(1, len(rows)):
+            first = [i for i, s in enumerate(seg_of) if s == j]
+            hit = next((to_nar[i] - (i - first[0]) for i in first if i in to_nar), None)
+            if hit is None or hit <= starts[-1] or hit >= len(words):
+                starts.append(None)  # segment not found: its words join the previous one
+                continue
+            starts.append(hit)
+        cut = [(j, s) for j, s in enumerate(starts) if s is not None]
+        rows = [{**rows[j], "text": " ".join(words[s:(cut[k + 1][1] if k + 1 < len(cut) else len(words))])}
+                for k, (j, s) in enumerate(cut)]
+    secs = max(scene["end"] - scene["start"], 0.1)
+    while True:
+        # segment start = word index in the narration (counted on the narration's own words)
+        idx, i = [], 0
+        for r in rows:
+            idx.append(i)
+            i += len(r["text"].split())
+        fr = _word_fracs(p, part, scene, [round(x * len(words) / max(i, 1)) for x in idx], len(words))
+        fr[0] = 0.0
+        lens = [((fr[j + 1] if j + 1 < len(fr) else 1) - fr[j]) * secs for j in range(len(fr))]
+        j = min(range(len(rows)), key=lambda k: lens[k])
+        if len(rows) == 1 or lens[j] >= min_len:
+            return rows, fr
+        # too short: glue onto the shorter neighbour; the longer piece keeps its picture
+        k = j - 1 if j == len(rows) - 1 or (j > 0 and lens[j - 1] <= lens[j + 1]) else j + 1
+        a, b = sorted((j, k))
+        keep = rows[a] if lens[a] >= lens[b] else rows[b]
+        rows[a:b + 1] = [{**keep, "text": f'{rows[a]["text"]} {rows[b]["text"]}'}]
+
+
+def apply_storyboard(p: Path, base: str, rows, fr, emit=print):
+    """Writes one scene's new split into prompts.json; the scene's old pictures and clips go to pics/_old_script."""
+    d = prompts_of(p)
+    pics, bak = p / "pics", p / "pics" / "_old_script"
+    old_n = d.get("shots", {}).get(base, 1)
+    slots_old = [base] + [vidgen.shot_id(base, k) for k in range(2, max(old_n, len(rows)) + 1)]
+    stamp = time.strftime("%m%d%H%M")
+    for s in slots_old:
+        for k in ("shot_text", "shot_query", "callouts", "framing"):
+            d.get(k, {}).pop(s, None)
+        d["scenes"].pop(s, None)
+        for f in list(pics.glob(s + ".*")):
+            if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".mp4"):
+                bak.mkdir(exist_ok=True)
+                dest = bak / f.name
+                if dest.exists():
+                    dest = bak / f"{f.stem}.{stamp}{f.suffix}"
+                shutil.move(f, dest)
+    d.setdefault("shots", {})[base] = len(rows)
+    d.setdefault("shot_times", {})[base] = fr
+    for j, r in enumerate(rows, 1):
+        s = vidgen.shot_id(base, j)
+        d["scenes"][s] = (r.get("prompt") or "").strip()
+        d.setdefault("shot_text", {})[s] = r["text"].strip()
+        lab = {"text": (r.get("label") or "").strip()[:40], "sub": (r.get("sub") or "").strip()[:60]}
+        if lab["text"]:
+            d.setdefault("callouts", {})[s] = lab
+    write_json(p / "prompts.json", d)
+    cr = credits_of(p)
+    gone = [k for k in cr if k.split(".")[0] in slots_old]
+    if gone:
+        for k in gone:
+            cr.pop(k)
+        write_json(pics / "credits.json", cr)
+    mf = p / "output" / "clip_motions.json"
+    mot = read_json(mf, {})
+    if any(s in mot for s in slots_old):
+        write_json(mf, {k: v for k, v in mot.items() if k not in slots_old})
+
+
+@app.post("/api/projects/{name}/storyboard")
+def storyboard_part(name: str, opts: dict = Body(...)):
+    """🧩 Chia ý + Flow for one part: an AI plans the whole part at once - fixed cast and places so every picture of
+    the part matches, the narration split into ideas of 3-9 s, one image prompt per idea. Saves the new slots (old
+    pictures go to pics/_old_script); the page then lets Flow draw them (🍌 Ảnh Flow part N)."""
+    p = proj_dir(name)
+    site = opts.get("site", "gemini")
+    if site not in AI_SITES:
+        raise HTTPException(400, "site must be " + "/".join(AI_SITES))
+    plan = read_json(p / "output" / "plan.json", None)
+    if not plan:
+        raise HTTPException(400, "run plan first")
+    num = int(opts.get("part") or 0)
+    parts = {pt["num"]: pt for pt in plan["parts"]}
+    if num not in parts:
+        raise HTTPException(404, "part not found")
+    part = parts[num]
+
+    def work(job, emit):
+        k = {**keys(), "_CANCEL": lambda: job["cancel"]}
+        yt = read_json(p / "youtube.json", {})
+        prev = parts[num - 1]["scenes"][-1]["text"] if num - 1 in parts else "(start of the video)"
+        nxt = parts[num + 1]["scenes"][0]["text"] if num + 1 in parts else "(end of the video)"
+        scenes = "\n".join(f'{s["id"]} | {s["end"] - s["start"]:.1f}s | {len(s["text"].split())} | {s["text"]}'
+                           for s in part["scenes"])
+        prompt = studio.STORYBOARD_PROMPT.format(title=yt.get("title") or f"The History of {p.name}", topic=p.name,
+                                                 part=num, part_title=part["title"], prev=prev, next=nxt,
+                                                 scenes=scenes, rules=studio.IMAGE_RULES)
+        emit(f"Part {num}: AI ({site}) đang chia ý + viết mô tả ảnh cho {len(part['scenes'])} cảnh…")
+        got = {str(x.get("id")): x.get("segments") or [] for x in studio.parse_json_block(studio.ask(site, prompt, k, log=emit))}
+        ok = bad = 0
+        for s in part["scenes"]:
+            try:
+                rows, fr = storyboard_rows(p, part, s, list(got.get(s["id"]) or []))
+            except ValueError as e:
+                bad += 1
+                emit(f"{s['id']}: ✗ {e} — giữ nguyên cách chia cũ")
+                continue
+            apply_storyboard(p, s["id"], rows, fr, emit)
+            secs = s["end"] - s["start"]
+            lens = [((fr[j + 1] if j + 1 < len(fr) else 1) - fr[j]) * secs for j in range(len(fr))]
+            emit(f"{s['id']}: {len(rows)} ý ({' · '.join(f'{x:.1f}s' for x in lens)})")
+            ok += 1
+        job["result"] = {"part": num, "ok": ok, "bad": bad}
+        emit(f"✓ chia xong {ok}/{len(part['scenes'])} cảnh" + (f", {bad} cảnh AI trả sai chữ (bấm lại)" if bad else "")
+             + " · ảnh cũ ở pics/_old_script")
+
+    return start_job("segment", work, key=f"storyboard:{name}:{num}")
+
+
 @app.post("/api/projects/{name}/segment_all")
 def segment_all(name: str, opts: dict = Body(default={})):
     """🧩 for every scene: AI splits it into ideas (skips scenes already split unless redo=true),
@@ -3309,5 +3673,12 @@ if __name__ == "__main__":
     except Exception:  # noqa: BLE001
         pass
     logging.getLogger("uvicorn.access").addFilter(_QuietAccess())
-    print("vidgen GUI -> http://127.0.0.1:18765")
-    uvicorn.run(app, host="127.0.0.1", port=18765)
+    print(time.strftime("[%H:%M:%S] ") + "vidgen GUI -> http://127.0.0.1:18765")
+    # uvicorn's own lines (INFO: ... GET /api/...) get the clock too
+    import copy
+    from uvicorn.config import LOGGING_CONFIG
+    log_cfg = copy.deepcopy(LOGGING_CONFIG)
+    for fmt in log_cfg["formatters"].values():
+        fmt["fmt"] = "[%(asctime)s] " + fmt["fmt"]
+        fmt["datefmt"] = "%H:%M:%S"
+    uvicorn.run(app, host="127.0.0.1", port=18765, log_config=log_cfg)

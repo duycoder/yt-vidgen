@@ -107,7 +107,8 @@ def _thumb(f):
 
 def _near_dup(f: Path, pics: Path):
     t = _thumb(f)
-    for g in list(pics.glob("*.jpg")) + list(pics.glob("*.png")) + list(pics.glob("*.webp")):
+    # subfolders too (pics/_removed, pics/_old_script…): Flow can hand back an older tile whose picture was moved aside
+    for g in list(pics.rglob("*.jpg")) + list(pics.rglob("*.png")) + list(pics.rglob("*.webp")):
         try:
             if sum(abs(a - b) for a, b in zip(t, _thumb(g))) / 144 < 3:
                 return g.stem
@@ -146,7 +147,7 @@ def run_flow(p: Path, prompt, refs, keys, log=print, ratio="16:9", video_from=No
         jf.write_text(json.dumps(job), encoding="utf-8")
         try:
             r = subprocess.run(["node", str(SCRIPT), str(jf)], capture_output=True, text=True, encoding="utf-8",
-                               errors="replace", timeout=1200, cwd=str(ROOT))
+                               errors="replace", timeout=1200, cwd=str(ROOT), env=_env(keys))
         finally:
             _last["t"] = time.time()
             _last["n"] += 1
@@ -173,6 +174,44 @@ def run_flow(p: Path, prompt, refs, keys, log=print, ratio="16:9", video_from=No
             raise FlowStop(f"Flow tải về ảnh giống {dup} (tải nhầm ô ảnh cũ) — dừng để kiểm tra")
         trim_black(f)
         return f
+
+
+def _env(keys):
+    """FLOW_MCP_DIR (settings): where the google-flow-browser-mcp checkout is on this machine."""
+    import os
+    d = (keys or {}).get("FLOW_MCP_DIR") or os.environ.get("FLOW_MCP_DIR")
+    return {**os.environ, **({"FLOW_MCP_DIR": str(d)} if d else {})}
+
+
+def open_flow(p: Path, keys):
+    """Open (or bring to the front) the Flow window on this project's Flow project. No credits."""
+    st = _state(p)
+    out = Path(tempfile.mkdtemp(prefix="flow_", dir=str(p / "output")))
+    jf = out / "job.json"
+    jf.write_text(json.dumps(dict(kind="open", out_dir=str(out), project_url=st.get("project_url"))), encoding="utf-8")
+    try:
+        r = subprocess.run(["node", str(SCRIPT), str(jf)], capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=180, cwd=str(ROOT), env=_env(keys))
+    finally:
+        _cleanup(out)
+    line = next((ln for ln in reversed(r.stdout.splitlines()) if ln.startswith("RESULT ")), None)
+    res = json.loads(line[7:]) if line else {"ok": False, "error": (r.stdout + r.stderr)[-400:]}
+    if res.get("project_url") and res["project_url"] != st.get("project_url"):
+        _save_state(p, {**_state(p), "project_url": res["project_url"]})
+    if res.get("signin"):
+        raise FlowStop("Flow chưa đăng nhập Google: đăng nhập trong cửa sổ Edge (Flow) vừa mở")
+    if not res.get("ok"):
+        raise FlowStop(f"Không mở được Flow: {res.get('error')}")
+    return {"ok": True, "project_url": res.get("project_url")}
+
+
+def shot_motion(p: Path, slot: str):
+    """The shot's own motion for its clip (output/clip_motions.json: {"p01_s01": "The soldier chews…"}), or ""."""
+    f = p / "output" / "clip_motions.json"
+    try:
+        return str(json.loads(f.read_text(encoding="utf-8")).get(slot) or "").strip() if f.exists() else ""
+    except (ValueError, OSError):
+        return ""
 
 
 def trim_black(f: Path):
@@ -238,7 +277,16 @@ def flow_image(prompt, keys):
         raise RuntimeError("Flow cần project (_PROJECT)")
     p = Path(p)
     refs = [anchor_path(p)] if anchor_path(p).exists() else []
-    f = run_flow(p, full_prompt(prompt, bool(refs)), refs, keys, vidgen.log, keys.get("_ASPECT") or "16:9")
+    try:
+        f = run_flow(p, full_prompt(prompt, bool(refs)), refs, keys, vidgen.log, keys.get("_ASPECT") or "16:9")
+    except FlowStop as e:
+        # Flow sometimes finishes the picture but it shows up on the page too late for the tool, or retypes the
+        # prompt wrong: one more try instead of stopping the whole batch
+        if not any(s in str(e) for s in ("no images were detected", "doesn't match what was sent", "connectOverCDP")):
+            raise
+        vidgen.log(f"  ↻ Flow lỗi tạm thời ({str(e)[:80]}…) — chờ 20s rồi thử lại 1 lần")
+        time.sleep(20)
+        f = run_flow(p, full_prompt(prompt, bool(refs)), refs, keys, vidgen.log, keys.get("_ASPECT") or "16:9")
     data = f.read_bytes()
     _cleanup(f.parent)
     return data

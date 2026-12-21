@@ -1,0 +1,52 @@
+{
+  "id": "03-myth-fact-can-fruitcake-really-last-forever",
+  "style": "myth-fact",
+  "title": "Can Fruitcake Really Last Forever",
+  "upload_title": "Can Fruitcake REALLY Last Forever? 🧪 #shorts",
+  "caption": "Fruitcake has a reputation for surviving the apocalypse—but food science tells a smarter story. Here is how water activity keeps it fresh for weeks, and why it is still NOT immortal.\n\n▶ Watch the full story: [LONG VIDEO LINK]\n\n#Fruitcake #FoodScience #MythVsFact #WaterActivity #Shorts",
+  "pinned_comment": "How old is too old for a fruitcake? 🍰 1 week / 1 month / 1 year?!\n▶ Watch the full story: [LONG VIDEO LINK]",
+  "idea": "Can Fruitcake Really Last Forever — Dense fruitcake lasts longer than moist sponge because sugar and dried fruit lower water activity, making microbe growth harder—but poor storage and moisture still cause spoilage.",
+  "hook": "People joke that Christmas fruitcake is immortal—it can last months, yet it can still go mouldy.",
+  "seconds": 40,
+  "voice": "bf_alice",
+  "speed": 1.03,
+  "voice_name": "bf_alice",
+  "created": "2026-12-20 17:39",
+  "scenes": [
+    {
+      "voice": "People joke that Christmas fruitcake is immortal. It can last for months, yet it is definitely not indestructible.",
+      "text": "MYTH: FRUITCAKE LASTS FOREVER",
+      "visual": "Man struggling to cut dense Christmas fruitcake, then baker unwrapping a resting fruitcake in a cupboard."
+    },
+    {
+      "voice": "First, why does it outlast a normal cake? The secret is water activity: how much free water microbes can actually use.",
+      "text": "SECRET: WATER ACTIVITY",
+      "visual": "Visual metaphor diagram showing sugar binding water droplets away from microbes, plus cut fruitcake with sugar and water."
+    },
+    {
+      "voice": "Sugar locks up moisture, and dried fruit has already lost much of its water. That leaves microbes struggling to grow.",
+      "text": "SUGAR + DRIED FRUIT LOCK WATER",
+      "visual": "Sugar crystals clinging to fruit beside wrinkled raisins, then scientific macro of raisin with sugar crystals."
+    },
+    {
+      "voice": "Add enough alcohol and it helps too—which is why a dense fruitcake outlasts a fluffy sponge cake.",
+      "text": "DENSE FRUITCAKE VS SPONGE",
+      "visual": "Amber brandy poured onto fruitcake, then side-by-side comparison of compact fruitcake and airy sponge cake."
+    },
+    {
+      "voice": "Fact check: brandy doesn't make cake safe forever. Extra moisture, contamination, or bad storage will still grow mould.",
+      "text": "FACT: IT CAN STILL SPOIL!",
+      "visual": "Macro close-up of real mould growing on a poorly stored old fruitcake."
+    },
+    {
+      "voice": "Store it well and time rewards the flavour. What's the oldest cake you'd still eat? Full story on the channel.",
+      "text": "OLDEST CAKE YOU'D EAT?",
+      "visual": "Baker examining well-aged fruitcake, ending on a rich slice on a plate."
+    }
+  ],
+  "sources": [
+    "Long video script (texts/script.md), Part 10 — Fruitcake lasts longer because of lower water activity: sugar binds water and drying removes moisture from fruit.",
+    "Long video script (texts/script.md), Part 10 — Alcohol may help limit microbial growth depending on concentration, but does not make a cake safe forever.",
+    "Long video script (texts/script.md), Part 10 — Dense fruitcake lasts longer than a moist sponge under suitable storage, yet moisture, contamination, and poor storage can still cause spoilage."
+  ]
+}

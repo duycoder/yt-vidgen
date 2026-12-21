@@ -28,3 +28,8 @@ projects/*/improve_*/
 projects/*/shorts/*/work/*.exe
 projects/*/shorts/*/work/*.bin
 projects/*/shorts/*/work/whisper-bin/
+# vendored python/ffmpeg env an agent drops into output (ffprobe.exe > 100 MB GitHub limit)
+projects/*/output/.chapter-build-tools/
+# toondoc render output: rebuilt from voice.wav + scene code
+projects/*/animation/*/mix.wav
+projects/*/animation/*/preview/

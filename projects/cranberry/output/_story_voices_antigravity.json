@@ -1,0 +1,140 @@
+{
+  "key": [
+    1.5,
+    [
+      "part 1.m4a",
+      1797868777.1490402,
+      1053854
+    ],
+    [
+      "part 2.m4a",
+      1797868797.5101118,
+      1373905
+    ],
+    [
+      "part 3.m4a",
+      1797868816.50336,
+      1264927
+    ],
+    [
+      "part 4.m4a",
+      1797868833.788962,
+      1111624
+    ],
+    [
+      "part 5.m4a",
+      1797868849.519665,
+      1023778
+    ],
+    [
+      "part 6.m4a",
+      1797868869.5391269,
+      1289580
+    ],
+    [
+      "part 7.m4a",
+      1797868887.2779303,
+      1173724
+    ],
+    [
+      "part 8.m4a",
+      1797868904.349653,
+      1103706
+    ],
+    [
+      "part 9.m4a",
+      1797869018.9394882,
+      1227607
+    ],
+    [
+      "part 10.m4a",
+      1797868943.778378,
+      1299418
+    ],
+    [
+      "part 11.m4a",
+      1797868960.3425386,
+      1105464
+    ],
+    [
+      "part 12.m4a",
+      1797868979.2914748,
+      1243296
+    ]
+  ],
+  "chapters": [
+    {
+      "num": 1,
+      "title": "A Sour Fruit on the Christmas Table",
+      "start": 0.0,
+      "secs": 53.2
+    },
+    {
+      "num": 2,
+      "title": "The Swamp Berry",
+      "start": 54.7,
+      "secs": 68.2
+    },
+    {
+      "num": 3,
+      "title": "From Crane-Berry to Whaling Ships",
+      "start": 124.4,
+      "secs": 62.8
+    },
+    {
+      "num": 4,
+      "title": "Why Farmers Flood Their Own Fields",
+      "start": 188.7,
+      "secs": 56.3
+    },
+    {
+      "num": 5,
+      "title": "Cranberries Bounce: Here's Why",
+      "start": 246.5,
+      "secs": 50.8
+    },
+    {
+      "num": 6,
+      "title": "Cranberries on the Christmas Tree",
+      "start": 298.8,
+      "secs": 64.0
+    },
+    {
+      "num": 7,
+      "title": "Too Sour to Sell",
+      "start": 364.3,
+      "secs": 58.2
+    },
+    {
+      "num": 8,
+      "title": "How Canned Sauce Conquered Christmas",
+      "start": 424.0,
+      "secs": 55.5
+    },
+    {
+      "num": 9,
+      "title": "Black Monday: The 1959 Cranberry Scare",
+      "start": 481.0,
+      "secs": 61.3
+    },
+    {
+      "num": 10,
+      "title": "How a Crisis Saved the Cranberry",
+      "start": 543.8,
+      "secs": 64.6
+    },
+    {
+      "num": 11,
+      "title": "From Swamp to Viral",
+      "start": 609.9,
+      "secs": 54.6
+    },
+    {
+      "num": 12,
+      "title": "Not Bad for a Swamp Berry",
+      "start": 666.0,
+      "secs": 61.7
+    }
+  ],
+  "total": 727.7
+}

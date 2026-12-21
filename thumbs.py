@@ -143,6 +143,24 @@ Return ONLY a JSON array in a code block:
 [{{"name": "short name", "era": "period and place", "look": "English description for an image AI: who, clothing, era, \
 pose (waist up)", "why": "why it works on this thumbnail", "surprising": true}}]"""
 
+PLAN_PROMPT = """You design the YouTube thumbnail for a fruit history documentary: "{title}" (topic: {topic}).
+Decide three things from the story below.
+1. HOOKS: 5 hooks of 2-3 BIG words that make a scroller curious. A hook must NOT repeat the title's words (the title
+   sits under the thumbnail); it adds something new: a number, a contrast, a strange fact, a question. Good: "ONLY ONE
+   CLONE", "300X SWEETER", "ZERO JUICE?", "BANNED IN 1920". Every hook must be true to the story. Put the best first.
+2. TEMPLATE: the layout that suits the best hook, one id from this list:
+{templates}
+3. CHARACTER: if the template shows a person, one person or figure from the story to stand next to the fruit; prefer
+   a SURPRISING contrast over a generic one; no living famous people. English description for an image AI: who,
+   clothing, era, pose (waist up), holding or looking at the {topic}. Empty string if the template has no person.
+
+The story, part by part:
+{story}
+
+Return ONLY JSON in a code block:
+{{"hooks": [{{"hook": "2-3 WORDS", "why": "the fact behind it"}}], "template": "<id>", "character": "<description or empty>",
+ "why": "one line: why this hook + layout + person will make people click"}}"""
+
 BG_PROMPT = """Create the BACKGROUND PICTURE for a YouTube thumbnail, 16:9 landscape (1280x720), full frame.
 Topic: {topic}. Scene: {scene}.
 Composition: {side_rule}

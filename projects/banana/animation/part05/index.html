@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c0830}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+<script src="../shared.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* The Banana Wars · Part 5 (Kurzgesagt Flat-Vector Edition) — "The Company That Controlled the Journey"
+   Scenes: 1 1899 merger & integrated network (a1 a2 a3) · 2 green harvest vs ripe (b1 b2)
+   · 3 cold chain, refrigeration & ripening (c1 c2 c3 c4) · 4 vast land, transport & local jobs (d1 d2)
+   · 5 unequal balance of power (e1 e2) · 6 O. Henry & "Banana Republic" (e3 f1)
+   · 7 Honduras inspiration & controlling the whole route (g1 g2 g3). */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+KZ.initDefs();
+
+const X = {
+  merger: 0,
+  green: st('b1') - .25,
+  cold: st('c1') - .25,
+  infra: st('d1') - .25,
+  scale: st('e1') - .25,
+  book: st('e3') - .25,
+  route: st('g1') - .25,
+  end: TIMING.total
+};
+
+// ============ 1 · 1899 UNITED FRUIT MERGER & NETWORK (a1 a2 a3) ============
+{
+  const S = T.scene('merger').show(X.merger, X.green + .45, .3, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 401, 85);
+  const L = S.layer(1);
+
+  // Two merging banana interests converge into El Pulpo at center
+  const mL = prop(L, `<circle r="86" fill="#181242" stroke="#ffc93b" stroke-width="6"/><g transform="translate(0 -48) scale(.82)">${KZ.bananaBunch()}</g>`, { x: 480, y: 540 });
+  const mR = prop(L, `<circle r="86" fill="#181242" stroke="#2f8cff" stroke-width="6"/><g transform="translate(0 22) scale(.3)">${KZ.ship()}</g>`, { x: 1440, y: 540 });
+  const tM = at('a1', 'merger');
+  tw(mL.s, { x: 960, sc: 0 }, tM - .3, .9, 'io');
+  tw(mR.s, { x: 960, sc: 0 }, tM - .3, .9, 'io');
+
+  // Satellite connectors behind Pulpo (a3)
+  const nodes = [
+    { x: 350, y: 390, t: at('a3', 'land'), col: '#3cf2a0', lbl: 'LAND' },
+    { x: 1570, y: 390, t: at('a3', 'railways'), col: '#ff3d6e', lbl: 'RAILWAYS' },
+    { x: 350, y: 740, t: at('a3', 'ports'), col: '#ff7a3d', lbl: 'PORTS' },
+    { x: 1570, y: 740, t: at('a3', 'shipping'), col: '#2f8cff', lbl: 'SHIPPING' },
+    { x: 960, y: 880, t: at('a3', 'distribution'), col: '#ffc93b', lbl: 'DISTRIBUTION' },
+  ];
+  nodes.forEach(n => {
+    const ln = prop(L, `<line x1="960" y1="535" x2="${n.x}" y2="${n.y}" stroke="${n.col}" stroke-width="5" stroke-dasharray="12 10" opacity=".8"/>`, { op: 0 });
+    tw(ln.s, { op: 1 }, n.t - .15, .35);
+  });
+
+  const pulpo = KZ.octopus(L, 'pulpo', { x: 960, y: 580, sc: 0 });
+  T.popIn(pulpo.s, tM + .2, .55, 'sc', .92); fx(tM + .25, 'impact', .75);
+
+  const yrTag = prop(L, KZ.heroTag('★', '1899 · UNITED FRUIT COMPANY', '#9b4dff', '#ffc93b', '#210d42', 38, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(yrTag.s, st('a1') + .25, .45);
+
+  nodes.forEach(n => {
+    const p = prop(L, KZ.pill(n.lbl, n.col, (n.col === '#3cf2a0' || n.col === '#ffc93b') ? '#130b36' : '#fff', 30), { x: n.x, y: n.y, sc: 0 });
+    T.popIn(p.s, n.t - .1, .42); fx(n.t, 'pop', .6);
+  });
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.05 }, st('a3'), 5.0, 'sine');
+}
+
+// ============ 2 · HARVESTED GREEN, NOT RIPE (b1 b2) ============
+{
+  const S = T.scene('green').show(X.green, X.cold + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'emerald', 402, 70);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#0e4a3d', '#16634f', 780));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#218262', '#0d362d', 855));
+
+  const g = KZ.narrator(L, 'george', { x: 250, y: 895, sc: .94, talk: 1, expr: 'happy', look: .8, aR: 115 });
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 1680, y: 895, sc: .94, flip: -1, expr: 'happy', aL: 110 }));
+
+  const cGrn = prop(L, KZ.card(460, 440, '#3cf2a0', 'HARVESTED GREEN',
+    `<circle cy="15" r="110" fill="#3cf2a0" opacity=".22" filter="url(#kz-glow)"/><g transform="translate(0 -52) scale(1.18)">${KZ.bananaBunch('#3cf2a0', '#1c9660')}</g>`), { x: 700, y: 500, sc: 0 });
+  const cRipe = prop(L, KZ.card(460, 440, '#ffc93b', 'NOT RIPE YET',
+    `<g transform="translate(0 -52) scale(1.18)">${KZ.bananaBunch()}</g>` +
+    `<circle cy="22" r="88" fill="none" stroke="#ff3d6e" stroke-width="12"/><line x1="-60" y1="-38" x2="60" y2="82" stroke="#ff3d6e" stroke-width="12" stroke-linecap="round"/>`), { x: 1240, y: 500, sc: 0 });
+  T.popIn(cGrn.s, st('b1') + .35, .5); T.popIn(cRipe.s, st('b2') + .4, .5); fx(at('b2', 'green') - .1, 'ding', .75);
+
+  const bTag = prop(L, KZ.heroTag('✓', 'GREEN FOR LONG-DISTANCE EXPORT', '#2f8cff', '#3cf2a0', '#130b36', 36, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(bTag.s, st('b2') + .15, .45);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, st('b2'), 5.0, 'sine');
+}
+
+// ============ 3 · COLD CHAIN: REFRIGERATION & ARTIFICIAL RIPENING (c1 c2 c3 c4) ============
+{
+  const S = T.scene('cold').show(X.cold, X.infra + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'teal', 403, 80);
+  const L = S.layer(1);
+  T.grp(L, KZ.waves('#165a8a', '#2178b0', 815));
+
+  // Glowing horizontal logistics track connecting 3 stages
+  T.grp(L, `<line x1="280" y1="455" x2="1640" y2="455" stroke="#52e3ff" stroke-width="8" stroke-dasharray="16 12" opacity=".75"/>`);
+
+  // Stage 1: Transport ship carrying green fruit
+  const st1 = prop(L, KZ.card(420, 360, '#2f8cff', '1 · TRANSPORT',
+    `<g transform="translate(0 38) scale(.75)">${KZ.ship()}</g>`), { x: 370, y: 450, sc: 0 });
+  // Stage 2: Refrigeration snowflake
+  const st2 = prop(L, KZ.card(420, 360, '#52e3ff', '2 · REFRIGERATION', ''), { x: 960, y: 450, sc: 0 });
+  const snow = prop(L, `<g transform="scale(1.2)">${KZ.snowflake('#52e3ff')}</g>`, { x: 960, y: 480, sc: 0 });
+  // Stage 3: Artificial ripening -> bright golden banana!
+  const st3 = prop(L, KZ.card(420, 360, '#ffc93b', '3 · RIPENING',
+    `<circle cy="35" r="95" fill="#ffc93b" opacity=".28" filter="url(#kz-glow)"/><g transform="translate(0 -32) scale(1.1)">${KZ.bananaBunch()}</g>`), { x: 1550, y: 450, sc: 0 });
+
+  T.popIn(st1.s, st('c1') + .2, .45);
+  T.popIn(st2.s, at('c2', 'refrigeration') - .2, .45); T.popIn(snow.s, at('c2', 'refrigeration') - .1, .45); fx(at('c2', 'refrigeration'), 'pop');
+  T.popIn(st3.s, at('c2', 'ripening') - .2, .45); fx(at('c2', 'ripening') - .1, 'shimmer', .85);
+  T.drive(t => { snow.s.rot = t * 34; });
+
+  const cTag = prop(L, KZ.heroTag('★', 'THE ENGINEERED COLD CHAIN', '#2f8cff', '#ffc93b', '#210d42', 36, 0), { x: 960, y: 140, sc: 0 });
+  T.popIn(cTag.s, st('c1') + .3, .45);
+
+  // c3-c4: United Fruit badge & global reach pill with clean clearance above caption
+  const uf = prop(L, `<g>${KZ.miniPulpo(.95)}</g><g transform="translate(0 88)">${KZ.pill('CONTROLLED EVERY STEP', '#9b4dff', '#fff', 26)}</g>`, { x: 960, y: 770, sc: 0 });
+  T.popIn(uf.s, st('c3') + .15, .5); fx(st('c3') + .2, 'impact', .65);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 535, z: 1.05 }, st('c3'), 5.5, 'io');
+}
+
+// ============ 4 · LAND, INFRASTRUCTURE & LOCAL EMPLOYMENT (d1 d2) ============
+{
+  const S = T.scene('infra').show(X.infra, X.scale + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'slate', 404, 70);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#1b2754', '#273873', 775));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#32488c', '#18244a', 845));
+
+  // Plantation left, train center, community housing right
+  const p1 = prop(L, `<g transform="scale(.92)">${KZ.palmTree(340, true)}</g>`, { x: 240, y: 850 });
+  const p2 = prop(L, `<g transform="scale(.86)">${KZ.palmTree(340, true)}</g>`, { x: 450, y: 850 });
+  T.grp(L, `<g transform="translate(340 850)">${KZ.ufFlag()}</g>`);
+  const tr = prop(L, `<g transform="scale(.66)">${KZ.train()}</g>`, { x: 760, y: 842 });
+  tw(tr.s, { x: 1030 }, st('d1'), 10.0, 'lin');
+  T.grp(L, `<g transform="translate(1540 845) scale(.92)">${KZ.shack()}</g>`);
+
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 1260, y: 890, sc: .92, expr: 'neutral', aR: 95, op: 0 }));
+  const w2 = KZ.person(L, 'worker2', castOpts('worker2', { x: 1760, y: 890, sc: .92, flip: -1, expr: 'neutral', aL: 95, op: 0 }));
+  set(w1.s, { op: 1 }, st('d2') - .15); set(w2.s, { op: 1 }, st('d2') + .05);
+
+  const t1 = prop(L, KZ.pill('LAND & TRANSPORT INFRASTRUCTURE', '#2f8cff', '#fff', 34), { x: 960, y: 155, sc: 0 });
+  T.popIn(t1.s, st('d1') + .25, .45);
+  const t2 = prop(L, KZ.pill('JOBS & LOCAL COMMUNITIES', '#3cf2a0', '#0b241d', 32), { x: 1470, y: 420, sc: 0 });
+  T.popIn(t2.s, st('d2') + .3, .45); fx(st('d2') + .35, 'pop');
+  S.cam.z = 1.0; S.camTo({ x: 980, y: 525, z: 1.05 }, st('d2'), 5.0, 'sine');
+}
+
+// ============ 5 · UNEQUAL BALANCE OF POWER (e1 e2) ============
+{
+  const S = T.scene('scale').show(X.scale, X.book + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'crimson', 405, 80);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#4d1c4d', '#240b29', 875));
+
+  // Giant geometric balance fulcrum
+  T.grp(L, `<path d="M890,878 L960,670 L1030,878Z" fill="#8d7dff"/><circle cx="960" cy="675" r="24" fill="#ffc93b"/>`);
+
+  // Tilting scale beam group rotating around (960, 675)
+  const beam = prop(L,
+    `<rect x="-560" y="-14" width="1120" height="28" rx="14" fill="#e6dcff"/>` +
+    // Left heavy pan: United Fruit + empire
+    `<rect x="-540" y="-34" width="320" height="24" rx="12" fill="#9b4dff"/>` +
+    `<g transform="translate(-380 -128)">${KZ.miniPulpo(1.48)}</g>` +
+    `<g transform="translate(-380 48)">${KZ.pill('ONE COMPANY', '#9b4dff', '#fff', 26)}</g>` +
+    // Right light pan: local farmers & government
+    `<rect x="220" y="-34" width="320" height="24" rx="12" fill="#2f8cff"/>` +
+    `<g transform="translate(380 -132) scale(.34)">${KZ.capitol()}</g>` +
+    `<g transform="translate(380 48)">${KZ.pill('LOCAL NATIONS', '#2f8cff', '#fff', 26)}</g>`,
+    { x: 960, y: 675, rot: 0 });
+  tw(beam.s, { rot: -14 }, st('e1') + .35, 1.3, 'io'); fx(st('e1') + .4, 'bell_lo', .75);
+
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 1620, y: 905, sc: .88, flip: -1, expr: 'worried', aL: 40 }));
+  const off = KZ.person(L, 'official', castOpts('official', { x: 1790, y: 905, sc: .88, flip: -1, expr: 'worried', aL: 35 }));
+
+  const sTag = prop(L, KZ.heroTag('!', 'UNEQUAL BALANCE OF POWER', '#ff3d6e', '#ffc93b', '#210d42', 38, -2), { x: 960, y: 155, sc: 0 });
+  T.popIn(sTag.s, st('e1') + .25, .45);
+  const negTag = prop(L, KZ.pill('LIMITED ROOM TO NEGOTIATE', '#ffc93b', '#210d42', 30), { x: 1380, y: 315, sc: 0 });
+  T.popIn(negTag.s, at('e2', 'negotiate') - .3, .45);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.06 }, st('e2'), 5.5, 'io');
+}
+
+// ============ 6 · O. HENRY & "BANANA REPUBLIC" (e3 f1) ============
+{
+  const S = T.scene('book').show(X.book, X.route + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'dusk', 406, 75);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#452159', '#1f0e33', 855));
+
+  const wr = KZ.person(L, 'writer', castOpts('writer', { x: 340, y: 895, sc: .98, expr: 'happy', aR: 115 }));
+  const bk = prop(L, `<circle r="210" fill="#ffc93b" opacity=".2" filter="url(#kz-glow)"/><g transform="scale(1.22)">${KZ.openBook('Cabbages', '& Kings')}</g>`, { x: 1130, y: 545, sc: 0 });
+  T.popIn(bk.s, st('f1') + .15, .5);
+  T.drive(t => { bk.s.y = 545 + Math.sin(t * 2.1) * 7; });
+
+  const brTag = prop(L, KZ.heroTag('★', '"BANANA REPUBLIC"', '#ffc93b', '#210d42', '#ffc93b', 42, -2), { x: 1060, y: 165, sc: 0 });
+  T.popIn(brTag.s, at('f1', 'banana republic') - .2, .5); fx(at('f1', 'banana republic') - .15, 'shimmer', .9);
+
+  const p1 = prop(L, KZ.pill('1901 · THE ADMIRAL', '#2f8cff', '#fff', 30), { x: 840, y: 785, sc: 0 });
+  const p2 = prop(L, KZ.pill('1904 · CABBAGES & KINGS', '#8d7dff', '#fff', 30), { x: 1380, y: 785, sc: 0 });
+  T.popIn(p1.s, at('f1', 'Admiral') - .2, .45); fx(at('f1', 'Admiral') - .1, 'pop');
+  T.popIn(p2.s, at('f1', 'Cabbages') - .2, .45); fx(at('f1', 'Cabbages') - .1, 'ding', .75);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, st('f1') + 2.0, 8.0, 'sine');
+}
+
+// ============ 7 · HONDURAS & CONTROLLING THE WHOLE ROUTE (g1 g2 g3) ============
+{
+  const S = T.scene('route').show(X.route, X.end, .5, .9);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'teal', 407, 65);
+  const L = S.layer(1);
+  T.grp(L, KZ.mapCA());
+
+  // Highlight Honduras (x ~ 770, y ~ 415 on mapCA)
+  const ring = prop(L, `<circle r="110" fill="none" stroke="#ffc93b" stroke-width="8"/><circle r="16" fill="#ffc93b"/>`, { x: 775, y: 415, sc: 0 });
+  const hTag = prop(L, KZ.pill('HONDURAS', '#ffc93b', '#210d42', 36), { x: 775, y: 270, sc: 0 });
+  T.popIn(ring.s, st('g1') + .15, .45); T.popIn(hTag.s, at('g1', 'Honduras') - .2, .45); fx(at('g1', 'Honduras') - .1, 'pop');
+  T.drive(t => { const k = 1 + Math.sin(t * 3.8) * .07; ring.s.sc = Math.min(ring.s.sc, 1) * k; });
+
+  // g2-g3: Glowing full route from plantation to distant customer
+  const tG2 = st('g2');
+  const g = KZ.narrator(L, 'george', { x: 260, y: 895, sc: 0, talk: 1, expr: 'thinking', look: .8, aR: 115 });
+  T.popIn(g.s, tG2 - .1, .5, 'sc', .94);
+
+  const arc = prop(L, `<path d="M775,415 Q1220,240 1630,360" fill="none" stroke="#ff3d6e" stroke-width="10" stroke-dasharray="16 12"/>`, { op: 0 });
+  tw(arc.s, { op: 1 }, st('g3') - .1, .4);
+  const sh = prop(L, `<g transform="scale(.56)">${KZ.ship()}</g>`, { x: 840, y: 400, sc: 0 });
+  T.popIn(sh.s, st('g3'), .4); tw(sh.s, { x: 1520, y: 350 }, st('g3') + .2, 3.6, 'io');
+
+  const rtTag = prop(L, KZ.heroTag('★', 'PLANTATION TO CUSTOMER', '#ff3d6e', '#ffc93b', '#210d42', 38, 0), { x: 1080, y: 145, sc: 0 });
+  T.popIn(rtTag.s, st('g3') + .15, .45); fx(st('g3') + .2, 'impact', .7);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.06 }, st('g3'), 4.0, 'io');
+}
+
+KZ.captions({ y: 1034, size: 38, maxChars: 68 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

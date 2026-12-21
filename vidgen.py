@@ -780,7 +780,30 @@ def cmd_render(proj: Path, args):
     pics.mkdir(exist_ok=True)
     only = set(args.parts or [])
     files, offset = [], 0
+    cards = {}  # first part of a story chapter -> its title card clip (see chapters.py)
+    if getattr(args, "chapter_cards", True):
+        import chapters
+        b = chapters.built(proj)
+        if b:
+            cards = {c["parts"][0]: c["num"] for c in b["chapters"]}
+            if getattr(args, "titles", False):  # chapter cards replace the "Part N. title" captions
+                args.titles = False
+                log("  có màn tiêu đề chapter -> bỏ dòng tiêu đề 'Part N…' ở đầu mỗi part")
+        elif chapters.load(proj):
+            log("  (chapters.json chưa build -> bỏ qua màn tiêu đề chapter)")
+    is_card = set()
+    op = b.get("opening") if cards else None
+    if op and chapters.title_first(op):  # the video's main title card opens the video
+        cf = chapters.card_clip(proj, 0, args, tmp, log)
+        files.append(cf)
+        is_card.add(cf)
     for part in plan["parts"]:
+        if part["num"] in cards:
+            nums = ([0] if cards[part["num"]] == 1 and op and not chapters.title_first(op) else []) + [cards[part["num"]]]
+            for n in nums:  # 0 = the video's main title card, after the opening and before the first chapter
+                cf = chapters.card_clip(proj, n, args, tmp, log, voice=getattr(args, "chapter_voice", True))
+                files.append(cf)
+                is_card.add(cf)
         f = tmp / f"part_{part['num']:02d}.mp4"
         sig_file = f.with_suffix(".sig")
         sig = part_signature(proj, part, pics, args, offset)
@@ -804,18 +827,35 @@ def cmd_render(proj: Path, args):
     final = out / args.output
     m = getattr(args, "music", "") or []
     music = [Path(x) for x in (m if isinstance(m, (list, tuple)) else [m]) if x and Path(x).is_file()]
-    joined = tmp / "_voice_only.mp4" if music else final
+    use_sound = None
+    if getattr(args, "sound", "agent") == "agent":  # the agent's music per chapter + effects (sound.py)
+        import sound
+        use_sound = sound.built(proj)
+        if not use_sound and sound.load(proj):
+            log("  (sound.json chưa build -> dùng nhạc nền chọn tay)")
+    joined = tmp / "_voice_only.mp4" if (music or use_sound) else final
     r = run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0",
              "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(joined)])
     if r.returncode:
         raise RuntimeError(r.stderr)
-    if joined != final:
+    if use_sound:
+        layout, t = [], 0.0  # where every card and part sits in the joined video
+        for f in files:
+            kind, num = ("card", int(f.stem[8:])) if f in is_card else ("part", int(f.stem[5:]))
+            d = duration(f)
+            layout.append({"kind": kind, "num": num, "t": t, "dur": d})
+            t += d
+        log("  âm thanh của agent (output/sound.json): nhạc theo chapter + hiệu ứng")
+        sound.mix(proj, joined, layout, final, log=log)
+    elif joined != final:
         per_part = getattr(args, "music_mode", "playlist") == "parts" and len(music) > 1
         starts = None
-        if per_part:  # where each part begins in the joined video
-            starts, t = [], 0.0
+        if per_part:  # where each part begins in the joined video (a chapter card counts as its part's start)
+            starts, t, prev_card = [], 0.0, False
             for f in files:
-                starts.append(t)
+                if not prev_card:
+                    starts.append(t)
+                prev_card = f in is_card
                 t += duration(f)
         log(f"  nhạc nền: {', '.join(x.stem for x in music)} ({getattr(args, 'music_db', -18):+.0f} dB so với giọng, "
             f"{'mỗi part 1 bài' if per_part else 'nối tiếp, chuyển mềm 3s'}, tự hạ khi có lời)")

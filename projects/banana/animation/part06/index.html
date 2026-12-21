@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c0830}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+<script src="../shared.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* The Banana Wars · Part 6 (Kurzgesagt Flat-Vector Edition) — "The Workers Who Paid for Cheap Bananas"
+   Scenes: 1 Magdalena plantation workers (a1 a2 a3) · 2 1928 demands & end to vouchers (b1 b2)
+   · 3 company store credit vs cash & direct contracts (c1 c2) · 4 strike halts exports & soldiers deployed (c3 c4)
+   · 5 Ciénaga 1928 Banana Massacre — respectful & non-graphic (d1 d2 d3) · 6 somber memorial reflection (d4 d5). */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+KZ.initDefs();
+
+const X = {
+  mag: 0,
+  demands: st('b1') - .25,
+  credit: st('c1') - .25,
+  strike: st('c3') - .25,
+  cienaga: st('d1') - .25,
+  mem: st('d4') - .25,
+  end: TIMING.total
+};
+
+// ============ 1 · COLOMBIA'S MAGDALENA PLANTATION WORKERS (a1 a2 a3) ============
+{
+  const S = T.scene('mag').show(X.mag, X.demands + .45, .3, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'slate', 501, 75);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#18244d', '#243469', 775));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2f4482', '#152042', 850));
+
+  const pL = prop(L, `<g transform="scale(.95)">${KZ.palmTree(340, true)}</g>`, { x: 240, y: 855 });
+  T.grp(L, `<g transform="translate(1540 852) scale(.95)">${KZ.shack()}</g>`);
+  T.drive(t => { pL.s.rot = Math.sin(t * 1.8) * 2.2; });
+
+  // Floating golden affordable banana orb on left-center
+  const ban = prop(L, `<circle r="105" fill="#ffc93b" opacity=".24" filter="url(#kz-glow)"/><g transform="translate(0 -58) scale(1.05)">${KZ.bananaBunch()}</g><g transform="translate(0 118)">${KZ.pill('AFFORDABLE BANANAS', '#ffc93b', '#210d42', 24)}</g>`, { x: 470, y: 425, sc: 0 });
+  T.popIn(ban.s, st('a1') + .2, .45);
+  T.drive(t => { ban.s.y = 425 + Math.sin(t * 2.1) * 7; });
+
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 880, y: 895, sc: .96, expr: 'sad', aL: 25, aR: 30 }));
+  const w2 = KZ.person(L, 'worker2', castOpts('worker2', { x: 1120, y: 895, sc: .96, flip: -1, expr: 'worried', aL: 30, aR: 25 }));
+
+  const loc = prop(L, KZ.heroTag('★', 'COLOMBIA · MAGDALENA REGION', '#2f8cff', '#ffc93b', '#210d42', 36, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(loc.s, at('a2', 'Colombia') - .2, .45); fx(at('a2', 'Colombia') - .1, 'pop');
+
+  const p1 = prop(L, KZ.pill('LOW WAGES', '#ff7a3d', '#fff', 26), { x: 1180, y: 310, sc: 0 });
+  const p2 = prop(L, KZ.pill('INSECURE WORK', '#8d7dff', '#fff', 26), { x: 1180, y: 405, sc: 0 });
+  const p3 = prop(L, KZ.pill('DIFFICULT CONDITIONS', '#ff3d6e', '#fff', 26), { x: 1180, y: 500, sc: 0 });
+  T.popIn(p1.s, at('a2', 'low') - .15, .4); T.popIn(p2.s, at('a2', 'insecure') - .15, .4); T.popIn(p3.s, at('a2', 'difficult') - .15, .4);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.05 }, st('a2'), 6.0, 'sine');
+}
+
+// ============ 2 · 1928 WORKERS' DEMANDS & END TO VOUCHERS (b1 b2) ============
+{
+  const S = T.scene('demands').show(X.demands, X.credit + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 502, 80);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a2266', '#140f3b', 860));
+
+  const head = prop(L, KZ.heroTag('★', 'COLOMBIA · 1928 STRIKE DEMANDS', '#2f8cff', '#ffc93b', '#210d42', 36, 0), { x: 960, y: 135, sc: 0 });
+  T.popIn(head.s, st('b1') + .15, .45); fx(st('b1') + .2, 'ding', .75);
+
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 240, y: 900, sc: .95, expr: 'neutral', aR: 105 }));
+
+  // Clean checklist card center-left
+  const listCard = prop(L, KZ.card(660, 520, '#3cf2a0', 'BASIC RIGHTS DEMANDED', ''), { x: 760, y: 515, sc: 0 });
+  T.popIn(listCard.s, st('b1') + .25, .45);
+  const items = [
+    { txt: 'Accident compensation', t: at('b1', 'compensation') },
+    { txt: 'Hygienic housing', t: at('b1', 'housing') },
+    { txt: 'Paid rest days', t: at('b1', 'rest') },
+    { txt: 'Better hospital services', t: at('b1', 'hospital') },
+    { txt: 'Higher wages', t: at('b1', 'wages') },
+  ];
+  items.forEach((it, i) => {
+    const row = prop(L, `<circle cx="-250" cy="0" r="18" fill="#3cf2a0"/><text x="-250" y="7" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="22" fill="#0b241d">✓</text>` +
+      `<text x="-215" y="10" font-family="BVP, sans-serif" font-weight="800" font-size="30" fill="#fff">${it.txt}</text>`, { x: 760, y: 375 + i * 74, sc: 0 });
+    T.popIn(row.s, it.t - .15, .38); fx(it.t - .1, 'pop', .55);
+  });
+
+  // b2: Company credit voucher with bold coral slash on right!
+  const tB2 = st('b2');
+  const vch = prop(L, `<g>${KZ.voucher()}</g>` +
+    `<circle r="118" fill="none" stroke="#ff3d6e" stroke-width="14"/><line x1="-82" y1="-82" x2="82" y2="82" stroke="#ff3d6e" stroke-width="14" stroke-linecap="round"/>` +
+    `<g transform="translate(0 165)">${KZ.pill('END CREDIT VOUCHERS', '#ff3d6e', '#fff', 26)}</g>`, { x: 1470, y: 505, sc: 0 });
+  T.popIn(vch.s, tB2 + .3, .5); fx(at('b2', 'vouchers') - .2, 'impact', .7);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, tB2, 4.0, 'io');
+}
+
+// ============ 3 · COMPANY STORE CREDIT VS CASH & DIRECT CONTRACTS (c1 c2) ============
+{
+  const S = T.scene('credit').show(X.credit, X.strike + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'dusk', 503, 75);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#452159', '#1f0e33', 860));
+
+  const title = prop(L, KZ.pill('VOUCHERS VS REAL WAGES', '#8d7dff', '#fff', 36), { x: 960, y: 140, sc: 0 });
+  T.popIn(title.s, st('c1') + .15, .45);
+
+  const cLeft = prop(L, KZ.card(560, 480, '#9b4dff', 'COMPANY STORE CREDIT',
+    `<g transform="translate(0 -30) scale(.92)">${KZ.voucher()}</g>` +
+    `<g transform="translate(0 148)">${KZ.pill('RESTRICTED SPENDING', '#ff3d6e', '#fff', 26)}</g>`), { x: 600, y: 520, sc: 0 });
+  T.popIn(cLeft.s, st('c1') + .25, .5);
+
+  const arr = prop(L, `<path d="M-45,0 L35,0 M12,-22 L40,0 L12,22" fill="none" stroke="#ffc93b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`, { x: 960, y: 520, sc: 0 });
+  const cRight = prop(L, KZ.card(560, 480, '#3cf2a0', 'WHAT WORKERS WANTED',
+    `<g transform="translate(-115 20) scale(.95)">${KZ.moneyBag()}</g>` +
+    `<g transform="translate(110 15) scale(.62)">${KZ.document('CONTRACT', 'DIRECT HIRE', '#3cf2a0')}</g>` +
+    `<g transform="translate(0 165)">${KZ.pill('CASH + DIRECT CONTRACTS', '#3cf2a0', '#0b241d', 26)}</g>`), { x: 1320, y: 520, sc: 0 });
+  T.popIn(arr.s, st('c2') - .05, .35); T.popIn(cRight.s, st('c2') + .15, .5); fx(st('c2') + .2, 'ding', .75);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, st('c2'), 4.0, 'io');
+}
+
+// ============ 4 · STRIKE HALTS EXPORTS & SOLDIERS DEPLOYED (c3 c4) ============
+{
+  const S = T.scene('strike').show(X.strike, X.cienaga + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'crimson', 504, 70);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#2e1036', '#421748', 785));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#591f59', '#240b29', 855));
+  T.grp(L, `<rect x="-200" y="842" width="2320" height="14" fill="#3a2f6e"/>`);
+
+  // Halted banana export train left-center
+  const tr = prop(L, `<g transform="scale(.86)">${KZ.train()}</g>`, { x: 560, y: 840 });
+  const stopSign = prop(L, KZ.heroTag('!', '1928 STRIKE HALTS EXPORTS', '#ffc93b', '#210d42', '#ffc93b', 36, 0), { x: 960, y: 155, sc: 0 });
+  T.popIn(stopSign.s, st('c3') + .2, .45); fx(st('c3') + .25, 'impact', .7);
+
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 920, y: 895, sc: .94, expr: 'neutral', aL: 110, aR: 45 }));
+  const w2 = KZ.person(L, 'worker2', castOpts('worker2', { x: 1110, y: 895, sc: .94, flip: -1, expr: 'neutral', aL: 45, aR: 110 }));
+
+  // c4: Soldiers arrive smoothly from right
+  const tC4 = st('c4');
+  const s1 = KZ.person(L, 'soldier', castOpts('soldier', { x: 2050, y: 895, sc: .94, flip: -1, expr: 'neutral', aL: 30 }));
+  const s2 = KZ.person(L, 'soldier', castOpts('soldier', { x: 2230, y: 895, sc: .94, flip: -1, expr: 'neutral', aL: 30 }));
+  tw(s1.s, { x: 1470 }, tC4, 1.3, 'out'); tw(s2.s, { x: 1680 }, tC4 + .15, 1.3, 'out');
+  const depTag = prop(L, KZ.pill('SOLDIERS SENT IN', '#ff3d6e', '#fff', 32), { x: 1560, y: 380, sc: 0 });
+  T.popIn(depTag.s, tC4 + .3, .45); fx(tC4 + .35, 'bell_lo', .75);
+  S.cam.z = 1.0; S.camTo({ x: 1010, y: 530, z: 1.06 }, tC4, 2.4, 'io');
+}
+
+// ============ 5 · CIÉNAGA 1928 — BANANA MASSACRE (RESPECTFUL & NON-GRAPHIC) (d1 d2 d3) ============
+{
+  const S = T.scene('cienaga').show(X.cienaga, X.mem + .45, .5, .5);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'slate', 505, 90);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#242c54', '#111630', 855));
+
+  // Somber twilight plaza with soft glowing station lamp & drifting mist bands (zero graphic violence)
+  T.grp(L, `<rect x="954" y="420" width="12" height="435" rx="6" fill="#465282"/>` +
+    `<circle cx="960" cy="415" r="145" fill="#ffc93b" opacity=".16" filter="url(#kz-glow)"/>` +
+    `<circle cx="960" cy="415" r="24" fill="#ffe699"/>`);
+  const mist = prop(L, `<ellipse cx="960" cy="790" rx="860" ry="85" fill="#ff3d6e" opacity=".14" filter="url(#kz-glow)"/>`, { x: 0, y: 0 });
+  T.drive(t => { mist.s.x = Math.sin(t * 1.1) * 45; });
+
+  // Quiet distant figures facing the plaza
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 420, y: 895, sc: .92, expr: 'sad', aL: 20, aR: 20 }));
+  const w2 = KZ.person(L, 'worker2', castOpts('worker2', { x: 610, y: 895, sc: .92, expr: 'sad', aL: 20, aR: 20 }));
+  const s1 = KZ.person(L, 'soldier', castOpts('soldier', { x: 1380, y: 895, sc: .92, flip: -1, expr: 'neutral', aL: 20, aR: 20 }));
+  const s2 = KZ.person(L, 'soldier', castOpts('soldier', { x: 1560, y: 895, sc: .92, flip: -1, expr: 'neutral', aL: 20, aR: 20 }));
+
+  const loc = prop(L, KZ.pill('CIÉNAGA · COLOMBIA · 1928', '#8d7dff', '#fff', 34), { x: 960, y: 145, sc: 0 });
+  T.popIn(loc.s, st('d1') + .15, .45);
+
+  const bm = prop(L, KZ.heroTag('!', 'THE BANANA MASSACRE', '#ff3d6e', '#ffc93b', '#210d42', 38, 0), { x: 960, y: 265, sc: 0 });
+  T.popIn(bm.s, at('d2', 'Banana Massacre') - .2, .5); fx(at('d2', 'Banana Massacre') - .15, 'bell_lo', .8);
+
+  const disp = prop(L, KZ.pill('EXACT DEATH TOLL REMAINS DISPUTED', '#3e4a73', '#fff', 28), { x: 960, y: 585, sc: 0 });
+  T.popIn(disp.s, st('d3') + .15, .45);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.05 }, st('d2'), 6.0, 'sine');
+}
+
+// ============ 6 · SOMBER MEMORIAL REFLECTION (d4 d5) ============
+{
+  const S = T.scene('mem').show(X.mem, X.end, .55, .95);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 506, 95);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#241d52', '#100c2b', 855));
+
+  const g = KZ.narrator(L, 'george', { x: 340, y: 895, sc: .96, talk: 1, expr: 'sad', look: .6, aL: 25, aR: 25 });
+
+  // Three warm glowing memorial candles gently flickering center-right
+  const flames = [860, 1060, 1260].map((cx, i) => {
+    const h = i === 1 ? 210 : 165;
+    T.grp(L, `<rect x="${cx - 32}" y="${855 - h}" width="64" height="${h}" rx="12" fill="#fff4d6"/>` +
+      `<rect x="${cx - 32}" y="${855 - h}" width="22" height="${h}" rx="10" fill="#e0d0a8"/>`);
+    const fl = prop(L, `<circle cy="-32" r="92" fill="#ffc93b" opacity=".28" filter="url(#kz-glow)"/>` +
+      `<path d="M0,-72 C24,-34 22,-4 0,0 C-22,-4 -24,-34 0,-72Z" fill="#ff7a3d"/>` +
+      `<path d="M0,-50 C12,-24 10,-4 0,0 C-10,-4 -12,-24 0,-50Z" fill="#ffe680"/>`, { x: cx, y: 848 - h });
+    return fl;
+  });
+  T.drive(t => flames.forEach((f, i) => { f.s.sy = .94 + Math.sin(t * 5.2 + i * 1.7) * .08; f.s.rot = Math.sin(t * 3.8 + i) * 3; }));
+
+  const r1 = prop(L, KZ.pill('BASIC HUMAN RIGHTS', '#3cf2a0', '#0b241d', 34), { x: 1060, y: 175, sc: 0 });
+  T.popIn(r1.s, st('d4') + .2, .45);
+  const r2 = prop(L, KZ.heroTag('★', 'ONE OF ITS DARKEST CHAPTERS', '#8d7dff', '#ffc93b', '#210d42', 36, 0), { x: 1060, y: 290, sc: 0 });
+  T.popIn(r2.s, at('d5', 'darkest') - .2, .5); fx(at('d5', 'darkest') - .15, 'bell_lo', .7);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.04 }, st('d5'), 5.5, 'sine');
+}
+
+KZ.captions({ y: 1034, size: 38, maxChars: 68 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

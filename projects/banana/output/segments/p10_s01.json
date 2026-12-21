@@ -1,0 +1,131 @@
+{
+  "sid": "p10_s01",
+  "site": "chatgpt",
+  "at": "2026-12-13 20:14",
+  "segments": [
+    {
+      "text": "Think about how cheap a banana is today. You can find one in supermarkets thousands of miles from where it was grown. That low price depends on an extraordinary system:",
+      "title": "Giá chuối ngày nay",
+      "desc": "Một nải chuối vàng được bày bán với giá rẻ trong quầy trái cây của siêu thị hiện đại.",
+      "queries": [
+        "supermarket bananas",
+        "banana price",
+        "banana display"
+      ],
+      "query": "supermarket bananas cheap produce retail",
+      "short": "supermarket bananas",
+      "prompt": "A realistic modern supermarket in the United States in 2026, with a large display of ordinary yellow Cavendish bananas stacked neatly in wooden produce crates. Small price tags are visible beneath the fruit. A shopper in casual contemporary clothing reaches toward the bananas. Bright clean supermarket lighting, eye-level medium close-up, bananas filling the foreground, everyday grocery shopping atmosphere.",
+      "label": "",
+      "sub": "",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Baralaba_Supermarket_October_2019.jpg/1920px-Baralaba_Supermarket_October_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Baralaba_Supermarket_October_2019.jpg/500px-Baralaba_Supermarket_October_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3975,
+          "height": 2688,
+          "title": "Baralaba Supermarket October 2019.jpg",
+          "author": "RegionalQueenslander",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Baralaba_Supermarket_October_2019.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "supermarket bananas"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Supermarket_in_Baralaba_October_2019.jpg/1920px-Supermarket_in_Baralaba_October_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Supermarket_in_Baralaba_October_2019.jpg/500px-Supermarket_in_Baralaba_October_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3829,
+          "height": 2806,
+          "title": "Supermarket in Baralaba October 2019.jpg",
+          "author": "RegionalQueenslander",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Supermarket_in_Baralaba_October_2019.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "supermarket bananas"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Bergs_Supermarket%2C_bananas_%286355361245%29.jpg/1920px-Bergs_Supermarket%2C_bananas_%286355361245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Bergs_Supermarket%2C_bananas_%286355361245%29.jpg/500px-Bergs_Supermarket%2C_bananas_%286355361245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2000,
+          "height": 1495,
+          "title": "Bergs Supermarket, bananas (6355361245).jpg",
+          "author": "OSU Special Collections & Archives : Commons",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Bergs_Supermarket,_bananas_(6355361245).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "supermarket bananas"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF_Longhua_%E6%9D%B1%E7%92%B0%E4%B8%80%E8%B7%AF_Donghuan_1st_Road_%E4%B8%89%E8%81%AF%E8%B7%AF_Sanlian_Road_%E9%8A%98%E5%98%89%E5%84%AA%E5%93%81%E7%94%9F%E6%B4%BB%E8%B6%85%E5%B8%82_Mingjia_Superior_Products_Supermarket_banana_March_2024_R12S_02.jpg",
+          "thumb": "https://api.openverse.org/v1/images/aa164d86-7f2f-4436-86df-fb3c8719e1c8/thumb/",
+          "width": 4000,
+          "height": 3000,
+          "title": "SZ 深圳 Shenzhen 龍華 Longhua 東環一路 Donghuan 1st Road 三聯路 Sanlian Road 銘嘉優品生活超市 Mingjia Superior Products Supermarket banana March 2024 R12S 02",
+          "author": "LAU 3420 LUONG",
+          "license": "CC CC0 1.0",
+          "page": "https://commons.wikimedia.org/w/index.php?curid=146096085",
+          "source": "openverse",
+          "fit": 1.0,
+          "q": "supermarket bananas"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Lacatan_bananas_at_a_supermarket_in_the_Philippines.jpg/1920px-Lacatan_bananas_at_a_supermarket_in_the_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Lacatan_bananas_at_a_supermarket_in_the_Philippines.jpg/500px-Lacatan_bananas_at_a_supermarket_in_the_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2396,
+          "height": 2148,
+          "title": "Lacatan bananas at a supermarket in the Philippines.jpg",
+          "author": "Obsidian Soul",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Lacatan_bananas_at_a_supermarket_in_the_Philippines.jpg",
+          "source": "wikimedia",
+          "fit": 0.894,
+          "q": "supermarket bananas"
+        },
+        {
+          "url": "https://live.staticflickr.com/3290/2808759067_de40a54f47_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/25f9bc21-b293-49ea-ad61-477d5ce5060c/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Vegetables in Whole Foods Market",
+          "author": "Masahiro Ihara",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/17206921@N00/2808759067",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "supermarket bananas"
+        },
+        {
+          "url": "https://live.staticflickr.com/16/89654703_73f2788dff_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/96901449-98bc-4b87-a430-d1bb8cf83b02/thumb/",
+          "width": 1024,
+          "height": 681,
+          "title": "tropical fruit world",
+          "author": "mralan",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/60299848@N00/89654703",
+          "source": "openverse",
+          "fit": 0.534,
+          "q": "supermarket bananas"
+        },
+        {
+          "url": "https://live.staticflickr.com/3902/14833528858_20796d01ab_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/cc14dcba-e79f-451c-9497-06b49aba11d1/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Budapest",
+          "author": "_Pek_",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/69912818@N00/14833528858",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "supermarket bananas"
+        }
+      ],
+      "slot": "p10_s01",
+      "t0": 0.0,
+      "t1": 16.05
+    }
+  ]
+}

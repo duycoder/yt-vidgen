@@ -1,0 +1,443 @@
+{
+ "parts": {
+  "1": [
+   {
+    "text": "Pick up a raw cranberry, and bite straight into it.",
+    "speed": 0.98,
+    "pause": 0.45
+   },
+   {
+    "text": "The skin gives a crisp little snap. Then the juice hits your tongue, and your whole face caves in. It's shockingly sour—almost as acidic as a lemon.",
+    "speed": 0.93,
+    "pause": 0.3
+   },
+   {
+    "text": "Worse, it leaves a dry, chalky bite that pulls the moisture right out of your mouth.",
+    "speed": 0.95,
+    "pause": 0.55
+   },
+   {
+    "text": "Honestly, it feels like the fruit is actively warning you to spit it out.",
+    "speed": 1.0,
+    "pitch": 0.7,
+    "pause": 0.7
+   },
+   {
+    "text": "Yet every December, millions of people put this exact berry right in the middle of Christmas dinner. You'll find it piled beside roast turkey, sliced out of a tin can, and even strung across Christmas trees.",
+    "speed": 1.05,
+    "pause": 0.5
+   },
+   {
+    "text": "So how did a berry you can barely eat raw—one that grows in soggy swamps, and literally bounces—earn a permanent seat at Christmas?",
+    "speed": 0.92,
+    "pitch": 0.8,
+    "pause": 0.75
+   },
+   {
+    "text": "The answer starts long before Christmas ever reached North America.",
+    "speed": 0.93,
+    "pitch": -0.8,
+    "pause": 0.0
+   }
+  ],
+  "2": [
+   {
+    "text": "Picture a misty, soggy wetland in northeastern North America, centuries before supermarkets existed. The soil is acidic sand and peat moss. Most crops wouldn't last a week here.",
+    "speed": 1.02,
+    "pause": 0.35
+   },
+   {
+    "text": "Clinging low to the ground are thin, woody vines, dotted with tiny, hard red berries. These are wild American cranberries.",
+    "speed": 0.95,
+    "pause": 0.5
+   },
+   {
+    "text": "Long before European ships arrived, Indigenous nations like the Wampanoag and Algonquian peoples knew this berry well. One Algonquian name for it, ibimi, literally meant bitter berry. Nobody was snacking on them by the handful.",
+    "speed": 0.93,
+    "pause": 0.6
+   },
+   {
+    "text": "Instead, they turned that harsh sourness into a superpower.",
+    "speed": 0.96,
+    "pitch": 0.9,
+    "pause": 0.55
+   },
+   {
+    "text": "They pounded dried meat, melted fat, and crushed cranberries together into dense travel cakes called pemmican.",
+    "speed": 0.94,
+    "pause": 0.35
+   },
+   {
+    "text": "Why add berries to meat?",
+    "speed": 0.96,
+    "pitch": 0.8,
+    "pause": 0.65
+   },
+   {
+    "text": "Their natural acid helped keep the food from spoiling for months on long winter journeys. People also used the deep red juice as a dye, and in traditional remedies.",
+    "speed": 1.03,
+    "pause": 0.6
+   },
+   {
+    "text": "When survival's on the line, who cares if a berry tastes sweet?",
+    "speed": 0.95,
+    "pitch": -0.6,
+    "pause": 0.0
+   }
+  ],
+  "3": [
+   {
+    "text": "Walk past a cranberry bog in spring, and you'll spot pale pink blossoms curving downward on thin stems. When European settlers saw those flowers, they thought they looked like the head and neck of a sandhill crane. They called the fruit a crane-berry.",
+    "speed": 1.02,
+    "pause": 0.4
+   },
+   {
+    "text": "Over time, people got lazy and shortened it to cranberry.",
+    "speed": 1.04,
+    "pitch": 0.7,
+    "pause": 0.6
+   },
+   {
+    "text": "Now, you've probably heard the story that cranberry sauce was served at the first Thanksgiving in 1621. Historians treat that as a legend. There's no solid proof it was on the table.",
+    "speed": 0.95,
+    "pitch": -0.7,
+    "pause": 0.35
+   },
+   {
+    "text": "Sugar was rare and pricey back then, and unsweetened boiled cranberries are a rough way to celebrate anything.",
+    "speed": 1.01,
+    "pause": 0.65
+   },
+   {
+    "text": "Still, early American sailors found another use for them. Just like British ships carried limes, New England whalers packed barrels of cranberries for long voyages. They lasted for months at sea, and their vitamin C helped ward off scurvy.",
+    "speed": 1.0,
+    "pause": 0.55
+   },
+   {
+    "text": "Would you cross the Atlantic with a barrel of bitter bog berries as your snack?",
+    "speed": 0.95,
+    "pitch": 0.9,
+    "pause": 0.0
+   }
+  ],
+  "4": [
+   {
+    "text": "Take a sharp knife, and slice a fresh cranberry right down the middle. Inside, you won't find solid fruit.",
+    "speed": 0.95,
+    "pause": 0.55
+   },
+   {
+    "text": "You'll find four tiny, hollow air pockets.",
+    "speed": 0.89,
+    "pitch": 0.8,
+    "pause": 0.7
+   },
+   {
+    "text": "Those four little pockets explain one of the strangest sights in farming. First, let's clear up a big myth: cranberries don't grow underwater all year. They grow on low vines in layered sandy bogs.",
+    "speed": 1.04,
+    "pause": 0.35
+   },
+   {
+    "text": "Then, every autumn, farmers deliberately flood their own fields with about a foot and a half of water.",
+    "speed": 0.94,
+    "pitch": -0.7,
+    "pause": 0.5
+   },
+   {
+    "text": "Why would anyone drown their own harvest?",
+    "speed": 0.95,
+    "pitch": 1.0,
+    "pause": 0.7
+   },
+   {
+    "text": "Because machines with spinning paddles stir the water and knock the berries off the vines. Thanks to those four air pockets, millions of berries float straight to the surface like a bright red carpet. Farmers just corral them with floating booms and pump them into trucks.",
+    "speed": 1.04,
+    "pause": 0.5
+   },
+   {
+    "text": "Honestly, it's one of the smartest shortcuts in agriculture.",
+    "speed": 0.95,
+    "pitch": -0.5,
+    "pause": 0.0
+   }
+  ],
+  "5": [
+   {
+    "text": "Those same four air pockets give a healthy cranberry a second weird trick: it bounces like a tiny rubber ball.",
+    "speed": 0.94,
+    "pitch": 0.8,
+    "pause": 0.65
+   },
+   {
+    "text": "Legend says that in the 1880s, a New Jersey grower named John \"Peg-Leg\" Webb spilled a crate of cranberries down his barn stairs. The firm, fresh berries bounced all the way to the bottom. The bruised, mushy ones couldn't make it past the top steps.",
+    "speed": 1.0,
+    "pause": 0.4
+   },
+   {
+    "text": "Whether it really started with a clumsy spill or clever thinking, Webb built wooden bounce boards. Berries roll down a ramp toward a low barrier. Healthy ones leap right over it, while soft ones won't clear the jump.",
+    "speed": 1.04,
+    "pause": 0.6
+   },
+   {
+    "text": "Believe it or not, modern packing houses still sort cranberries by bounce today.",
+    "speed": 0.92,
+    "pitch": -0.6,
+    "pause": 0.55
+   },
+   {
+    "text": "Have you ever tested your groceries by dropping them on the floor?",
+    "speed": 0.98,
+    "pitch": 0.9,
+    "pause": 0.0
+   }
+  ],
+  "6": [
+   {
+    "text": "Step inside an American living room in the late 1800s. There's a fresh pine tree in the corner, a bowl of white popcorn, a bowl of red cranberries, and a needle and thread.",
+    "speed": 1.03,
+    "pause": 0.45
+   },
+   {
+    "text": "Why were people sewing swamp berries onto Christmas trees?",
+    "speed": 0.94,
+    "pitch": 0.9,
+    "pause": 0.7
+   },
+   {
+    "text": "In Victorian America, glass ornaments imported from Germany were expensive and shattered easily. Ordinary families looked around the kitchen for something festive that wouldn't cost a fortune.",
+    "speed": 1.01,
+    "pause": 0.35
+   },
+   {
+    "text": "Popcorn gave them snowy white. And cranberries were one of the only bright red fresh fruits still around in December. Their tough skins kept them firm for weeks in cool rooms.",
+    "speed": 0.95,
+    "pause": 0.55
+   },
+   {
+    "text": "Thread them together, and you got a bright red-and-white garland. Better yet, once Christmas was over, families hung the strings outside on bare branches to feed hungry winter birds.",
+    "speed": 1.02,
+    "pause": 0.5
+   },
+   {
+    "text": "Zero waste, zero plastic.",
+    "speed": 0.91,
+    "pitch": -0.7,
+    "pause": 0.65
+   },
+   {
+    "text": "Did your family ever string popcorn and cranberries together, or did you stick to tinsel?",
+    "speed": 0.97,
+    "pitch": 0.7,
+    "pause": 0.0
+   }
+  ],
+  "7": [
+   {
+    "text": "Decorating with cranberries was easy. Getting people to actually eat them was a much harder sell. For a long time, growers had a brutal business problem.",
+    "speed": 0.99,
+    "pause": 0.35
+   },
+   {
+    "text": "Cranberries were only harvested for a few short weeks in autumn. Bruised berries couldn't be sold fresh, and raw ones were way too tart for most kitchens to bother with.",
+    "speed": 1.04,
+    "pause": 0.5
+   },
+   {
+    "text": "Every year, mountains of fruit simply rotted.",
+    "speed": 0.91,
+    "pitch": -0.9,
+    "pause": 0.7
+   },
+   {
+    "text": "In 1912, a Massachusetts lawyer-turned-grower named Marcus Urann tried a simple fix. He boiled bruised cranberries with water and plenty of sugar, strained out the skins, and sealed the thick sauce inside tin cans.",
+    "speed": 0.97,
+    "pause": 0.3
+   },
+   {
+    "text": "Because cranberry skins are packed with natural pectin, the sauce cooled into a firm jelly you could slice with a knife.",
+    "speed": 0.94,
+    "pause": 0.6
+   },
+   {
+    "text": "Suddenly, cranberries weren't trapped in a six-week season anymore. Who knew leftover bruised berries could become a holiday icon?",
+    "speed": 0.98,
+    "pitch": 0.8,
+    "pause": 0.0
+   }
+  ],
+  "8": [
+   {
+    "text": "Open a can of jellied cranberry sauce, tip it upside down, and listen.",
+    "speed": 0.94,
+    "pause": 0.55
+   },
+   {
+    "text": "Shlurp. A glossy, dark-red cylinder slides onto the plate, still wearing the ridged rings of the tin can.",
+    "speed": 0.93,
+    "pitch": 0.7,
+    "pause": 0.45
+   },
+   {
+    "text": "Honestly, it's the only food on the table that keeps the exact shape of its packaging.",
+    "speed": 1.0,
+    "pause": 0.6
+   },
+   {
+    "text": "In 1930, Marcus Urann teamed up with two other growers, including New Jersey's Elizabeth Lee, who'd perfected her own sauce recipe. Together they formed the cooperative we now know as Ocean Spray. By the 1940s, canned cranberry sauce was sitting on holiday tables across America.",
+    "speed": 0.98,
+    "pause": 0.55
+   },
+   {
+    "text": "Be honest: do you slice right along the can ridges, or pretend you don't see them?",
+    "speed": 0.99,
+    "pitch": 0.8,
+    "pause": 0.75
+   },
+   {
+    "text": "Everything was booming... Until one Monday in 1959 nearly wiped the entire crop off the map.",
+    "speed": 0.9,
+    "pitch": -1.1,
+    "pause": 0.0
+   }
+  ],
+  "9": [
+   {
+    "text": "November 9, 1959. Just seventeen days before Thanksgiving.",
+    "speed": 0.9,
+    "pitch": -0.9,
+    "pause": 0.55
+   },
+   {
+    "text": "Reporters crowd into a Washington press room, and Arthur Flemming—the U.S. Secretary of Health, Education, and Welfare—drops a bombshell. A batch of cranberries from Washington and Oregon had tested positive for traces of a weedkiller called aminotriazole. In lab tests, heavy doses of that chemical had caused thyroid tumours in rats.",
+    "speed": 1.01,
+    "pause": 0.6
+   },
+   {
+    "text": "Almost the entire American crop was completely clean.",
+    "speed": 0.94,
+    "pitch": 0.9,
+    "pause": 0.7
+   },
+   {
+    "text": "The problem was, shoppers in a grocery aisle couldn't tell where their bag came from. Panic exploded overnight. Supermarkets swept cranberries off the shelves.",
+    "speed": 1.07,
+    "pause": 0.3
+   },
+   {
+    "text": "Restaurants crossed cranberry sauce off holiday menus. Growers called it Black Monday. A whole year's harvest sat unsold, costing farmers tens of millions of dollars.",
+    "speed": 0.97,
+    "pitch": -0.8,
+    "pause": 0.6
+   },
+   {
+    "text": "If the government warned you two weeks before Christmas, would you still put it on your plate?",
+    "speed": 0.96,
+    "pitch": 0.7,
+    "pause": 0.0
+   }
+  ],
+  "10": [
+   {
+    "text": "The 1959 panic got so loud that national politics jumped straight in. With a presidential race heating up, Vice President Richard Nixon ate four helpings of cranberry sauce in front of reporters. Senator John F. Kennedy drank cranberry juice on camera to calm the public.",
+    "speed": 1.03,
+    "pause": 0.45
+   },
+   {
+    "text": "Imagine a swamp berry turning into a presidential campaign stunt.",
+    "speed": 0.97,
+    "pitch": 0.9,
+    "pause": 0.65
+   },
+   {
+    "text": "Even with the publicity, the scare nearly bankrupted the industry. Yet that disaster forced growers to rethink everything. Relying on one fragile six-week holiday rush was way too risky.",
+    "speed": 0.96,
+    "pitch": -0.7,
+    "pause": 0.4
+   },
+   {
+    "text": "So Ocean Spray pushed hard into year-round products. First came sweetened cranberry juice cocktail—diluted and balanced so you could drink it without wincing. Decades later came sweetened dried cranberries for salads and trail mix.",
+    "speed": 1.03,
+    "pause": 0.6
+   },
+   {
+    "text": "The crisis that almost killed the cranberry? That's the exact reason you can buy it in July.",
+    "speed": 0.92,
+    "pitch": 0.8,
+    "pause": 0.55
+   },
+   {
+    "text": "Funny how a near-disaster can save a crop, isn't it?",
+    "speed": 0.96,
+    "pause": 0.0
+   }
+  ],
+  "11": [
+   {
+    "text": "Fast forward to 2020. A guy on a longboard glides down an Idaho highway at sunset. He takes a casual swig of cranberry juice straight from the bottle while Fleetwood Mac plays.",
+    "speed": 1.01,
+    "pause": 0.45
+   },
+   {
+    "text": "In twenty-three seconds, Nathan Apodaca introduced a centuries-old bog berry to a whole new generation—and sent cranberry juice flying off store shelves. Every autumn now, drone videos of bright red flooded bogs pull millions of views online.",
+    "speed": 1.04,
+    "pause": 0.35
+   },
+   {
+    "text": "Half the internet watches them, and wonders why farmers are drowning their own fields.",
+    "speed": 0.97,
+    "pause": 0.65
+   },
+   {
+    "text": "So if you pick up fresh cranberries this Christmas, how do you spot a good bag?",
+    "speed": 0.95,
+    "pitch": 0.8,
+    "pause": 0.6
+   },
+   {
+    "text": "Look for berries that are deep red, glossy, and firm—skip any soft or wrinkled ones. When you get home, try the farmer's test: drop one onto your kitchen counter.",
+    "speed": 0.96,
+    "pause": 0.55
+   },
+   {
+    "text": "If it bounces, it's fresh.",
+    "speed": 0.9,
+    "pitch": -0.7,
+    "pause": 0.0
+   }
+  ],
+  "12": [
+   {
+    "text": "Once you bring that bag home, cranberries are surprisingly easy to keep. They'll last for weeks in your fridge, or you can toss the whole bag straight into the freezer. They freeze better than almost any other fruit.",
+    "speed": 1.04,
+    "pause": 0.4
+   },
+   {
+    "text": "If you've only ever had canned jelly, try making a quick fresh batch. Simmer a cup of berries with orange juice and a few spoonfuls of sugar for ten minutes. Listen for the tiny pops as the skins burst open, and turn glossy and thick.",
+    "speed": 0.94,
+    "pause": 0.55
+   },
+   {
+    "text": "Remember that first raw bite that made your whole face scrunch up? Behind that stubbornly sour berry sits Native survival food, bouncing ramps, Victorian trees, a tin can, and a nationwide panic.",
+    "speed": 1.01,
+    "pause": 0.65
+   },
+   {
+    "text": "Next time the dish comes around, take a quick sniff before you take a bite—bright, sharp, and just tart enough beneath the sweet.",
+    "speed": 0.91,
+    "pause": 0.6
+   },
+   {
+    "text": "Not bad for a berry from a swamp.",
+    "speed": 0.9,
+    "pitch": -0.8,
+    "pause": 0.7
+   },
+   {
+    "text": "So on your Christmas table, are you team canned jelly with the ridges, or team homemade? Tell me in the comments.",
+    "speed": 0.98,
+    "pitch": 0.8,
+    "pause": 0.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,391 @@
+{
+  "script": "script.md",
+  "parts": [
+    {
+      "num": 1,
+      "title": "The Banana That Helped Overthrow a President",
+      "voice": "part 1.m4a",
+      "duration": 56.253833,
+      "scenes": [
+        {
+          "id": "p01_s01",
+          "start": 0.0,
+          "end": 17.25,
+          "text": "In nineteen fifty-two, Guatemala's elected president challenged the interests of one of the world's most powerful banana companies. Two years later, a CIA-backed coup forced him from office. The company was United Fruit. It controlled enormous areas of farmland, railways, ports, and ships across Central America."
+        },
+        {
+          "id": "p01_s02",
+          "start": 17.25,
+          "end": 31.037,
+          "text": "But how had a fruit company become powerful enough to influence the politics of entire countries? United Fruit had built an empire around a fruit that spoiled quickly."
+        },
+        {
+          "id": "p01_s03",
+          "start": 31.037,
+          "end": 41.667,
+          "text": "Whoever controlled the railways, ports, ships, and shipping schedules controlled access to the market. And that gave the company something far more valuable than bananas:"
+        },
+        {
+          "id": "p01_s04",
+          "start": 41.667,
+          "end": 56.254,
+          "text": "economic influence over entire nations. A banana company had become part of an international political crisis. And the surprising part? It all started with a fruit that ancient farmers had to practically reinvent."
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "title": "The Fruit That Humans Had to Reinvent",
+      "voice": "part 2.m4a",
+      "duration": 84.074667,
+      "scenes": [
+        {
+          "id": "p02_s01",
+          "start": 0.0,
+          "end": 19.637,
+          "text": "To understand how, we have to go back thousands of years. Long before any company. Long before any railway. Wild bananas weren't the convenient snacks you know today. Their ancestors grew in Southeast Asia and New Guinea."
+        },
+        {
+          "id": "p02_s02",
+          "start": 19.637,
+          "end": 41.008,
+          "text": "Many had thick skins, relatively little edible flesh, and large, hard seeds that made eating them difficult. But some plants carried unusual genetic changes. Their fruits developed without fully formed seeds, producing soft flesh instead. Early farmers recognized something valuable. They selected plants with fewer seeds, more flesh, and better flavor."
+        },
+        {
+          "id": "p02_s03",
+          "start": 41.008,
+          "end": 63.263,
+          "text": "Over generations, they cultivated different banana species and their natural hybrids, creating varieties that were easier to eat and more useful as food. The modern banana is largely a human creation. There's another unusual detail. Most familiar dessert bananas are sterile or have very limited fertility. They don't reproduce reliably through ordinary seeds. Instead, farmers grow new plants from underground shoots."
+        },
+        {
+          "id": "p02_s04",
+          "start": 63.263,
+          "end": 84.075,
+          "text": "These shoots produce plants that are genetically very similar to the parent, although occasional mutations and other variations can still occur. The banana was becoming a crop shaped by human selection rather than ordinary reproduction. But a plant without seeds can't spread very far on its own. Someone had to carry it."
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "title": "The Fruit That Learned to Travel",
+      "voice": "part 3.m4a",
+      "duration": 53.724,
+      "scenes": [
+        {
+          "id": "p03_s01",
+          "start": 0.0,
+          "end": 14.646,
+          "text": "Bananas spread because people carried them. From Southeast Asia and the Pacific, cultivation moved westward through trade and migration, eventually reaching India and Africa. Different communities developed different kinds of bananas."
+        },
+        {
+          "id": "p03_s02",
+          "start": 14.646,
+          "end": 28.311,
+          "text": "Some were sweet enough to eat fresh. Others were starchy cooking bananas, harvested green and prepared like potatoes. In many tropical societies, bananas and plantains became dependable everyday foods."
+        },
+        {
+          "id": "p03_s03",
+          "start": 28.311,
+          "end": 37.578,
+          "text": "Then Portuguese traders and colonial networks carried bananas across the Atlantic to the Caribbean and tropical America. One fruit family had become an entire collection of foods."
+        },
+        {
+          "id": "p03_s04",
+          "start": 37.578,
+          "end": 53.724,
+          "text": "But the international business that followed depended on something far less romantic: getting fruit to distant customers before it spoiled. And the man who would solve that problem wasn't a farmer. He was a railway builder."
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "title": "The Railway That Built an Empire",
+      "voice": "part 4.m4a",
+      "duration": 73.457333,
+      "scenes": [
+        {
+          "id": "p04_s01",
+          "start": 0.0,
+          "end": 18.538,
+          "text": "In the late nineteenth century, Minor Keith arrived in Costa Rica with an ambitious railway project. He wanted to connect the country's interior to its Caribbean coast. The railway would make it easier to move people, goods, and exports. But building it was enormously difficult."
+        },
+        {
+          "id": "p04_s02",
+          "start": 18.538,
+          "end": 37.486,
+          "text": "Tropical conditions, financial problems, disease, and the demands of construction made the project expensive. Workers faced dangerous conditions, and Keith's finances became increasingly strained. The Costa Rican government also struggled with its debts. Keith eventually received extensive land concessions and other benefits in exchange for his railway work."
+        },
+        {
+          "id": "p04_s03",
+          "start": 37.486,
+          "end": 56.56,
+          "text": "Those concessions provided land for an unexpected business opportunity. Bananas could be planted alongside the railway. The trains could carry the harvest directly to Caribbean ports, connecting plantations with international markets. The land provided the growing space."
+        },
+        {
+          "id": "p04_s04",
+          "start": 56.56,
+          "end": 73.457,
+          "text": "The railway provided access to the world. Keith had found a way to turn a struggling infrastructure project into the foundation of a major fruit business. And that business was about to become something much bigger."
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "title": "The Company That Controlled the Journey",
+      "voice": "part 5.m4a",
+      "duration": 107.864,
+      "scenes": [
+        {
+          "id": "p05_s01",
+          "start": 0.0,
+          "end": 13.668,
+          "text": "In eighteen ninety-nine, the United Fruit Company was formed through the merger of major banana interests. It wasn't simply another plantation business."
+        },
+        {
+          "id": "p05_s02",
+          "start": 13.668,
+          "end": 26.487,
+          "text": "It brought together land, railways, ports, shipping operations, and distribution networks across the Caribbean and Central America. And bananas made this integrated system especially valuable. Commercial export bananas are generally harvested green, not ripe."
+        },
+        {
+          "id": "p05_s03",
+          "start": 26.487,
+          "end": 42.3,
+          "text": "This gives companies time to transport them before they become too soft. Through controlled transportation, refrigeration, and artificial ripening, companies could deliver a highly perishable fruit to customers thousands of miles away. United Fruit understood this."
+        },
+        {
+          "id": "p05_s04",
+          "start": 42.3,
+          "end": 55.043,
+          "text": "It could influence not only where bananas were grown, but also how they reached international markets. The company acquired vast areas of land, operated important transport infrastructure, and helped shape local economies."
+        },
+        {
+          "id": "p05_s05",
+          "start": 55.043,
+          "end": 68.694,
+          "text": "It also provided employment and infrastructure in communities where public services were limited. But the balance of power wasn't equal. When one company controlled so many essential connections, local farmers and governments had limited room to negotiate."
+        },
+        {
+          "id": "p05_s06",
+          "start": 68.694,
+          "end": 80.816,
+          "text": "American writer O. Henry used the expression banana republic in his nineteen-oh-one short story *The Admiral*, which was later included in his nineteen-oh-four book *Cabbages and Kings*."
+        },
+        {
+          "id": "p05_s07",
+          "start": 80.816,
+          "end": 94.446,
+          "text": "The stories drew inspiration from Honduras and its dependence on foreign business interests. The business wasn't just selling bananas. It was controlling the route from the plantation to the customer."
+        },
+        {
+          "id": "p05_s08",
+          "start": 94.446,
+          "end": 107.864,
+          "text": "But every empire has a cost. And in this one, much of that cost was paid by the people who picked the fruit."
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "title": "The Workers Who Paid for Cheap Bananas",
+      "voice": "part 6.m4a",
+      "duration": 79.132,
+      "scenes": [
+        {
+          "id": "p06_s01",
+          "start": 0.0,
+          "end": 18.757,
+          "text": "Behind those affordable bananas were workers whose lives depended on the plantation system. In Colombia's Magdalena region, plantation workers faced low wages, insecure employment, and difficult living conditions. They weren't asking for extraordinary privileges."
+        },
+        {
+          "id": "p06_s02",
+          "start": 18.757,
+          "end": 38.629,
+          "text": "In nineteen twenty-eight, their demands included compensation for workplace accidents, hygienic housing, paid rest days, better hospital services, and higher wages for the lowest-paid workers. They also wanted something particularly important: an end to payment through company credit vouchers. Instead of receiving money they could freely spend, some workers depended on company stores and credit arrangements."
+        },
+        {
+          "id": "p06_s03",
+          "start": 38.629,
+          "end": 59.063,
+          "text": "They wanted regular cash payments and direct employment contracts. Their strike threatened the movement of bananas through the region. The government sent soldiers into the area. At Ciénaga, troops opened fire on a gathering of strikers. The event became known as the Banana Massacre."
+        },
+        {
+          "id": "p06_s04",
+          "start": 59.063,
+          "end": 79.132,
+          "text": "The exact death toll remains disputed. The workers had demanded basic rights. The response became one of the darkest chapters in the history of the banana industry. In Colombia, the challenge had come from workers. Twenty-four years later, in Guatemala, it would come from a government."
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "title": "The Land That Started an International Conflict",
+      "voice": "part 7.m4a",
+      "duration": 79.1025,
+      "scenes": [
+        {
+          "id": "p07_s01",
+          "start": 0.0,
+          "end": 20.341,
+          "text": "In Guatemala, United Fruit faced a different challenge. It owned enormous areas of agricultural land, much of which wasn't being cultivated. In nineteen fifty-two, President Jacobo Árbenz introduced Decree Nine Hundred, an agrarian reform program designed to redistribute unused portions of large estates."
+        },
+        {
+          "id": "p07_s02",
+          "start": 20.341,
+          "end": 40.647,
+          "text": "The scale of the proposed reform was remarkable. According to historical US government estimates, if the law were fully implemented, around one thousand seven hundred and ten agricultural holdings would be affected. Together, these properties represented more than half of Guatemala's privately held agricultural acreage."
+        },
+        {
+          "id": "p07_s03",
+          "start": 40.647,
+          "end": 60.15,
+          "text": "Landowners would receive twenty-five-year bonds paying three percent interest, with compensation calculated using the land values they had declared for tax purposes. United Fruit had previously attempted to have some of its land revalued. But the government calculated compensation using the declared tax values rather than the much higher values the company later claimed."
+        },
+        {
+          "id": "p07_s04",
+          "start": 60.15,
+          "end": 79.103,
+          "text": "The dispute over land valuation became one of the central conflicts between United Fruit and the Guatemalan government. The company saw the reform as a serious financial threat and began fighting it. And it wouldn't be fighting alone."
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "title": "The CIA Coup That Changed Guatemala",
+      "voice": "part 8.m4a",
+      "duration": 103.832167,
+      "scenes": [
+        {
+          "id": "p08_s01",
+          "start": 0.0,
+          "end": 12.074,
+          "text": "United Fruit's conflict with Guatemala quickly became part of a much larger political struggle. The company lobbied American officials, presented the land reform as a threat to its interests, and helped promote concerns about communist influence."
+        },
+        {
+          "id": "p08_s02",
+          "start": 12.074,
+          "end": 26.601,
+          "text": "Washington was already deeply suspicious of Guatemala's political direction during the Cold War. President Árbenz had allowed communists to participate in political life."
+        },
+        {
+          "id": "p08_s03",
+          "start": 26.601,
+          "end": 38.101,
+          "text": "His government also supported organized labor and challenged the power of traditional landowners. United Fruit's interests and American anti-communist policy began to overlap."
+        },
+        {
+          "id": "p08_s04",
+          "start": 38.101,
+          "end": 51.703,
+          "text": "The CIA organized Operation PBSUCCESS, supporting an opposition force and a wider campaign of propaganda and psychological pressure. On June twenty-seventh, nineteen fifty-four, Árbenz resigned. But United Fruit alone didn't cause the coup."
+        },
+        {
+          "id": "p08_s05",
+          "start": 51.703,
+          "end": 67.209,
+          "text": "The intervention involved American strategic calculations, domestic political opposition, military pressure, and corporate lobbying. The consequences lasted far beyond the company's land dispute. The land reform was reversed."
+        },
+        {
+          "id": "p08_s06",
+          "start": 67.209,
+          "end": 80.43,
+          "text": "Guatemala entered a prolonged period of political instability and repression, helping set the stage for decades of violence and civil war. The expression banana republic now had another powerful example behind it:"
+        },
+        {
+          "id": "p08_s07",
+          "start": 80.43,
+          "end": 103.832,
+          "text": "a country where foreign commercial interests and outside political intervention could help shape national decisions. So far, this has been a story about power: companies, governments, and armies. But the most serious threat the banana industry would ever face didn't come from any of them. It came from the soil."
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "title": "The Banana the World Almost Lost",
+      "voice": "part 9.m4a",
+      "duration": 156.000833,
+      "scenes": [
+        {
+          "id": "p09_s01",
+          "start": 0.0,
+          "end": 20.877,
+          "text": "The same industrial system that made bananas affordable also created a biological weakness. International exporters needed fruit that looked consistent, ripened predictably, and survived long journeys. Over time, commercial production became heavily dependent on a small number of varieties. Before the nineteen fifties, the star of international banana exports was Gros Michel."
+        },
+        {
+          "id": "p09_s02",
+          "start": 20.877,
+          "end": 39.633,
+          "text": "It was famous for its rich flavor and became the foundation of a huge export industry. But it had a serious weakness. Panama disease, caused by a soil-dwelling fungus, attacked the plant through its roots and eventually killed it."
+        },
+        {
+          "id": "p09_s03",
+          "start": 39.633,
+          "end": 58.656,
+          "text": "Once infected, plantation soil could remain unsuitable for growing susceptible bananas for many years. Plantations across the American tropics suffered enormous damage. During the nineteen fifties and sixties, the industry gradually shifted from Gros Michel to another variety. That replacement was Cavendish."
+        },
+        {
+          "id": "p09_s04",
+          "start": 58.656,
+          "end": 79.894,
+          "text": "Gros Michel disappeared from mainstream international exports, but it didn't become extinct. It continued to exist and is still grown in some parts of the world. Changing bananas also meant changing the entire supply chain. Cavendish was more susceptible to bruising, so companies increasingly relied on cardboard boxes to protect the fruit."
+        },
+        {
+          "id": "p09_s05",
+          "start": 79.894,
+          "end": 100.555,
+          "text": "Refrigeration, transportation systems, packaging, and artificial ripening also had to adapt to the new variety. Cavendish wasn't the same banana, but it could be grown commercially and transported over long distances. And the industry returned to a familiar problem. Most commercial Cavendish plants are genetically very similar because they're propagated through shoots rather than ordinary seeds."
+        },
+        {
+          "id": "p09_s06",
+          "start": 100.555,
+          "end": 121.408,
+          "text": "That means a disease capable of attacking one plant can threaten entire plantations. Today, Tropical Race Four, or TR4, is a serious threat to Cavendish production. It's a different form of Panama disease from the strain that devastated Gros Michel."
+        },
+        {
+          "id": "p09_s07",
+          "start": 121.408,
+          "end": 137.752,
+          "text": "Cavendish accounts for just under half of global banana production, with an estimated annual production volume of around fifty million tonnes. This doesn't mean all bananas are heading toward extinction. More than a thousand banana varieties exist worldwide, with much greater genetic diversity than the commercial export industry suggests."
+        },
+        {
+          "id": "p09_s08",
+          "start": 137.752,
+          "end": 156.001,
+          "text": "But the industry had built its success around uniformity. Now that same uniformity makes its most familiar variety vulnerable. So, what does all of this mean for the banana sitting in your kitchen?"
+        }
+      ]
+    },
+    {
+      "num": 10,
+      "title": "The Real Cost of an Ordinary Banana",
+      "voice": "part 10.m4a",
+      "duration": 66.215,
+      "scenes": [
+        {
+          "id": "p10_s01",
+          "start": 0.0,
+          "end": 16.53,
+          "text": "We started with a coup in Guatemala. We've followed the banana through ancient farms, railways, plantations, and diseased soil. Now, think about how cheap a banana is today. You can find one in supermarkets thousands of miles from where it was grown. That low price depends on an extraordinary system:"
+        },
+        {
+          "id": "p10_s02",
+          "start": 16.53,
+          "end": 33.382,
+          "text": "plantations, refrigerated shipping, railways, international trade, and companies capable of moving enormous quantities of fruit across oceans. That system also concentrated economic and political power, changed the lives of plantation workers, and encouraged the industry to depend on genetically similar plants."
+        },
+        {
+          "id": "p10_s03",
+          "start": 33.382,
+          "end": 49.085,
+          "text": "Now, a different form of the same disease that once transformed the export industry threatens its most familiar variety. The banana became cheap because the world learned how to control its journey."
+        },
+        {
+          "id": "p10_s04",
+          "start": 49.085,
+          "end": 66.215,
+          "text": "But controlling the journey never meant controlling nature. The next time you peel one, remember that its story is much bigger than the fruit. What other everyday fruit hides an extraordinary history? Tell us in the comments."
+        }
+      ]
+    }
+  ]
+}

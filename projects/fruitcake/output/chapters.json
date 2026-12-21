@@ -1,0 +1,73 @@
+{
+  "style": {
+    "font": "Georgia Bold",
+    "color": "#b9b9b9",
+    "size": 110,
+    "blur": 14,
+    "darkness": 0.28
+  },
+  "opening": {
+    "parts": [
+      1
+    ],
+    "title": "Fruitcake",
+    "subtitle": "The 2,000-Year Journey",
+    "background": "pics/p01_s01.jpg"
+  },
+  "chapters": [
+    {
+      "title": "The Roman Roots",
+      "parts": [
+        2,
+        3
+      ],
+      "background": "pics/p02_s01_5.jpg",
+      "intro": "The Roman Roots. Long before Christmas cake, Roman travelers knew the value of fruit that kept.",
+      "why": "Roman travel provisions and preserved ingredients, after the opening's question."
+    },
+    {
+      "title": "Sugar and Status",
+      "parts": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "background": "pics/p05_s04.jpg",
+      "intro": "Sugar and Status. Imported fruit once signaled wealth, and sugar gave cooks a new way to make it last.",
+      "why": "Medieval luxury imports, the expanding sugar trade, English plum pottage, and candied peel show how ingredients reshaped festive cooking."
+    },
+    {
+      "title": "A Christmas Staple",
+      "parts": [
+        8,
+        9
+      ],
+      "background": "pics/p09_s04.jpg",
+      "intro": "A Christmas Staple. How did a cake that crossed oceans find a home on the Victorian Christmas table?",
+      "why": "Migration gave fruitcake regional forms, while Victorian celebrations cemented its place on the British Christmas table."
+    },
+    {
+      "title": "A Cake Built to Last",
+      "parts": [
+        10,
+        11
+      ],
+      "background": "pics/p11_s01_2.jpg",
+      "intro": "A Cake Built to Last. Why would a baker spend weeks giving a cake sips of brandy?",
+      "why": "The science of preservation explains why fruitcake keeps, and feeding it explains what time does to its flavor."
+    },
+    {
+      "title": "More Than a Punchline",
+      "parts": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "background": "pics/p15_s03_2.jpg",
+      "intro": "More Than a Punchline. What keeps people baking a cake that others would rather give away?",
+      "why": "The unwanted-gift joke gives way to distinct festive traditions and a better slice, bringing the story back to the opening."
+    }
+  ]
+}

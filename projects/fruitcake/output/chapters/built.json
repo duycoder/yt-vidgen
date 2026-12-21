@@ -1,0 +1,92 @@
+{
+  "source": "30b29b5ed54ab069551eb0554d2d8c02",
+  "chapters": [
+    {
+      "num": 1,
+      "title": "The Roman Roots",
+      "intro": "The Roman Roots. Long before Christmas cake, Roman travelers knew the value of fruit that kept.",
+      "parts": [
+        2,
+        3
+      ],
+      "card": "output/chapters/ch_01.png",
+      "voice": "output/chapters/ch_01.m4a",
+      "voice_secs": 6.403,
+      "secs": 7.803
+    },
+    {
+      "num": 2,
+      "title": "Sugar and Status",
+      "intro": "Sugar and Status. Imported fruit once signaled wealth, and sugar gave cooks a new way to make it last.",
+      "parts": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "card": "output/chapters/ch_02.png",
+      "voice": "output/chapters/ch_02.m4a",
+      "voice_secs": 7.15,
+      "secs": 8.55
+    },
+    {
+      "num": 3,
+      "title": "A Christmas Staple",
+      "intro": "A Christmas Staple. How did a cake that crossed oceans find a home on the Victorian Christmas table?",
+      "parts": [
+        8,
+        9
+      ],
+      "card": "output/chapters/ch_03.png",
+      "voice": "output/chapters/ch_03.m4a",
+      "voice_secs": 6.83,
+      "secs": 8.23
+    },
+    {
+      "num": 4,
+      "title": "A Cake Built to Last",
+      "intro": "A Cake Built to Last. Why would a baker spend weeks giving a cake sips of brandy?",
+      "parts": [
+        10,
+        11
+      ],
+      "card": "output/chapters/ch_04.png",
+      "voice": "output/chapters/ch_04.m4a",
+      "voice_secs": 5.721,
+      "secs": 7.121
+    },
+    {
+      "num": 5,
+      "title": "More Than a Punchline",
+      "intro": "More Than a Punchline. What keeps people baking a cake that others would rather give away?",
+      "parts": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "card": "output/chapters/ch_05.png",
+      "voice": "output/chapters/ch_05.m4a",
+      "voice_secs": 5.806,
+      "secs": 7.206
+    }
+  ],
+  "intros": {
+    "1": "The Roman Roots. Long before Christmas cake, Roman travelers knew the value of fruit that kept.",
+    "2": "Sugar and Status. Imported fruit once signaled wealth, and sugar gave cooks a new way to make it last.",
+    "3": "A Christmas Staple. How did a cake that crossed oceans find a home on the Victorian Christmas table?",
+    "4": "A Cake Built to Last. Why would a baker spend weeks giving a cake sips of brandy?",
+    "5": "More Than a Punchline. What keeps people baking a cake that others would rather give away?"
+  },
+  "opening": {
+    "num": 0,
+    "title": "Fruitcake",
+    "subtitle": "The 2,000-Year Journey",
+    "parts": [
+      1
+    ],
+    "card": "output/chapters/ch_00.png",
+    "secs": 5.0,
+    "title_at": "start"
+  }
+}

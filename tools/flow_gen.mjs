@@ -42,11 +42,12 @@ try {
   }
   setPage(page);
   await page.bringToFront();
+  if (job.kind === 'open') done({ ok: true }); // just show the Flow window on the project
   fs.mkdirSync(job.out_dir, { recursive: true });
   const r = job.kind === 'video'
     ? await handleGenerateVideo({
       prompt: job.prompt, start_frame: job.start_frame, ratio: job.ratio || '16:9', duration: job.duration || 8,
-      quantity: 1, model: job.model || 'Veo 3.1 - Lite', auto_confirm: true, max_credits: job.max_credits || 10,
+      quantity: 1, model: job.model || 'Veo 3.1 - Lite', auto_confirm: !job.dry, // dry: set up, stop before Generate max_credits: job.max_credits || 10,
       output_folder: job.out_dir,
     })
     : await handleGenerateImage({
@@ -54,6 +55,7 @@ try {
       reference_images: job.references || [], auto_confirm: true, output_folder: job.out_dir,
     });
   const files = (r.files || (r.file ? [r.file] : [])).map(f => typeof f === 'string' ? f : (f.path || f.file)).filter(Boolean);
+  if (job.dry) done({ ok: true, dry: true, status: r.status, credits: r.credits, ui: r.ui_settings, screenshot: r.screenshot });
   done({ ok: files.length > 0, files, error: files.length ? null : JSON.stringify(r).slice(0, 400) });
 } catch (e) {
   done({ ok: false, code: e.code || null, error: String(e.message || e).slice(0, 500) });

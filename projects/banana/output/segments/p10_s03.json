@@ -1,0 +1,251 @@
+{
+  "sid": "p10_s03",
+  "site": "chatgpt",
+  "at": "2026-12-13 20:17",
+  "segments": [
+    {
+      "text": "Now, a different form of the same disease that once transformed the export industry threatens its most familiar variety.",
+      "title": "Mối đe dọa mới",
+      "desc": "Một nhà nghiên cứu nông nghiệp kiểm tra cây chuối Cavendish có lá vàng héo trong đồn điền nhiệt đới, minh họa mối đe dọa từ bệnh Panama Tropical Race 4.",
+      "queries": [
+        "banana disease",
+        "Cavendish banana",
+        "Panama disease"
+      ],
+      "query": "Tropical Race 4 Fusarium wilt Cavendish banana plantation scientist yellow leaves",
+      "short": "Cavendish banana disease",
+      "prompt": "A historically and scientifically accurate documentary photograph of a modern commercial banana plantation in the tropical growing regions of Southeast Asia, circa 2020s. Rows of genetically uniform Cavendish banana plants, with one visibly affected plant showing characteristic yellowing and drooping older leaves. A real agricultural researcher wearing practical modern field clothing carefully examines the affected plant. Dense tropical vegetation, humid atmosphere, natural overcast daylight, realistic plantation soil. Medium-wide documentary camera angle at human eye level, with the diseased Cavendish plant clearly dominating the foreground. The scene represents Fusarium wilt Tropical Race 4, the modern strain threatening the commercial Cavendish banana. No fictional scientific equipment or exaggerated disease symptoms.",
+      "cands": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Banana_Xanthomonas_Wilt.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/42/Banana_Xanthomonas_Wilt.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1772,
+          "height": 1793,
+          "title": "Banana Xanthomonas Wilt.webp",
+          "author": "Florence Uwamahoro, Anna Berlin, Helena Bylund, Charles Bucagu & Jonathan Yuen",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Banana_Xanthomonas_Wilt.webp",
+          "source": "wikimedia",
+          "fit": 0.816,
+          "q": "banana disease"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Banana_wilt_%281919%29_%2820166670479%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/16/Banana_wilt_%281919%29_%2820166670479%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 1512,
+          "height": 2298,
+          "title": "Banana wilt (1919) (20166670479).jpg",
+          "author": "Internet Archive Book Images",
+          "license": "No restrictions",
+          "page": "https://commons.wikimedia.org/wiki/File:Banana_wilt_(1919)_(20166670479).jpg",
+          "source": "wikimedia",
+          "fit": 0.656,
+          "q": "banana disease"
+        },
+        {
+          "url": "https://live.staticflickr.com/5225/5680832547_24f457b2ba_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/67178430-0f02-4dcd-b942-690d3b8e16db/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Banana freckle Pohnpei",
+          "author": "Plant pests and diseases",
+          "license": "CC CC0 1.0",
+          "page": "https://www.flickr.com/photos/62295966@N07/5680832547",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "banana disease"
+        },
+        {
+          "url": "https://live.staticflickr.com/5101/5681400202_831d9e59df_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/bf571acc-6cbc-429a-a484-97a7b391f386/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Banana single rows",
+          "author": "Plant pests and diseases",
+          "license": "CC CC0 1.0",
+          "page": "https://www.flickr.com/photos/62295966@N07/5681400202",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "banana disease"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Panama_disease_of_banana_-_vascular_decoloration_on_pseudostem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Panama_disease_of_banana_-_vascular_decoloration_on_pseudostem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 720,
+          "height": 540,
+          "title": "Panama disease of banana - vascular decoloration on pseudostem.jpg",
+          "author": "Liberato JR, Gasparotto L, Henderson J, Smith LJ, Daly AM & Shivas R. - PaDIL",
+          "license": "CC BY 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Panama_disease_of_banana_-_vascular_decoloration_on_pseudostem.jpg",
+          "source": "wikimedia",
+          "fit": 0.453,
+          "q": "banana disease"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Panama_disease_Banana_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Panama_disease_Banana_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 775,
+          "height": 1159,
+          "title": "Panama disease Banana 2.jpg",
+          "author": "Scot Nelson from Honolulu, Hawaii, USA",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Panama_disease_Banana_2.jpg",
+          "source": "wikimedia",
+          "fit": 0.384,
+          "q": "banana disease"
+        },
+        {
+          "url": "https://live.staticflickr.com/65535/51577215380_1db9f0bc60.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d197a638-c1d6-4df4-8870-a44b1f9c0a1b/thumb/",
+          "width": 468,
+          "height": 389,
+          "title": "Unidentified - banana disease",
+          "author": "Agricultural Information Systems and Market Access",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/188379525@N02/51577215380",
+          "source": "openverse",
+          "fit": 0.311,
+          "q": "banana disease"
+        },
+        {
+          "url": "https://live.staticflickr.com/65535/51576536328_a96713120a_m.jpg",
+          "thumb": "https://api.openverse.org/v1/images/0d51b8bf-9e0f-4abc-9f47-bd09a6ca0bfa/thumb/",
+          "width": 240,
+          "height": 217,
+          "title": "Unidentified - banana disease",
+          "author": "Agricultural Information Systems and Market Access",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/188379525@N02/51576536328",
+          "source": "openverse",
+          "fit": 0.256,
+          "q": "banana disease"
+        }
+      ],
+      "slot": "p10_s03",
+      "t0": 32.22,
+      "t1": 40.43
+    },
+    {
+      "text": "The banana became cheap because the world learned how to control its journey.",
+      "title": "Hành trình của chuối",
+      "desc": "Những thùng chuối xanh được công nhân xếp vào container lạnh tại cảng biển hiện đại trước khi vận chuyển bằng tàu hàng quốc tế.",
+      "queries": [
+        "banana container loading",
+        "refrigerated cargo ship",
+        "banana shipping"
+      ],
+      "query": "banana export refrigerated container cargo ship port workers",
+      "short": "Banana refrigerated shipping",
+      "prompt": "A historically accurate contemporary documentary photograph, circa 2020s, showing the modern global banana export industry at a major tropical seaport in Central America. Port workers wearing practical industrial work clothes, safety helmets and reflective vests carefully loading large standardized cardboard cartons of fresh green Cavendish bananas into an open refrigerated shipping container. The container is attached to a modern cargo transport system beside a large international container ship. Clearly visible refrigeration machinery and stacks of shipping containers establish the controlled cold-chain transportation process. Natural daylight, realistic industrial port environment, documentary photography, three-quarter side camera angle focused on the banana cartons entering the refrigerated container. No company logos or readable branding.",
+      "cands": [
+        {
+          "url": "https://live.staticflickr.com/65535/48755718196_067ee05514_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/5f9b550f-dfc6-4799-a516-d732df907d3a/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Birmingham Botanical Gardens: Heritage Open Day for Birmingham Heritage Week - Tropical House",
+          "author": "ell brown",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/39415781@N06/48755718196",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "banana container loading"
+        },
+        {
+          "url": "https://live.staticflickr.com/7143/6735115143_19bd5e3386_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/b762c1d0-c744-4735-b3e1-512f66a342cb/thumb/",
+          "width": 1024,
+          "height": 679,
+          "title": "are you eating fruits?",
+          "author": "Rakesh Rocky",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/22905496@N07/6735115143",
+          "source": "openverse",
+          "fit": 0.534,
+          "q": "banana container loading"
+        },
+        {
+          "url": "https://live.staticflickr.com/65535/50221719328_326b2e3a9c_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/b69bbd28-1115-4187-ba72-cc439d9f307d/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Caribbean Star Off loading Containers of Bananas @ Posrtsmouth 08/08/2020",
+          "author": "Rab .",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/58739232@N07/50221719328",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "banana container loading"
+        },
+        {
+          "url": "https://live.staticflickr.com/3410/3425846062_e9ab2b5505_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/27ee9468-1568-462e-980c-f1204b0e0672/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Banana Boat",
+          "author": "Umnak",
+          "license": "CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/11376383@N00/3425846062",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "banana container loading"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/2025-09-26_01_Refrigerated_cargo_shipl_ICE_-_IMO_8412699_-_Bergen%2C_Norway.jpg/1920px-2025-09-26_01_Refrigerated_cargo_shipl_ICE_-_IMO_8412699_-_Bergen%2C_Norway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/2025-09-26_01_Refrigerated_cargo_shipl_ICE_-_IMO_8412699_-_Bergen%2C_Norway.jpg/500px-2025-09-26_01_Refrigerated_cargo_shipl_ICE_-_IMO_8412699_-_Bergen%2C_Norway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5421,
+          "height": 3607,
+          "title": "2025-09-26 01 Refrigerated cargo shipl ICE - IMO 8412699 - Bergen, Norway.jpg",
+          "author": "Gordon Leggett",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:2025-09-26_01_Refrigerated_cargo_shipl_ICE_-_IMO_8412699_-_Bergen,_Norway.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "refrigerated cargo ship"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/2022-04-08_LADY_ROSEBAY_-_IMO_9412751%2C_Bellingham_WA_USA.jpg/1920px-2022-04-08_LADY_ROSEBAY_-_IMO_9412751%2C_Bellingham_WA_USA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/2022-04-08_LADY_ROSEBAY_-_IMO_9412751%2C_Bellingham_WA_USA.jpg/500px-2022-04-08_LADY_ROSEBAY_-_IMO_9412751%2C_Bellingham_WA_USA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5248,
+          "height": 3492,
+          "title": "2022-04-08 LADY ROSEBAY - IMO 9412751, Bellingham WA USA.jpg",
+          "author": "Gordon Leggett",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:2022-04-08_LADY_ROSEBAY_-_IMO_9412751,_Bellingham_WA_USA.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "refrigerated cargo ship"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Vladivostok_Refrigerated_Cargo_Ship_PLUTONAS_P8050532_2200.jpg/1920px-Vladivostok_Refrigerated_Cargo_Ship_PLUTONAS_P8050532_2200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Vladivostok_Refrigerated_Cargo_Ship_PLUTONAS_P8050532_2200.jpg/500px-Vladivostok_Refrigerated_Cargo_Ship_PLUTONAS_P8050532_2200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3574,
+          "height": 2200,
+          "title": "Vladivostok Refrigerated Cargo Ship PLUTONAS P8050532 2200.jpg",
+          "author": "Alexxx1979",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Vladivostok_Refrigerated_Cargo_Ship_PLUTONAS_P8050532_2200.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "refrigerated cargo ship"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Belomorye_IMO_7808334_refrigerated_cargo_ship.jpg/1920px-Belomorye_IMO_7808334_refrigerated_cargo_ship.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Belomorye_IMO_7808334_refrigerated_cargo_ship.jpg/500px-Belomorye_IMO_7808334_refrigerated_cargo_ship.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4928,
+          "height": 3280,
+          "title": "Belomorye IMO 7808334 refrigerated cargo ship.jpg",
+          "author": "Joost J. Bakker IJmuiden",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Belomorye_IMO_7808334_refrigerated_cargo_ship.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "refrigerated cargo ship"
+        }
+      ],
+      "slot": "p10_s03_2",
+      "t0": 40.43,
+      "t1": 47.03
+    }
+  ]
+}

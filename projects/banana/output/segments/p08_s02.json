@@ -1,0 +1,99 @@
+{
+  "sid": "p08_s02",
+  "site": "chatgpt",
+  "at": "2026-12-13 19:44",
+  "segments": [
+    {
+      "text": "President Árbenz had allowed communists to participate in political life.",
+      "title": "Cộng sản tham gia chính trị",
+      "desc": "Một cuộc họp chính trị tại Guatemala City đầu thập niên 1950 với các thành viên Đảng Lao động Guatemala và những người ủng hộ chính phủ Árbenz.",
+      "queries": [
+        "Guatemala communist meeting",
+        "Guatemala political rally",
+        "Guatemalan workers 1952"
+      ],
+      "query": "Guatemala communist party political meeting 1952",
+      "short": "Guatemala communist party",
+      "prompt": "A historically accurate documentary photograph of a political meeting involving members and supporters of the Guatemalan Party of Labour (Partido Guatemalteco del Trabajo) in Guatemala City, Guatemala, around 1952–1953. Guatemalan men in ordinary 1950s suits and workers in period-appropriate clothing gather inside a modest political meeting hall, listening to a speaker at the front. Authentic early Cold War Guatemala, realistic local architecture, natural indoor lighting, candid documentary photography, eye-level medium-wide camera angle. Do not depict President Árbenz unless using a verified historical photograph.",
+      "label": "Guatemala, 1952",
+      "sub": "Communists enter political life",
+      "cands": [
+        {
+          "url": "https://live.staticflickr.com/6066/6149430807_370571c2b6_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d71deee7-9823-4f27-9c9f-57d84389f17e/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Between the Lines",
+          "author": "elycefeliz",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/99175982@N00/6149430807",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Guatemala communist"
+        }
+      ],
+      "slot": "p08_s02",
+      "t0": 23.11,
+      "t1": 28.36
+    },
+    {
+      "text": "His government also supported organized labor and challenged the power of traditional landowners.",
+      "title": "Công nhân chống quyền lực địa chủ",
+      "desc": "Một cuộc tập hợp của công nhân và thành viên công đoàn Guatemala trong phong trào đòi quyền lợi lao động dưới chính phủ Árbenz.",
+      "queries": [
+        "Guatemala labor rally",
+        "Guatemala workers 1953",
+        "Guatemala land reform"
+      ],
+      "query": "Guatemalan organized labor workers land reform 1953",
+      "short": "Guatemala labor rally",
+      "prompt": "A historically accurate documentary photograph of an organized labor gathering in Guatemala during the presidency of Jacobo Árbenz, circa 1952–1954. Guatemalan agricultural workers, labor union members and ordinary working-class men wearing authentic early 1950s shirts, trousers and hats assemble outdoors in a public square. Their gathering represents the growing political influence of organized labor and the government's challenge to Guatemala's traditional landowning elite. Authentic Guatemalan urban surroundings, period-correct clothing and architecture, natural tropical daylight, candid documentary photography, eye-level wide shot, historically grounded atmosphere.",
+      "label": "",
+      "sub": "",
+      "cands": [
+        {
+          "url": "https://live.staticflickr.com/45/138817351_926849a166.jpg",
+          "thumb": "https://api.openverse.org/v1/images/a9c333f1-b689-4d6a-ba66-58f988c26593/thumb/",
+          "width": 500,
+          "height": 375,
+          "title": "Pro-Immigrant Rally, Labor Day 2006.",
+          "author": "La Shola y EL Gringo?",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/21406103@N00/138817351",
+          "source": "openverse",
+          "fit": 0.4,
+          "q": "Guatemala labor rally"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Stamp_of_Manchukuo_-_1943_-_Colnect_365409_-_Production_Increase_Campaign.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/de/Stamp_of_Manchukuo_-_1943_-_Colnect_365409_-_Production_Increase_Campaign.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "width": 170,
+          "height": 203,
+          "title": "Stamp of Manchukuo - 1943 - Colnect 365409 - Production Increase Campaign.jpeg",
+          "author": "Post of Manchukuo",
+          "license": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Stamp_of_Manchukuo_-_1943_-_Colnect_365409_-_Production_Increase_Campaign.jpeg",
+          "source": "wikimedia",
+          "fit": 0.192,
+          "q": "Guatemala workers 1953"
+        },
+        {
+          "url": "https://live.staticflickr.com/6066/6149430807_370571c2b6_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/d71deee7-9823-4f27-9c9f-57d84389f17e/thumb/",
+          "width": 1024,
+          "height": 768,
+          "title": "Between the Lines",
+          "author": "elycefeliz",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/99175982@N00/6149430807",
+          "source": "openverse",
+          "fit": 0.558,
+          "q": "Guatemala land reform"
+        }
+      ],
+      "slot": "p08_s02_2",
+      "t0": 28.36,
+      "t1": 34.93
+    }
+  ]
+}

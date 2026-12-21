@@ -1,0 +1,52 @@
+{
+  "id": "01-did-you-know-why-british-plum-cake-had-no-plums",
+  "style": "did-you-know",
+  "title": "Why British Plum Cake Had No Plums",
+  "upload_title": "Why British Plum Cake Had ZERO Plums 🤯 #shorts",
+  "caption": "Traditional British plum cake often contained zero actual plums—and its medieval ancestor was a meaty stew! Here is how a bubbling pot of beef, grains, and raisins slowly became a holiday cake.\n\n▶ Watch the full story: [LONG VIDEO LINK]\n\n#Fruitcake #PlumCake #FoodHistory #DidYouKnow #Shorts",
+  "pinned_comment": "Would you try medieval plum pottage with beef and raisins? 🍲 Yes / 😅 No way\n▶ Watch the full story: [LONG VIDEO LINK]",
+  "idea": "Why British Plum Cake Had No Plums — In older British cooking, 'plum' referred to raisins and dried fruits, and early medieval plum pottage even began as a savoury stew with meat, grains, dried fruit, and spices.",
+  "hook": "Cut open a traditional British plum cake and you will not find a single plum inside.",
+  "seconds": 40,
+  "voice": "bf_alice",
+  "speed": 1.03,
+  "voice_name": "bf_alice",
+  "created": "2026-12-20 17:39",
+  "scenes": [
+    {
+      "voice": "Cut open a traditional British plum cake, and you won't find a single plum inside.",
+      "text": "PLUM CAKE WITH ZERO PLUMS?!",
+      "visual": "Medieval English cook slicing a dark plum cake filled with raisins beside an untouched fresh purple plum."
+    },
+    {
+      "voice": "In older British cooking, the word plum usually meant raisins and other dried fruits, not fresh plums at all.",
+      "text": "PLUM MEANT RAISINS!",
+      "visual": "Cook sliding fresh plums aside to reveal a heap of raisins and currants on an oak table."
+    },
+    {
+      "voice": "Even stranger, its medieval cousin wasn't a cake. English plum pottage simmered meat, grains, dried fruit, and spices in one pot.",
+      "text": "IT STARTED AS MEAT STEW",
+      "visual": "Iron cauldron bubbling over a hearth fire with beef, barley, raisins, and spices."
+    },
+    {
+      "voice": "Over the centuries, meat disappeared from some recipes while cooks added more flour, eggs, butter, and sugar.",
+      "text": "NO MEAT. MORE SUGAR.",
+      "visual": "Cook pushing aside raw beef, then cracking eggs into a bowl of flour, butter, dried fruit, and sugar."
+    },
+    {
+      "voice": "Slowly, thick festive porridge evolved into rich puddings and sliceable cakes packed with glistening candied fruit.",
+      "text": "FROM PORRIDGE TO CAKE",
+      "visual": "Boiled plum pudding beside a baked dark fruitcake, followed by glistening candied cherries and citrus peel."
+    },
+    {
+      "voice": "So the name stuck long after the stew was gone. Would you ever try medieval meat plum pottage? Full story on the channel.",
+      "text": "WOULD YOU TRY IT?",
+      "visual": "Village Christmas table of festive puddings and cakes, ending on the plum cake beside a fresh plum."
+    }
+  ],
+  "sources": [
+    "Long video script (texts/script.md), Part 06 — Medieval English plum pottage combined meat, grains, dried fruit, and spices.",
+    "Long video script (texts/script.md), Part 06 — Recipes gradually dropped meat and added flour, eggs, butter, and sugar, with no single universal moment of change.",
+    "Long video script (texts/script.md), Part 06 — In British cooking, 'plum' often referred to raisins and other dried fruits, so plum cake could contain no actual plums."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "project": "banana",
+  "episode": "The Banana Wars: How One Fruit Helped Destroy Central American Democracies",
+  "base_video": "output/video_codex_v2.mp4",
+  "reference_video": "output/video_antigravity_v2.mp4",
+  "output_video": "output/video_codex_v3.mp4",
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_seconds": 873.621333,
+    "video_frames": 26208,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "aac_packets_preserved": 40941
+  },
+  "timebase": "Zero-based frames. Range ends are exclusive. Times in seconds are rounded to three decimals.",
+  "changes_from_codex_v2": [
+    {
+      "part": 2,
+      "goal": "Clean up selection transitions",
+      "cuts": [
+        {"frame": 2776, "seconds": 92.533, "from": "p02_s02_2", "to": "p02_s02_3"},
+        {"frame": 2946, "seconds": 98.2, "from": "p02_s02_3", "to": "p02_s02_4"}
+      ],
+      "picture_replacement_ranges": [
+        {"start_frame": 2764, "end_frame": 2789},
+        {"start_frame": 2933, "end_frame": 2959}
+      ],
+      "decision": "Use a straight cut at each original transition midpoint. Retain the three source photos, their order, animated framing and graphics."
+    },
+    {
+      "part": 5,
+      "goal": "Show progression from plantation to port",
+      "start_frame": 9639,
+      "end_frame": 9757,
+      "start_seconds": 321.3,
+      "end_seconds": 325.233,
+      "asset": "pics/p04_s04_2.jpg",
+      "decision": "Cut from the original From Plantation to Port card to the existing historical Limón port image with ship and rail lines. Reframe in black and white with a 4.5% push-in. Return to the Land and transport shot after the old transition clears."
+    },
+    {
+      "part": 10,
+      "goal": "Build a four-shot supply-chain montage",
+      "sequence": [
+        {"asset": "pics/p10_s01.jpg", "text": "Packing line", "start_seconds_approx": 810.6, "end_frame": 24489},
+        {"asset": "pics/p09_s07_3.jpg", "text": "Aerial plantation", "start_frame": 24489, "end_frame": 24671, "start_seconds": 816.3, "end_seconds": 822.367},
+        {"asset": "pics/p09_s04_3.jpg", "text": "Refrigerated shipping", "start_frame": 24671, "end_frame": 24800, "start_seconds": 822.367, "end_seconds": 826.667},
+        {"asset": "pics/p10_s01_2.jpg", "text": "Rail freight and banana export", "start_frame": 24800, "end_frame": 24942, "start_seconds": 826.667, "end_seconds": 831.4}
+      ],
+      "decision": "Bring the refrigerated shipping shot in slightly earlier. Show packed freight and bananas staged by rail as the narration turns to trade volume. Resume the original export workers on the next sentence."
+    }
+  ],
+  "carried_forward_from_codex_v2": [
+    "Opening and Guatemala date cards at their source timing.",
+    "Central Valley → Limón title correction in Part 04.",
+    "The 1894 Jamaican transport and circa-1903 New Orleans archive replacements at 04:59.900–05:16.333.",
+    "The packing-to-plantation start of the final recap and the Cavendish shipping image in Part 09.",
+    "The disease sequence, spoken closing question and fade."
+  ],
+  "new_assets": []
+}

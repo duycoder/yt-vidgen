@@ -1,0 +1,118 @@
+{
+  "key": [
+    1.5,
+    [
+      "part 1.m4a",
+      1797264215.993612,
+      1286282
+    ],
+    [
+      "part 2.m4a",
+      1797264245.9045384,
+      2001711
+    ],
+    [
+      "part 3.m4a",
+      1797264265.074431,
+      1244636
+    ],
+    [
+      "part 4.m4a",
+      1797264288.9295208,
+      1693378
+    ],
+    [
+      "part 5.m4a",
+      1797264323.4421923,
+      2476666
+    ],
+    [
+      "part 6.m4a",
+      1797264350.7821264,
+      1875068
+    ],
+    [
+      "part 7.m4a",
+      1797264377.6431596,
+      1885118
+    ],
+    [
+      "part 8.m4a",
+      1797264413.0895605,
+      2473262
+    ],
+    [
+      "part 9.m4a",
+      1797264466.6814542,
+      3684084
+    ],
+    [
+      "part 10.m4a",
+      1797264490.180337,
+      1518859
+    ]
+  ],
+  "chapters": [
+    {
+      "num": 1,
+      "title": "The Banana That Helped Overthrow a President",
+      "start": 0.0,
+      "secs": 61.9
+    },
+    {
+      "num": 2,
+      "title": "The Fruit That Humans Had to Reinvent",
+      "start": 63.4,
+      "secs": 95.4
+    },
+    {
+      "num": 3,
+      "title": "The Fruit That Learned to Travel",
+      "start": 160.3,
+      "secs": 59.5
+    },
+    {
+      "num": 4,
+      "title": "The Railway That Built an Empire",
+      "start": 221.3,
+      "secs": 80.3
+    },
+    {
+      "num": 5,
+      "title": "The Company That Controlled the Journey",
+      "start": 303.1,
+      "secs": 115.8
+    },
+    {
+      "num": 6,
+      "title": "The Workers Who Paid for Cheap Bananas",
+      "start": 420.4,
+      "secs": 88.2
+    },
+    {
+      "num": 7,
+      "title": "The Land That Started an International Conflict",
+      "start": 510.1,
+      "secs": 87.0
+    },
+    {
+      "num": 8,
+      "title": "The CIA Coup That Changed Guatemala",
+      "start": 598.6,
+      "secs": 116.1
+    },
+    {
+      "num": 9,
+      "title": "The Banana the World Almost Lost",
+      "start": 716.2,
+      "secs": 171.2
+    },
+    {
+      "num": 10,
+      "title": "The Real Cost of an Ordinary Banana",
+      "start": 888.9,
+      "secs": 73.1
+    }
+  ],
+  "total": 962.0
+}

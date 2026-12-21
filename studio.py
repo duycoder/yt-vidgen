@@ -306,14 +306,19 @@ def ask_api(site, prompt, keys, log=print):
     return m.group(1) if m and len(m.group(1)) > 200 else text
 
 
+JOB_CANCEL = None  # set by the app: () -> True when the job running in this thread was asked to stop
+
+
 def ask(site, prompt, keys, log=print):
-    """Text answer from a web AI (browser) or an API, depending on `site`."""
+    """Text answer from a web AI (browser) or an API, depending on `site`. ■ Dừng works even when the caller passed
+    no _CANCEL: the app's job runner tells us (JOB_CANCEL) which job this thread belongs to."""
     if site in API_SITES:
         if not keys.get(API_SITES[site]):
             raise RuntimeError(f"cần {API_SITES[site]}")
         return ask_api(site, prompt, keys, log)
     import browser_ai
-    return browser_ai.ask(site, prompt, log=log, cancel=keys.get("_CANCEL"), **browser_ai.cfg(keys, site))
+    return browser_ai.ask(site, prompt, log=log, cancel=keys.get("_CANCEL") or JOB_CANCEL,
+                          **browser_ai.cfg(keys, site))
 
 
 SCENE_PROMPT = """You are the picture researcher for a YouTube history documentary: "{title}" (topic: {topic}).
@@ -401,6 +406,44 @@ For each segment give:
 Return ONLY one code block with a JSON array, no other text:
 ```json
 [{{"text": "...", "title": "...", "desc": "...", "queries": ["...", "..."], "query": "...", "short": "...", "prompt": "...", "label": "", "sub": ""}}]
+```"""
+
+
+STORYBOARD_PROMPT = """You are the picture editor for a YouTube history documentary: "{title}" (topic: {topic}).
+Every picture is drawn by an AI image generator (photorealistic film stills). Plan the pictures for Part {part}:
+"{part_title}". The narration of each scene is read while its pictures are on screen.
+
+(Before this part: "{prev}" / After it: "{next}")
+
+Scenes (id | seconds | words | narration):
+{scenes}
+
+STEP 1 - CAST AND SETS. Decide who and where this part shows. Give every recurring person ONE fixed, full description
+(age, hair, face, clothing and colours, e.g. "a medieval English cook, a woman with fair hair under a white linen wimple,
+dark blue wool gown and brown apron") and every recurring place ONE fixed description (room or landscape, key objects,
+light). Keep one main character per place; do not invent extra main people. Never show a real, named person (a king,
+a queen, a writer): show an unnamed family or scene of that period instead.
+
+STEP 2 - SPLIT. Split each scene into consecutive segments, one visual idea each, so the picture changes when the idea
+changes. Each segment must be on screen at least 3 seconds (use the scene's seconds/words to judge; about 8 words or
+more) and at most about 9 seconds. Glue a very short sentence ("Think about what was happening.") onto the segment next
+to it. Copy the narration words EXACTLY and in order, covering the whole scene with no gaps; never move words between
+scenes.
+
+STEP 3 - PROMPTS. For each segment write an English prompt for the image generator that shows exactly that idea:
+- whenever a cast member appears, include their FULL fixed description word for word; when only hands are shown,
+  write "the hands and <clothing colour> sleeves of <their description>";
+- whenever a set appears, include its FULL fixed description word for word, so the background stays the same;
+- consecutive pictures must clearly differ in framing (wide, medium, close-up, over the shoulder) and in action;
+- full context: period, place, people, objects, lighting; historically accurate; no modern objects in old scenes;
+- do NOT write art style, aspect ratio or "no text": the app adds them.
+Optional "label": on-screen English text, max 4 words, only when the segment names something worth reading (a place,
+a key term, a key date); optional "sub": second line, max 6 words. Leave both empty for most segments.
+{rules}
+
+Return ONLY one code block with a JSON array, one entry per scene, no other text:
+```json
+[{{"id": "p01_s01", "segments": [{{"text": "...", "prompt": "...", "label": "", "sub": ""}}]}}]
 ```"""
 
 

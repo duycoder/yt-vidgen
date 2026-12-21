@@ -1,0 +1,119 @@
+{
+  "project": "banana",
+  "episode": "The Banana Wars: How One Fruit Helped Destroy Central American Democracies",
+  "source_video": "output/video_antigravity_v2.mp4",
+  "output_video": "output/video_codex_v2.mp4",
+  "specs": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 1,
+    "duration_seconds": 873.621333,
+    "video_frames": 26208,
+    "voice_over_modified": false
+  },
+  "timebase": "Frame numbers are zero-based. Each end frame is exclusive. Seconds are rounded to three decimals.",
+  "default_action": "Retain the source picture and audio at their original timeline positions.",
+  "edits": [
+    {
+      "goal": 2,
+      "source_shot": "p05_s03",
+      "start_frame": 8997,
+      "end_frame": 9144,
+      "start_seconds": 299.9,
+      "end_seconds": 304.8,
+      "asset": "improve_codex/banana-wars-reedit/banana-transport-1894.png",
+      "visual": "Banana bunches carried by pack animal in Jamaica, 1894. Black-and-white crop with a 4.5% push-in.",
+      "text_shown": {
+        "text": "Harvested Green",
+        "start_frame": 9015,
+        "end_frame": 9144
+      },
+      "transition_in": "cut",
+      "reason": "Illustrates transport of green fruit and replaces the Baltic Performer image and its incoming dissolve."
+    },
+    {
+      "goal": 2,
+      "source_shot": "p05_s03_2",
+      "start_frame": 9144,
+      "end_frame": 9490,
+      "start_seconds": 304.8,
+      "end_seconds": 316.333,
+      "asset": "improve_codex/banana-wars-reedit/unloading-bananas-1903.jpg",
+      "visual": "Banana steamer and dockside railcar in New Orleans, circa 1903. Black-and-white crop with a 5.5% push-in.",
+      "transition_in": "cut",
+      "transition_out": "cut to the source shot labeled United Fruit / From Plantation to Port",
+      "reason": "Shows turn-of-the-century transport as the narration explains getting perishable fruit to distant markets. The range covers the original outgoing container dissolve."
+    },
+    {
+      "goal": 3,
+      "source_shot": "p10_s01",
+      "start_frame": 24489,
+      "end_frame": 24682,
+      "start_seconds": 816.3,
+      "end_seconds": 822.733,
+      "asset": "pics/p09_s07_3.jpg",
+      "visual": "Existing aerial banana plantation image with a 5.5% push-in.",
+      "transition_in": "cut",
+      "reason": "Move from the worker packing fruit to where the fruit is grown and the scale of the plantation system."
+    },
+    {
+      "goal": 3,
+      "source_shot": "p10_s01 and the outgoing dissolve into p10_s02",
+      "start_frame": 24682,
+      "end_frame": 24811,
+      "start_seconds": 822.733,
+      "end_seconds": 827.033,
+      "asset": "pics/p09_s04_3.jpg",
+      "visual": "Existing refrigerated container loading image with a 4.5% push-in.",
+      "transition_in": "cut",
+      "transition_out": "cut to the source historical banana export workers",
+      "reason": "The cut lands just before the narrator says refrigerated shipping. The original export-workers shot resumes as the narration turns to the companies moving fruit."
+    }
+  ],
+  "retained_sequences": [
+    {
+      "goal": 1,
+      "start_frame": 0,
+      "end_frame": 420,
+      "note": "Opening headlines, archival photography, both Guatemala date labels, and original timing."
+    },
+    {
+      "goal": 2,
+      "note": "The source Cavendish sequence already contains the Hapag-Lloyd reefer around 12:05."
+    },
+    {
+      "goal": 3,
+      "note": "The original packing shot leads into the montage. The archive export scene, disease discussion, closing question and fade continue at their source times."
+    }
+  ],
+  "new_assets": [
+    {
+      "file": "improve_codex/banana-wars-reedit/banana-transport-1894.png",
+      "title": "Transport of banana crop, Jamaica, 1894",
+      "credit": "The New England Magazine, from David Buffum's A New England Farmer in Jamaica",
+      "license": "Public domain (U.S.)",
+      "url": "https://commons.wikimedia.org/wiki/File:1894_banana_transport1_Jamaica.png"
+    },
+    {
+      "file": "improve_codex/banana-wars-reedit/unloading-bananas-1903.jpg",
+      "title": "New Orleans, LA. Unloading bananas, circa 1903",
+      "credit": "Detroit Publishing Co. / Library of Congress, Prints and Photographs Division, LC-D4-16345",
+      "license": "Public domain (U.S.)",
+      "url": "https://www.loc.gov/item/2016803156/",
+      "accessible_source": "https://blogs.loc.gov/inside_adams/2018/10/sam-the-banana-man/"
+    }
+  ],
+  "title_correction": {
+    "shot_id": "p04_s01_2",
+    "start_frame": 6095,
+    "end_frame": 6206,
+    "start_seconds": 203.167,
+    "end_seconds": 206.867,
+    "text": "Central Valley → Limón",
+    "reason": "Use a supported right arrow in the original lower-third."
+  }
+}

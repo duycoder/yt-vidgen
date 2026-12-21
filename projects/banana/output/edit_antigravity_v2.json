@@ -1,0 +1,236 @@
+{
+  "project": "banana",
+  "episode": "The Banana Wars: How One Fruit Helped Destroy Central American Democracies",
+  "output_video": "output/video_antigravity_v2.mp4",
+  "source_video": "output/video.mp4",
+  "specs": {
+    "resolution": "1920x1080",
+    "fps": 30,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 1,
+    "duration_seconds": 873.621354,
+    "source_duration_seconds": 873.621354,
+    "voice_over_modified": false
+  },
+  "new_assets": [
+    {
+      "id": "ng_sarawaket_png",
+      "file": "improve_antigravity/candidates/ng_sarawaket_png.jpg",
+      "title": "Landscape of Sarawaket Range in Papua New Guinea (c. March 1963)",
+      "author": "Sherwin John Carlquist (1930-2021)",
+      "source": "Wikimedia Commons / DPLA",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:(Landscape_of_Sarawaket_Range_in_Papua_New_Guinea)_-_DPLA_-_15195234b53ac0fee97b5c8c40035681.jpg",
+      "used_in": ["p01_s04_2"]
+    },
+    {
+      "id": "ne_110m_land",
+      "file": "improve_antigravity/ne_110m_land.geojson",
+      "title": "Natural Earth 1:110m Physical Vectors — Land",
+      "author": "Natural Earth contributors",
+      "source": "Natural Earth (GitHub mirror)",
+      "license": "Public domain",
+      "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "page": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+      "used_in": ["p03_s01", "p03_s01_2", "p03_s02_3"]
+    }
+  ],
+  "edits": [
+    {
+      "goal": 1,
+      "part": 1,
+      "shot_id": "p01_s04_2",
+      "global_start": "00:53.00",
+      "global_end": "01:02.40",
+      "local_start": 53.00,
+      "local_end": 62.40,
+      "toolkit_piece": "moving_photo_replacement_and_callout",
+      "asset": "ng_sarawaket_png (cropped 3.5% inward, gentle exposure lift, slow push-in 1.00x to 1.09x, 0.85s crossfade from p01_s04)",
+      "text_shown": {
+        "title": "New Guinea",
+        "subtitle": "Early banana cultivation",
+        "local_in": 54.25,
+        "local_out": 61.65
+      },
+      "reason": "Replaced unrelated archival photograph of Salvador Allende and armed men in suits with an authentic CC BY 4.0 1963 photograph of Papua New Guinea's Sarawaket Range tropical forest with wild banana foliage in the foreground."
+    },
+    {
+      "goal": 2,
+      "part": 3,
+      "shot_id": "p03_s01 / p03_s01_2 (map segment 1)",
+      "global_start": "02:25.10",
+      "global_end": "02:34.40",
+      "local_start": 2.80,
+      "local_end": 12.10,
+      "toolkit_piece": "animated_route_map_and_labels",
+      "asset": "improve_antigravity/maps/map_seg1.mp4 (Natural Earth 1:110m Public Domain base map)",
+      "text_shown": [
+        {"title": "Southeast Asia & Pacific", "subtitle": "", "local_in": 3.15, "local_out": 8.50},
+        {"title": "India", "subtitle": "", "local_in": 8.80, "local_out": 10.40},
+        {"title": "Africa", "subtitle": "", "local_in": 10.35, "local_out": 12.05}
+      ],
+      "reason": "Animated flat world map showing westward spread from New Guinea / Southeast Asia across the Indian Ocean to India and Africa, displaying one active location label at a time in the same Georgia Bold style as the Costa Rica 1870s card. Preserves p03_s01.jpg opening (02:22.30-02:25.10) and p03_s01_2.jpg farmer photo (02:34.40-02:37.50)."
+    },
+    {
+      "goal": 2,
+      "part": 3,
+      "shot_id": "p03_s02_3 (map segment 2)",
+      "global_start": "02:47.74",
+      "global_end": "02:58.10",
+      "local_start": 25.44,
+      "local_end": 35.80,
+      "toolkit_piece": "animated_route_map_and_labels",
+      "asset": "improve_antigravity/maps/map_seg2.mp4 (Natural Earth 1:110m Public Domain base map)",
+      "text_shown": [
+        {"title": "Atlantic Crossing", "subtitle": "Portuguese colonial networks", "local_in": 25.89, "local_out": 32.04},
+        {"title": "Caribbean", "subtitle": "", "local_in": 32.29, "local_out": 33.99},
+        {"title": "Tropical America", "subtitle": "", "local_in": 33.99, "local_out": 35.74}
+      ],
+      "reason": "Continues the same flat world map westward from West Africa across the Atlantic to the Caribbean and Tropical America (pointing directly into Central America), bridging naturally through the remaining archival port/food photos into the existing Costa Rica 1870s card at 03:15.80."
+    },
+    {
+      "goal": 3,
+      "part": 6,
+      "shot_id": "p06_s02",
+      "global_start": "06:39.60",
+      "global_end": "06:45.15",
+      "local_start": 20.30,
+      "local_end": 25.85,
+      "toolkit_piece": "text_label",
+      "asset": "existing archival photograph (output/parts/part_06.mp4)",
+      "text_shown": {
+        "title": "Colombia, 1928",
+        "subtitle": "Workers' demands",
+        "local_in": 20.30,
+        "local_out": 25.85
+      },
+      "reason": "Anchors the archival plantation sequence to Colombia, 1928 right as the narration introduces the workers' demands; positioned over lower dirt foreground so no faces are obscured."
+    },
+    {
+      "goal": 3,
+      "part": 6,
+      "shot_id": "p06_s02_2",
+      "global_start": "06:46.10",
+      "global_end": "06:57.30",
+      "local_start": 26.80,
+      "local_end": 38.00,
+      "toolkit_piece": "subtle_zoom",
+      "asset": "existing archival photograph (United Fruit Company Bodega, output/parts/part_06.mp4)",
+      "text_shown": null,
+      "reason": "Restrained 1.00x to 1.055x slow zoom across the 11.85s archival photograph for calm visual progression."
+    },
+    {
+      "goal": 3,
+      "part": 6,
+      "shot_id": "p06_s03_2",
+      "global_start": "07:09.40",
+      "global_end": "07:13.25",
+      "local_start": 50.10,
+      "local_end": 53.95,
+      "toolkit_piece": "text_label",
+      "asset": "existing archival photograph (output/parts/part_06.mp4)",
+      "text_shown": {
+        "title": "1928 Strike",
+        "subtitle": "Magdalena banana workers",
+        "local_in": 50.10,
+        "local_out": 53.95
+      },
+      "reason": "Appears precisely when the narration states 'Their strike threatened the movement of bananas through the region'; positioned over the lower banana bunches so all workers remain fully visible."
+    },
+    {
+      "goal": 3,
+      "part": 6,
+      "shot_id": "p06_s03_3",
+      "global_start": "07:13.70",
+      "global_end": "07:17.95",
+      "local_start": 54.40,
+      "local_end": 58.65,
+      "toolkit_piece": "subtle_zoom",
+      "asset": "existing archival photograph (output/parts/part_06.mp4)",
+      "text_shown": null,
+      "reason": "Restrained 1.00x to 1.05x slow zoom without extra text to keep the transition into soldiers and Cienaga serious and dignified."
+    },
+    {
+      "goal": 4,
+      "part": 7,
+      "shot_id": "p07_s01_3",
+      "global_start": "07:54.40",
+      "global_end": "08:00.05",
+      "local_start": 16.20,
+      "local_end": 21.85,
+      "toolkit_piece": "text_label",
+      "asset": "existing archival photograph (output/parts/part_07.mp4)",
+      "text_shown": {
+        "title": "Decree 900",
+        "subtitle": "Redistributing unused land",
+        "local_in": 16.20,
+        "local_out": 21.85
+      },
+      "reason": "Clarifies the core purpose of Decree 900 directly during the explanation of agrarian reform, complementing the preceding 'Decree 900 / Guatemala, 1952' card."
+    },
+    {
+      "goal": 4,
+      "part": 7,
+      "shot_id": "p07_s04_2",
+      "global_start": "08:51.10",
+      "global_end": "08:55.95",
+      "local_start": 72.90,
+      "local_end": 77.80,
+      "toolkit_piece": "text_label_and_subtle_zoom",
+      "asset": "existing archival photograph (output/parts/part_07.mp4)",
+      "text_shown": {
+        "title": "Land Valuation Dispute",
+        "subtitle": "Tax value vs. company claim",
+        "local_in": 73.10,
+        "local_out": 77.75
+      },
+      "reason": "Clarifies the central compensation dispute (declared tax value vs. United Fruit's higher claimed valuation) with a subtle 1.055x zoom; placed in lower-center so no faces are obscured."
+    },
+    {
+      "goal": 4,
+      "part": 7,
+      "shot_id": "p07_s04_3",
+      "global_start": "08:56.60",
+      "global_end": "09:01.75",
+      "local_start": 78.40,
+      "local_end": 83.55,
+      "toolkit_piece": "text_label",
+      "asset": "existing archival photograph (output/parts/part_07.mp4)",
+      "text_shown": {
+        "title": "Decree 900",
+        "subtitle": "Challenged by United Fruit",
+        "local_in": 78.40,
+        "local_out": 83.55
+      },
+      "reason": "Connects United Fruit's financial opposition back to Decree 900 without implying the company alone caused the subsequent coup; zero faces obscured."
+    },
+    {
+      "goal": 4,
+      "part": 8,
+      "shot_id": "p08_s03",
+      "global_start": "09:37.80",
+      "global_end": "09:43.50",
+      "local_start": 35.10,
+      "local_end": 40.80,
+      "toolkit_piece": "text_label_and_subtle_zoom",
+      "asset": "existing archival photograph (Guatemala City plaza, output/parts/part_08.mp4)",
+      "text_shown": {
+        "title": "Overlapping Interests",
+        "subtitle": "Corporate lobbying & Cold War policy",
+        "local_in": 35.35,
+        "local_out": 40.65
+      },
+      "reason": "Highlights both United Fruit's corporate lobbying and U.S. Cold War anti-communist policy right before the transition into Operation PBSUCCESS, preserving balanced historical framing with a subtle 1.055x push-in."
+    }
+  ],
+  "untouched_parts": [
+    {"part": 2, "global_range": "01:02.40-02:22.30", "reason": "Per brief: keep Part 02 cultivation and reproduction explanation as-is."},
+    {"part": 4, "global_range": "03:15.80-04:31.70", "reason": "Per brief: keep Part 04 railway construction and Costa Rica 1870s card as-is."},
+    {"part": 5, "global_range": "04:31.70-06:19.30", "reason": "Per brief: keep Part 05 United Fruit business model and banana republic explanation as-is."},
+    {"part": 9, "global_range": "10:43.80-13:30.60", "reason": "Per brief: keep Part 09 Panama disease and Cavendish history as-is."},
+    {"part": 10, "global_range": "13:30.60-14:33.62", "reason": "Per brief: keep Part 10 conclusion and closing question as-is; 10s end-screen tail awaits creator approval."}
+  ]
+}

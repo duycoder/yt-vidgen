@@ -1,0 +1,52 @@
+{
+  "tpl": "surprise-character",
+  "name": "Surprise Character",
+  "hook": "STORED FOR MONTHS",
+  "layers": [
+    {
+      "text": "STORED FOR",
+      "font": "Oswald",
+      "size": 130,
+      "x": 0.68,
+      "y": 0.4,
+      "color": "#ffffff",
+      "hi": "#ffd400",
+      "stroke": "#000000",
+      "sw": 7,
+      "shadow": 0.6,
+      "align": "center",
+      "weight": 700,
+      "italic": false,
+      "upper": true,
+      "maxw": 0.55
+    },
+    {
+      "text": "MONTHS",
+      "font": "Oswald",
+      "size": 76,
+      "x": 0.68,
+      "y": 0.62,
+      "color": "#ffffff",
+      "hi": "#ffd400",
+      "stroke": "#000000",
+      "sw": 6,
+      "shadow": 0.6,
+      "align": "center",
+      "weight": 600,
+      "italic": false,
+      "upper": true,
+      "maxw": 0.55
+    }
+  ],
+  "fx": {
+    "darken": "right",
+    "strength": 0.45,
+    "vignette": 0.25,
+    "band": null,
+    "divider": false
+  },
+  "side": "right",
+  "bg_prompt": "a photorealistic close-up of {topic}: several whole pieces and one cut open to show the inside, fresh leaves, rich natural colours, soft daylight, shallow depth of field; on the LEFT THIRD {character}, photorealistic, an unexpected figure next to the fruit, waist up",
+  "character": "a Roman legionary holding a dark Christmas fruitcake",
+  "bg": "/files/fruitcake/output/thumb_bg/ai_20261220_164858_2.jpg"
+}

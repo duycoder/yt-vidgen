@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c0830}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+<script src="../shared.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* The Banana Wars · Part 1 (Kurzgesagt Flat-Vector Edition) — "The Banana That Helped Overthrow a President"
+   Scenes: 1 Guatemala 1952 challenge & 1954 coup (a1 a2) · 2 United Fruit Central America empire (b1 b2 b3)
+   · 3 Perishable fruit & logistics bottleneck (c1 c2 c3) · 4 Economic influence & international crisis (d1 d2)
+   · 5 Surprising origin: ancient farmers reinventing wild bananas (d3 d4). */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+KZ.initDefs();
+
+const X = {
+  coup: 0,
+  empire: st('b1') - .25,
+  perish: st('c1') - .25,
+  crisis: st('d1') - .25,
+  origin: st('d3') - .25,
+  end: TIMING.total
+};
+
+// ============ 1 · GUATEMALA 1952 CHALLENGE & 1954 COUP (a1 a2) ============
+{
+  const S = T.scene('coup').show(X.coup, X.empire + .55, .3, .5);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 11, 75);
+  T.grp(bg, `<g transform="translate(1620 210)">${KZ.orb(82, '#ffc93b', '#ff7a3d')}</g>`);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#1e1754', '#2c2370', 790));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#352a85', '#171142', 855));
+
+  // Glowing Capitol dome center-left
+  const cap = prop(L, KZ.capitol(), { x: 640, y: 858, sc: .95 });
+  // President standing firmly in front of capitol
+  const pres = KZ.person(L, 'president', castOpts('president', { x: 560, y: 895, sc: .95, expr: 'neutral', aR: 95 }));
+  // Glowing banana empire crest + El Pulpo rising on right
+  const pulpo = KZ.octopus(L, 'pulpo', { x: 1380, y: 690, sc: .92 });
+  const tComp = at('a1', 'banana');
+  T.popIn(pulpo.s, tComp - .35, .55, 'sc', .92); fx(tComp - .2, 'whoosh', .7);
+
+  // Pill: GUATEMALA · 1952
+  const yrTag = prop(L, KZ.pill('GUATEMALA · 1952', '#2f8cff', '#fff', 36), { x: 560, y: 185, sc: 0 });
+  T.popIn(yrTag.s, st('a1') + .25, .45); fx(st('a1') + .25, 'pop');
+
+  // a2: 1954 CIA-backed coup
+  const tCoup = st('a2');
+  const agL = KZ.person(L, 'agentL', castOpts('agentL', { x: 2060, y: 900, sc: .92, flip: -1, expr: 'neutral', aL: 40 }));
+  const agR = KZ.person(L, 'agentR', castOpts('agentR', { x: 2240, y: 900, sc: .92, flip: -1, expr: 'neutral', aL: 35 }));
+  tw(agL.s, { x: 1020 }, tCoup + .1, 1.3, 'out');
+  tw(agR.s, { x: 1210 }, tCoup + .25, 1.3, 'out');
+  tw(pulpo.s, { x: 1520, y: 560, sc: .72 }, tCoup + .1, 1.1, 'io');
+  tw(pres.s, { x: 360, expr: 'worried', aL: 30, aR: 30 }, tCoup + .5, 1.2, 'io');
+  const coupTag = prop(L, KZ.heroTag('!', '1954 · CIA-BACKED COUP', '#ff3d6e', '#ffc93b', '#210d42', 38, -2), { x: 1180, y: 195, sc: 0 });
+  T.popIn(coupTag.s, at('a2', 'CIA') - .2, .45); fx(at('a2', 'CIA') - .1, 'impact', .8);
+  S.cam.z = 1.0; S.camTo({ x: 940, y: 525, z: 1.06 }, tCoup, 3.0, 'io');
+}
+
+// ============ 2 · UNITED FRUIT CENTRAL AMERICA EMPIRE (b1 b2 b3) ============
+{
+  const S = T.scene('empire').show(X.empire, X.perish + .55, .45, .5);
+  const bg = S.layer(.25);
+  KZ.backdrop(bg, 'teal', 22, 65);
+  T.grp(bg, KZ.mapCA());
+  const L = S.layer(1);
+
+  // b2: Four glowing satellite nodes around Central America (farmland, railways, ports, ships)
+  const nodes = [
+    { x: 520, y: 400, t: at('b2', 'farmland'), col: '#3cf2a0', lbl: 'FARMLAND', svg: `<g transform="translate(0 70) scale(.42)">${KZ.palmTree(310, true)}</g>` },
+    { x: 1440, y: 375, t: at('b2', 'railways'), col: '#ff3d6e', lbl: 'RAILWAYS', svg: `<g transform="translate(-14 30) scale(.34)">${KZ.train()}</g>` },
+    { x: 540, y: 745, t: at('b2', 'ports'), col: '#ff7a3d', lbl: 'PORTS', svg: `<g transform="translate(-26 70) scale(.38)">${KZ.crane()}</g>` },
+    { x: 1440, y: 745, t: at('b2', 'ships'), col: '#2f8cff', lbl: 'SHIPS', svg: `<g transform="translate(0 22) scale(.32)">${KZ.ship()}</g>` },
+  ];
+  // Draw dashed connectors BEHIND Pulpo
+  nodes.forEach(n => {
+    const ln = prop(L, `<line x1="960" y1="540" x2="${n.x}" y2="${n.y}" stroke="${n.col}" stroke-width="5" stroke-dasharray="12 10" opacity=".8"/>`, { op: 0 });
+    tw(ln.s, { op: 1 }, n.t - .15, .35);
+  });
+
+  // Glowing United Fruit octopus over Central America
+  const pulpo = KZ.octopus(L, 'pulpo', { x: 960, y: 585, sc: 0 });
+  T.popIn(pulpo.s, st('b1') + .1, .55, 'sc', .88); fx(st('b1') + .15, 'impact', .7);
+  const ufTag = prop(L, KZ.heroTag('★', 'UNITED FRUIT COMPANY', '#9b4dff', '#ffc93b', '#210d42', 38, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(ufTag.s, st('b1') + .25, .45);
+
+  nodes.forEach(n => {
+    const badge = prop(L, `<circle r="102" fill="${n.col}" opacity=".24" filter="url(#kz-glow-sm)"/><circle r="88" fill="#131642" stroke="${n.col}" stroke-width="6"/>${n.svg}<g transform="translate(0 112)">${KZ.pill(n.lbl, n.col, n.col === '#3cf2a0' ? '#0b241d' : '#fff', 24)}</g>`, { x: n.x, y: n.y, sc: 0 });
+    T.popIn(badge.s, n.t - .1, .45); fx(n.t, 'pop', .65);
+  });
+
+  // b3: George steps in bottom-left asking how a fruit company influenced politics
+  const tB3 = st('b3');
+  const g = KZ.narrator(L, 'george', { x: 220, y: 925, sc: 0, talk: 1, expr: 'thinking', look: .8, aR: 105 });
+  T.popIn(g.s, tB3 - .1, .5, 'sc', .92);
+  const qTag = prop(L, KZ.heroTag('?', 'HOW DID IT GAIN THIS POWER?', '#ff7a3d', '#fff6de', '#210d42', 34, 0), { x: 960, y: 910, sc: 0 });
+  T.popIn(qTag.s, at('b3', 'powerful') - .2, .45); fx(at('b3', 'powerful') - .1, 'ding', .75);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 540, z: 1.05 }, tB3, 4.0, 'sine');
+}
+
+// ============ 3 · PERISHABLE FRUIT & LOGISTICS BOTTLENECK (c1 c2 c3) ============
+{
+  const S = T.scene('perish').show(X.perish, X.crisis + .55, .45, .5);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'dusk', 33, 70);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#3c2459', '#1b1033', 845));
+
+  // Left: Perishable banana + ticking clock + freshness bar (c1)
+  const freshCard = prop(L, KZ.card(460, 490, '#ff7a3d', 'SPOILS QUICKLY',
+    `<g transform="translate(0 -45) scale(1.1)">${KZ.singleBanana('#ffd447', '#e09f1f')}</g>` +
+    `<rect x="-170" y="95" width="340" height="28" rx="14" fill="#2b1e54"/>` +
+    `<text x="-170" y="155" font-family="BVP, sans-serif" font-weight="800" font-size="22" fill="#3cf2a0">FRESH</text>` +
+    `<text x="170" y="155" text-anchor="end" font-family="BVP, sans-serif" font-weight="800" font-size="22" fill="#ff3d6e">SPOILED</text>`), { x: 350, y: 495, sc: 0 });
+  T.popIn(freshCard.s, st('c1') + .15, .5);
+  const bar = prop(L, `<rect x="0" y="0" width="340" height="28" rx="14" fill="#3cf2a0"/>`, { x: 180, y: 590, sx: 1 });
+  tw(bar.s, { sx: .15 }, st('c1') + .8, 3.2, 'io');
+  const clk = prop(L, KZ.clock(), { x: 560, y: 175, sc: 0 });
+  T.popIn(clk.s, st('c1') + .35, .45, 'sc', .75);
+  T.drive(t => { clk.s.rot = Math.sin(t * 5) * 6; });
+
+  // Right: Illuminated logistics pipeline (visible route right away, vehicles pop on c2)
+  const tC2 = st('c2');
+  const pipe = prop(L, `<line x1="680" y1="620" x2="1760" y2="620" stroke="#8d7dff" stroke-width="10" stroke-dasharray="18 14" opacity=".85"/>`, { op: 0 });
+  tw(pipe.s, { op: 1 }, st('c1') + .4, .5);
+  const empBadge = prop(L, `<circle r="115" fill="#9b4dff" opacity=".22" filter="url(#kz-glow)"/><g transform="translate(0 10)">${KZ.miniPulpo(1.15)}</g><g transform="translate(0 132)">${KZ.pill('SPEED = EMPIRE', '#9b4dff', '#fff', 26)}</g>`, { x: 1220, y: 455, sc: 0 });
+  T.popIn(empBadge.s, st('c1') + .5, .45);
+  tw(empBadge.s, { op: 0 }, tC2 - .2, .25);
+
+  const tr = prop(L, `<g transform="scale(.62)">${KZ.train()}</g>`, { x: 760, y: 615, sc: 0 });
+  const cr = prop(L, `<g transform="scale(.72)">${KZ.crane()}</g>`, { x: 1120, y: 625, sc: 0 });
+  const sh = prop(L, `<g transform="scale(.62)">${KZ.ship()}</g>`, { x: 1470, y: 615, sc: 0 });
+  T.popIn(tr.s, at('c2', 'railways') - .15, .45); tw(tr.s, { x: 895 }, at('c2', 'railways'), 5.5, 'lin');
+  T.popIn(cr.s, at('c2', 'ports') - .15, .45);
+  T.popIn(sh.s, at('c2', 'ships') - .15, .45);
+  T.drive(t => { sh.s.y = 615 + Math.sin(t * 2.5) * 9; });
+
+  const mktTag = prop(L, KZ.heroTag('✓', 'CONTROLLED MARKET ACCESS', '#3cf2a0', '#181242', '#3cf2a0', 34, 0), { x: 1240, y: 215, sc: 0 });
+  T.popIn(mktTag.s, at('c2', 'market') - .25, .45); fx(at('c2', 'market') - .2, 'ding', .8);
+
+  // c3: Far more valuable than bananas -> golden glow crown / power badge
+  const valTag = prop(L, KZ.pill('FAR MORE VALUABLE THAN BANANAS', '#ffc93b', '#210d42', 34), { x: 1240, y: 775, sc: 0 });
+  T.popIn(valTag.s, at('c3', 'valuable') - .2, .45); fx(at('c3', 'valuable') - .1, 'shimmer', .85);
+  S.cam.z = 1.0; S.camTo({ x: 990, y: 525, z: 1.06 }, st('c3'), 3.5, 'io');
+}
+
+// ============ 4 · ECONOMIC INFLUENCE & INTERNATIONAL CRISIS (d1 d2) ============
+{
+  const S = T.scene('crisis').show(X.crisis, X.origin + .55, .45, .5);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'crimson', 44, 80);
+  const L = S.layer(1);
+
+  // Glowing planet Earth center + orbiting capitol & banana empire badges
+  const earth = prop(L, KZ.planet(150, '#2f8cff', '#3cf2a0'), { x: 960, y: 635, sc: 0 });
+  T.popIn(earth.s, st('d1') + .1, .55);
+  T.drive(t => { earth.s.rot = Math.sin(t * 1.3) * 5; });
+
+  const capL = prop(L, `<circle r="112" fill="#2f8cff" opacity=".2" filter="url(#kz-glow-sm)"/><g transform="translate(0 78) scale(.38)">${KZ.capitol()}</g>`, { x: 420, y: 625, sc: 0 });
+  const banR = prop(L, `<circle r="112" fill="#ffc93b" opacity=".24" filter="url(#kz-glow-sm)"/><g transform="translate(0 -65) scale(1.15)">${KZ.bananaBunch()}</g>`, { x: 1500, y: 625, sc: 0 });
+  T.popIn(capL.s, st('d1') + .3, .45); T.popIn(banR.s, st('d1') + .45, .45);
+  // Connecting glowing arcs
+  const arc = prop(L, `<path d="M540,615 Q750,490 808,615 M1112,615 Q1170,490 1380,615" fill="none" stroke="#ffc93b" stroke-width="6" stroke-dasharray="14 10"/>`, { op: 0 });
+  tw(arc.s, { op: .9 }, st('d1') + .5, .4);
+
+  const infTag = prop(L, KZ.pill('ECONOMIC INFLUENCE OVER NATIONS', '#ffc93b', '#210d42', 36), { x: 960, y: 125, sc: 0 });
+  T.popIn(infTag.s, st('d1') + .2, .45); fx(st('d1') + .2, 'impact', .65);
+
+  // d2: Pulpo looms above Earth cleanly below top tag & INTERNATIONAL POLITICAL CRISIS lands
+  const tD2 = st('d2');
+  const pulpo = KZ.octopus(L, 'pulpo', { x: 960, y: 455, sc: 0 });
+  T.popIn(pulpo.s, tD2 + .1, .55, 'sc', .56);
+  const crTag = prop(L, KZ.heroTag('!', 'INTERNATIONAL POLITICAL CRISIS', '#ff3d6e', '#ffc93b', '#210d42', 36, -2), { x: 960, y: 880, sc: 0 });
+  T.popIn(crTag.s, at('d2', 'crisis') - .25, .45); fx(at('d2', 'crisis') - .2, 'bell_lo', .8);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.08 }, tD2, 4.0, 'io');
+}
+
+// ============ 5 · SURPRISING ORIGIN: ANCIENT FARMERS REINVENT WILD BANANAS (d3 d4) ============
+{
+  const S = T.scene('origin').show(X.origin, X.end, .5, .9);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'emerald', 55, 75);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#0e4a3d', '#16634f', 775));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#1e7a5c', '#0d362d', 850));
+
+  // George on left introducing the twist (d3) + glowing mystery orb center
+  const g = KZ.narrator(L, 'george', { x: 300, y: 905, sc: .96, talk: 1, expr: 'happy', look: .8, aL: 115, aR: 120 });
+  const surTag = prop(L, KZ.heroTag('?', 'THE SURPRISING PART', '#8d7dff', '#ffc93b', '#210d42', 38, 0), { x: 960, y: 155, sc: 0 });
+  T.popIn(surTag.s, st('d3') + .1, .45); fx(st('d3') + .1, 'ding', .75);
+  const mystOrb = prop(L, `<circle r="130" fill="#8d7dff" opacity=".25" filter="url(#kz-glow)"/><circle r="96" fill="#211854"/><text y="34" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="108" fill="#ffc93b">?</text>`, { x: 990, y: 520, sc: 0 });
+  T.popIn(mystOrb.s, st('d3') + .15, .45);
+  tw(mystOrb.s, { op: 0 }, st('d4') - .1, .25);
+
+  // d4: Ancient farmer on right + Wild seeded banana -> Modern sweet banana transformation!
+  const tD4 = st('d4');
+  const farmer = KZ.person(L, 'ancientFarmer', castOpts('ancientFarmer', { x: 1620, y: 900, sc: .95, flip: -1, expr: 'happy', aL: 110, op: 0 }));
+  set(farmer.s, { op: 1 }, tD4 - .1);
+
+  const wb = prop(L, `<circle r="135" fill="#3cf2a0" opacity=".18" filter="url(#kz-glow)"/><g transform="scale(.72)">${KZ.wildBanana()}</g><g transform="translate(0 120)">${KZ.pill('WILD FRUIT', '#2cc982', '#0b241d', 24)}</g>`, { x: 740, y: 525, sc: 0 });
+  const arr = prop(L, `<path d="M-55,0 L35,0 M12,-24 L42,0 L12,24" fill="none" stroke="#ffc93b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`, { x: 990, y: 525, sc: 0 });
+  const sb = prop(L, `<circle r="135" fill="#ffc93b" opacity=".24" filter="url(#kz-glow)"/><g transform="scale(.72)">${KZ.softBanana()}</g><g transform="translate(0 120)">${KZ.pill('MODERN BANANA', '#ffc93b', '#210d42', 24)}</g>`, { x: 1245, y: 525, sc: 0 });
+
+  T.popIn(wb.s, tD4 + .15, .45); fx(tD4 + .2, 'pop');
+  T.popIn(arr.s, at('d4', 'farmers') - .1, .35);
+  T.popIn(sb.s, at('d4', 'reinvent') - .25, .5); fx(at('d4', 'reinvent') - .2, 'shimmer', .9);
+  T.drive(t => {
+    wb.s.y = 525 + Math.sin(t * 2.2) * 8;
+    sb.s.y = 525 + Math.sin(t * 2.2 + 1.4) * 8;
+  });
+
+  tw(surTag.s, { op: 0 }, at('d4', 'reinvent') - .4, .3);
+  const reinTag = prop(L, KZ.heroTag('★', 'REINVENTED BY ANCIENT FARMERS', '#ff3d6e', '#ffc93b', '#210d42', 36, 0), { x: 960, y: 155, sc: 0 });
+  T.popIn(reinTag.s, at('d4', 'reinvent') - .1, .45);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.06 }, tD4, 4.5, 'sine');
+}
+
+KZ.captions({ y: 1034, size: 38, maxChars: 68 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

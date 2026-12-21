@@ -1,0 +1,321 @@
+{
+  "sid": "p07_s02",
+  "site": "chatgpt",
+  "at": "2026-12-13 16:00",
+  "segments": [
+    {
+      "text": "The scale of the proposed reform was remarkable. According to historical US government estimates,",
+      "title": "Quy mô cải cách",
+      "desc": "Toàn cảnh những điền trang nông nghiệp rộng lớn tại Guatemala đầu thập niên 1950, thể hiện quy mô đất đai mà chương trình cải cách nhắm tới.",
+      "queries": [
+        "Guatemala aerial farmland",
+        "Guatemala 1950 plantation",
+        "Guatemala rural estates"
+      ],
+      "query": "Guatemala agricultural estates 1952 aerial landscape large privately owned farms",
+      "short": "Guatemala farmland",
+      "prompt": "A historically accurate view of enormous privately owned agricultural estates in rural Guatemala in 1952. Vast tropical farmland stretches across rolling countryside, with cultivated and uncultivated fields, scattered farm buildings and distant mountains. The landscape reflects the highly concentrated agricultural land ownership of Guatemala during the presidency of Jacobo Árbenz. No modern machinery or contemporary buildings. Natural afternoon sunlight, elevated wide camera angle, realistic geographical setting.",
+      "cands": [
+        {
+          "url": "https://live.staticflickr.com/7623/16220245394_e48feccc19_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/e6c53199-f12e-42b5-bbfe-7b811e25546e/thumb/",
+          "width": 1024,
+          "height": 692,
+          "title": "Cobá MEX - Ballcourt 02",
+          "author": "Daniel Mennerich",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/29858421@N04/16220245394",
+          "source": "openverse",
+          "fit": 0.537,
+          "q": "Guatemala farmland"
+        },
+        {
+          "url": "https://live.staticflickr.com/7489/27302772596_7d0dc35b54_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/a0d0a903-8ff5-4b8f-a44a-8a1d457c321a/thumb/",
+          "width": 1024,
+          "height": 700,
+          "title": "Cobá MEX - Cobá group",
+          "author": "Daniel Mennerich",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/29858421@N04/27302772596",
+          "source": "openverse",
+          "fit": 0.54,
+          "q": "Guatemala farmland"
+        },
+        {
+          "url": "https://live.staticflickr.com/8564/16686475850_66f870b8a6_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/b2b021f3-8281-4458-b42a-c07836e3a7e0/thumb/",
+          "width": 1024,
+          "height": 700,
+          "title": "Cobá MEX - Ballcourt 01",
+          "author": "Daniel Mennerich",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/29858421@N04/16686475850",
+          "source": "openverse",
+          "fit": 0.54,
+          "q": "Guatemala farmland"
+        },
+        {
+          "url": "https://live.staticflickr.com/65535/49777537547_8a9a39076f_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/cb6f5689-ddb0-471f-9399-c6d5c0b8bbf2/thumb/",
+          "width": 1024,
+          "height": 652,
+          "title": "2020 - Regent Cruise - Guatemala - Highway CA-13",
+          "author": "Ted's photos - Returns in December",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/90955804@N04/49777537547",
+          "source": "openverse",
+          "fit": 0.527,
+          "q": "Guatemala farmland"
+        }
+      ],
+      "slot": "p07_s02",
+      "t0": 22.57,
+      "t1": 29.45
+    },
+    {
+      "text": "if the law were fully implemented, around one thousand seven hundred and ten agricultural holdings would be affected.",
+      "title": "1.710 điền trang bị ảnh hưởng",
+      "desc": "Một thẻ dữ liệu trực quan với con số 1.710 nổi bật, bên cạnh hình minh họa những thửa đất nông nghiệp riêng biệt.",
+      "queries": [
+        "farm fields aerial",
+        "Guatemala farmland 1950s",
+        "agricultural estate Guatemala"
+      ],
+      "query": "1710 agricultural holdings Guatemala historical land reform number graphic",
+      "short": "1,710 holdings",
+      "prompt": "A clean documentary information card illustrating the estimated 1,710 agricultural holdings that would have been affected by Guatemala's Decree 900 in 1952. Display the large number 1,710 clearly, accompanied by a simple visual representation of numerous separate agricultural properties and farm plots. Historically grounded in Guatemala's rural land ownership structure during the early 1950s. Neutral background, restrained colors, clear visual hierarchy, straightforward documentary presentation.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Farm_fields%2C_Holland_%289659085180%29.jpg/1920px-Farm_fields%2C_Holland_%289659085180%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Farm_fields%2C_Holland_%289659085180%29.jpg/500px-Farm_fields%2C_Holland_%289659085180%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5616,
+          "height": 3744,
+          "title": "Farm fields, Holland (9659085180).jpg",
+          "author": "Jeroen Komen from Utrecht, Netherlands",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Farm_fields,_Holland_(9659085180).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "farm fields aerial"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Fields_and_farm_north_of_Brandon%2C_aerial_2025_-_geograph.org.uk_-_8147038.jpg/1920px-Fields_and_farm_north_of_Brandon%2C_aerial_2025_-_geograph.org.uk_-_8147038.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Fields_and_farm_north_of_Brandon%2C_aerial_2025_-_geograph.org.uk_-_8147038.jpg/500px-Fields_and_farm_north_of_Brandon%2C_aerial_2025_-_geograph.org.uk_-_8147038.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3200,
+          "height": 2400,
+          "title": "Fields and farm north of Brandon, aerial 2025 - geograph.org.uk - 8147038.jpg",
+          "author": "Simon Tomson",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Fields_and_farm_north_of_Brandon,_aerial_2025_-_geograph.org.uk_-_8147038.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "farm fields aerial"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Farm_fields%2C_Holland_%289659083448%29.jpg/1920px-Farm_fields%2C_Holland_%289659083448%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Farm_fields%2C_Holland_%289659083448%29.jpg/500px-Farm_fields%2C_Holland_%289659083448%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5616,
+          "height": 3744,
+          "title": "Farm fields, Holland (9659083448).jpg",
+          "author": "Jeroen Komen from Utrecht, Netherlands",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Farm_fields,_Holland_(9659083448).jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "farm fields aerial"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Across_Mile_Lane_to_the_Mablethorpe_%28Bamber%27s_Farm%29_Windfarm%2C_aerial_2026_-_geograph.org.uk_-_8305379.jpg/1920px-Across_Mile_Lane_to_the_Mablethorpe_%28Bamber%27s_Farm%29_Windfarm%2C_aerial_2026_-_geograph.org.uk_-_8305379.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Across_Mile_Lane_to_the_Mablethorpe_%28Bamber%27s_Farm%29_Windfarm%2C_aerial_2026_-_geograph.org.uk_-_8305379.jpg/500px-Across_Mile_Lane_to_the_Mablethorpe_%28Bamber%27s_Farm%29_Windfarm%2C_aerial_2026_-_geograph.org.uk_-_8305379.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3840,
+          "height": 2560,
+          "title": "Across Mile Lane to the Mablethorpe (Bamber's Farm) Windfarm, aerial 2026 - geograph.org.uk - 8305379.jpg",
+          "author": "Chris",
+          "license": "CC BY-SA 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Across_Mile_Lane_to_the_Mablethorpe_(Bamber%27s_Farm)_Windfarm,_aerial_2026_-_geograph.org.uk_-_8305379.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "farm fields aerial"
+        },
+        {
+          "url": "https://live.staticflickr.com/7281/9431314171_82b2433f12_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/12abdcb1-eaad-46e2-9f99-a0ccfc112e8b/thumb/",
+          "width": 1024,
+          "height": 546,
+          "title": "Aerial view of resource extraction in Texas. Are they oil, gas or fracking wells?",
+          "author": "Amy M. Youngs",
+          "license": "CC BY-NC-SA 2.0",
+          "page": "https://www.flickr.com/photos/65806584@N00/9431314171",
+          "source": "openverse",
+          "fit": 0.498,
+          "q": "farm fields aerial"
+        },
+        {
+          "url": "https://live.staticflickr.com/3104/2690380738_e5d82b4674.jpg",
+          "thumb": "https://api.openverse.org/v1/images/f6d58cab-c1d3-45cb-911a-cab94083175c/thumb/",
+          "width": 500,
+          "height": 321,
+          "title": "Aerial view of rural town",
+          "author": "World Bank Photo Collection",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/10816734@N03/2690380738",
+          "source": "openverse",
+          "fit": 0.392,
+          "q": "farm fields aerial"
+        },
+        {
+          "url": "https://live.staticflickr.com/3223/2690385096_7d0913200d.jpg",
+          "thumb": "https://api.openverse.org/v1/images/4d8b1724-3cf3-427c-b815-e7872e58401f/thumb/",
+          "width": 500,
+          "height": 321,
+          "title": "MA039S08 World Bank",
+          "author": "World Bank Photo Collection",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/10816734@N03/2690385096",
+          "source": "openverse",
+          "fit": 0.392,
+          "q": "farm fields aerial"
+        },
+        {
+          "url": "https://live.staticflickr.com/3042/2689568969_d5b61fc469.jpg",
+          "thumb": "https://api.openverse.org/v1/images/5f24dbff-3ead-47e7-af12-d1bfe141abfa/thumb/",
+          "width": 500,
+          "height": 321,
+          "title": "Aerial view of rural town",
+          "author": "World Bank Photo Collection",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/10816734@N03/2689568969",
+          "source": "openverse",
+          "fit": 0.392,
+          "q": "farm fields aerial"
+        }
+      ],
+      "slot": "p07_s02_2",
+      "t0": 29.45,
+      "t1": 37.61
+    },
+    {
+      "text": "Together, these properties represented more than half of Guatemala's privately held agricultural acreage.",
+      "title": "Hơn một nửa đất nông nghiệp",
+      "desc": "Biểu đồ so sánh đơn giản cho thấy 1.710 điền trang chiếm hơn một nửa tổng diện tích đất nông nghiệp thuộc sở hữu tư nhân tại Guatemala.",
+      "queries": [
+        "Guatemala farmland aerial",
+        "agricultural land fields",
+        "Guatemala plantation 1950s"
+      ],
+      "query": "Guatemala private agricultural acreage more than half land ownership comparison graphic",
+      "short": "Over half",
+      "prompt": "A simple historically grounded documentary infographic explaining Guatemala's agricultural land concentration in 1952. Show a horizontal land-area comparison divided into two clearly distinguishable sections: more than half of all privately held agricultural acreage represented by the 1,710 affected holdings, and the remaining acreage represented separately. Make the larger-than-half proportion immediately understandable through a clean visual comparison. Include the English label 'MORE THAN HALF'. Reference the historical US government estimates concerning Decree 900. Minimal neutral background, clear proportions, professional historical documentary presentation.",
+      "cands": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/D%C3%BClmen%2C_Kirchspiel%2C_Dernekamp%2C_Getreidefeld_--_2024_--_0003.jpg/1920px-D%C3%BClmen%2C_Kirchspiel%2C_Dernekamp%2C_Getreidefeld_--_2024_--_0003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/D%C3%BClmen%2C_Kirchspiel%2C_Dernekamp%2C_Getreidefeld_--_2024_--_0003.jpg/500px-D%C3%BClmen%2C_Kirchspiel%2C_Dernekamp%2C_Getreidefeld_--_2024_--_0003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 8064,
+          "height": 6048,
+          "title": "Dülmen, Kirchspiel, Dernekamp, Getreidefeld -- 2024 -- 0003.jpg",
+          "author": "Dietmar Rabich",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_Dernekamp,_Getreidefeld_--_2024_--_0003.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "agricultural land fields"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Feld_--_2017_--_3171.jpg/1920px-D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Feld_--_2017_--_3171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Feld_--_2017_--_3171.jpg/500px-D%C3%BClmen%2C_Kirchspiel%2C_B%C3%B6rnste%2C_Feld_--_2017_--_3171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5472,
+          "height": 3648,
+          "title": "Dülmen, Kirchspiel, Börnste, Feld -- 2017 -- 3171.jpg",
+          "author": "Dietmar Rabich",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_B%C3%B6rnste,_Feld_--_2017_--_3171.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "agricultural land fields"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Nordkirchen%2C_Naturschutzgebiet_Ichterloh_--_2018_--_2131-7.jpg/1920px-Nordkirchen%2C_Naturschutzgebiet_Ichterloh_--_2018_--_2131-7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Nordkirchen%2C_Naturschutzgebiet_Ichterloh_--_2018_--_2131-7.jpg/500px-Nordkirchen%2C_Naturschutzgebiet_Ichterloh_--_2018_--_2131-7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6718,
+          "height": 4478,
+          "title": "Nordkirchen, Naturschutzgebiet Ichterloh -- 2018 -- 2131-7.jpg",
+          "author": "Dietmar Rabich",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Nordkirchen,_Naturschutzgebiet_Ichterloh_--_2018_--_2131-7.jpg",
+          "source": "wikimedia",
+          "fit": 1.0,
+          "q": "agricultural land fields"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Field_Hamois_Belgium_Luc_Viatour.jpg/1920px-Field_Hamois_Belgium_Luc_Viatour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Field_Hamois_Belgium_Luc_Viatour.jpg/500px-Field_Hamois_Belgium_Luc_Viatour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2000,
+          "height": 2468,
+          "title": "Field Hamois Belgium Luc Viatour.jpg",
+          "author": "Luc Viatour",
+          "license": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Field_Hamois_Belgium_Luc_Viatour.jpg",
+          "source": "wikimedia",
+          "fit": 0.827,
+          "q": "agricultural land fields"
+        },
+        {
+          "url": "https://live.staticflickr.com/7081/7175510047_44dcc16598_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/a1bfdd33-839d-48c3-a781-4342b668891f/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Clear Cut Lines",
+          "author": "Ian Sane",
+          "license": "CC BY 2.0",
+          "page": "https://www.flickr.com/photos/31246066@N04/7175510047",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "agricultural land fields"
+        },
+        {
+          "url": "https://live.staticflickr.com/5204/5321648936_e30b49c033_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/bf76399b-55f5-40b7-a107-9d46b6200100/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "The N7 runs from Cape Town to Namibia",
+          "author": "World Bank Photo Collection",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/10816734@N03/5321648936",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "agricultural land fields"
+        },
+        {
+          "url": "https://live.staticflickr.com/65535/49367217461_446a926f31_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/2b4d7dba-4917-4e98-829c-2a4c3111e6e8/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Winter dream of a summer meadow",
+          "author": "FotoFloridian",
+          "license": "CC BY-NC 2.0",
+          "page": "https://www.flickr.com/photos/135492105@N03/49367217461",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "agricultural land fields"
+        },
+        {
+          "url": "https://live.staticflickr.com/8161/7187788081_0bfde3d338_b.jpg",
+          "thumb": "https://api.openverse.org/v1/images/c767f6d0-eb0d-4864-a354-e23d9a67c704/thumb/",
+          "width": 1024,
+          "height": 683,
+          "title": "Agriculture in Afghanistan",
+          "author": "United Nations Photo",
+          "license": "CC BY-NC-ND 2.0",
+          "page": "https://www.flickr.com/photos/35483578@N03/7187788081",
+          "source": "openverse",
+          "fit": 0.535,
+          "q": "agricultural land fields"
+        }
+      ],
+      "slot": "p07_s02_3",
+      "t0": 37.61,
+      "t1": 44.65
+    }
+  ]
+}

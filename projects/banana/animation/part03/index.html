@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c0830}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+<script src="../shared.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* The Banana Wars · Part 3 (Kurzgesagt Flat-Vector Edition) — "The Fruit That Learned to Travel"
+   Scenes: 1 people carry bananas SE Asia -> India -> Africa (a1 a2) · 2 sweet fresh vs starchy cooking bananas (a3 a4 b1)
+   · 3 dependable everyday foods in tropical societies (b2) · 4 Portuguese Atlantic crossing to Caribbean & Tropical America (b3 b4)
+   · 5 international business: race to beat spoilage (c1). */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+KZ.initDefs();
+
+const X = {
+  west: 0,
+  kinds: st('a3') - .25,
+  staple: st('b2') - .25,
+  atl: st('b3') - .25,
+  race: st('c1') - .25,
+  end: TIMING.total
+};
+
+// ============ 1 · WESTWARD MIGRATION: SE ASIA -> INDIA -> AFRICA (a1 a2) ============
+{
+  const S = T.scene('west').show(X.west, X.kinds + .45, .3, .45);
+  const bg = S.layer(.3);
+  KZ.backdrop(bg, 'teal', 201, 55);
+  const L = S.layer(1);
+  T.grp(L, KZ.mapWorld());
+
+  const route = prop(L, `<path d="M2420,730 Q2180,680 1980,575 Q1720,560 1440,565" fill="none" stroke="#ffc93b" stroke-width="8" stroke-dasharray="16 12" opacity=".9"/>`, { op: 0 });
+  tw(route.s, { op: 1 }, st('a2') - .1, .5);
+
+  const canoe = prop(L, `<g transform="scale(.9)">${KZ.canoe()}</g>`, { x: 2380, y: 720, sc: 0 });
+  T.popIn(canoe.s, st('a1') + .25, .45);
+  tw(canoe.s, { x: 1980, y: 585 }, st('a2') + .4, 2.4, 'io');
+  tw(canoe.s, { x: 1470, y: 565 }, at('a2', 'India'), 2.2, 'io');
+  T.drive(t => { canoe.s.rot = Math.sin(t * 3.2) * 5; });
+
+  const pSE = prop(L, KZ.pill('SOUTHEAST ASIA & PACIFIC', '#3cf2a0', '#0b241d', 30), { x: 2290, y: 845, sc: 0 });
+  const pIn = prop(L, KZ.pill('INDIA', '#ffc93b', '#210d42', 32), { x: 1980, y: 460, sc: 0 });
+  const pAf = prop(L, KZ.pill('AFRICA', '#ff7a3d', '#fff', 32), { x: 1420, y: 445, sc: 0 });
+  T.popIn(pSE.s, st('a1') + .4, .45);
+  T.popIn(pIn.s, at('a2', 'India') - .2, .45); fx(at('a2', 'India') - .1, 'pop');
+  T.popIn(pAf.s, at('a2', 'Africa') - .2, .45); fx(at('a2', 'Africa') - .1, 'ding', .75);
+
+  const head = prop(L, KZ.heroTag('★', 'CARRIED BY PEOPLE', '#2f8cff', '#ffc93b', '#210d42', 36, 0), { x: 1850, y: 175, sc: 0 });
+  T.popIn(head.s, st('a1') + .15, .45);
+  S.cam.x = 1860; S.cam.y = 540; S.cam.z = 1.02;
+  S.camTo({ x: 1760, y: 525, z: 1.05 }, st('a2'), 5.2, 'io');
+}
+
+// ============ 2 · SWEET FRESH VS STARCHY COOKING BANANAS (a3 a4 b1) ============
+{
+  const S = T.scene('kinds').show(X.kinds, X.staple + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 202, 75);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a2266', '#140f3b', 855));
+
+  const title = prop(L, KZ.pill('MANY KINDS OF BANANAS', '#8d7dff', '#fff', 36), { x: 960, y: 135, sc: 0 });
+  T.popIn(title.s, st('a3') + .15, .45);
+
+  // Left card: Sweet fresh dessert banana (a4)
+  const cSweet = prop(L, KZ.card(520, 460, '#ffc93b', 'SWEET · EAT FRESH',
+    `<circle cy="15" r="115" fill="#ffc93b" opacity=".24" filter="url(#kz-glow)"/><g transform="translate(0 -52) scale(1.2)">${KZ.bananaBunch()}</g>`), { x: 640, y: 510, sc: 0 });
+  T.popIn(cSweet.s, st('a3') + .5, .5); fx(at('a4', 'sweet'), 'ding', .75);
+
+  // Right card: Starchy green cooking banana + steaming pot (b1)
+  const cCook = prop(L, KZ.card(520, 460, '#3cf2a0', 'STARCHY · COOKING',
+    `<g transform="translate(-105 -52) scale(.95)">${KZ.bananaBunch('#3cf2a0', '#1c9660')}</g>` +
+    `<g transform="translate(85 75) scale(.95)">${KZ.cookPot()}</g>`), { x: 1280, y: 510, sc: 0 });
+  T.popIn(cCook.s, st('b1') + .1, .5); fx(st('b1') + .15, 'pop');
+
+  const v1 = KZ.person(L, 'villager', castOpts('villager', { x: 230, y: 895, sc: .92, expr: 'happy', aR: 110 }));
+  const tr = KZ.person(L, 'trader', castOpts('trader', { x: 1690, y: 895, sc: .92, flip: -1, expr: 'happy', aL: 110 }));
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, st('b1'), 4.0, 'io');
+}
+
+// ============ 3 · DEPENDABLE EVERYDAY FOODS IN TROPICAL SOCIETIES (b2) ============
+{
+  const S = T.scene('staple').show(X.staple, X.atl + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'emerald', 203, 70);
+  T.grp(bg, `<g transform="translate(1590 215)">${KZ.orb(78, '#ffc93b', '#ff7a3d')}</g>`);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#0e4a3d', '#176652', 780));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#218262', '#0d362d', 850));
+
+  const pL = prop(L, `<g transform="scale(1.05)">${KZ.palmTree(350, true)}</g>`, { x: 260, y: 860 });
+  const pR = prop(L, `<g transform="scale(1.05)">${KZ.palmTree(350, true, '#3cf2a0', '#1d8a5e')}</g>`, { x: 1660, y: 860 });
+  T.drive(t => { pL.s.rot = Math.sin(t * 1.9) * 2.5; pR.s.rot = Math.sin(t * 1.9 + 1.1) * 2.5; });
+
+  const pot = prop(L, `<g transform="scale(1.18)">${KZ.cookPot()}</g>`, { x: 960, y: 820 });
+  const bY = prop(L, `<g transform="scale(.9)">${KZ.bananaBunch()}</g>`, { x: 780, y: 690, sc: 0 });
+  const bG = prop(L, `<g transform="scale(.9)">${KZ.bananaBunch('#3cf2a0', '#1c9660')}</g>`, { x: 1140, y: 690, sc: 0 });
+  T.popIn(bY.s, st('b2') + .35, .45); T.popIn(bG.s, st('b2') + .55, .45);
+
+  const v1 = KZ.person(L, 'villager', castOpts('villager', { x: 580, y: 890, sc: .96, expr: 'happy', aR: 115 }));
+  const tr = KZ.person(L, 'trader', castOpts('trader', { x: 1340, y: 890, sc: .96, flip: -1, expr: 'happy', aL: 115 }));
+
+  const stTag = prop(L, KZ.heroTag('★', 'DEPENDABLE EVERYDAY FOODS', '#ffc93b', '#210d42', '#ffc93b', 38, 0), { x: 960, y: 155, sc: 0 });
+  T.popIn(stTag.s, at('b2', 'dependable') - .2, .45); fx(at('b2', 'dependable') - .15, 'shimmer', .8);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.06 }, st('b2'), 4.5, 'sine');
+}
+
+// ============ 4 · PORTUGUESE ATLANTIC CROSSING TO CARIBBEAN & AMERICAS (b3 b4) ============
+{
+  const S = T.scene('atl').show(X.atl, X.race + .45, .45, .45);
+  const bg = S.layer(.3);
+  KZ.backdrop(bg, 'teal', 204, 55);
+  const L = S.layer(1);
+  T.grp(L, KZ.mapWorld());
+
+  // Glowing coral Atlantic route from Iberia/Africa to Caribbean & Tropical America
+  const route = prop(L, `<path d="M1160,260 Q930,360 640,465 Q530,520 565,610" fill="none" stroke="#ff3d6e" stroke-width="9" stroke-dasharray="16 12" opacity=".95"/>`, { op: 0 });
+  tw(route.s, { op: 1 }, st('b3') + .15, .5);
+
+  const ship = prop(L, `<g transform="scale(.88)">${KZ.caravel()}</g>`, { x: 1140, y: 270, sc: 0 });
+  T.popIn(ship.s, st('b3') + .1, .45);
+  tw(ship.s, { x: 645, y: 465 }, st('b3') + .4, 4.4, 'io');
+  T.drive(t => { ship.s.rot = Math.sin(t * 2.8) * 5; });
+
+  const pPt = prop(L, KZ.pill('PORTUGUESE TRADERS', '#ff3d6e', '#fff', 30), { x: 1210, y: 165, sc: 0 });
+  const pCb = prop(L, KZ.pill('CARIBBEAN', '#ffc93b', '#210d42', 32), { x: 650, y: 365, sc: 0 });
+  const pAm = prop(L, KZ.pill('TROPICAL AMERICA', '#3cf2a0', '#0b241d', 32), { x: 580, y: 745, sc: 0 });
+  T.popIn(pPt.s, st('b3') + .25, .45);
+  T.popIn(pCb.s, at('b3', 'Caribbean') - .2, .45); fx(at('b3', 'Caribbean') - .1, 'pop');
+  T.popIn(pAm.s, at('b3', 'tropical') - .2, .45); fx(at('b3', 'tropical') - .1, 'ding', .75);
+
+  // b4: Collection of diverse banana varieties pops across top center
+  const tB4 = st('b4');
+  const cols = [['#ffd447','#e09f1f'],['#3cf2a0','#1c9660'],['#ff7a3d','#c74c1c'],['#ff3d6e','#b81d46'],['#b47aff','#7c42d9']];
+  cols.forEach(([c1, c2], i) => {
+    const b = prop(L, `<circle r="66" fill="#14103d" stroke="${c1}" stroke-width="5"/><g transform="translate(0 -38) scale(.62)">${KZ.bananaBunch(c1, c2)}</g>`, { x: 420 + i * 195, y: 865, sc: 0 });
+    T.popIn(b.s, tB4 + .15 + i * .12, .4);
+  });
+  const colTag = prop(L, KZ.heroTag('★', 'ONE FAMILY · MANY FOODS', '#8d7dff', '#ffc93b', '#210d42', 36, 0), { x: 810, y: 155, sc: 0 });
+  tw(pPt.s, { op: 0 }, tB4 - .1, .25);
+  T.popIn(colTag.s, tB4 + .1, .45); fx(tB4 + .15, 'shimmer', .8);
+
+  S.cam.x = 840; S.cam.y = 520; S.cam.z = 1.02;
+  S.camTo({ x: 760, y: 540, z: 1.07 }, st('b3') + .5, 6.0, 'io');
+}
+
+// ============ 5 · INTERNATIONAL BUSINESS: RACE AGAINST SPOILAGE (c1) ============
+{
+  const S = T.scene('race').show(X.race, X.end, .5, .9);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'dusk', 205, 80);
+  const L = S.layer(1);
+
+  T.grp(L, KZ.waves('#164b75', '#1f6a9c', 790));
+  // Distant customer city skyline silhouette on right
+  T.grp(L, `<g transform="translate(1540 795)">` +
+    `<rect x="0" y="-190" width="70" height="190" rx="6" fill="#2c1d59"/>` +
+    `<rect x="82" y="-265" width="84" height="265" rx="6" fill="#3a2870"/>` +
+    `<rect x="178" y="-155" width="76" height="155" rx="6" fill="#2c1d59"/>` +
+    Array.from({ length: 8 }, (_, i) => `<rect x="${96 + (i % 2) * 34}" y="${-235 + Math.floor(i / 2) * 42}" width="22" height="20" rx="4" fill="#ffc93b" opacity=".8"/>`).join('') + `</g>`);
+
+  const g = KZ.narrator(L, 'george', { x: 250, y: 840, sc: .92, talk: 1, expr: 'thinking', look: .8, aR: 115 });
+
+  // Fast cargo ship racing across ocean toward distant customers
+  const ship = prop(L, `<g transform="scale(.86)">${KZ.ship()}</g>`, { x: 640, y: 785 });
+  tw(ship.s, { x: 1290 }, st('c1') + .5, 11.5, 'lin');
+  T.drive(t => { ship.s.y = 785 + Math.sin(t * 2.8) * 9; });
+
+  // Giant glowing clock & freshness countdown bar center-top
+  const clk = prop(L, `<g transform="scale(1.2)">${KZ.clock()}</g>`, { x: 960, y: 410, sc: 0 });
+  T.popIn(clk.s, st('c1') + .4, .5);
+  T.drive(t => { clk.s.rot = Math.sin(t * 4.5) * 6; });
+
+  const meterBg = prop(L, `<rect x="-240" y="-22" width="480" height="44" rx="22" fill="#181242"/>` +
+    `<text x="-230" y="55" font-family="BVP, sans-serif" font-weight="800" font-size="24" fill="#3cf2a0">FRESH</text>` +
+    `<text x="230" y="55" text-anchor="end" font-family="BVP, sans-serif" font-weight="800" font-size="24" fill="#ff3d6e">SPOILED</text>`, { x: 960, y: 555, sc: 0 });
+  T.popIn(meterBg.s, at('c1', 'fruit') - .2, .45);
+  const mFill = prop(L, `<rect x="0" y="-14" width="460" height="28" rx="14" fill="#3cf2a0"/>`, { x: 730, y: 555, sx: 1, op: 0 });
+  set(mFill.s, { op: 1 }, at('c1', 'fruit'));
+  tw(mFill.s, { sx: .16 }, at('c1', 'fruit') + .2, 4.5, 'io');
+
+  const rTag = prop(L, KZ.heroTag('!', 'RACE AGAINST SPOILAGE', '#ff3d6e', '#ffc93b', '#210d42', 38, -2), { x: 960, y: 155, sc: 0 });
+  T.popIn(rTag.s, at('c1', 'romantic') - .1, .45); fx(at('c1', 'spoiled') - .3, 'impact', .7);
+  S.cam.z = 1.0; S.camTo({ x: 980, y: 525, z: 1.06 }, st('c1') + 2.0, 8.0, 'sine');
+}
+
+KZ.captions({ y: 1034, size: 38, maxChars: 68 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

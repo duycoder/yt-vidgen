@@ -1,0 +1,56 @@
+[
+ {
+  "id": "a1",
+  "text": "In nineteen fifty-two, Guatemala's elected president challenged the interests of one of the world's most powerful banana companies.",
+  "speed": 1.025,
+  "pause": 0.55
+ },
+ {
+  "id": "a2",
+  "text": "Two years later, a CIA-backed coup forced him from office.",
+  "speed": 0.95,
+  "pause": 0.68
+ },
+ {
+  "id": "b1",
+  "text": "The company was United Fruit. It controlled enormous areas of farmland, railways, ports, and ships across Central America.",
+  "speed": 1.085,
+  "pause": 0.38
+ },
+ {
+  "id": "c1",
+  "text": "But how had a fruit company become powerful enough to influence the politics of entire countries?",
+  "speed": 0.95,
+  "pause": 0.69
+ },
+ {
+  "id": "d1",
+  "text": "United Fruit had built an empire around a fruit that spoiled quickly. Whoever controlled the railways, ports, ships, and shipping schedules controlled access to the market.",
+  "speed": 1.09,
+  "pause": 0.35
+ },
+ {
+  "id": "e1",
+  "text": "And that gave the company something far more valuable than bananas — economic influence over entire nations.",
+  "speed": 1.035,
+  "pause": 0.52
+ },
+ {
+  "id": "f1",
+  "text": "A banana company had become part of an international political crisis.",
+  "speed": 0.97,
+  "pause": 0.64
+ },
+ {
+  "id": "g1",
+  "text": "And the surprising part?",
+  "speed": 1.015,
+  "pause": 0.55
+ },
+ {
+  "id": "g2",
+  "text": "It all started with a fruit that ancient farmers had to practically reinvent.",
+  "speed": 1.035,
+  "pause": 0.12
+ }
+]

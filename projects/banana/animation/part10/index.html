@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c0830}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+<script src="../shared.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* The Banana Wars · Part 10 (Kurzgesagt Flat-Vector Edition) — "The Real Cost of an Ordinary Banana"
+   Scenes: 1 cheap supermarket banana & thousands of miles (a1 a2 a3) · 2 global supply chain network (b1)
+   · 3 hidden cost triptych: power, workers, cloned crops (b2) · 4 TR4 threatens Cavendish (c1)
+   · 5 controlling the journey vs controlling nature (c2 d1) · 6 bigger than the fruit & viewer question finale (d2 d3 d4). */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+KZ.initDefs();
+
+const X = {
+  market: 0,
+  system: st('b1') - .25,
+  cost: st('b2') - .25,
+  threat: st('c1') - .25,
+  nature: st('c2') - .25,
+  finale: st('d2') - .25,
+  end: TIMING.total
+};
+
+// ============ 1 · SUPERMARKET CHEAP BANANA & THOUSANDS OF MILES (a1 a2 a3) ============
+{
+  const S = T.scene('market').show(X.market, X.system + .45, .3, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 901, 80);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a2266', '#140f3b', 855));
+
+  // Sleek Kurzgesagt supermarket produce stand piled with glowing bananas
+  T.grp(L, `<rect x="640" y="665" width="460" height="190" rx="18" fill="#2c2466"/>` +
+    `<rect x="640" y="665" width="150" height="190" rx="18" fill="#1e184a"/>` +
+    `<rect x="615" y="635" width="510" height="44" rx="14" fill="#3cf2a0"/>` +
+    `<text x="870" y="775" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="30" fill="#fff" letter-spacing="3">FRESH PRODUCE</text>`);
+  [720, 870, 1020].forEach((bx, i) => prop(L, `<g transform="scale(.9)">${KZ.bananaBunch()}</g>`, { x: bx, y: 525 + (i % 2) * 12 }));
+
+  const price = prop(L, `<rect x="-3" y="0" width="6" height="120" fill="#8d7dff"/><g transform="translate(0 -45)">${KZ.heroTag('$', '59¢ / LB · EVERYDAY PRICE', '#ffc93b', '#210d42', '#ffc93b', 34, 0)}</g>`, { x: 870, y: 385, sc: 0 });
+  T.popIn(price.s, st('a1') + .25, .45); fx(at('a1', 'cheap') - .1, 'ding', .75);
+
+  const g = KZ.narrator(L, 'george', { x: 290, y: 900, sc: .96, talk: 1, expr: 'happy', look: .8, aR: 120 });
+
+  // a2: Glowing Earth & thousands of miles dashed shipping arc
+  const tDist = at('a2', 'thousands');
+  const gl = prop(L, KZ.planet(120, '#2f8cff', '#3cf2a0'), { x: 1500, y: 525, sc: 0 });
+  const arc = prop(L, `<path d="M-240,115 Q-120,-75 0,0" fill="none" stroke="#ff3d6e" stroke-width="9" stroke-dasharray="16 12" stroke-linecap="round"/>` +
+    `<circle cx="-240" cy="115" r="14" fill="#ffc93b"/>`, { x: 1475, y: 525, op: 0 });
+  const miTag = prop(L, KZ.pill('THOUSANDS OF MILES AWAY', '#2f8cff', '#fff', 32), { x: 1485, y: 245, sc: 0 });
+  T.popIn(gl.s, tDist - .2, .5); tw(arc.s, { op: 1 }, tDist + .2, .45); T.popIn(miTag.s, tDist + .15, .45); fx(tDist, 'pop');
+  T.drive(t => { if (t > tDist) gl.s.rot = Math.sin((t - tDist) * 1.5) * 7; });
+
+  // a3: Extraordinary system
+  const tSys = at('a3', 'system');
+  set(g.s, { expr: 'thinking', aL: 110 }, st('a3'));
+  tw(miTag.s, { op: 0 }, tSys - .2, .25);
+  const sysTag = prop(L, KZ.heroTag('★', 'EXTRAORDINARY SYSTEM', '#3cf2a0', '#181242', '#3cf2a0', 34, 0), { x: 1485, y: 245, sc: 0 });
+  T.popIn(sysTag.s, tSys - .1, .45); fx(tSys, 'shimmer', .8);
+  S.cam.z = 1.0; S.camTo({ x: 980, y: 525, z: 1.05 }, st('a3'), 4.0, 'io');
+}
+
+// ============ 2 · GLOBAL SUPPLY CHAIN NETWORK (b1) ============
+{
+  const S = T.scene('system').show(X.system, X.cost + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'teal', 902, 75);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#0e4a3d', '#16634f', 715));
+  const L = S.layer(1);
+
+  T.grp(L, KZ.waves('#165a8a', '#2178b0', 825, 1100, 1500));
+  T.grp(L, KZ.ground('#248763', '#133d33', 785, -600, 1860));
+  T.grp(L, `<rect x="380" y="772" width="880" height="16" rx="6" fill="#3a2f6e"/>`);
+  T.grp(L, `<g transform="translate(1160 788)">${KZ.crane()}</g>`);
+
+  const p1 = prop(L, `<g transform="scale(.88)">${KZ.palmTree(330, true)}</g>`, { x: 200, y: 795, sc: 0 });
+  const p2 = prop(L, `<g transform="scale(.88)">${KZ.palmTree(330, true)}</g>`, { x: 410, y: 795, sc: 0 });
+  T.popIn(p1.s, st('b1') + .1, .45); T.popIn(p2.s, st('b1') + .25, .45);
+
+  const tr = prop(L, `<g transform="scale(.68)">${KZ.train()}</g>`, { x: 520, y: 772, sc: 0 });
+  T.popIn(tr.s, st('b1') + .4, .45); tw(tr.s, { x: 970 }, st('b1') + .5, 6.2, 'lin');
+
+  const snow = prop(L, KZ.snowflake('#52e3ff'), { x: 960, y: 385, sc: 0 });
+  T.popIn(snow.s, at('b1', 'refrigerated') - .15, .45, 'sc', .95);
+  T.drive(t => { snow.s.rot = t * 34; });
+
+  const ship = prop(L, `<g transform="scale(.86)">${KZ.ship()}</g>`, { x: 1510, y: 825, sc: 0 });
+  T.popIn(ship.s, at('b1', 'shipping') - .15, .45);
+  tw(ship.s, { x: 1710 }, at('b1', 'shipping'), 6.0, 'lin');
+  T.drive(t => {
+    ship.s.y = 825 + Math.sin(t * 2.5) * 9;
+    p1.s.rot = Math.sin(t * 2) * 2.5;
+    p2.s.rot = Math.sin(t * 2 + .8) * 2.5;
+  });
+
+  const gTag = prop(L, KZ.heroTag('★', 'GLOBAL BANANA NETWORK', '#3cf2a0', '#181242', '#3cf2a0', 38, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(gTag.s, st('b1') + .2, .45); fx(st('b1') + .25, 'whoosh', .65);
+  S.cam.z = 1.0; S.camTo({ x: 980, y: 525, z: 1.05 }, st('b1') + .5, 5.5, 'sine');
+}
+
+// ============ 3 · THE SYSTEM'S HIDDEN COST TRIPTYCH (b2) ============
+{
+  const S = T.scene('cost').show(X.cost, X.threat + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'dusk', 903, 80);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#452159', '#1f0e33', 875));
+
+  const topTag = prop(L, KZ.heroTag('!', 'THE SYSTEM\'S HIDDEN COST', '#ff3d6e', '#ffc93b', '#210d42', 36, 0), { x: 960, y: 120, sc: 0 });
+  T.popIn(topTag.s, st('b2') + .15, .45);
+
+  // Card 1: Power
+  const tPow = at('b2', 'concentrated');
+  const c1 = prop(L, KZ.card(500, 580, '#9b4dff', 'POWER',
+    `<g transform="translate(0 225) scale(.54)">${KZ.capitol()}</g>` +
+    `<g transform="translate(150 65) scale(.88)">${KZ.ufFlag()}</g>` +
+    `<g transform="translate(0 -85)">${KZ.miniPulpo(1.22)}</g>`), { x: 375, y: 540, sc: 0 });
+  T.popIn(c1.s, tPow - .2, .5); fx(tPow - .15, 'impact', .55);
+
+  // Card 2: Workers
+  const tWrk = at('b2', 'workers');
+  const c2 = prop(L, KZ.card(500, 580, '#ff7a3d', 'WORKERS', ''), { x: 960, y: 540, sc: 0 });
+  T.popIn(c2.s, tWrk - .2, .5); fx(tWrk - .15, 'pop', .65);
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 940, y: 785, sc: .82, expr: 'sad', aL: 30, aR: 95, op: 0 }));
+  set(w1.s, { op: 1 }, tWrk - .1);
+  const vch = prop(L, `<g transform="scale(.44)">${KZ.voucher()}</g>`, { x: 1095, y: 405, sc: 0 });
+  T.popIn(vch.s, tWrk + .2, .4);
+
+  // Card 3: Cloned crops
+  const tGen = at('b2', 'genetically');
+  const c3 = prop(L, KZ.card(500, 580, '#3cf2a0', 'CLONED CROPS',
+    `<g transform="translate(-145 215) scale(.6)">${KZ.palmTree(330, true)}</g>` +
+    `<g transform="translate(0 215) scale(.6)">${KZ.palmTree(330, true)}</g>` +
+    `<g transform="translate(145 215) scale(.6)">${KZ.palmTree(330, true)}</g>` +
+    `<circle cx="-72" cy="55" r="24" fill="#181242" stroke="#3cf2a0" stroke-width="5"/><text x="-72" y="66" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="34" fill="#3cf2a0">=</text>` +
+    `<circle cx="72" cy="55" r="24" fill="#181242" stroke="#3cf2a0" stroke-width="5"/><text x="72" y="66" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="34" fill="#3cf2a0">=</text>`), { x: 1545, y: 540, sc: 0 });
+  T.popIn(c3.s, tGen - .35, .45); fx(tGen - .3, 'pop', .65);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.04 }, tGen - .2, 3.0, 'io');
+}
+
+// ============ 4 · TR4 THREATENS CAVENDISH (c1) ============
+{
+  const S = T.scene('threat').show(X.threat, X.nature + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'crimson', 904, 80);
+  const L = S.layer(1);
+  T.grp(L, `<rect x="-600" y="675" width="3120" height="32" rx="14" fill="#2cc982"/>` +
+    `<rect x="-600" y="707" width="3120" height="600" fill="#2b172e"/>` +
+    `<path d="M960,707 L915,848 M960,707 L965,878 M960,707 L1015,842 M930,775 L855,832 M995,775 L1075,828" stroke="#e0a458" stroke-width="11" stroke-linecap="round"/>`);
+
+  const healthy = prop(L, `<g transform="scale(1.12)">${KZ.palmTree(350, true)}</g>`, { x: 960, y: 688 });
+  const wilted = prop(L, `<g transform="scale(1.12)">${KZ.wiltedPalm(350)}</g>`, { x: 960, y: 688, op: 0 });
+  const sci = KZ.person(L, 'scientist', castOpts('scientist', { x: 400, y: 642, sc: .82, expr: 'worried', aR: 110 }));
+
+  const tDis = at('c1', 'disease'), tThr = at('c1', 'threatens');
+  const spores = [[740, 955], [960, 980], [1180, 950]].map(([sx, sy], i) => {
+    const sp = prop(L, KZ.spore('#ff3d6e', '#ff9bb3'), { x: sx, y: sy, sc: 0 });
+    T.popIn(sp.s, st('c1') + .35 + i * .15, .45, 'sc', .9);
+    tw(sp.s, { x: 900 + i * 60, y: 780 }, tDis + .2, 3.6, 'io');
+    return sp;
+  });
+  T.drive(t => spores.forEach((sp, i) => { sp.s.rot = Math.sin(t * 3 + i) * 18; }));
+  tw(wilted.s, { op: .78 }, tThr - .2, 1.5, 'sine'); tw(healthy.s, { op: .3 }, tThr, 1.5, 'sine');
+
+  const cavLabel = prop(L, KZ.pill('CAVENDISH AT RISK', '#ffc93b', '#210d42', 32), { x: 420, y: 205, sc: 0 });
+  const trStamp = prop(L, KZ.heroTag('!', 'TR4 THREAT', '#ff3d6e', '#ffc93b', '#210d42', 38, -3), { x: 1475, y: 205, sc: 0 });
+  T.popIn(cavLabel.s, st('c1') + .35, .45);
+  T.popIn(trStamp.s, tThr - .25, .45); fx(tThr - .2, 'impact', .75);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 560, z: 1.07 }, tThr - .5, 3.5, 'io');
+}
+
+// ============ 5 · CONTROLLING THE JOURNEY VS CONTROLLING NATURE (c2 d1) ============
+{
+  const S = T.scene('nature').show(X.nature, X.finale + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'teal', 905, 80);
+  const L = S.layer(1);
+
+  T.grp(L, KZ.waves('#165a8a', '#2178b0', 795));
+  T.grp(L, `<path d="M120,665 L1800,665" stroke="#ffc93b" stroke-width="8" stroke-dasharray="22 14" opacity=".8"/>`);
+
+  const ship = prop(L, `<g transform="scale(.86)">${KZ.ship()}</g>`, { x: 460, y: 800 });
+  tw(ship.s, { x: 1480 }, st('c2'), 8.8, 'lin');
+  const clock = prop(L, KZ.clock(), { x: 460, y: 420, sc: 0 });
+  const snow = prop(L, KZ.snowflake('#52e3ff'), { x: 960, y: 420, sc: 0 });
+  const box = prop(L, KZ.box('EXPORT'), { x: 1460, y: 468, sc: 0 });
+  T.popIn(clock.s, st('c2') + .25, .45); T.popIn(snow.s, st('c2') + .55, .45); T.popIn(box.s, st('c2') + .85, .45, 'sc', .82);
+  T.drive(t => { ship.s.y = 800 + Math.sin(t * 2.5) * 8; snow.s.rot = t * 32; });
+
+  const jTag = prop(L, KZ.heroTag('✓', 'CONTROLLING THE JOURNEY', '#3cf2a0', '#181242', '#3cf2a0', 36, 0), { x: 960, y: 155, sc: 0 });
+  T.popIn(jTag.s, at('c2', 'control') - .2, .45); fx(at('c2', 'control') - .15, 'ding', .65);
+
+  // d1: Wild organic vines surge from bottom corners + NEVER CONTROLLING NATURE
+  const tNat = st('d1');
+  const vL = prop(L, `<path d="M-40,120 Q80,-40 160,-180 Q210,-280 310,-320" fill="none" stroke="#2cc982" stroke-width="26" stroke-linecap="round"/>` +
+    `<ellipse cx="145" cy="-140" rx="54" ry="26" transform="rotate(-35 145 -140)" fill="#3cf2a0"/>` +
+    `<ellipse cx="265" cy="-295" rx="56" ry="26" transform="rotate(-20 265 -295)" fill="#2cc982"/>`, { x: 60, y: 1060, sc: 0 });
+  const vR = prop(L, `<path d="M40,120 Q-80,-40 -160,-180 Q-210,-280 -310,-320" fill="none" stroke="#2cc982" stroke-width="26" stroke-linecap="round"/>` +
+    `<ellipse cx="-145" cy="-140" rx="54" ry="26" transform="rotate(35 -145 -140)" fill="#3cf2a0"/>` +
+    `<ellipse cx="-265" cy="-295" rx="56" ry="26" transform="rotate(20 -265 -295)" fill="#2cc982"/>`, { x: 1860, y: 1060, sc: 0 });
+  T.popIn(vL.s, tNat + .1, .55); T.popIn(vR.s, tNat + .15, .55);
+
+  const nTag = prop(L, KZ.heroTag('!', 'NEVER CONTROLLING NATURE', '#ff3d6e', '#ffc93b', '#210d42', 36, -2), { x: 960, y: 270, sc: 0 });
+  T.popIn(nTag.s, at('d1', 'never') - .15, .45); fx(at('d1', 'never') - .1, 'bell_lo', .8);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.06 }, tNat, 2.5, 'io');
+}
+
+// ============ 6 · BIGGER THAN THE FRUIT & VIEWER QUESTION FINALE (d2 d3 d4) ============
+{
+  const S = T.scene('finale').show(X.finale, X.end, .5, .95);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 906, 95);
+  T.grp(bg, `<circle cx="960" cy="640" r="460" fill="#ffc93b" opacity=".12" filter="url(#kz-glow)"/>`);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a2266', '#140f3b', 855));
+
+  // d2: Orbiting story-memory badges from the entire 10-part film
+  const mem = [
+    { x: 350, y: 505, svg: `<g transform="scale(.58)">${KZ.planet(110, '#2f8cff', '#3cf2a0')}</g>` },
+    { x: 560, y: 340, svg: `<g transform="scale(.42)">${KZ.ship()}</g>` },
+    { x: 1360, y: 340, svg: `<g transform="scale(.42)">${KZ.openBook('Banana', 'Wars')}</g>` },
+    { x: 1570, y: 505, svg: `<g transform="scale(.86)">${KZ.bananaBunch()}</g>` }
+  ].map((m, i) => {
+    const p = prop(L, m.svg, { x: m.x, y: m.y, sc: 0 });
+    T.popIn(p.s, st('d2') + .35 + i * .22, .45);
+    return { p, y0: m.y };
+  });
+  T.drive(t => mem.forEach((m, i) => { m.p.s.y = m.y0 + Math.sin(t * 2.1 + i * 1.1) * 9; }));
+
+  const g = KZ.narrator(L, 'george', { x: 960, y: 900, sc: 1.0, talk: 1, expr: 'happy', aL: 115, aR: 115 });
+  const storyTag = prop(L, KZ.heroTag('★', 'BIGGER THAN THE FRUIT', '#ffc93b', '#210d42', '#ffc93b', 38, 0), { x: 960, y: 150, sc: 0 });
+  T.popIn(storyTag.s, at('d2', 'bigger') - .15, .45); fx(at('d2', 'bigger') - .1, 'shimmer', .85);
+
+  // d3: Mystery everyday fruits (Kurzgesagt lit-from-right geometric shapes + '?' badge)
+  const tQ = st('d3');
+  mem.forEach(m => tw(m.p.s, { op: 0 }, tQ - .15, .3));
+  tw(storyTag.s, { op: 0 }, tQ - .15, .3);
+
+  const qBadge = `<circle cx="58" cy="-54" r="28" fill="#ffc93b"/><text x="58" y="-42" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="34" fill="#210d42">?</text>`;
+  const fApple = prop(L, `<circle r="86" fill="#ff3d6e" opacity=".2" filter="url(#kz-glow-sm)"/><circle cx="0" cy="10" r="64" fill="#ff3d6e"/><path d="M-64,10 A64,64 0 0 1 0,-54 L-12,74 A64,64 0 0 1 -64,10Z" fill="#c72652"/><path d="M0,-54 Q8,-84 22,-90" fill="none" stroke="#9e6c47" stroke-width="9" stroke-linecap="round"/><ellipse cx="-24" cy="-68" rx="22" ry="11" transform="rotate(-25 -24 -68)" fill="#3cf2a0"/>${qBadge}`, { x: 390, y: 520, sc: 0 });
+  const fOrange = prop(L, `<circle r="86" fill="#ff7a3d" opacity=".2" filter="url(#kz-glow-sm)"/><circle cx="0" cy="10" r="64" fill="#ff9f43"/><path d="M-64,10 A64,64 0 0 1 0,-54 L-12,74 A64,64 0 0 1 -64,10Z" fill="#e06d24"/><ellipse cx="18" cy="-62" rx="22" ry="11" transform="rotate(20 18 -62)" fill="#3cf2a0"/>${qBadge}`, { x: 1530, y: 520, sc: 0 });
+  const fAvoc = prop(L, `<circle r="86" fill="#3cf2a0" opacity=".2" filter="url(#kz-glow-sm)"/><path d="M0,-66 C42,-56 58,18 46,60 C32,86 -32,86 -46,60 C-58,18 -42,-56 0,-66Z" fill="#2cc982"/><ellipse cx="0" cy="18" rx="34" ry="46" fill="#c8f582"/><circle cx="0" cy="30" r="20" fill="#8f5432"/>${qBadge}`, { x: 390, y: 785, sc: 0 });
+  const fPine = prop(L, `<circle r="86" fill="#ffc93b" opacity=".2" filter="url(#kz-glow-sm)"/><ellipse cx="0" cy="20" rx="50" ry="64" fill="#ffc93b"/><path d="M-50,20 A50,64 0 0 1 0,-44 L-10,84 A50,64 0 0 1 -50,20Z" fill="#e09f1f"/><path d="M0,-44 L-26,-96 L0,-76 L26,-96 L0,-44Z" fill="#3cf2a0"/>${qBadge}`, { x: 1530, y: 785, sc: 0 });
+
+  T.popIn(fApple.s, tQ + .15, .45); fx(tQ + .15, 'pop', .6);
+  T.popIn(fOrange.s, tQ + .35, .45); fx(tQ + .35, 'pop', .6);
+  T.popIn(fAvoc.s, tQ + .55, .45); T.popIn(fPine.s, tQ + .75, .45);
+
+  const qTag = prop(L, KZ.heroTag('?', 'WHAT EVERYDAY FRUIT IS NEXT?', '#3cf2a0', '#181242', '#3cf2a0', 38, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(qTag.s, tQ + .2, .45);
+
+  // d4: Call to action in comments
+  const tCmt = st('d4');
+  set(g.s, { expr: 'happy', aL: 140, aR: 140 }, tCmt - .1);
+  const cTag = prop(L, KZ.pill('TELL US IN THE COMMENTS!', '#ffc93b', '#210d42', 36), { x: 960, y: 255, sc: 0 });
+  T.popIn(cTag.s, tCmt - .05, .45); fx(tCmt, 'ding', .85);
+  T.drive(t => {
+    if (t > tQ) {
+      fApple.s.rot = Math.sin(t * 2.5) * 6; fOrange.s.rot = Math.sin(t * 2.5 + 1.2) * 6;
+      fAvoc.s.rot = Math.sin(t * 2.5 + 2.1) * 5; fPine.s.rot = Math.sin(t * 2.5 + 3.0) * 5;
+    }
+  });
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 530, z: 1.04 }, tQ, 4.5, 'sine');
+}
+
+KZ.captions({ y: 1034, size: 38, maxChars: 68 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

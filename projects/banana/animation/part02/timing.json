@@ -1,0 +1,95 @@
+{
+ "total": 80.825,
+ "segs": [
+  {
+   "id": "a1",
+   "text": "Wild bananas weren't the convenient snacks you know today.",
+   "start": 0.57,
+   "end": 3.99
+  },
+  {
+   "id": "a2",
+   "text": "Their ancestors grew in Southeast Asia and New Guinea.",
+   "start": 4.41,
+   "end": 7.89
+  },
+  {
+   "id": "a3",
+   "text": "Many had thick skins, relatively little edible flesh, and large, hard seeds that made eating them difficult.",
+   "start": 8.23,
+   "end": 15.57
+  },
+  {
+   "id": "a4",
+   "text": "But some plants carried unusual genetic changes.",
+   "start": 16.03,
+   "end": 19.07
+  },
+  {
+   "id": "b1",
+   "text": "Their fruits developed without fully formed seeds, producing soft flesh instead.",
+   "start": 19.519,
+   "end": 24.659
+  },
+  {
+   "id": "b2",
+   "text": "Early farmers recognized something valuable.",
+   "start": 25.039,
+   "end": 27.719
+  },
+  {
+   "id": "b3",
+   "text": "They selected plants with fewer seeds, more flesh, and better flavor.",
+   "start": 28.119,
+   "end": 31.299
+  },
+  {
+   "id": "b4",
+   "text": "Over generations, they cultivated different banana species and their natural hybrids, creating varieties that were easier to eat and more useful as food.",
+   "start": 31.499,
+   "end": 41.239
+  },
+  {
+   "id": "c1",
+   "text": "The modern banana is largely a human creation.",
+   "start": 41.504,
+   "end": 44.744
+  },
+  {
+   "id": "c2",
+   "text": "There's another unusual detail.",
+   "start": 45.024,
+   "end": 46.104
+  },
+  {
+   "id": "c3",
+   "text": "Most familiar dessert bananas are sterile or have very limited fertility.",
+   "start": 46.104,
+   "end": 51.484
+  },
+  {
+   "id": "c4",
+   "text": "They don't reproduce reliably through ordinary seeds.",
+   "start": 51.484,
+   "end": 55.224
+  },
+  {
+   "id": "c5",
+   "text": "Instead, farmers grow new plants from underground shoots.",
+   "start": 55.644,
+   "end": 58.784
+  },
+  {
+   "id": "d1",
+   "text": "These shoots produce plants that are genetically very similar to the parent, although occasional mutations and other variations can still occur.",
+   "start": 59.145,
+   "end": 71.765
+  },
+  {
+   "id": "d2",
+   "text": "The banana was becoming a crop shaped by human selection rather than ordinary reproduction.",
+   "start": 71.785,
+   "end": 78.845
+  }
+ ]
+}

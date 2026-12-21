@@ -42,8 +42,10 @@ const visibleBox = (p, pred) => p.evaluate((src) => {
   return null;
 }, pred);
 
-async function clickWhere(p, pred, what) {
-  const b = await visibleBox(p, pred);
+async function clickWhere(p, pred, what, waitMs = 0) {
+  // waitMs: keep looking that long (the editor can still be loading right after sign-in / a new video)
+  let b = await visibleBox(p, pred);
+  for (const t0 = Date.now(); !b && Date.now() - t0 < waitMs;) { await p.waitForTimeout(1500); b = await visibleBox(p, pred); }
   if (!b) throw new Error('not found: ' + what);
   await p.mouse.click(b.x, b.y);
   await p.waitForTimeout(1500);
@@ -68,7 +70,7 @@ async function openEditor() {
   }
   if (!p.url().includes('/editor')) {
     // home page: start a blank video
-    await clickWhere(p, `e.tagName==='BUTTON' && /create (a )?new video/i.test(t)`, 'Create a new video');
+    await clickWhere(p, `e.tagName==='BUTTON' && /create (a )?new video/i.test(t)`, 'Create a new video', 30000);
     await p.waitForTimeout(6000);
     if (!p.url().includes('/editor')) die('could not open the editor; open a blank Clipchamp video by hand and run again');
   }
@@ -76,16 +78,21 @@ async function openEditor() {
 
 async function ensurePanel(p) {
   if (await panelOpen(p)) return;
-  // an existing text-to-speech clip on the timeline?
+  // an existing text-to-speech clip on the timeline: select it, then its Text to speech property tab
   const clip = await visibleBox(p, `t==='New text to speech' && e.children.length===0`);
   if (clip) {
-    await p.mouse.click(clip.x, clip.y); await p.waitForTimeout(1000);
-    if (!(await panelOpen(p))) await clickWhere(p, `r.x>1700 && r.y<150 && /Text to\\s*speech/.test(t)`, 'Text to speech property tab');
-  } else {
-    await clickWhere(p, `e.tagName==='BUTTON' && t==='Record & create'`, 'Record & create');
-    await clickWhere(p, `e.tagName==='BUTTON' && t==='Text to speech' && r.x<400`, 'Text to speech card');
-    await p.waitForTimeout(3000);
+    await p.mouse.click(clip.x, clip.y); await p.waitForTimeout(1500);
+    if (await panelOpen(p)) return;
+    const tab = await visibleBox(p, `r.x>innerWidth-260 && r.y<200 && /Text to\\s*speech/.test(t)`);
+    if (tab) { await p.mouse.click(tab.x, tab.y); await p.waitForTimeout(2000); }
+    if (await panelOpen(p)) return;
+    log('clip tab not found, opening text to speech from Record & create');
   }
+  // new text-to-speech clip: Record & create > Text to speech (the card may already be showing)
+  if (!(await visibleBox(p, `e.tagName==='BUTTON' && t==='Text to speech' && r.x<400`)))
+    await clickWhere(p, `e.tagName==='BUTTON' && t==='Record & create'`, 'Record & create', 60000);
+  await clickWhere(p, `e.tagName==='BUTTON' && t==='Text to speech' && r.x<400`, 'Text to speech card', 15000);
+  for (let i = 0; i < 10 && !(await panelOpen(p)); i++) await p.waitForTimeout(1000);
   if (!(await panelOpen(p))) throw new Error('text-to-speech panel did not open');
 }
 

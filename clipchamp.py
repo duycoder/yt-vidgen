@@ -104,10 +104,14 @@ def check_texts(p: Path):
             if (d / f"part {n}.txt").exists() and words((d / f"part {n}.txt").read_text(encoding="utf-8")) != words(t)]
 
 
-def _node(args, log, cancel=None, on_line=None):
-    """Run the browser script, pass its lines to log; raise on failure."""
+def _node(args, log, cancel=None, on_line=None, keys=None):
+    """Run the browser script, pass its lines to log; raise on failure.
+    keys: the app settings; FLOW_MCP_DIR there says where Playwright and the Edge launcher are on this machine."""
+    import os
+    d = (keys or {}).get("FLOW_MCP_DIR") or os.environ.get("FLOW_MCP_DIR")
+    env = {**os.environ, **({"FLOW_MCP_DIR": str(d)} if d else {})}
     proc = subprocess.Popen(["node", str(SCRIPT), *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            text=True, encoding="utf-8", errors="replace", cwd=str(ROOT))
+                            text=True, encoding="utf-8", errors="replace", cwd=str(ROOT), env=env)
     stop = threading.Event()
 
     def watch():
@@ -137,7 +141,8 @@ def _node(args, log, cancel=None, on_line=None):
         raise RuntimeError(msg or "clipchamp_tts.mjs failed")
 
 
-def synthesize(p: Path, voice=DEFAULT_VOICE, parts=None, pace=None, force=False, log=print, cancel=None, on_part=None):
+def synthesize(p: Path, voice=DEFAULT_VOICE, parts=None, pace=None, force=False, log=print, cancel=None, on_part=None,
+               keys=None):
     """Clipchamp reads texts/part N.txt -> raw/part N.mp3. parts: (lo, hi) or None for all."""
     d = p / DIR
     args = ["--texts", str(d / "texts"), "--out", str(d / "raw"), "--voice", voice]
@@ -152,7 +157,7 @@ def synthesize(p: Path, voice=DEFAULT_VOICE, parts=None, pace=None, force=False,
         m = re.search(r"done part (\d+)", line)
         if m and on_part:
             on_part(int(m.group(1)))
-    _node(args, log, cancel, seen)
+    _node(args, log, cancel, seen, keys)
 
 
 def finish(p: Path, log=print, force=False, parts=None):
@@ -183,7 +188,7 @@ def finish(p: Path, log=print, force=False, parts=None):
     return done
 
 
-def samples(p: Path, voices, text, log=print, cancel=None):
+def samples(p: Path, voices, text, log=print, cancel=None, keys=None):
     """Read one text with several voices -> voices_clipchamp/samples/<voice>.mp3; returns the file names."""
     out = p / DIR / "samples"
     out.mkdir(parents=True, exist_ok=True)
@@ -193,7 +198,7 @@ def samples(p: Path, voices, text, log=print, cancel=None):
         m = re.search(r"sample (.+?) -> (.+)$", line)
         if m:
             got.append(Path(m.group(2).strip()).name)
-    _node(["--sample", text, "--voices", ",".join(voices), "--out", str(out)], log, cancel, seen)
+    _node(["--sample", text, "--voices", ",".join(voices), "--out", str(out)], log, cancel, seen, keys)
     return got
 
 
@@ -206,7 +211,7 @@ def run(p: Path, voice=DEFAULT_VOICE, parts=None, pace=None, site=None, keys=Non
         log(f"⚠ part {', '.join(map(str, bad))}: chữ trong {DIR}/texts khác kịch bản (kịch bản đã sửa?). "
             f"Xoá file đó để soạn lại.")
     log(f"Clipchamp đọc bằng giọng {voice}{f', tốc độ {pace}x' if pace else ''} (cửa sổ Edge, đừng bấm vào trong lúc chạy)…")
-    synthesize(p, voice, parts, pace, force, log, cancel, on_part)
+    synthesize(p, voice, parts, pace, force, log, cancel, on_part, keys)
     log("Cắt khoảng lặng, cân âm lượng…")
     return finish(p, log, force=force, parts=parts)
 

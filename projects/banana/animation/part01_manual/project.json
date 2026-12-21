@@ -1,0 +1,18 @@
+{
+ "title": "Banana Wars \u00b7 Part 1 (animated pilot)",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "speed": 1.0,
+  "sentence_pause": 0.25,
+  "clause_pause": 0.1,
+  "lead": 0.6,
+  "tail": 2.5
+ }
+}

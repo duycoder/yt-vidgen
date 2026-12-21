@@ -1,0 +1,579 @@
+[
+  [
+    {
+      "text": "Most",
+      "start": 0.27,
+      "end": 0.41
+    },
+    {
+      "text": "people",
+      "start": 0.41,
+      "end": 0.84
+    },
+    {
+      "text": "toss",
+      "start": 0.84,
+      "end": 1.24
+    },
+    {
+      "text": "orange",
+      "start": 1.24,
+      "end": 1.55
+    },
+    {
+      "text": "peel",
+      "start": 1.55,
+      "end": 1.83
+    },
+    {
+      "text": "straight",
+      "start": 1.83,
+      "end": 2.4
+    },
+    {
+      "text": "in",
+      "start": 2.4,
+      "end": 2.6
+    },
+    {
+      "text": "the",
+      "start": 2.6,
+      "end": 2.75
+    },
+    {
+      "text": "bin,",
+      "start": 2.75,
+      "end": 3.17
+    },
+    {
+      "text": "yet",
+      "start": 3.17,
+      "end": 3.25
+    },
+    {
+      "text": "bakers",
+      "start": 3.25,
+      "end": 3.62
+    },
+    {
+      "text": "turned",
+      "start": 3.62,
+      "end": 3.99
+    },
+    {
+      "text": "it",
+      "start": 3.99,
+      "end": 4.11
+    },
+    {
+      "text": "into",
+      "start": 4.11,
+      "end": 4.37
+    },
+    {
+      "text": "glowing",
+      "start": 4.37,
+      "end": 4.77
+    },
+    {
+      "text": "Christmas",
+      "start": 4.77,
+      "end": 5.64
+    },
+    {
+      "text": "candy.",
+      "start": 5.64,
+      "end": 6.09
+    }
+  ],
+  [
+    {
+      "text": "It",
+      "start": 6.29,
+      "end": 6.34
+    },
+    {
+      "text": "starts",
+      "start": 6.31,
+      "end": 6.75
+    },
+    {
+      "text": "in",
+      "start": 6.75,
+      "end": 6.9
+    },
+    {
+      "text": "sunny",
+      "start": 6.9,
+      "end": 7.27
+    },
+    {
+      "text": "citrus",
+      "start": 7.27,
+      "end": 7.73
+    },
+    {
+      "text": "orchards",
+      "start": 7.73,
+      "end": 8.34
+    },
+    {
+      "text": "at",
+      "start": 8.34,
+      "end": 8.47
+    },
+    {
+      "text": "dawn,",
+      "start": 8.47,
+      "end": 8.99
+    },
+    {
+      "text": "where",
+      "start": 8.99,
+      "end": 9.21
+    },
+    {
+      "text": "farmers",
+      "start": 9.21,
+      "end": 9.6
+    },
+    {
+      "text": "harvest",
+      "start": 9.6,
+      "end": 10.1
+    },
+    {
+      "text": "bright,",
+      "start": 10.1,
+      "end": 10.54
+    },
+    {
+      "text": "fragrant",
+      "start": 10.54,
+      "end": 11.02
+    },
+    {
+      "text": "oranges",
+      "start": 11.02,
+      "end": 11.51
+    },
+    {
+      "text": "and",
+      "start": 11.51,
+      "end": 11.67
+    },
+    {
+      "text": "lemons.",
+      "start": 11.67,
+      "end": 12.51
+    }
+  ],
+  [
+    {
+      "text": "First,",
+      "start": 12.78,
+      "end": 12.99
+    },
+    {
+      "text": "confectioners",
+      "start": 12.99,
+      "end": 13.8
+    },
+    {
+      "text": "strip",
+      "start": 13.8,
+      "end": 14.11
+    },
+    {
+      "text": "the",
+      "start": 14.11,
+      "end": 14.29
+    },
+    {
+      "text": "outer",
+      "start": 14.29,
+      "end": 14.47
+    },
+    {
+      "text": "peel",
+      "start": 14.47,
+      "end": 14.89
+    },
+    {
+      "text": "and",
+      "start": 14.89,
+      "end": 15.1
+    },
+    {
+      "text": "boil",
+      "start": 15.1,
+      "end": 15.37
+    },
+    {
+      "text": "it",
+      "start": 15.37,
+      "end": 15.51
+    },
+    {
+      "text": "in",
+      "start": 15.51,
+      "end": 15.65
+    },
+    {
+      "text": "water",
+      "start": 15.65,
+      "end": 16.01
+    },
+    {
+      "text": "to",
+      "start": 16.01,
+      "end": 16.12
+    },
+    {
+      "text": "drive",
+      "start": 16.12,
+      "end": 16.4
+    },
+    {
+      "text": "out",
+      "start": 16.4,
+      "end": 16.57
+    },
+    {
+      "text": "the",
+      "start": 16.57,
+      "end": 16.74
+    },
+    {
+      "text": "harsh",
+      "start": 16.74,
+      "end": 17.03
+    },
+    {
+      "text": "bitterness.",
+      "start": 17.03,
+      "end": 17.85
+    }
+  ],
+  [
+    {
+      "text": "Next,",
+      "start": 18.15,
+      "end": 18.34
+    },
+    {
+      "text": "they",
+      "start": 18.34,
+      "end": 18.57
+    },
+    {
+      "text": "simmer",
+      "start": 18.57,
+      "end": 18.99
+    },
+    {
+      "text": "it",
+      "start": 18.99,
+      "end": 19.13
+    },
+    {
+      "text": "repeatedly",
+      "start": 19.13,
+      "end": 19.96
+    },
+    {
+      "text": "in",
+      "start": 19.96,
+      "end": 20.01
+    },
+    {
+      "text": "thick",
+      "start": 19.98,
+      "end": 20.35
+    },
+    {
+      "text": "sugar",
+      "start": 20.35,
+      "end": 20.67
+    },
+    {
+      "text": "syrup.",
+      "start": 20.67,
+      "end": 21.05
+    },
+    {
+      "text": "Sugar",
+      "start": 21.05,
+      "end": 21.38
+    },
+    {
+      "text": "draws",
+      "start": 21.38,
+      "end": 21.74
+    },
+    {
+      "text": "water",
+      "start": 21.74,
+      "end": 22.04
+    },
+    {
+      "text": "out",
+      "start": 22.04,
+      "end": 22.3
+    },
+    {
+      "text": "until",
+      "start": 22.3,
+      "end": 22.57
+    },
+    {
+      "text": "every",
+      "start": 22.57,
+      "end": 23.0
+    },
+    {
+      "text": "strip",
+      "start": 23.0,
+      "end": 23.23
+    },
+    {
+      "text": "turns",
+      "start": 23.23,
+      "end": 23.61
+    },
+    {
+      "text": "sweet,",
+      "start": 23.61,
+      "end": 24.29
+    },
+    {
+      "text": "chewy,",
+      "start": 24.29,
+      "end": 24.48
+    },
+    {
+      "text": "and",
+      "start": 24.48,
+      "end": 24.68
+    },
+    {
+      "text": "translucent.",
+      "start": 24.68,
+      "end": 25.72
+    }
+  ],
+  [
+    {
+      "text": "Paired",
+      "start": 25.9,
+      "end": 26.26
+    },
+    {
+      "text": "with",
+      "start": 26.26,
+      "end": 26.52
+    },
+    {
+      "text": "sun-dried",
+      "start": 26.52,
+      "end": 27.11
+    },
+    {
+      "text": "raisins,",
+      "start": 27.11,
+      "end": 27.93
+    },
+    {
+      "text": "both",
+      "start": 27.93,
+      "end": 28.02
+    },
+    {
+      "text": "travelled",
+      "start": 28.02,
+      "end": 28.69
+    },
+    {
+      "text": "hundreds",
+      "start": 28.69,
+      "end": 29.03
+    },
+    {
+      "text": "of",
+      "start": 29.03,
+      "end": 29.26
+    },
+    {
+      "text": "kilometres",
+      "start": 29.26,
+      "end": 29.83
+    },
+    {
+      "text": "by",
+      "start": 29.83,
+      "end": 30.04
+    },
+    {
+      "text": "cart",
+      "start": 30.04,
+      "end": 30.32
+    },
+    {
+      "text": "and",
+      "start": 30.32,
+      "end": 30.5
+    },
+    {
+      "text": "ship",
+      "start": 30.5,
+      "end": 30.86
+    },
+    {
+      "text": "to",
+      "start": 30.86,
+      "end": 30.91
+    },
+    {
+      "text": "reach",
+      "start": 30.91,
+      "end": 31.2
+    },
+    {
+      "text": "winter",
+      "start": 31.2,
+      "end": 31.73
+    },
+    {
+      "text": "holiday",
+      "start": 31.73,
+      "end": 32.25
+    },
+    {
+      "text": "tables.",
+      "start": 32.25,
+      "end": 32.78
+    }
+  ],
+  [
+    {
+      "text": "So",
+      "start": 33.09,
+      "end": 33.16
+    },
+    {
+      "text": "those",
+      "start": 33.16,
+      "end": 33.58
+    },
+    {
+      "text": "bright",
+      "start": 33.58,
+      "end": 33.87
+    },
+    {
+      "text": "jewels",
+      "start": 33.87,
+      "end": 34.28
+    },
+    {
+      "text": "are",
+      "start": 34.28,
+      "end": 34.51
+    },
+    {
+      "text": "preserved",
+      "start": 34.51,
+      "end": 35.13
+    },
+    {
+      "text": "sunshine",
+      "start": 35.13,
+      "end": 35.71
+    },
+    {
+      "text": "in",
+      "start": 35.71,
+      "end": 35.84
+    },
+    {
+      "text": "a",
+      "start": 35.84,
+      "end": 35.91
+    },
+    {
+      "text": "slice.",
+      "start": 35.91,
+      "end": 36.31
+    },
+    {
+      "text": "Do",
+      "start": 36.31,
+      "end": 36.52
+    },
+    {
+      "text": "you",
+      "start": 36.52,
+      "end": 36.71
+    },
+    {
+      "text": "love",
+      "start": 36.71,
+      "end": 37.02
+    },
+    {
+      "text": "candied",
+      "start": 37.02,
+      "end": 37.57
+    },
+    {
+      "text": "peel",
+      "start": 37.57,
+      "end": 37.87
+    },
+    {
+      "text": "or",
+      "start": 37.87,
+      "end": 38.03
+    },
+    {
+      "text": "pick",
+      "start": 38.03,
+      "end": 38.34
+    },
+    {
+      "text": "it",
+      "start": 38.34,
+      "end": 38.53
+    },
+    {
+      "text": "out?",
+      "start": 38.53,
+      "end": 39.06
+    },
+    {
+      "text": "Full",
+      "start": 39.06,
+      "end": 39.41
+    },
+    {
+      "text": "story",
+      "start": 39.41,
+      "end": 39.88
+    },
+    {
+      "text": "on",
+      "start": 39.88,
+      "end": 40.07
+    },
+    {
+      "text": "the",
+      "start": 40.07,
+      "end": 40.37
+    },
+    {
+      "text": "channel.",
+      "start": 40.37,
+      "end": 41.11
+    }
+  ]
+]

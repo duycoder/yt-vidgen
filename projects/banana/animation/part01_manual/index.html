@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* Banana Wars · Part 1 — "The Banana That Helped Overthrow a President" (pilot hoạt hình toondoc)
+   Cảnh canh theo câu (lines.json): a1 a2 (Guatemala) · b1 (United Fruit) · c1 (George hỏi) · d1 (chuối mau hỏng → chuỗi vận chuyển)
+   · e1 (giật dây) · f1 (báo) · g1 g2 (George → nông dân cổ đại) */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+const INK = T.INK;
+const miniPulpo = (s = 1) => `<g transform="scale(${s})"><circle cx="0" cy="0" r="60" fill="#8e3d91" stroke="${INK}" stroke-width="6"/><circle cx="-20" cy="-6" r="12" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="20" cy="-6" r="12" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="-20" cy="-4" r="5"/><circle cx="20" cy="-4" r="5"/><path d="M-20,24 Q0,36 20,24" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M-36,-50 L-30,-110 L30,-110 L36,-50Z" fill="#1d1a22" stroke="${INK}" stroke-width="5"/><ellipse cx="0" cy="-50" rx="56" ry="10" fill="#1d1a22" stroke="${INK}" stroke-width="5"/><path d="M-34,-60 L34,-60" stroke="#e0b43a" stroke-width="8"/></g>`;
+const ufFlag = () => `<path d="M0,0 L0,-110" stroke="${INK}" stroke-width="6"/><path d="M0,-110 L70,-92 L0,-70Z" fill="#8e3d91" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M14,-96 Q28,-92 32,-82 Q22,-86 12,-84Z" fill="#ffd23f"/>`;
+// mốc chuyển cảnh
+const X = {
+  map0: 0, palace: at('a1', 'elected') + .1, empire: st('b1') - .35, office: st('c1') - .25,
+  spoil: st('d1') - .3, chain: at('d1', 'Whoever') - .25, puppet: st('e1') - .2, paper: st('f1') - .2,
+  close: st('g1') - .25, ancient: st('g2') - .2, end: TIMING.total
+};
+
+// ============ 1 · BẢN ĐỒ ============
+{
+  const S = T.scene('map').show(0, X.palace + .8);
+  const L = S.layer(1);
+  T.grp(L, Props.map());
+  const pin = prop(L, Props.pin(), { x: 915, y: 470, sc: 0 });
+  T.popIn(pin.s, at('a1', 'Guatemala') - .1, .5); fx(at('a1', 'Guatemala') - .1, 'pop');
+  set(pin.s, { y: 300 }, -1); tw(pin.s, { y: 470 }, at('a1', 'Guatemala') - .1, .45, 'bounce');
+  const label = prop(L, Props.tag('GUATEMALA', 40, '#fff8e1', INK, -3), { x: 915, y: 600, sc: 0 });
+  T.popIn(label.s, at('a1', 'Guatemala') + .2, .45);
+  const stamp = prop(T.root, Props.stamp('1952', 92), { x: 1560, y: 170, sc: 0, op: 1 });
+  set(stamp.s, { sc: 2.4, op: 0 }, -1); tw(stamp.s, { sc: 1, op: 1 }, at('a1', 'nineteen'), .3, 'out'); fx(at('a1', 'nineteen') + .25, 'impact', .7);
+  tw(stamp.s, { op: 0 }, X.palace - .1, .3);
+  S.cam.x = 1000; S.cam.y = 560; S.cam.z = .92;
+  S.camTo({ x: 915, y: 470, z: 1.7 }, .3, X.palace - .2, 'io');
+  fx(X.palace - .25, 'whoosh');
+}
+
+// ============ 2 · DINH TỔNG THỐNG 1952–1954 ============
+const palace = T.scene('palace');
+{
+  const S = palace.show(X.palace, X.empire + .7); S.irisIn(X.palace, .8, 960, 560);
+  const sky = S.layer(0);
+  T.grp(sky, Props.sky('#7cc6ef', '#dff3fb'));
+  const dusk = prop(sky, `<rect x="-1200" y="-800" width="4400" height="2700" fill="#3b2a5a"/>`, { op: 0 });
+  tw(dusk.s, { op: .55 }, st('a2') - .2, 1.6, 'sine');
+  const sun = prop(sky, Props.sun(), { x: 1620, y: 190 });
+  tw(sun.s, { y: 420, op: .3 }, st('a2') - .2, 2.5, 'sine');
+  const clouds = S.layer(.25);
+  const cl = [[300, 160, 1], [900, 110, .8], [1500, 230, 1.1], [2100, 140, .9]].map(([x, y, s]) => prop(clouds, Props.cloud(), { x, y, sc: s }));
+  T.drive(t => cl.forEach((c, i) => c.s.x = ([300, 900, 1500, 2100][i] + t * 14) % 2400 - 200));
+  const hills = S.layer(.5);
+  T.grp(hills, Props.hills('#9cc98a', 700, 70, 1.3));
+  // máy bay + truyền đơn
+  const air = S.layer(.6);
+  const plane = prop(air, Props.plane(), { x: -500, y: 230, sc: .7, rot: 4 });
+  tw(plane.s, { x: 2500 }, st('a2') + .3, 3.4, 'lin'); fx(st('a2') + .4, 'whoosh_long', 1.2);
+  T.drive(t => { const b = plane.body.querySelector('.prop-blade'); b.setAttribute('ry', 20 + 38 * Math.abs(Math.sin(t * 40))); });
+  for (let i = 0; i < 7; i++) {
+    const t0 = st('a2') + .9 + i * .28, x0 = -500 + (t0 - st('a2') - .3) / 3.4 * 3000;
+    const lf = prop(air, Props.leaflet(), { x: x0, y: 250, op: 0, rot: 0 });
+    set(lf.s, { op: 1 }, t0); tw(lf.s, { y: 760 + (i % 3) * 30, x: x0 + 120 - (i % 2) * 240 }, t0, 2.6, 'out');
+    T.drive(t => { if (t > t0) lf.s.rot = Math.sin((t - t0) * 4 + i) * 35; });
+  }
+  // dinh thự + bạch tuộc trồi lên phía sau
+  const back = S.layer(.85);
+  const pul = Cast.octopus(back, 'pulpo', { state: { x: 1290, y: 1500, sc: 1.05, expr: 'smug', look: -.6 } });
+  tw(pul.s, { y: 860 }, at('a1', 'powerful') - .2, 1.4, 'out'); fx(at('a1', 'powerful') - .1, 'bell_lo', .9);
+  set(pul.s, { expr: 'sly' }, at('a2', 'coup')); set(pul.s, { expr: 'laugh' }, at('a2', 'forced'));
+  T.grp(back, `<g transform="translate(960 760)">${Props.palace()}</g>`);
+  T.grp(back, Props.ground('#b8a77e', 760));
+  T.grp(back, `<path d="M-1000,760 L3000,760" stroke="#9c8b62" stroke-width="40" opacity=".35"/>`);
+  // nhân vật tầng giữa
+  const mid = S.layer(1);
+  const pres = Cast.human(mid, 'president', { skin: '#c98d5c', hair: 'slick', top: 'suit', topc: '#2c3e66', pants: '#22304f', tie: '#8e2b2b', sash: ['#4ba3e3', '#fff'], state: { x: 820, y: 930, sc: 1.05, expr: 'happy', aL: 12, aR: 12 } });
+  const podium = prop(mid, Props.podium(), { x: 820, y: 940, sc: 1.1 });
+  const agL = Cast.human(mid, 'agentL', { skin: '#e2b48c', hair: 'short', top: 'coat', topc: '#5b5f66', pants: '#3a3d42', tie: '#222', hat: 'fedora', shades: true, state: { x: -200, y: 930, sc: 1.02, expr: 'smug' } });
+  const agR = Cast.human(mid, 'agentR', { skin: '#d9a77d', hair: 'short', top: 'coat', topc: '#5b5f66', pants: '#3a3d42', tie: '#222', hat: 'fedora', shades: true, state: { x: 2150, y: 930, sc: 1.02, flip: -1, expr: 'sly' } });
+  // diễn
+  tw(pres.s, { aL: 150, aR: 150 }, X.palace + .3, .5, 'back');  // vẫy chào khi đắc cử
+  set(pres.s, { wave: 1 }, X.palace + .5); set(pres.s, { wave: 0 }, at('a1', 'challenged') - .2);
+  tw(pres.s, { aL: 12, aR: 120 }, at('a1', 'challenged') - .2, .35, 'back'); set(pres.s, { expr: 'angry' }, at('a1', 'challenged') - .1);
+  tw(pres.s, { aR: 90 }, at('a1', 'interests'), .3); tw(pres.s, { aR: 128 }, at('a1', 'interests') + .3, .3);
+  fx(at('a1', 'challenged'), 'impact', .5);
+  set(pres.s, { look: .8, lookY: -.6, expr: 'worried' }, at('a1', 'powerful') + .6);
+  tw(pres.s, { aR: 15 }, at('a1', 'powerful') + .5, .5);
+  // 1954: đặc vụ vào, tổng thống bị đẩy khỏi chức
+  const ca = at('a2', 'CIA');
+  set(agL.s, { walk: 1 }, ca - .4); tw(agL.s, { x: 560 }, ca - .4, 1.0, 'out'); set(agL.s, { walk: 0 }, ca + .6);
+  set(agR.s, { walk: 1 }, ca - .3); tw(agR.s, { x: 1090 }, ca - .3, 1.0, 'out'); set(agR.s, { walk: 0 }, ca + .7);
+  fx(ca - .3, 'whoosh_fast');
+  set(pres.s, { expr: 'scared', look: 0, lookY: 0 }, ca + .1);
+  const fo = at('a2', 'forced');
+  tw(agR.s, { aL: 85, aR: 85 }, fo - .2, .3, 'back'); tw(agR.s, { x: 960 }, fo - .2, .4, 'out');
+  set(pres.s, { expr: 'sad', walk: 1, flip: -1 }, fo + .2);
+  tw(pres.s, { x: -260 }, fo + .2, 1.4, 'sine');
+  tw(podium.s, { rot: -78, x: 760, y: 930 }, fo + .1, .6, 'bounce'); fx(fo + .5, 'impact', .6);
+  // đám đông tiền cảnh
+  const front = S.layer(1.12);
+  const crowdDef = [
+    [180, { skin: '#b97a4f', hair: 'short', top: 'shirt', topc: '#e8d9a8', hat: 'straw' }],
+    [470, { skin: '#d6a074', hair: 'bun', hairc: '#3a2618', top: 'shirt', topc: '#e07a5f' }],
+    [1430, { skin: '#a96c44', hair: 'short', top: 'shirt', topc: '#7fb2d9', hat: 'cap', hatc: '#c0392b' }],
+    [1740, { skin: '#c98d5c', hair: 'long', hairc: '#2b211c', top: 'shirt', topc: '#f2c14e', mustache: true }],
+  ];
+  const crowd = crowdDef.map(([x, o], i) => Cast.human(front, 'crowd' + i, Object.assign(o, { state: { x, y: 1260, sc: 1.18, expr: 'happy', flip: x < 960 ? 1 : -1, look: x < 960 ? .7 : -.7 } })));
+  crowd.forEach((c, i) => {
+    const t0 = X.palace + .4 + i * .08;
+    tw(c.s, { aL: 160, aR: 150 }, t0, .4, 'back'); T.drive(t => { if (t > t0 && t < at('a1', 'powerful')) c.s.jump = Math.abs(Math.sin((t - t0) * 6 + i)) * 26; else c.s.jump = 0; });
+    tw(c.s, { aL: 10, aR: 10 }, at('a1', 'powerful') + .2 + i * .05, .5);
+    set(c.s, { expr: 'surprised', lookY: -1, look: .4 }, at('a1', 'powerful') + .4 + i * .06);
+    set(c.s, { expr: 'worried' }, ca);
+    set(c.s, { expr: 'sad', lookY: 0 }, fo + .3);
+  });
+  fx(X.palace + .45, 'shimmer', .7);
+  // lịch 1952 → 1954 (dán trên màn hình)
+  const calL = S.layer(0);
+  const cal = prop(calL, Props.calendar('1952'), { x: 1660, y: 250, sc: 0, rot: 6 });
+  T.popIn(cal.s, st('a2') - .3, .45, 'sc', .8); fx(st('a2') - .3, 'pop');
+  const yr = cal.body.querySelector('.yr');
+  T.drive(t => { const k = t < st('a2') + .4 ? 0 : t < st('a2') + .9 ? 1 : 2; yr.textContent = ['1952', '1953', '1954'][k]; });
+  fx(st('a2') + .4, 'scratch'); fx(st('a2') + .9, 'scratch');
+  tw(cal.s, { op: 0 }, fo + .6, .4);
+  // camera
+  S.cam.z = 1.0;
+  S.camTo({ x: 860, y: 600, z: 1.22 }, at('a1', 'challenged') - .3, 1.2);
+  S.camTo({ x: 1080, y: 470, z: 1.05 }, at('a1', 'powerful') - .2, 1.4);
+  S.camTo({ x: 960, y: 560, z: 1 }, st('a2') - .3, 1.2);
+  S.camTo({ x: 1290, y: 420, z: 1.9 }, X.empire - 1.0, 1.0, 'in');
+  S.irisOut(X.empire - .25, .6, 960, 540);
+  fx(X.empire - .3, 'whoosh');
+}
+
+// ============ 3 · ĐẾ CHẾ UNITED FRUIT ============
+{
+  const S = T.scene('empire').show(X.empire, X.office + .6); S.irisIn(X.empire + .3, .7, 960, 520);
+  const bg = S.layer(.3);
+  T.grp(bg, `<g transform="translate(0 0) scale(1)">${Props.map()}</g>`);
+  T.grp(bg, `<rect x="-600" y="-400" width="3200" height="1900" fill="#f4e7c5" opacity=".55"/>`);
+  const L = S.layer(1);
+  const oct = Cast.octopus(L, 'pulpo', { state: { x: 960, y: 1010, sc: .95, expr: 'smug' } });
+  const items = [
+    ['farmland', 360, 900, Props.field(4, 120), .75, 'FARMLAND', 0],
+    ['railways', 330, 360, `<g transform="translate(-250 0)">${Props.track(-260, 520)}${Props.train(1)}</g>`, .55, 'RAILWAYS', 1],
+    ['ports', 1580, 420, `<g transform="translate(-120 0)">${Props.crane()}</g>${Props.dock(420)}`, .6, 'PORTS', 6],
+    ['ships', 1560, 930, `${Props.waves('#6fb3cf', -420, 420)}${Props.ship()}`, .6, 'SHIPS', 7],
+  ];
+  items.forEach(([w, x, y, html, sc, label, ti], i) => {
+    const t0 = at('b1', w);
+    const p = prop(L, html, { x, y, sc: 0 }); T.popIn(p.s, t0 - .15, .55, 'sc', sc); fx(t0 - .1, 'pop');
+    const tg = prop(L, Props.tag(label, 40), { x, y: y + (i % 2 ? -260 : 60) + (i === 3 ? 60 : 0), sc: 0, rot: i % 2 ? 3 : -3 });
+    T.popIn(tg.s, t0 + .1, .4);
+    oct.reach(ti, x + (x < 960 ? 140 : -150), y - 40, t0, .8);
+  });
+  const sign = prop(L, Props.tag('UNITED FRUIT COMPANY', 54, '#fff8e1', '#6a2a6d'), { x: 960, y: 110, sc: 0 });
+  T.popIn(sign.s, at('b1', 'United') - .1, .5); fx(at('b1', 'United') - .1, 'ding');
+  set(oct.s, { expr: 'happy' }, at('b1', 'controlled')); set(oct.s, { expr: 'sly' }, at('b1', 'across'));
+  T.drive(t => { oct.s.look = Math.sin(t * 1.3) * .6; });
+  S.cam.z = 1.25; S.cam.y = 600;
+  S.camTo({ z: 1.0, y: 540 }, X.empire + .3, 2.2, 'out');
+  S.camTo({ z: .86 }, at('b1', 'across') - .2, 1.6, 'io');
+  S.show(X.empire, X.office + .6, 0, .6);
+}
+
+// ============ 4 · VĂN PHÒNG THÁM TỬ GEORGE ============
+{
+  const S = T.scene('office').show(X.office, X.spoil + .5, .6, .5);
+  const wall = S.layer(.6);
+  T.grp(wall, `<rect x="-800" y="-600" width="3600" height="2400" fill="#56677a"/><rect x="-800" y="820" width="3600" height="800" fill="#7a5a3f"/><path d="M-800,820 L2800,820" stroke="${INK}" stroke-width="6"/>`);
+  T.grp(wall, `<g transform="translate(420 420)">${Props.window('#24344f')}</g>`);
+  const board = T.grp(wall, `<g transform="translate(1340 400)">${Props.board()}</g>`);
+  const notes = [[-180, -80, miniPulpo(.8)], [40, -100, `<g transform="scale(.28)">${Props.palace()}</g>`], [190, 40, Props.tag('1954', 34, '#fff', '#c0392b')], [-120, 90, `<g transform="scale(.7) translate(0 -60)">${Props.bunch()}</g>`]];
+  notes.forEach(([x, y, h]) => T.grp(board.firstChild, `<g transform="translate(${x} ${y})"><rect x="-80" y="-70" width="160" height="140" fill="#fffbea" stroke="${INK}" stroke-width="4"/><g transform="translate(0 6)">${h}</g><circle cx="0" cy="-62" r="9" fill="#c0392b" stroke="${INK}" stroke-width="3"/></g>`));
+  const fl = S.layer(1);
+  T.grp(fl, `<g transform="translate(1260 900)">${Props.desk()}</g><g transform="translate(1500 712)">${Props.lamp()}</g>`);
+  const g = Cast.george(fl, 'george', { glass: true, state: { x: -250, y: 960, sc: 1.05, expr: 'happy', walk: 1, aR: 20 } });
+  const t0 = X.office + .1;
+  tw(g.s, { x: 760 }, t0, 1.6, 'out'); set(g.s, { walk: 0 }, t0 + 1.5);
+  set(g.s, { talk: 1 }, st('c1') - .05); set(g.s, { talk: 0 }, en('c1') + .1);
+  set(g.s, { expr: 'thinking', look: .8 }, at('c1', 'how')); tw(g.s, { aL: 165 }, at('c1', 'how'), .4, 'back');
+  tw(g.s, { aR: 95, look: 0 }, at('c1', 'powerful') - .2, .45, 'back'); set(g.s, { expr: 'surprised' }, at('c1', 'powerful'));
+  tw(g.s, { aL: 20 }, at('c1', 'powerful'), .4);
+  set(g.s, { expr: 'worried', look: .9, lookY: -.3 }, at('c1', 'politics'));
+  [[580, 380, -12], [960, 300, 8], [1000, 470, 16]].forEach(([x, y, r], i) => {
+    const q = prop(fl, Props.qmark(), { x, y, sc: 0, rot: r }); T.popIn(q.s, at('c1', 'politics') + i * .22, .45, 'sc', .7 + i * .1); fx(at('c1', 'politics') + i * .22, 'pop', .8);
+    T.drive(t => { q.s.y = y + Math.sin(t * 2.4 + i) * 10; });
+  });
+  S.cam.z = 1.0;
+  S.camTo({ x: 860, y: 560, z: 1.3 }, at('c1', 'politics') - .5, 2.0, 'io');
+}
+
+// ============ 5 · QUẢ MAU HỎNG ============
+{
+  const S = T.scene('spoil').show(X.spoil, X.chain + .5, .5, .5);
+  const bg = S.layer(.5);
+  T.grp(bg, `<rect x="-800" y="-600" width="3600" height="2400" fill="#f3d9a4"/><rect x="-800" y="760" width="3600" height="800" fill="#c98f58"/><path d="M-800,760 L2800,760" stroke="${INK}" stroke-width="6"/>`);
+  T.grp(bg, Array.from({ length: 9 }, (_, i) => `<circle cx="${i * 260 - 80}" cy="${i % 2 ? 200 : 330}" r="38" fill="#e9c88a"/>`).join(''));
+  const L = S.layer(1);
+  const crate = prop(L, Props.crate(320, 170, 'EXPORT'), { x: 980, y: 900 });
+  const fresh = prop(L, `<g transform="scale(1.6)">${Props.bunch('#ffd23f')}</g>`, { x: 980, y: 520 });
+  const spots = prop(L, `<g transform="scale(1.6)">${Props.bunch('#c79a2c')}${Array.from({ length: 22 }, (_, i) => `<circle cx="${((i * 37) % 130) - 65}" cy="${40 + (i * 23) % 130}" r="${4 + i % 4}" fill="#3a2614"/>`).join('')}</g>`, { x: 980, y: 520, op: 0 });
+  const rotten = prop(L, `<g transform="scale(1.6)">${Props.bunch('#6b4a26')}</g>`, { x: 980, y: 520, op: 0 });
+  const sq = at('d1', 'spoiled');
+  tw(spots.s, { op: 1 }, sq - .2, .9, 'sine'); tw(rotten.s, { op: 1 }, sq + .7, .9, 'sine'); tw(spots.s, { op: 0 }, sq + 1.4, .3);
+  tw(rotten.s, { sy: .82 }, sq + .9, .8, 'out');
+  const flies = [0, 1].map(i => prop(L, `<circle r="9" fill="${INK}"/><ellipse cx="-6" cy="-10" rx="8" ry="5" fill="#cfe8f5" opacity=".8"/><ellipse cx="6" cy="-10" rx="8" ry="5" fill="#cfe8f5" opacity=".8"/>`, { op: 0 }));
+  flies.forEach((f, i) => { set(f.s, { op: 1 }, sq + 1.1 + i * .2); T.drive(t => { f.s.x = 980 + Math.cos(t * 5 + i * 3) * 170; f.s.y = 560 + Math.sin(t * 7 + i) * 90; }); });
+  const sw = prop(L, Props.stopwatch(), { x: 1500, y: 470, sc: 0 });
+  T.popIn(sw.s, X.spoil + .4, .5, 'sc', .95); fx(X.spoil + .4, 'pop');
+  const hand = sw.body.querySelector('.hand');
+  T.drive(t => { const a = t < sq - .3 ? (t - X.spoil) * 60 : (sq - .3 - X.spoil) * 60 + (t - sq + .3) * 900; hand.setAttribute('transform', `rotate(${a})`); });
+  T.drive(t => { if (t > sq - .3 && t < sq + 1.6 && Math.floor(t * 10) !== Math.floor((t - 1 / 30) * 10)) {} });
+  for (let k = 0; k < 8; k++) fx(sq - .3 + k * .18, 'tick', .9);
+  const lab = prop(L, Props.tag('SPOILS QUICKLY!', 48, '#fff', '#c0392b', -4), { x: 980, y: 250, sc: 0 });
+  T.popIn(lab.s, sq + .2, .45);
+  const g = Cast.george(L, 'george', { glass: true, state: { x: 330, y: 960, sc: .9, expr: 'happy', look: .8, talk: 1 } });
+  set(g.s, { expr: 'surprised' }, sq + .2); set(g.s, { expr: 'worried' }, sq + 1.0); tw(g.s, { aR: 70 }, X.spoil + .6, .5, 'back');
+  set(g.s, { talk: 1 }, X.spoil);
+  S.cam.z = 1.12; S.camTo({ z: 1.0, x: 1000 }, X.spoil, 3, 'out');
+}
+
+// ============ 6 · CHUỖI: ĐỒN ĐIỀN → TÀU HOẢ → CẢNG → TÀU BIỂN → CHỢ ============
+{
+  const S = T.scene('chain').show(X.chain, X.puppet + .5, .5, .5);
+  const sky = S.layer(0); T.grp(sky, Props.sky('#8fd3f2', '#e8f7fc'));
+  const far = S.layer(.35); T.grp(far, Props.hills('#a8d29a', 640, 80, 1.7, -1500, 6000));
+  const L = S.layer(1);
+  T.grp(L, Props.ground('#c9b57f', 800, -1500, 3600) + `<path d="M2100,800 L2240,1400 L2100,1400Z M3600,800 L3480,1400 L3600,1400Z" fill="#c9b57f"/>`);
+  T.grp(L, `<g transform="translate(0 820)">${Props.waves('#4c97b3', 2150, 3700)}</g>`);
+  T.grp(L, Props.ground('#c9b57f', 800, 3600, 3000));
+  T.grp(L, `<g transform="translate(500 800)">${Props.field(6, 140)}</g>`);
+  T.grp(L, `<g transform="translate(0 860)">${Props.track(-1500, 2200)}</g>`);
+  const train = prop(L, Props.train(2), { x: 900, y: 856, sc: .8 });
+  const wheels = [...train.body.querySelectorAll('.wheel')];
+  const cw = at('d1', 'railways'), cp = at('d1', 'ports'), cs = at('d1', 'ships'), csc = at('d1', 'schedules'), cm = at('d1', 'market');
+  tw(train.s, { x: 1900 }, X.chain, cp - X.chain + .4, 'sine');
+  T.drive(t => { const a = (train.s.x - 900) * 1.2; wheels.forEach(w => w.setAttribute('transform', `rotate(${a})`)); });
+  T.grp(L, `<g transform="translate(2420 800)">${Props.dock(520)}</g><g transform="translate(2330 800)">${Props.crane()}</g>`);
+  const ship = prop(L, Props.ship(), { x: 3000, y: 860, sc: .85 });
+  T.drive(t => { ship.s.y = 860 + Math.sin(t * 1.6) * 8; ship.s.rot = Math.sin(t * 1.3) * 1.5; ship.s.x = 3000 + Math.max(0, Math.min(1, (t - cs) / 3)) * 260; });
+  T.grp(L, `<g transform="translate(4300 800)">${Props.city()}</g>`);
+  T.grp(L, `<g transform="translate(4080 800)">${Props.stall()}</g>`);
+  const sched = prop(L, Props.calendar('MON'), { x: 3330, y: 430, sc: 0, rot: -6 }); T.popIn(sched.s, csc - .2, .45, 'sc', .55);
+  const sw = prop(L, Props.stopwatch(), { x: 3530, y: 460, sc: 0 }); T.popIn(sw.s, csc, .45, 'sc', .45);
+  const swh = sw.body.querySelector('.hand'); T.drive(t => swh.setAttribute('transform', `rotate(${t * 220})`));
+  const shoppers = [[3900, '#e07a5f', 'bun'], [4290, '#7fb2d9', 'short']].map(([x, c, h], i) => Cast.human(L, 'shop' + i, { skin: i ? '#f0c8a0' : '#e8b48c', hair: h, hairc: i ? '#7a4a2a' : '#3a2618', top: 'shirt', topc: c, state: { x, y: 990, sc: .95, flip: i ? -1 : 1, expr: 'happy', look: i ? -.6 : .6 } }));
+  // cờ United Fruit cắm lên từng chặng
+  [[700, 600, cw - .3], [1700, 690, cw + .2], [2470, 420, cp], [3060, 570, cs + .1], [4000, 560, cm]].forEach(([x, y, t0]) => {
+    const f = prop(L, ufFlag(), { x, y, sc: 0 }); T.popIn(f.s, t0, .45, 'sc', 1.1); fx(t0, 'pop', .7);
+  });
+  // barie + bạch tuộc chặn lối vào chợ
+  const oct = Cast.octopus(L, 'pulpo', { state: { x: 4480, y: 1400, sc: .7, expr: 'sly', look: -.8 } });
+  tw(oct.s, { y: 1000 }, at('d1', 'access') - .4, .8, 'out');
+  const bar = prop(L, `<rect x="-14" y="-140" width="28" height="140" fill="#888" stroke="${INK}" stroke-width="5"/><g class="arm"><rect x="0" y="-136" width="420" height="30" fill="#fff" stroke="${INK}" stroke-width="5"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 84 + 20}" y="-133" width="40" height="24" fill="#c0392b"/>`).join('')}</g>`, { x: 3720, y: 990 });
+  const arm = bar.body.querySelector('.arm'); const ab = { a: -80 };
+  tw(ab, { a: 0 }, at('d1', 'access') - .3, .6, 'bounce'); fx(at('d1', 'access'), 'impact', .5);
+  T.drive(() => arm.setAttribute('transform', `rotate(${ab.a} 0 -121)`));
+  shoppers.forEach(s => set(s.s, { expr: 'worried' }, at('d1', 'access') + .2));
+  // camera lia theo lời
+  S.cam.x = 700; S.cam.y = 560; S.cam.z = 1.05;
+  S.camTo({ x: 1500 }, cw - .4, 1.0); S.camTo({ x: 2500, y: 520 }, cp - .4, .9); S.camTo({ x: 3150 }, cs - .3, .9);
+  S.camTo({ x: 3400, y: 500, z: 1.15 }, csc - .4, .9); S.camTo({ x: 4060, y: 560, z: 1.0 }, at('d1', 'controlled', 1) - .2, 1.0);
+  fx(cw - .4, 'whoosh', .6); fx(cp - .4, 'whoosh', .6); fx(at('d1', 'controlled', 1) - .2, 'whoosh', .6);
+}
+
+// ============ 7 · GIẬT DÂY ============
+{
+  const S = T.scene('puppet').show(X.puppet, X.paper + .5, .5, .5);
+  const bg = S.layer(.2);
+  T.grp(bg, `<rect x="-800" y="-600" width="3600" height="2400" fill="${Props.grad([[0, '#2d2346'], [1, '#5b3a6e']])}"/>`);
+  T.grp(bg, Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 197) % 2400 - 200}" cy="${(i * 131) % 600}" r="${2 + i % 3}" fill="#fff" opacity=".5"/>`).join(''));
+  T.grp(bg, `<path d="M-800,980 L2800,980 L2800,1600 L-800,1600Z" fill="#3c2a4f"/>`);
+  const L = S.layer(1);
+  const caps = [[480, '#e9e2cf', '#7fa07a'], [960, '#f1d7c1', '#c0392b'], [1440, '#dfe7ee', '#4ba3e3']].map(([x, c, r], i) => prop(L, Props.capitol(c, r), { x, y: 1010, sc: 0 }));
+  const oct = Cast.octopus(L, 'pulpo', { state: { x: 960, y: 640, sc: .78, expr: 'smug' } });
+  // nải chuối trong xúc tu rồi bị ném đi
+  const bun = prop(L, `<g transform="scale(1.2)">${Props.bunch()}</g>`, { x: 1300, y: 330 });
+  const tb = at('e1', 'bananas');
+  oct.reach(5, 1300, 340, X.puppet + .2, .6);
+  T.drive(t => { if (t < tb) { bun.s.x = oct.tent[5].wx; bun.s.y = oct.tent[5].wy - 10; } });
+  tw(bun.s, { x: 2300, y: -200, rot: 540 }, tb, 1.0, 'in'); fx(tb, 'whoosh_fast');
+  oct.release(5, tb + .1);
+  set(oct.s, { expr: 'sly' }, tb);
+  const ti = at('e1', 'economic');
+  const strings = T.grp(L, '');
+  caps.forEach((c, i) => {
+    T.popIn(c.s, ti - .6 + i * .15, .5, 'sc', .9); fx(ti - .6 + i * .15, 'pop', .8);
+    oct.reach([1, 3, 6][i], c.s.x, 520, ti, .8);
+  });
+  const lines = [0, 1, 2].map(() => T.el('path', { stroke: '#f3e9b5', 'stroke-width': 4, fill: 'none', 'stroke-dasharray': '2 0' }, strings));
+  T.drive(t => {
+    caps.forEach((c, i) => {
+      const k = T.clamp((t - ti - .4) / .5);
+      const tn = oct.tent[[1, 3, 6][i]];
+      const bob = t > ti + .6 ? Math.sin(t * 3 + i * 2) * 14 : 0;
+      c.s.rot = t > ti + .6 ? Math.sin(t * 2.6 + i * 1.7) * 6 : 0;
+      c.s.y = 1010 + bob;
+      lines[i].setAttribute('d', k > 0 ? `M${tn.wx},${tn.wy + 20} L${T.lerp(tn.wx, c.s.x, 1)},${T.lerp(tn.wy + 20, c.s.y - 220 * .9, k)}` : '');
+      if (t > ti + .6) { tn.wy = 520 + bob * .8; }
+    });
+  });
+  set(oct.s, { expr: 'laugh' }, at('e1', 'nations'));
+  const coins = [0, 1, 2, 3, 4, 5].map(i => prop(L, Props.coin(), { x: 300 + i * 260, y: -100, op: 0 }));
+  coins.forEach((c, i) => { const t0 = ti + .9 + i * .15; set(c.s, { op: 1 }, t0); tw(c.s, { y: 960 }, t0, 1.1, 'bounce'); T.drive(t => c.s.rot = t * 120 + i * 40); });
+  fx(ti + 1.2, 'ding'); fx(ti + 1.6, 'ding');
+  S.cam.z = 1.15; S.camTo({ z: 1.0 }, X.puppet, 3, 'out');
+  S.camTo({ z: .95, y: 600 }, ti - .2, 2, 'io');
+}
+
+// ============ 8 · BÁO: KHỦNG HOẢNG ============
+{
+  const S = T.scene('paper').show(X.paper, X.close + .4, .4, .4);
+  const bg = S.layer(.3);
+  T.grp(bg, `<rect x="-800" y="-600" width="3600" height="2400" fill="#e2573a"/>` + Array.from({ length: 18 }, (_, i) => `<path d="M960,540 L${960 + Math.cos(i / 18 * 6.283) * 2400},${540 + Math.sin(i / 18 * 6.283) * 2400} L${960 + Math.cos((i + .5) / 18 * 6.283) * 2400},${540 + Math.sin((i + .5) / 18 * 6.283) * 2400}Z" fill="#f07a4f"/>`).join(''));
+  const burst = bg.lastChild;
+  const L = S.layer(1);
+  const paper = prop(L, Props.newspaper('The Daily World', 'BANANA COMPANY', 'IN WORLD CRISIS'), { x: 960, y: 520, sc: 0, rot: 720 });
+  T.grp(paper.body, `<g transform="translate(-190 145)">${miniPulpo(.95)}</g>`);
+  tw(paper.s, { sc: 1.05, rot: -4 }, X.paper + .1, .9, 'out'); fx(X.paper + .1, 'whoosh_long'); fx(X.paper + 1.0, 'impact', .8);
+  T.drive(t => burst.setAttribute('transform', `rotate(${t * 6} 960 540)`));
+  const globe = prop(L, `<circle r="120" fill="#5ab0d8" stroke="${INK}" stroke-width="6"/><path d="M-80,-60 Q-40,-90 -10,-60 Q10,-20 -30,0 Q-60,30 -40,70 Q-80,40 -90,0Z M30,-90 Q80,-70 90,-20 Q60,10 40,-20 Q20,-50 30,-90Z M20,40 Q60,30 80,60 Q50,100 20,80Z" fill="#8fc46a" stroke="${INK}" stroke-width="4"/>`, { x: 1580, y: 820, sc: 0 });
+  T.popIn(globe.s, at('f1', 'international') - .1, .5, 'sc', .9); fx(at('f1', 'international'), 'pop');
+  T.drive(t => globe.s.rot = Math.sin(t * 2) * 8);
+  const st2 = prop(L, Props.stamp('CRISIS', 80), { x: 470, y: 820, sc: 0 }); set(st2.s, { sc: 2.2, op: 0 }, -1);
+  tw(st2.s, { sc: 1, op: 1 }, at('f1', 'crisis') - .15, .25, 'out'); fx(at('f1', 'crisis'), 'impact', .8);
+  S.cam.z = 1; S.camTo({ z: 1.12 }, X.paper + 1.0, 4, 'sine');
+}
+
+// ============ 9 · GEORGE CẬN MẶT ============
+{
+  const S = T.scene('close').show(X.close, X.ancient + .5, .3, .5);
+  const bg = S.layer(.3);
+  T.grp(bg, `<rect x="-800" y="-600" width="3600" height="2400" fill="#56677a"/><circle cx="960" cy="560" r="520" fill="#6c8096"/>`);
+  const L = S.layer(1);
+  const g = Cast.george(L, 'george', { glass: true, state: { x: 1500, y: 1500, sc: 1.9, expr: 'thinking', rot: -14, talk: 1, look: -.5 } });
+  tw(g.s, { x: 980, y: 1180, rot: -4 }, X.close, .6, 'back'); fx(X.close, 'whoosh_fast');
+  tw(g.s, { aL: 155 }, st('g1') + .2, .4, 'back'); set(g.s, { expr: 'sly' }, at('g1', 'surprising'));
+  tw(g.s, { lean: -4 }, at('g1', 'surprising'), .5);
+  S.cam.z = 1; S.camTo({ z: 1.1, y: 500 }, X.close + .3, 2, 'sine');
+}
+
+// ============ 10 · NÔNG DÂN CỔ ĐẠI ============
+{
+  const S = T.scene('ancient').show(X.ancient, X.end, .6, 1.2);
+  const sky = S.layer(0); T.grp(sky, Props.sky('#f4c27a', '#fbe8c0'));
+  T.grp(sky, `<g transform="translate(1500 260)">${Props.sun('#ffe08a')}</g>`);
+  const far = S.layer(.3); T.grp(far, `<g transform="translate(900 720)">${Props.mountains('#8fb38a')}</g>`);
+  T.grp(far, Props.hills('#6fa26a', 760, 50, 2.1));
+  const L = S.layer(1);
+  T.grp(L, Props.ground('#8a9a4e', 860));
+  [[200, 1.1], [520, .9], [1640, 1.15], [1860, .85]].forEach(([x, s]) => T.grp(L, `<g transform="translate(${x} 880) scale(${s})">${Props.bananaPlant(360, true, '#3f8f45')}</g>`));
+  const farmer = Cast.human(L, 'ancientFarmer', { skin: '#a8714a', hair: 'long', hairc: '#1f1712', top: 'tunic', topc: '#a7643a', hat: 'band', hatc: '#d9a521', state: { x: 1260, y: 990, sc: 1.05, expr: 'happy', aL: 30, aR: 40, flip: -1 } });
+  const ab = at('g2', 'ancient');
+  set(farmer.s, { walk: 1 }, X.ancient); set(farmer.s, { x: 1500 }, -1); tw(farmer.s, { x: 1200 }, X.ancient, 1.2, 'out'); set(farmer.s, { walk: 0 }, X.ancient + 1.1);
+  const wb = prop(L, `<g transform="scale(.6)">${Props.wildBanana()}</g>`, { x: 1150, y: 745, sc: 0 });
+  const rv = at('g2', 'reinvent');
+  tw(farmer.s, { aR: 110, aL: 100 }, ab, .4, 'back');
+  T.popIn(wb.s, ab + .1, .5, 'sc', 1); fx(ab + .1, 'pop');
+  tw(wb.s, { sc: 1.9, y: 560, x: 960 }, rv - .5, .7, 'back'); fx(rv - .4, 'whoosh');
+  set(farmer.s, { expr: 'surprised' }, rv - .4); set(farmer.s, { expr: 'worried' }, rv + .5);
+  const lab = prop(L, Props.tag('LOTS OF HARD SEEDS', 42, '#fff8e1', '#2a1a12', -3), { x: 960, y: 300, sc: 0 });
+  T.popIn(lab.s, rv, .45);
+  const era = prop(L, Props.tag('THOUSANDS OF YEARS AGO', 40, '#3b2a1e', '#f3e9b5', 2), { x: 540, y: 150, sc: 0 });
+  T.popIn(era.s, X.ancient + .4, .45);
+  const fg = S.layer(1.25);
+  const g = Cast.george(fg, 'george', { glass: true, state: { x: 260, y: 1250, sc: .95, expr: 'surprised', look: .9, talk: 0 } });
+  tw(g.s, { y: 1080 }, ab + .3, .6, 'back');
+  T.grp(fg, `<g transform="translate(160 1120) scale(1.4)">${Props.leaves('#2f7a3a')}</g><g transform="translate(1820 1140) scale(1.6) rotate(180)">${Props.leaves('#2a6e34')}</g>`);
+  S.cam.z = 1.0; S.camTo({ z: 1.08, x: 1000 }, X.ancient, 5, 'sine');
+}
+
+T.captions({ y: 1040, size: 38, maxChars: 70 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

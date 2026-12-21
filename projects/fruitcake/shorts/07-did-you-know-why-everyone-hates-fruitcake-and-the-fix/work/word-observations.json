@@ -1,0 +1,579 @@
+[
+  [
+    {
+      "text": "Fruitcake",
+      "start": 0.33,
+      "end": 0.82
+    },
+    {
+      "text": "became",
+      "start": 0.82,
+      "end": 1.07
+    },
+    {
+      "text": "the",
+      "start": 1.07,
+      "end": 1.33
+    },
+    {
+      "text": "ultimate",
+      "start": 1.33,
+      "end": 1.82
+    },
+    {
+      "text": "Christmas",
+      "start": 1.82,
+      "end": 2.33
+    },
+    {
+      "text": "joke",
+      "start": 2.33,
+      "end": 2.68
+    },
+    {
+      "text": "mostly",
+      "start": 2.68,
+      "end": 3.09
+    },
+    {
+      "text": "because",
+      "start": 3.09,
+      "end": 3.42
+    },
+    {
+      "text": "people",
+      "start": 3.42,
+      "end": 3.81
+    },
+    {
+      "text": "meet",
+      "start": 3.81,
+      "end": 3.97
+    },
+    {
+      "text": "the",
+      "start": 3.97,
+      "end": 4.23
+    },
+    {
+      "text": "wrong",
+      "start": 4.23,
+      "end": 4.66
+    },
+    {
+      "text": "kind,",
+      "start": 4.66,
+      "end": 5.21
+    },
+    {
+      "text": "eaten",
+      "start": 5.21,
+      "end": 5.71
+    },
+    {
+      "text": "cold.",
+      "start": 5.71,
+      "end": 6.13
+    }
+  ],
+  [
+    {
+      "text": "In",
+      "start": 6.42,
+      "end": 6.47
+    },
+    {
+      "text": "the",
+      "start": 6.44,
+      "end": 6.58
+    },
+    {
+      "text": "twentieth",
+      "start": 6.58,
+      "end": 7.09
+    },
+    {
+      "text": "century,",
+      "start": 7.09,
+      "end": 7.65
+    },
+    {
+      "text": "tastes",
+      "start": 7.65,
+      "end": 8.03
+    },
+    {
+      "text": "shifted",
+      "start": 8.03,
+      "end": 8.55
+    },
+    {
+      "text": "towards",
+      "start": 8.55,
+      "end": 9.07
+    },
+    {
+      "text": "airy",
+      "start": 9.07,
+      "end": 9.36
+    },
+    {
+      "text": "sponge",
+      "start": 9.36,
+      "end": 9.81
+    },
+    {
+      "text": "cakes,",
+      "start": 9.81,
+      "end": 10.22
+    },
+    {
+      "text": "while",
+      "start": 10.22,
+      "end": 10.49
+    },
+    {
+      "text": "commercial",
+      "start": 10.49,
+      "end": 11.03
+    },
+    {
+      "text": "fruitcakes",
+      "start": 11.03,
+      "end": 11.56
+    },
+    {
+      "text": "packed",
+      "start": 11.56,
+      "end": 11.91
+    },
+    {
+      "text": "cheap",
+      "start": 11.91,
+      "end": 12.223
+    },
+    {
+      "text": "candied",
+      "start": 12.223,
+      "end": 12.66
+    },
+    {
+      "text": "sugar",
+      "start": 12.66,
+      "end": 13.02
+    },
+    {
+      "text": "into",
+      "start": 13.02,
+      "end": 13.36
+    },
+    {
+      "text": "dense",
+      "start": 13.36,
+      "end": 13.83
+    },
+    {
+      "text": "bricks.",
+      "start": 13.83,
+      "end": 14.28
+    }
+  ],
+  [
+    {
+      "text": "Yet",
+      "start": 14.49,
+      "end": 14.54
+    },
+    {
+      "text": "around",
+      "start": 14.53,
+      "end": 14.91
+    },
+    {
+      "text": "the",
+      "start": 14.91,
+      "end": 15.1
+    },
+    {
+      "text": "world,",
+      "start": 15.1,
+      "end": 15.53
+    },
+    {
+      "text": "festive",
+      "start": 15.53,
+      "end": 15.97
+    },
+    {
+      "text": "cousins",
+      "start": 15.97,
+      "end": 16.42
+    },
+    {
+      "text": "are",
+      "start": 16.42,
+      "end": 16.64
+    },
+    {
+      "text": "deeply",
+      "start": 16.64,
+      "end": 16.98
+    },
+    {
+      "text": "loved—like",
+      "start": 16.98,
+      "end": 17.63
+    },
+    {
+      "text": "rum-soaked",
+      "start": 17.63,
+      "end": 18.28
+    },
+    {
+      "text": "Caribbean",
+      "start": 18.28,
+      "end": 18.82
+    },
+    {
+      "text": "black",
+      "start": 18.82,
+      "end": 19.19
+    },
+    {
+      "text": "cake,",
+      "start": 19.19,
+      "end": 19.71
+    },
+    {
+      "text": "German",
+      "start": 19.71,
+      "end": 20.02
+    },
+    {
+      "text": "marzipan",
+      "start": 20.02,
+      "end": 20.55
+    },
+    {
+      "text": "stollen,",
+      "start": 20.55,
+      "end": 21.1
+    },
+    {
+      "text": "and",
+      "start": 21.1,
+      "end": 21.39
+    },
+    {
+      "text": "nutty",
+      "start": 21.39,
+      "end": 21.87
+    },
+    {
+      "text": "Italian",
+      "start": 21.87,
+      "end": 22.55
+    },
+    {
+      "text": "panforte.",
+      "start": 22.55,
+      "end": 23.2
+    }
+  ],
+  [
+    {
+      "text": "Want",
+      "start": 23.42,
+      "end": 23.56
+    },
+    {
+      "text": "a",
+      "start": 23.56,
+      "end": 23.73
+    },
+    {
+      "text": "fruitcake",
+      "start": 23.73,
+      "end": 24.31
+    },
+    {
+      "text": "actually",
+      "start": 24.31,
+      "end": 24.96
+    },
+    {
+      "text": "worth",
+      "start": 24.96,
+      "end": 25.3
+    },
+    {
+      "text": "eating?",
+      "start": 25.3,
+      "end": 25.93
+    },
+    {
+      "text": "Look",
+      "start": 25.93,
+      "end": 26.15
+    },
+    {
+      "text": "for",
+      "start": 26.15,
+      "end": 26.27
+    },
+    {
+      "text": "real",
+      "start": 26.27,
+      "end": 26.53
+    },
+    {
+      "text": "dried",
+      "start": 26.53,
+      "end": 27.0
+    },
+    {
+      "text": "fruit,",
+      "start": 27.0,
+      "end": 27.34
+    },
+    {
+      "text": "nuts,",
+      "start": 27.34,
+      "end": 27.66
+    },
+    {
+      "text": "and",
+      "start": 27.66,
+      "end": 27.83
+    },
+    {
+      "text": "citrus",
+      "start": 27.83,
+      "end": 28.18
+    },
+    {
+      "text": "peel",
+      "start": 28.18,
+      "end": 28.54
+    },
+    {
+      "text": "spread",
+      "start": 28.54,
+      "end": 28.97
+    },
+    {
+      "text": "evenly",
+      "start": 28.97,
+      "end": 29.26
+    },
+    {
+      "text": "through",
+      "start": 29.26,
+      "end": 29.78
+    },
+    {
+      "text": "a",
+      "start": 29.78,
+      "end": 29.85
+    },
+    {
+      "text": "moist",
+      "start": 29.85,
+      "end": 30.22
+    },
+    {
+      "text": "crumb.",
+      "start": 30.22,
+      "end": 30.62
+    }
+  ],
+  [
+    {
+      "text": "And",
+      "start": 30.84,
+      "end": 30.89
+    },
+    {
+      "text": "here's",
+      "start": 30.86,
+      "end": 31.16
+    },
+    {
+      "text": "the",
+      "start": 31.16,
+      "end": 31.32
+    },
+    {
+      "text": "trick:",
+      "start": 31.32,
+      "end": 31.82
+    },
+    {
+      "text": "cut",
+      "start": 31.82,
+      "end": 31.99
+    },
+    {
+      "text": "a",
+      "start": 31.99,
+      "end": 32.2
+    },
+    {
+      "text": "thin",
+      "start": 32.2,
+      "end": 32.42
+    },
+    {
+      "text": "slice",
+      "start": 32.42,
+      "end": 32.9
+    },
+    {
+      "text": "and",
+      "start": 32.9,
+      "end": 33.03
+    },
+    {
+      "text": "let",
+      "start": 33.03,
+      "end": 33.17
+    },
+    {
+      "text": "it",
+      "start": 33.17,
+      "end": 33.29
+    },
+    {
+      "text": "warm",
+      "start": 33.29,
+      "end": 33.49
+    },
+    {
+      "text": "to",
+      "start": 33.49,
+      "end": 33.64
+    },
+    {
+      "text": "room",
+      "start": 33.64,
+      "end": 33.95
+    },
+    {
+      "text": "temperature.",
+      "start": 33.95,
+      "end": 34.77
+    },
+    {
+      "text": "The",
+      "start": 34.77,
+      "end": 34.99
+    },
+    {
+      "text": "fruit",
+      "start": 34.99,
+      "end": 35.36
+    },
+    {
+      "text": "and",
+      "start": 35.36,
+      "end": 35.58
+    },
+    {
+      "text": "spices",
+      "start": 35.58,
+      "end": 36.04
+    },
+    {
+      "text": "wake",
+      "start": 36.04,
+      "end": 36.31
+    },
+    {
+      "text": "right",
+      "start": 36.31,
+      "end": 36.68
+    },
+    {
+      "text": "up.",
+      "start": 36.68,
+      "end": 37.05
+    }
+  ],
+  [
+    {
+      "text": "So",
+      "start": 37.26,
+      "end": 37.31
+    },
+    {
+      "text": "be",
+      "start": 37.28,
+      "end": 37.41
+    },
+    {
+      "text": "honest:",
+      "start": 37.41,
+      "end": 38.1
+    },
+    {
+      "text": "fruitcake—love",
+      "start": 38.1,
+      "end": 39.15
+    },
+    {
+      "text": "it",
+      "start": 39.15,
+      "end": 39.3
+    },
+    {
+      "text": "or",
+      "start": 39.3,
+      "end": 39.45
+    },
+    {
+      "text": "regift",
+      "start": 39.45,
+      "end": 39.91
+    },
+    {
+      "text": "it?",
+      "start": 39.91,
+      "end": 40.15
+    },
+    {
+      "text": "The",
+      "start": 40.15,
+      "end": 40.39
+    },
+    {
+      "text": "full",
+      "start": 40.39,
+      "end": 40.72
+    },
+    {
+      "text": "story",
+      "start": 40.72,
+      "end": 41.14
+    },
+    {
+      "text": "is",
+      "start": 41.14,
+      "end": 41.39
+    },
+    {
+      "text": "on",
+      "start": 41.39,
+      "end": 41.45
+    },
+    {
+      "text": "the",
+      "start": 41.45,
+      "end": 41.69
+    },
+    {
+      "text": "channel.",
+      "start": 41.69,
+      "end": 42.39
+    }
+  ]
+]

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c0830}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+<script src="../shared.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* The Banana Wars · Part 2 (Kurzgesagt Flat-Vector Edition) — "The Fruit That Humans Had to Reinvent"
+   Scenes: 1 wild vs snack intro (a1) · 2 SE Asia & New Guinea map (a2) · 3 wild anatomy & genetic mutation (a3 a4)
+   · 4 soft seedless flesh, early farmers & hybrids (b1 b2 b3 b4) · 5 human creation, sterility & shoots (c1 c2 c3 c4 c5)
+   · 6 genetically similar clones, occasional mutations & human selection (d1 d2). */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+KZ.initDefs();
+
+const X = {
+  wild: 0,
+  map: st('a2') - .25,
+  anat: st('a3') - .25,
+  select: st('b1') - .25,
+  sterile: st('c1') - .25,
+  clones: st('d1') - .25,
+  end: TIMING.total
+};
+
+// ============ 1 · WILD BANANAS VS MODERN SNACK (a1) ============
+{
+  const S = T.scene('wild').show(X.wild, X.map + .45, .3, .4);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'emerald', 101, 70);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#0e4a3d', '#16634f', 785));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#1e7a5c', '#0c332b', 855));
+
+  const g = KZ.narrator(L, 'george', { x: 310, y: 905, sc: .96, talk: 1, expr: 'thinking', look: .8, aR: 115 });
+  const wb = prop(L, `<circle r="180" fill="#3cf2a0" opacity=".2" filter="url(#kz-glow)"/><g transform="scale(.92)">${KZ.wildBanana()}</g>`, { x: 930, y: 495, sc: 0 });
+  const sb = prop(L, `<circle r="130" fill="#ffc93b" opacity=".24" filter="url(#kz-glow)"/><g transform="scale(1.1)">${KZ.singleBanana()}</g>`, { x: 1520, y: 500, sc: 0 });
+  const vs = prop(L, KZ.pill('VS', '#ff3d6e', '#fff', 32), { x: 1265, y: 500, sc: 0 });
+  T.popIn(wb.s, st('a1') + .1, .45); T.popIn(vs.s, st('a1') + .45, .35); T.popIn(sb.s, st('a1') + .6, .45);
+  T.drive(t => { wb.s.y = 495 + Math.sin(t * 2.4) * 8; sb.s.y = 500 + Math.sin(t * 2.4 + 1.5) * 8; });
+
+  const t1 = prop(L, KZ.heroTag('!', 'NOT TODAY\'S CONVENIENT SNACK', '#ff7a3d', '#fff6de', '#210d42', 36, 0), { x: 1080, y: 165, sc: 0 });
+  T.popIn(t1.s, st('a1') + .25, .45); fx(st('a1') + .25, 'pop');
+  S.cam.z = 1.0; S.camTo({ x: 980, y: 530, z: 1.05 }, st('a1') + .4, 3.2, 'sine');
+}
+
+// ============ 2 · SOUTHEAST ASIA & NEW GUINEA ORIGIN MAP (a2) ============
+{
+  const S = T.scene('map').show(X.map, X.anat + .45, .4, .4);
+  const bg = S.layer(.25);
+  KZ.backdrop(bg, 'teal', 102, 50);
+  T.grp(bg, KZ.mapSEAsia());
+  const L = S.layer(1);
+
+  const r1 = prop(L, `<circle r="110" fill="none" stroke="#2f8cff" stroke-width="6" opacity=".8"/><circle r="18" fill="#2f8cff"/>`, { x: 690, y: 470, sc: 0 });
+  const r2 = prop(L, `<circle r="120" fill="none" stroke="#3cf2a0" stroke-width="7" opacity=".9"/><circle r="20" fill="#3cf2a0"/>`, { x: 1410, y: 720, sc: 0 });
+  const p1 = prop(L, KZ.pill('SOUTHEAST ASIA', '#2f8cff', '#fff', 34), { x: 690, y: 310, sc: 0 });
+  const p2 = prop(L, KZ.pill('NEW GUINEA', '#3cf2a0', '#0b241d', 36), { x: 1410, y: 555, sc: 0 });
+  const b1 = prop(L, `<g transform="scale(.78)">${KZ.bananaBunch('#3cf2a0', '#1c9660')}</g>`, { x: 860, y: 410, sc: 0 });
+  const b2 = prop(L, `<g transform="scale(.85)">${KZ.bananaBunch('#ffc93b', '#e09f1f')}</g>`, { x: 1560, y: 635, sc: 0 });
+
+  T.popIn(r1.s, at('a2', 'Southeast') - .2, .45); T.popIn(p1.s, at('a2', 'Southeast') - .1, .45); T.popIn(b1.s, at('a2', 'Southeast') + .05, .45);
+  T.popIn(r2.s, at('a2', 'New Guinea') - .2, .45); T.popIn(p2.s, at('a2', 'New Guinea') - .1, .45); T.popIn(b2.s, at('a2', 'New Guinea') + .05, .45);
+  fx(at('a2', 'New Guinea') - .1, 'ding', .8);
+  T.drive(t => { const s = 1 + Math.sin(t * 4) * .08; r1.s.sc = Math.min(r1.s.sc, 1) * s; r2.s.sc = Math.min(r2.s.sc, 1) * s; });
+  S.cam.z = 1.0; S.camTo({ x: 1080, y: 560, z: 1.09 }, st('a2'), 3.4, 'io');
+}
+
+// ============ 3 · WILD BANANA ANATOMY & GENETIC MUTATION (a3 a4) ============
+{
+  const S = T.scene('anat').show(X.anat, X.select + .5, .4, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 103, 85);
+  const L = S.layer(1);
+
+  const wb = prop(L, `<circle r="240" fill="#3cf2a0" opacity=".2" filter="url(#kz-glow)"/><g transform="scale(1.45)">${KZ.wildBanana()}</g>`, { x: 960, y: 515, sc: 0 });
+  T.popIn(wb.s, st('a3') + .1, .5);
+  T.drive(t => { wb.s.y = 515 + Math.sin(t * 2.1) * 9; });
+
+  // Well-spaced leader callouts popping on word cue
+  const c1 = prop(L, KZ.pill('THICK SKIN', '#2cc982', '#0b241d', 34), { x: 460, y: 235, sc: 0 });
+  const c2 = prop(L, KZ.pill('LITTLE EDIBLE FLESH', '#ffc93b', '#210d42', 34), { x: 1440, y: 235, sc: 0 });
+  const c3 = prop(L, KZ.pill('LARGE HARD SEEDS', '#ff3d6e', '#fff', 36), { x: 960, y: 785, sc: 0 });
+  T.popIn(c1.s, at('a3', 'thick') - .15, .4); fx(at('a3', 'thick') - .1, 'pop');
+  T.popIn(c2.s, at('a3', 'flesh') - .2, .4); fx(at('a3', 'flesh') - .15, 'pop');
+  T.popIn(c3.s, at('a3', 'seeds') - .2, .45); fx(at('a3', 'seeds') - .15, 'impact', .6);
+
+  // a4: Unusual genetic changes -> glowing DNA helix on right
+  const tA4 = st('a4');
+  tw(wb.s, { x: 740, sc: .88 }, tA4, .8, 'io');
+  tw(c1.s, { op: 0 }, tA4, .3); tw(c2.s, { op: 0 }, tA4, .3); tw(c3.s, { op: 0 }, tA4, .3);
+  const dna = prop(L, `<circle r="145" fill="#8d7dff" opacity=".28" filter="url(#kz-glow)"/><g transform="scale(1.25)">${KZ.dnaSpark()}</g>`, { x: 1360, y: 500, sc: 0 });
+  T.popIn(dna.s, tA4 + .2, .5); fx(tA4 + .25, 'shimmer', .85);
+  T.drive(t => { dna.s.rot = Math.sin(t * 2.6) * 14; });
+  const mTag = prop(L, KZ.heroTag('⚡', 'GENETIC MUTATIONS', '#8d7dff', '#ffc93b', '#210d42', 38, 0), { x: 960, y: 155, sc: 0 });
+  T.popIn(mTag.s, at('a4', 'genetic') - .2, .45);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.06 }, tA4, 3.0, 'io');
+}
+
+// ============ 4 · SEEDLESS SOFT FLESH, EARLY FARMERS & HYBRIDS (b1 b2 b3 b4) ============
+{
+  const S = T.scene('select').show(X.select, X.sterile + .5, .45, .5);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'dusk', 104, 75);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#2d164f', '#422066', 780));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#5c2b75', '#241038', 855));
+
+  // b1: Glowing soft seedless banana center
+  const sb = prop(L, `<circle r="195" fill="#ffc93b" opacity=".25" filter="url(#kz-glow)"/><g transform="scale(1.12)">${KZ.softBanana()}</g>`, { x: 960, y: 430, sc: 0 });
+  T.popIn(sb.s, st('b1') + .15, .5); fx(st('b1') + .2, 'shimmer', .8);
+  T.drive(t => { sb.s.y = 430 + Math.sin(t * 2.2) * 8; });
+  const sTag = prop(L, KZ.pill('SOFT FLESH · NO HARD SEEDS', '#ffc93b', '#210d42', 36), { x: 960, y: 150, sc: 0 });
+  T.popIn(sTag.s, at('b1', 'soft') - .2, .45);
+
+  // b2-b3: Early farmers appear flanking & selecting better traits
+  const f1 = KZ.person(L, 'ancientFarmer', castOpts('ancientFarmer', { x: 310, y: 900, sc: .96, expr: 'happy', aR: 115, op: 0 }));
+  const f2 = KZ.person(L, 'ancientFarmer2', castOpts('ancientFarmer2', { x: 1610, y: 900, sc: .96, flip: -1, expr: 'happy', aL: 115, op: 0 }));
+  set(f1.s, { op: 1 }, st('b2') - .1); set(f2.s, { op: 1 }, st('b2') + .1);
+
+  const pF1 = prop(L, KZ.pill('✓ FEWER SEEDS', '#3cf2a0', '#0b241d', 28), { x: 580, y: 680, sc: 0 });
+  const pF2 = prop(L, KZ.pill('✓ MORE FLESH', '#2f8cff', '#fff', 28), { x: 960, y: 680, sc: 0 });
+  const pF3 = prop(L, KZ.pill('✓ BETTER FLAVOR', '#ff7a3d', '#fff', 28), { x: 1340, y: 680, sc: 0 });
+  T.popIn(pF1.s, at('b3', 'seeds') - .15, .4); fx(at('b3', 'seeds') - .1, 'pop');
+  T.popIn(pF2.s, at('b3', 'flesh') - .15, .4); fx(at('b3', 'flesh') - .1, 'pop');
+  T.popIn(pF3.s, at('b3', 'flavor') - .15, .4); fx(at('b3', 'flavor') - .1, 'ding', .75);
+
+  // b4: Cultivated species & natural hybrids merge into glowing variety burst
+  const tB4 = st('b4');
+  tw(sb.s, { op: 0 }, tB4, .35); tw(sTag.s, { op: 0 }, tB4, .3);
+  tw(pF1.s, { op: 0 }, tB4, .3); tw(pF2.s, { op: 0 }, tB4, .3); tw(pF3.s, { op: 0 }, tB4, .3);
+
+  const spA = prop(L, `<circle r="92" fill="#16214f" stroke="#3cf2a0" stroke-width="6"/><g transform="translate(0 -52) scale(.85)">${KZ.bananaBunch('#3cf2a0', '#1c9660')}</g><g transform="translate(0 116)">${KZ.pill('SPECIES A', '#3cf2a0', '#0b241d', 24)}</g>`, { x: 640, y: 455, sc: 0 });
+  const plus = prop(L, `<circle r="34" fill="#8d7dff"/><text y="14" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="44" fill="#fff">+</text>`, { x: 830, y: 455, sc: 0 });
+  const spB = prop(L, `<circle r="92" fill="#16214f" stroke="#ff7a3d" stroke-width="6"/><g transform="translate(0 -52) scale(.85)">${KZ.bananaBunch('#ff7a3d', '#c74c1c')}</g><g transform="translate(0 116)">${KZ.pill('SPECIES B', '#ff7a3d', '#fff', 24)}</g>`, { x: 1020, y: 455, sc: 0 });
+  const eq = prop(L, `<circle r="34" fill="#ffc93b"/><text y="13" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="42" fill="#210d42">→</text>`, { x: 1205, y: 455, sc: 0 });
+  const hyb = prop(L, `<circle r="112" fill="#ffc93b" opacity=".28" filter="url(#kz-glow)"/><circle r="96" fill="#16214f" stroke="#ffc93b" stroke-width="7"/><g transform="translate(0 -55) scale(.95)">${KZ.bananaBunch()}</g><g transform="translate(0 120)">${KZ.pill('HYBRID', '#ffc93b', '#210d42', 26)}</g>`, { x: 1395, y: 455, sc: 0 });
+
+  T.popIn(spA.s, tB4 + .3, .45); T.popIn(plus.s, tB4 + .6, .35); T.popIn(spB.s, tB4 + .8, .45);
+  T.popIn(eq.s, at('b4', 'hybrids') - .2, .35); T.popIn(hyb.s, at('b4', 'hybrids') - .05, .5); fx(at('b4', 'hybrids'), 'shimmer', .9);
+
+  const hyTag = prop(L, KZ.heroTag('★', 'NATURAL HYBRIDS · EASIER TO EAT', '#ff3d6e', '#ffc93b', '#210d42', 36, 0), { x: 960, y: 150, sc: 0 });
+  T.popIn(hyTag.s, at('b4', 'hybrids') + .1, .45);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, at('b4', 'hybrids'), 3.5, 'io');
+}
+
+// ============ 5 · HUMAN CREATION, STERILITY & UNDERGROUND SHOOTS (c1 c2 c3 c4 c5) ============
+{
+  const S = T.scene('sterile').show(X.sterile, X.clones + .5, .45, .5);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'slate', 105, 80);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a3f75', '#152042', 740));
+
+  const g = KZ.narrator(L, 'george', { x: 280, y: 785, sc: .92, talk: 1, expr: 'happy', look: .8, aR: 115 });
+  const hTag = prop(L, KZ.heroTag('★', 'A HUMAN CREATION', '#2f8cff', '#ffc93b', '#210d42', 38, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(hTag.s, st('c1') + .2, .45); fx(st('c1') + .2, 'ding', .75);
+
+  // c1-c4: Spotlight banana + crossed-out seeds icon
+  const ban = prop(L, `<circle r="135" fill="#ffc93b" opacity=".24" filter="url(#kz-glow)"/><g transform="translate(0 -75) scale(1.25)">${KZ.bananaBunch()}</g>`, { x: 860, y: 455, sc: 0 });
+  T.popIn(ban.s, st('c1') + .3, .5);
+  T.drive(t => { ban.s.y = 455 + Math.sin(t * 2.2) * 8; });
+
+  const noSeed = prop(L, `<circle r="108" fill="#181242" stroke="#ff3d6e" stroke-width="8"/>` +
+    [[-30,-18],[18,-24],[-8,22],[32,16]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="14" fill="#6f5b99"/>`).join('') +
+    `<line x1="-72" y1="-72" x2="72" y2="72" stroke="#ff3d6e" stroke-width="14" stroke-linecap="round"/>` +
+    `<g transform="translate(0 135)">${KZ.pill('STERILE · NO SEEDS', '#ff3d6e', '#fff', 26)}</g>`, { x: 1420, y: 455, sc: 0 });
+  T.popIn(noSeed.s, at('c3', 'sterile') - .2, .5); fx(at('c3', 'sterile') - .15, 'impact', .65);
+  set(g.s, { expr: 'thinking' }, st('c2'));
+
+  // c5: Underground shoots sprout upward from rhizome in soil!
+  const tC5 = st('c5');
+  const rh = prop(L, KZ.rhizome(380), { x: 760, y: 830, sc: 0 });
+  const parentPl = prop(L, `<g transform="scale(.78)">${KZ.palmTree(320, true)}</g>`, { x: 760, y: 748, sc: 0 });
+  const shootPl = prop(L, `<g transform="scale(.56)">${KZ.palmTree(300, false, '#3cf2a0', '#23a670')}</g>`, { x: 1140, y: 748, sc: 0 });
+  tw(ban.s, { op: 0 }, tC5 - .15, .3); tw(noSeed.s, { op: 0 }, tC5 - .15, .3); tw(hTag.s, { op: 0 }, tC5 - .15, .3);
+  T.popIn(parentPl.s, tC5, .45); T.popIn(rh.s, tC5 + .15, .45); T.popIn(shootPl.s, at('c5', 'new') - .1, .55); fx(at('c5', 'new'), 'pop');
+  const shTag = prop(L, KZ.heroTag('✓', 'GROWN FROM UNDERGROUND SHOOTS', '#3cf2a0', '#181242', '#3cf2a0', 36, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(shTag.s, at('c5', 'underground') - .15, .45);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 550, z: 1.06 }, tC5, 2.8, 'io');
+}
+
+// ============ 6 · GENETICALLY SIMILAR CLONES, MUTATIONS & SELECTION (d1 d2) ============
+{
+  const S = T.scene('clones').show(X.clones, X.end, .5, .9);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'emerald', 106, 75);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#248763', '#133d33', 710));
+
+  const xs = [460, 790, 1120, 1450];
+  xs.slice(0, 3).forEach(rx => T.grp(L, `<g transform="translate(${rx} 790)">${KZ.rhizome(330)}</g>`));
+
+  const trees = xs.map((px, i) => {
+    const tr = prop(L, `<g transform="scale(.94)">${KZ.palmTree(330, true, i === 3 ? '#2cc982' : '#2cc982')}</g>`, { x: px, y: 722, sc: 0 });
+    T.popIn(tr.s, st('d1') + .15 + i * .22, .45);
+    if (i < 3) {
+      const eq = prop(L, `<circle r="28" fill="#181242" stroke="#3cf2a0" stroke-width="5"/><text y="12" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="36" fill="#3cf2a0">=</text>`, { x: px + 165, y: 505, sc: 0 });
+      T.popIn(eq.s, st('d1') + .6 + i * .2, .35);
+    }
+    return tr;
+  });
+  T.drive(t => trees.forEach((tr, i) => { tr.s.rot = Math.sin(t * 2.1 + i * .7) * 2.4; }));
+
+  const clTag = prop(L, KZ.pill('GENETICALLY SIMILAR TO PARENT', '#2f8cff', '#fff', 36), { x: 960, y: 145, sc: 0 });
+  T.popIn(clTag.s, at('d1', 'similar') - .2, .45); fx(at('d1', 'similar') - .1, 'ding', .75);
+
+  // Occasional mutation spark on 4th tree
+  const tMut = at('d1', 'mutations');
+  const mutSp = prop(L, `<circle r="84" fill="#ff3d6e" opacity=".32" filter="url(#kz-glow)"/><g transform="scale(.72)">${KZ.dnaSpark()}</g>`, { x: 1450, y: 455, sc: 0 });
+  const mutPill = prop(L, KZ.pill('OCCASIONAL MUTATION', '#ff3d6e', '#fff', 26), { x: 1450, y: 290, sc: 0 });
+  T.popIn(mutSp.s, tMut - .15, .45); T.popIn(mutPill.s, tMut + .1, .45); fx(tMut, 'shimmer', .8);
+  T.drive(t => { mutSp.s.rot = Math.sin(t * 3.5) * 14; });
+
+  // d2: Human selection finale
+  const tD2 = st('d2');
+  tw(clTag.s, { op: 0 }, tD2 - .1, .3);
+  const g = KZ.narrator(L, 'george', { x: 200, y: 895, sc: 0, talk: 1, expr: 'happy', look: .8, aR: 120 });
+  const f1 = KZ.person(L, 'ancientFarmer', castOpts('ancientFarmer', { x: 1730, y: 895, sc: 0, flip: -1, expr: 'happy', aL: 120 }));
+  T.popIn(g.s, tD2 + .1, .5, 'sc', .9); T.popIn(f1.s, tD2 + .2, .5, 'sc', .9);
+  const selTag = prop(L, KZ.heroTag('★', 'SHAPED BY HUMAN SELECTION', '#ffc93b', '#210d42', '#ffc93b', 38, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(selTag.s, at('d2', 'selection') - .2, .45); fx(at('d2', 'selection') - .1, 'ding', .85);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, tD2, 4.5, 'sine');
+}
+
+KZ.captions({ y: 1034, size: 38, maxChars: 68 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

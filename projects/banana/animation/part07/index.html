@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0c0830}
+svg{display:block}
+</style>
+<script>window.FPS = 30;</script>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/cast.js"></script>
+<script src="lib/props.js"></script>
+<script src="../shared.js"></script>
+</head><body>
+<div id="host"></div>
+<script>
+/* The Banana Wars · Part 7 (Kurzgesagt Flat-Vector Edition) — "The Land That Started an International Conflict"
+   Scenes: 1 Guatemala vast unused UF land (a1 a2) · 2 1952 Decree 900 redistribution (a3)
+   · 3 scale infographic: ~1,710 holdings & >50% acreage (b1 b2 b3) · 4 25-yr 3% bonds & revaluation attempt (c1 c2)
+   · 5 tax value vs claimed value dispute & company fights back (d1 d2 d3). */
+const { st, en, at, tw, set, fx, prop } = T;
+T.init(document.getElementById('host'));
+KZ.initDefs();
+
+const X = {
+  idle: 0,
+  decree: st('a3') - .25,
+  scale: st('b1') - .25,
+  bonds: st('c1') - .25,
+  dispute: st('d1') - .25,
+  end: TIMING.total
+};
+
+// ============ 1 · GUATEMALA: VAST UNUSED LAND (a1 a2) ============
+{
+  const S = T.scene('idle').show(X.idle, X.decree + .45, .3, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'emerald', 601, 75);
+  const far = S.layer(.45);
+  T.grp(far, KZ.hills('#0e4a3d', '#16634f', 775));
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#218262', '#0d362d', 855));
+
+  const g = KZ.narrator(L, 'george', { x: 240, y: 895, sc: .94, talk: 1, expr: 'thinking', look: .8, aR: 110 });
+  const head = prop(L, KZ.heroTag('★', 'GUATEMALA · UNITED FRUIT LAND', '#2f8cff', '#ffc93b', '#210d42', 36, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(head.s, st('a1') + .2, .45);
+
+  // 8 land plots in 2x4 grid: 2 cultivated (pop on a1), 6 unused/idle (pop on a2)
+  for (let i = 0; i < 8; i++) {
+    const col = i % 4, row = Math.floor(i / 4);
+    const px = 660 + col * 270, py = 465 + row * 185;
+    const used = col === 0;
+    const tile = prop(L, `<rect x="-112" y="-70" width="224" height="140" rx="20" fill="${used ? '#2cc982' : '#1b364a'}" stroke="${used ? '#ffc93b' : '#4a6b8a'}" stroke-width="5"/>` +
+      (used ? `<g transform="translate(0 45) scale(.34)">${KZ.palmTree(310, true)}</g>`
+            : `<g transform="translate(-14 2) scale(.46)">${KZ.ufFlag()}</g>` +
+              `<text y="42" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="22" fill="#7fa3c2">IDLE LAND</text>`), { x: px, y: py, sc: 0 });
+    T.popIn(tile.s, used ? st('a1') + .45 + row * .25 : st('a2') + (col - 1) * .2 + row * .12, .4);
+  }
+  const idl = prop(L, KZ.pill('MOST LAND LEFT UNUSED', '#ff7a3d', '#fff', 32), { x: 1200, y: 825, sc: 0 });
+  T.popIn(idl.s, at('a2', 'cultivated') - .3, .45); fx(at('a2', 'cultivated') - .2, 'pop');
+  S.cam.z = 1.0; S.camTo({ x: 980, y: 525, z: 1.05 }, st('a2'), 5.5, 'sine');
+}
+
+// ============ 2 · 1952 DECREE 900 AGRARIAN REFORM (a3) ============
+{
+  const S = T.scene('decree').show(X.decree, X.scale + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'cosmos', 602, 80);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a2266', '#140f3b', 855));
+
+  const pres = KZ.person(L, 'president', castOpts('president', { x: 320, y: 895, sc: .96, expr: 'neutral', aR: 115 }));
+  const doc = prop(L, KZ.document('DECREE 900', '1952 REFORM', '#3cf2a0'), { x: 760, y: 525, sc: 0 });
+  T.popIn(doc.s, at('a3', 'Decree') - .2, .5); fx(at('a3', 'Decree') - .15, 'ding', .8);
+
+  const head = prop(L, KZ.heroTag('★', '1952 · DECREE 900 AGRARIAN REFORM', '#3cf2a0', '#181242', '#3cf2a0', 36, 0), { x: 960, y: 145, sc: 0 });
+  T.popIn(head.s, st('a3') + .25, .45);
+
+  // Redistributed land plots gliding to farmers on the right
+  const tRed = at('a3', 'redistribute');
+  const arr = prop(L, `<path d="M-45,0 L45,0 M20,-24 L48,0 L20,24" fill="none" stroke="#ffc93b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`, { x: 1030, y: 525, sc: 0 });
+  T.popIn(arr.s, tRed - .15, .35);
+  const plots = [0, 1, 2].map(i => {
+    const p = prop(L, `<rect x="-86" y="-44" width="172" height="88" rx="16" fill="#2cc982"/><g transform="translate(0 30) scale(.24)">${KZ.palmTree(300, true)}</g>`, { x: 1270, y: 390 + i * 118, sc: 0 });
+    T.popIn(p.s, tRed + i * .18, .42); fx(tRed + i * .18, 'pop', .55);
+    return p;
+  });
+  const w1 = KZ.person(L, 'worker', castOpts('worker', { x: 1510, y: 895, sc: .92, flip: -1, expr: 'happy', aL: 110 }));
+  const v1 = KZ.person(L, 'villager', castOpts('villager', { x: 1750, y: 895, sc: .92, flip: -1, expr: 'happy', aL: 110 }));
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, tRed, 4.5, 'io');
+}
+
+// ============ 3 · SCALE INFOGRAPHIC: ~1,710 HOLDINGS & >50% ACREAGE (b1 b2 b3) ============
+{
+  const S = T.scene('scale').show(X.scale, X.bonds + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'slate', 603, 85);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#2a3f75', '#152042', 865));
+
+  const g = KZ.narrator(L, 'george', { x: 215, y: 900, sc: .9, talk: 1, expr: 'thinking', look: .8, aR: 110 });
+  const head = prop(L, KZ.heroTag('★', 'SCALE OF THE PROPOSED REFORM', '#2f8cff', '#ffc93b', '#210d42', 36, 0), { x: 960, y: 140, sc: 0 });
+  T.popIn(head.s, st('b1') + .15, .45);
+
+  // Left data card: ~1,710 agricultural holdings (b2)
+  const c1 = prop(L, KZ.card(560, 480, '#2f8cff', 'US GOVERNMENT ESTIMATE',
+    `<text y="15" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="112" fill="#ffc93b">1,710</text>` +
+    `<text y="86" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="30" fill="#fff">AGRICULTURAL HOLDINGS</text>` +
+    `<text y="132" text-anchor="middle" font-family="BVP, sans-serif" font-weight="600" font-size="24" fill="#9bb8ff">AFFECTED IF FULLY IMPLEMENTED</text>`), { x: 700, y: 515, sc: 0 });
+  T.popIn(c1.s, st('b2') + .25, .5); fx(at('b2', 'seven hundred') - .2, 'ding', .8);
+
+  // Right data card: >50% of privately held acreage glowing donut ring (b3)
+  const r = 108, circ = 2 * Math.PI * r;
+  const c2 = prop(L, KZ.card(560, 480, '#3cf2a0', 'PRIVATE FARMLAND SHARE',
+    `<circle cy="25" r="${r}" fill="none" stroke="#23325e" stroke-width="32"/>` +
+    `<circle cy="25" r="${r}" fill="none" stroke="#3cf2a0" stroke-width="32" stroke-dasharray="${(circ * .56).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 0 25)" stroke-linecap="round"/>` +
+    `<text y="42" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="56" fill="#fff">&gt;50%</text>` +
+    `<text y="185" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="26" fill="#3cf2a0">MORE THAN HALF OF ACREAGE</text>`), { x: 1360, y: 515, sc: 0 });
+  T.popIn(c2.s, st('b3') + .15, .5); fx(at('b3', 'half') - .15, 'shimmer', .85);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, st('b3'), 5.0, 'io');
+}
+
+// ============ 4 · 25-YEAR 3% BONDS & REVALUATION ATTEMPT (c1 c2) ============
+{
+  const S = T.scene('bonds').show(X.bonds, X.dispute + .45, .45, .45);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'dusk', 604, 75);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#452159', '#1f0e33', 860));
+
+  const head = prop(L, KZ.pill('COMPENSATION TERMS', '#ffc93b', '#210d42', 36), { x: 960, y: 140, sc: 0 });
+  T.popIn(head.s, st('c1') + .15, .45);
+
+  // Left: Government 25-year 3% bond card (c1)
+  const bCard = prop(L, KZ.card(600, 480, '#ffc93b', 'GOVERNMENT BONDS',
+    `<text y="-32" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="68" fill="#ffc93b">25 YEARS</text>` +
+    `<text y="38" text-anchor="middle" font-family="BVP, sans-serif" font-weight="800" font-size="48" fill="#3cf2a0">3% INTEREST</text>` +
+    `<g transform="translate(0 135)">${KZ.pill('BASED ON DECLARED TAX VALUE', '#2f8cff', '#fff', 24)}</g>`), { x: 640, y: 525, sc: 0 });
+  T.popIn(bCard.s, st('c1') + .25, .5); fx(at('c1', 'bonds') - .1, 'pop');
+
+  // Right: United Fruit attempts to revalue land higher (c2)
+  const tC2 = st('c2');
+  const pulpo = KZ.octopus(L, 'pulpo', { x: 1410, y: 635, sc: 0 });
+  T.popIn(pulpo.s, tC2 - .1, .55, 'sc', .82); fx(tC2, 'whoosh', .7);
+  const revTag = prop(L, KZ.heroTag('↑', 'SOUGHT HIGHER REVALUATION', '#ff3d6e', '#ffc93b', '#210d42', 30, 0), { x: 1410, y: 290, sc: 0 });
+  T.popIn(revTag.s, at('c2', 'revalued') - .25, .45); fx(at('c2', 'revalued') - .2, 'impact', .65);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.05 }, tC2, 4.0, 'io');
+}
+
+// ============ 5 · LAND VALUATION DISPUTE & COMPANY FIGHTS BACK (d1 d2 d3) ============
+{
+  const S = T.scene('dispute').show(X.dispute, X.end, .5, .9);
+  const bg = S.layer(.2);
+  KZ.backdrop(bg, 'crimson', 605, 85);
+  const L = S.layer(1);
+  T.grp(L, KZ.ground('#591f59', '#240b29', 855));
+
+  const pres = KZ.person(L, 'president', castOpts('president', { x: 300, y: 895, sc: .95, expr: 'neutral', aR: 105 }));
+  const pulpo = KZ.octopus(L, 'pulpo', { x: 1580, y: 695, sc: .88 });
+
+  // Center comparative bar chart: Declared Tax Value (short blue bar) vs Claimed Value (towering coral-gold bar)
+  const bar1 = prop(L, `<rect x="-90" y="-160" width="180" height="160" rx="18" fill="#2f8cff"/>` +
+    `<rect x="-90" y="-160" width="60" height="160" rx="16" fill="#1d62bd"/>` +
+    `<g transform="translate(0 -195)">${KZ.pill('TAX VALUE', '#2f8cff', '#fff', 26)}</g>`, { x: 760, y: 855, sy: 0 });
+  const bar2 = prop(L, `<rect x="-90" y="-420" width="180" height="420" rx="18" fill="#ff3d6e"/>` +
+    `<rect x="-90" y="-420" width="60" height="420" rx="16" fill="#c72652"/>` +
+    `<g transform="translate(0 -455)">${KZ.pill('CLAIMED VALUE', '#ffc93b', '#210d42', 26)}</g>`, { x: 1120, y: 855, sy: 0 });
+  tw(bar1.s, { sy: 1 }, at('d1', 'declared') - .2, .65, 'back'); fx(at('d1', 'declared') - .15, 'pop');
+  tw(bar2.s, { sy: 1 }, at('d1', 'higher') - .2, .8, 'back'); fx(at('d1', 'higher') - .15, 'impact', .75);
+
+  const dTag = prop(L, KZ.heroTag('!', 'LAND VALUATION DISPUTE', '#ff3d6e', '#ffc93b', '#210d42', 38, -2), { x: 960, y: 145, sc: 0 });
+  T.popIn(dTag.s, st('d2') + .15, .45); fx(st('d2') + .2, 'bell_lo', .75);
+
+  // d3: Serious financial threat -> company fights back
+  const tD3 = st('d3');
+  tw(pulpo.s, { sc: .98, y: 655 }, tD3, 1.0, 'io');
+  const fTag = prop(L, KZ.pill('FINANCIAL THREAT · PUSHBACK BEGINS', '#9b4dff', '#fff', 30), { x: 960, y: 265, sc: 0 });
+  T.popIn(fTag.s, at('d3', 'fighting') - .3, .45); fx(at('d3', 'fighting') - .25, 'impact', .75);
+  S.cam.z = 1.0; S.camTo({ x: 960, y: 525, z: 1.06 }, tD3, 4.0, 'io');
+}
+
+KZ.captions({ y: 1034, size: 38, maxChars: 68 });
+document.fonts.ready.then(() => T.start(TIMING.total));
+</script>
+</body></html>

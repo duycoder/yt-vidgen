@@ -12,5 +12,6 @@
   "o_music": "",
   "o_music_db": "-18",
   "o_music_list": "[]",
-  "o_music_mode": "playlist"
+  "o_music_mode": "playlist",
+  "o_chapters": "silent"
 }

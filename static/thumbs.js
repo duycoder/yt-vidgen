@@ -132,6 +132,13 @@ async function thRender() {
   box.innerHTML = `<h2>🖼 Thumbnail designer</h2>
     <p class="muted" style="font-size:12px;margin:0 0 8px">AI chỉ vẽ <b>nền</b> (không chữ, chừa một bên trống); chữ do app viết bằng font thật → đúng chính tả, đổi chữ không cần vẽ lại.
       Thử trước bằng ảnh có sẵn, ưng rồi mới 🎨 tạo nền AI. <code>*từ*</code> = màu nổi bật · <code>{FRUIT}</code> = tên quả.</p>
+    <div style="padding:10px;border:1px solid #e0a85a88;border-radius:8px;margin-bottom:10px">
+      <div class="row" style="align-items:center;gap:8px">
+        <button class="primary" onclick="thAuto()">✨ Tự làm thumbnail bằng Gemini</button>
+        <select id="thAutoN" title="Số nền Gemini vẽ = số thumbnail được lưu">${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === 2 ? 'selected' : ''}>${n} thumbnail</option>`).join('')}</select>
+        <span class="muted" style="font-size:12px">Gemini đọc cả kịch bản → chọn hook (không lặp tiêu đề), mẫu và nhân vật bất ngờ → vẽ nền → app ghép chữ và lưu vào “Đã lưu”.
+          Khoảng 5–10 phút, dùng tài khoản Gemini của anh. Xong vẫn sửa chữ / kéo vị trí / đổi hook được.</span></div>
+      <div id="thAutoJob"></div></div>
     <div class="row" style="align-items:flex-end;gap:8px">
       <label style="flex:1;min-width:260px">Hook (2–3 từ, không lặp tiêu đề) <input id="thHook" value="${esc(TH.d.hook || '')}" placeholder="vd: ZERO JUICE?" oninput="thSetHook(this.value)"></label>
       <select id="thAi">${AI_TEXT_SITES.map(([v, l]) => `<option value="${v}" ${v === site ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -392,6 +399,30 @@ async function thExport(d, img, label) {
   const {_proj, ...design} = d;
   const fd = new FormData(); fd.append('file', blob, 'thumb.png'); fd.append('design', JSON.stringify(design)); fd.append('label', label || '');
   return api(`${P()}/thumb_save`, {method: 'POST', body: fd});
+}
+/* ✨ one click: Gemini picks hook + template + character and paints the backgrounds; here the hook goes on each one
+   with the real fonts and each is saved (output/thumbnails) */
+async function thAuto() {
+  try {
+    const job = await api(`${P()}/thumb_auto`, {method: 'POST', json: {site: 'gemini', img_site: 'web_gemini', n: +$('#thAutoN').value}});
+    watchJob(job, '#thAutoJob', async () => {
+      const r = (await api(`/api/jobs/${job.id}`)).result; if (!r) return;
+      const tpl = TH.tpls.find(t => t.id === r.template) || TH.tpls[0];
+      TH.hooks = r.hooks || []; TH.bgs = r.items || TH.bgs;
+      TH.d = {...thFromTemplate(tpl, r.hook, {character: r.character, bg: r.made[0]}), _proj: S.project}; TH.sel = 0;
+      let saved;
+      for (const [i, url] of r.made.entries()) {
+        const img = await thImage(url);
+        saved = await thExport({...TH.d, bg: url}, img, `gemini-${tpl.id}-${i + 1}`);
+      }
+      if (saved) thSaved(saved.items);
+      await thSetBg(r.made[0]);
+      $('#thHook').value = TH.d.hook; $('#thChar').value = TH.d.character || '';
+      thPanels(); thHooksList(); thWarn();
+      toast(`✨ Đã lưu ${r.made.length} thumbnail “${r.hook}” — xem mục Đã lưu; bấm hook khác ở trên để thử chữ khác`);
+      $('#thSaved')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+    });
+  } catch (e) { toast(e.message); }
 }
 async function thSave() {
   if (!TH.img) return toast('Chọn ảnh nền trước');
