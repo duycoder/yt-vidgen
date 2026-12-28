@@ -1,0 +1,94 @@
+{
+  "3b": {
+    "duration": 38.9,
+    "frames_30": 1165,
+    "lines": [
+      {
+        "line": 1,
+        "start": 0.3,
+        "end": 4.07,
+        "pause": 0.58,
+        "mid": 4.36,
+        "text": "So why do people still love eating something that smells like onions?"
+      },
+      {
+        "line": 2,
+        "start": 4.65,
+        "end": 7.304,
+        "pause": 0.52,
+        "mid": 7.565,
+        "text": "Part of the answer is how your nose actually works."
+      },
+      {
+        "line": 3,
+        "start": 7.825,
+        "end": 13.619,
+        "pause": 0.62,
+        "mid": 13.929,
+        "text": "In nineteen eighty-two, psychologist Paul Rozin pointed out that humans smell in two directions."
+      },
+      {
+        "line": 4,
+        "start": 14.239,
+        "end": 22.184,
+        "pause": 0.68,
+        "mid": 22.524,
+        "text": "Sniff a pungent food from across the room, like stinky Limburger cheese, and your brain reads those sharp smells as an outside warning."
+      },
+      {
+        "line": 5,
+        "start": 22.864,
+        "end": 29.881,
+        "pause": 0.62,
+        "mid": 30.191,
+        "text": "But put it in your mouth, and the exact same aroma rises from the back of your throat, now blended with sweetness and rich cream."
+      },
+      {
+        "line": 6,
+        "start": 30.501,
+        "end": 34.161,
+        "pause": 0.85,
+        "mid": 34.586,
+        "text": "Your brain flips the signal from stay back to deep, layered flavor."
+      },
+      {
+        "line": 7,
+        "start": 35.011,
+        "end": 38.23,
+        "pause": 0.0,
+        "mid": 38.23,
+        "text": "And once you get past your own nose, that flip can happen fast."
+      }
+    ]
+  },
+  "7b": {
+    "duration": 13.0,
+    "frames_30": 390,
+    "lines": [
+      {
+        "line": 1,
+        "start": 0.3,
+        "end": 4.221,
+        "pause": 0.52,
+        "mid": 4.482,
+        "text": "That's the real reason people fall for a fruit that smells like onions."
+      },
+      {
+        "line": 2,
+        "start": 4.742,
+        "end": 6.615,
+        "pause": 0.65,
+        "mid": 6.94,
+        "text": "Not in spite of the clash, because of it."
+      },
+      {
+        "line": 3,
+        "start": 7.265,
+        "end": 12.409,
+        "pause": 0.0,
+        "mid": 12.409,
+        "text": "Rich cream, savory depth, orchard craft, and a flavor that keeps shifting from bite to bite."
+      }
+    ]
+  }
+}

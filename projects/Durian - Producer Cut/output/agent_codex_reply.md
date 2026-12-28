@@ -1,0 +1,3 @@
+Directed and rendered all eight parts with Kokoro. Every part finished within 5% of its original length, and the sheet preserves the one-second picture cuts. The audio, [performance sheet](<D:/MMO/social tools/yt-vidgen/projects/Durian - Producer Cut/voices_codex/sheet.json>), and [direction notes](<D:/MMO/social tools/yt-vidgen/projects/Durian - Producer Cut/voices_codex/notes.md>) are in `voices_codex`.
+
+I slowed the tasting scenes, gave reveals more room, and varied pitch on questions and weightier facts. I kept George throughout because Wallace’s review and Tim’s views appeared to be paraphrases. I verified timing but didn’t audition the finished audio.

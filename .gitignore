@@ -18,6 +18,11 @@ browser-profile-*/
 # project data snapshots in projects/<fruit>: keep script, voices, pics, plan; not renders
 !projects/*/voices/*.m4a
 projects/*/output/parts/
+projects/*/output/voice_cache/
+projects/*/voices_clipchamp/.work-*/
+projects/*/voices_clipchamp/_old/
+projects/*/voices_clipchamp/cache/
+projects/*/pics/_old_script/
 projects/*/output/_music_test.mp3
 projects/*/pics/_removed/
 # AI-agent edits: their working folders (node_modules, downloads) stay local
@@ -33,3 +38,6 @@ projects/*/output/.chapter-build-tools/
 # toondoc render output: rebuilt from voice.wav + scene code
 projects/*/animation/*/mix.wav
 projects/*/animation/*/preview/
+
+# pip download caches
+**/pip/cache/

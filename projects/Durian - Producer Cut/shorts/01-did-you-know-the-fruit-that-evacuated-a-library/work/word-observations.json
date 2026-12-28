@@ -1,0 +1,479 @@
+[
+  [
+    {
+      "text": "In",
+      "start": 0.29,
+      "end": 0.53
+    },
+    {
+      "text": "twenty",
+      "start": 0.53,
+      "end": 0.897
+    },
+    {
+      "text": "eighteen,",
+      "start": 0.897,
+      "end": 1.263
+    },
+    {
+      "text": "a",
+      "start": 1.423,
+      "end": 1.663
+    },
+    {
+      "text": "suspected",
+      "start": 1.663,
+      "end": 2.03
+    },
+    {
+      "text": "gas",
+      "start": 2.03,
+      "end": 2.27
+    },
+    {
+      "text": "leak",
+      "start": 2.27,
+      "end": 2.51
+    },
+    {
+      "text": "forced",
+      "start": 2.51,
+      "end": 2.75
+    },
+    {
+      "text": "hundreds",
+      "start": 2.75,
+      "end": 3.117
+    },
+    {
+      "text": "of",
+      "start": 3.117,
+      "end": 3.357
+    },
+    {
+      "text": "people",
+      "start": 3.357,
+      "end": 3.723
+    },
+    {
+      "text": "out",
+      "start": 3.723,
+      "end": 3.963
+    },
+    {
+      "text": "of",
+      "start": 3.963,
+      "end": 4.203
+    },
+    {
+      "text": "a",
+      "start": 4.203,
+      "end": 4.443
+    },
+    {
+      "text": "university",
+      "start": 4.443,
+      "end": 5.19
+    },
+    {
+      "text": "library",
+      "start": 5.19,
+      "end": 5.683
+    },
+    {
+      "text": "in",
+      "start": 5.683,
+      "end": 5.923
+    },
+    {
+      "text": "Melbourne.",
+      "start": 5.923,
+      "end": 6.29
+    }
+  ],
+  [
+    {
+      "text": "Firefighters",
+      "start": 7.2,
+      "end": 7.802
+    },
+    {
+      "text": "walked",
+      "start": 7.802,
+      "end": 8.036
+    },
+    {
+      "text": "down",
+      "start": 8.036,
+      "end": 8.269
+    },
+    {
+      "text": "the",
+      "start": 8.269,
+      "end": 8.502
+    },
+    {
+      "text": "aisles",
+      "start": 8.502,
+      "end": 8.858
+    },
+    {
+      "text": "and",
+      "start": 8.858,
+      "end": 9.091
+    },
+    {
+      "text": "tracked",
+      "start": 9.091,
+      "end": 9.325
+    },
+    {
+      "text": "the",
+      "start": 9.325,
+      "end": 9.558
+    },
+    {
+      "text": "smell",
+      "start": 9.558,
+      "end": 9.791
+    },
+    {
+      "text": "straight",
+      "start": 9.791,
+      "end": 10.024
+    },
+    {
+      "text": "to",
+      "start": 10.024,
+      "end": 10.257
+    },
+    {
+      "text": "a",
+      "start": 10.257,
+      "end": 10.491
+    },
+    {
+      "text": "closed",
+      "start": 10.491,
+      "end": 10.724
+    },
+    {
+      "text": "cupboard.",
+      "start": 10.724,
+      "end": 11.08
+    }
+  ],
+  [
+    {
+      "text": "Inside",
+      "start": 11.89,
+      "end": 12.212
+    },
+    {
+      "text": "wasn't",
+      "start": 12.212,
+      "end": 12.423
+    },
+    {
+      "text": "a",
+      "start": 12.423,
+      "end": 12.633
+    },
+    {
+      "text": "broken",
+      "start": 12.633,
+      "end": 12.955
+    },
+    {
+      "text": "pipe",
+      "start": 12.955,
+      "end": 13.166
+    },
+    {
+      "text": "at",
+      "start": 13.166,
+      "end": 13.377
+    },
+    {
+      "text": "all.",
+      "start": 13.377,
+      "end": 13.588
+    },
+    {
+      "text": "It",
+      "start": 13.892,
+      "end": 14.103
+    },
+    {
+      "text": "was",
+      "start": 14.103,
+      "end": 14.313
+    },
+    {
+      "text": "a",
+      "start": 14.313,
+      "end": 14.524
+    },
+    {
+      "text": "single",
+      "start": 14.524,
+      "end": 14.846
+    },
+    {
+      "text": "rotting",
+      "start": 14.846,
+      "end": 15.168
+    },
+    {
+      "text": "durian.",
+      "start": 15.168,
+      "end": 15.49
+    }
+  ],
+  [
+    {
+      "text": "Yet",
+      "start": 16.15,
+      "end": 16.391
+    },
+    {
+      "text": "across",
+      "start": 16.391,
+      "end": 16.76
+    },
+    {
+      "text": "Southeast",
+      "start": 16.76,
+      "end": 17.128
+    },
+    {
+      "text": "Asia,",
+      "start": 17.128,
+      "end": 17.497
+    },
+    {
+      "text": "people",
+      "start": 17.658,
+      "end": 18.026
+    },
+    {
+      "text": "happily",
+      "start": 18.026,
+      "end": 18.522
+    },
+    {
+      "text": "book",
+      "start": 18.522,
+      "end": 18.763
+    },
+    {
+      "text": "flights",
+      "start": 18.763,
+      "end": 19.004
+    },
+    {
+      "text": "just",
+      "start": 19.004,
+      "end": 19.245
+    },
+    {
+      "text": "to",
+      "start": 19.245,
+      "end": 19.487
+    },
+    {
+      "text": "eat",
+      "start": 19.487,
+      "end": 19.728
+    },
+    {
+      "text": "the",
+      "start": 19.728,
+      "end": 19.969
+    },
+    {
+      "text": "exact",
+      "start": 19.969,
+      "end": 20.338
+    },
+    {
+      "text": "same",
+      "start": 20.338,
+      "end": 20.579
+    },
+    {
+      "text": "fruit.",
+      "start": 20.579,
+      "end": 20.82
+    }
+  ],
+  [
+    {
+      "text": "Freshly",
+      "start": 21.77,
+      "end": 22.17
+    },
+    {
+      "text": "opened",
+      "start": 22.17,
+      "end": 22.57
+    },
+    {
+      "text": "in",
+      "start": 22.57,
+      "end": 22.832
+    },
+    {
+      "text": "Penang,",
+      "start": 22.832,
+      "end": 23.232
+    },
+    {
+      "text": "its",
+      "start": 23.407,
+      "end": 23.668
+    },
+    {
+      "text": "golden",
+      "start": 23.668,
+      "end": 24.069
+    },
+    {
+      "text": "pods",
+      "start": 24.069,
+      "end": 24.33
+    },
+    {
+      "text": "fold",
+      "start": 24.33,
+      "end": 24.592
+    },
+    {
+      "text": "like",
+      "start": 24.592,
+      "end": 24.854
+    },
+    {
+      "text": "rich",
+      "start": 24.854,
+      "end": 25.116
+    },
+    {
+      "text": "custard—sweet,",
+      "start": 25.116,
+      "end": 25.654
+    },
+    {
+      "text": "bitter,",
+      "start": 25.829,
+      "end": 26.229
+    },
+    {
+      "text": "and",
+      "start": 26.403,
+      "end": 26.665
+    },
+    {
+      "text": "intensely",
+      "start": 26.665,
+      "end": 27.342
+    },
+    {
+      "text": "savory.",
+      "start": 27.342,
+      "end": 27.88
+    }
+  ],
+  [
+    {
+      "text": "Same",
+      "start": 28.82,
+      "end": 29.043
+    },
+    {
+      "text": "fruit,",
+      "start": 29.043,
+      "end": 29.267
+    },
+    {
+      "text": "same",
+      "start": 29.416,
+      "end": 29.639
+    },
+    {
+      "text": "spiky",
+      "start": 29.639,
+      "end": 29.98
+    },
+    {
+      "text": "shell—completely",
+      "start": 29.98,
+      "end": 30.675
+    },
+    {
+      "text": "different",
+      "start": 30.675,
+      "end": 31.135
+    },
+    {
+      "text": "reputation.",
+      "start": 31.135,
+      "end": 31.712
+    },
+    {
+      "text": "Would",
+      "start": 32.034,
+      "end": 32.258
+    },
+    {
+      "text": "you",
+      "start": 32.258,
+      "end": 32.481
+    },
+    {
+      "text": "try",
+      "start": 32.481,
+      "end": 32.704
+    },
+    {
+      "text": "it?",
+      "start": 32.704,
+      "end": 32.928
+    },
+    {
+      "text": "The",
+      "start": 33.25,
+      "end": 33.474
+    },
+    {
+      "text": "full",
+      "start": 33.474,
+      "end": 33.697
+    },
+    {
+      "text": "story",
+      "start": 33.697,
+      "end": 34.039
+    },
+    {
+      "text": "is",
+      "start": 34.039,
+      "end": 34.262
+    },
+    {
+      "text": "on",
+      "start": 34.262,
+      "end": 34.485
+    },
+    {
+      "text": "the",
+      "start": 34.485,
+      "end": 34.709
+    },
+    {
+      "text": "channel.",
+      "start": 34.709,
+      "end": 35.05
+    }
+  ]
+]

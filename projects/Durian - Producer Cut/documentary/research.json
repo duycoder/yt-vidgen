@@ -1,0 +1,45 @@
+{
+  "facts": [
+    {
+      "claim": "Hundreds left an RMIT library in Melbourne in 2018 during a suspected gas leak. The durian in the cupboard was rotting.",
+      "url": "https://time.com/5259241/rotting-durian-gas-leak-scare-rmit-library/",
+      "approved": true
+    },
+    {
+      "claim": "Wallace’s 1869 account describes trying durian outdoors in Borneo after hesitating in Malacca. He reports that Dayak people preserved salted durian in jars and bamboo to serve with rice.",
+      "url": "https://www.gutenberg.org/cache/epub/2530/pg2530-images.html",
+      "approved": true
+    },
+    {
+      "claim": "Two compounds with fruity and roasted-onion notes reproduced the overall aroma of Monthong pulp in a laboratory study. The actual fruit contains many more compounds.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28024392/",
+      "approved": true
+    },
+    {
+      "claim": "Leo Mariani documents durian tourism in Penang, nets and stem ties, sorting by sound and smell, and revisiting an open fruit. Tim is a pseudonym. Some guests reported a brief tingling sensation.",
+      "url": "https://journals.openedition.org/ethnoecologie/pdf/3869",
+      "approved": true
+    },
+    {
+      "claim": "Growers can cut mature fruit before it falls. Harvesting too early affects flavor and quality.",
+      "url": "https://www.chula.ac.th/en/highlight/50923/",
+      "approved": true
+    },
+    {
+      "claim": "Penang’s guide describes D11 as soft, sticky and sweet and Musang King as creamy and sweet with some bitterness.",
+      "url": "https://mypenang.gov.my/uploads/downloads/DurianBrochure.pdf#page=2",
+      "approved": true
+    },
+    {
+      "claim": "A photograph in the Singapore Tourism Board guide shows the no-durians sign at an MRT station alongside other restrictions.",
+      "url": "https://www.visitsingapore.com/content/dam/desktop/global/about-singapore/traveller-information/tos_SingaporeLBBB-Full.pdf#page=49",
+      "approved": true
+    },
+    {
+      "claim": "Orchid Hotel in Singapore explicitly prohibits durian. This is an example of an individual hotel policy.",
+      "url": "https://www.orchidhotel.com.sg/hotel-policies",
+      "approved": true
+    }
+  ],
+  "minutes": 10.0
+}

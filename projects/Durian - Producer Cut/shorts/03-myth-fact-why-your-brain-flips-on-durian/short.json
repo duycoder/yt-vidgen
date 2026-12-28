@@ -1,0 +1,50 @@
+{
+  "id": "03-myth-fact-why-your-brain-flips-on-durian",
+  "style": "myth-fact",
+  "title": "Why Your Brain Flips on Durian",
+  "upload_title": "Why Durian Smells Awful—Then Tastes Like Custard 🧠 #shorts",
+  "caption": "Why do millions of people crave a fruit that makes newcomers step back? In 1982, psychologist Paul Rozin showed that your nose actually smells in TWO directions—and your brain flips the signal once you chew.\n\n▶ Watch the full story: [LONG VIDEO LINK]\n\n#Durian #MythVsFact #FoodScience #BrainScience #Shorts",
+  "pinned_comment": "Have you ever loved a pungent food once it hit your mouth? 🧀🍈\n▶ Watch the full story: [LONG VIDEO LINK]",
+  "idea": "Psychologist Paul Rozin's 1982 olfactory duality paper (PubMed 7110896) explains why foods like Limburger cheese and durian smell alarming when sniffed from outside (orthonasal) yet flip to deep, rich flavor inside the mouth (retronasal).",
+  "hook": "Myth: if a fruit smells like onions, it has to taste awful too.",
+  "music": "Ambient/Long Note Two.mp3",
+  "voice": "am_puck",
+  "speed": 0.98,
+  "scenes": [
+    {
+      "voice": "Myth: if a fruit smells like sharp onions, it has to taste awful too.",
+      "text": "MYTH: BAD SMELL = BAD TASTE",
+      "visual": "Fingers lifting a glossy golden pod of creamy durian flesh from its shell."
+    },
+    {
+      "voice": "In nineteen eighty-two, psychologist Paul Rozin pointed out that humans actually smell in two directions.",
+      "text": "YOUR NOSE SMELLS TWO WAYS",
+      "visual": "Scientific profile diagram showing orthonasal outside-air pathway vs retronasal mouth-up pathway."
+    },
+    {
+      "voice": "Sniffing outside air—just like smelling Limburger cheese across a table—can trigger a quick warning.",
+      "text": "THE LIMBURGER EFFECT",
+      "visual": "Washed-rind Limburger cheese resting on a wooden board."
+    },
+    {
+      "voice": "Fact: put durian in your mouth, and the exact same aroma rises from behind your throat, now blended with sweet cream.",
+      "text": "FACT: MOUTH FLIPS THE SIGNAL",
+      "visual": "Split cream puff overflowing with rich golden custard."
+    },
+    {
+      "voice": "Your brain flips the very same molecules from stay back to deep, layered flavor.",
+      "text": "STAY BACK → DEEP FLAVOR",
+      "visual": "Diagram contrasting outside warning signal flipping into rich layered retronasal flavor."
+    },
+    {
+      "voice": "Once you get past your own nose, that flip can happen fast. Would you trust your mouth? The full story is on the channel.",
+      "text": "TRUST YOUR MOUTH?",
+      "visual": "Opened ripe durian resting on a wooden orchard table overlooking green hills."
+    }
+  ],
+  "sources": [
+    "Paul Rozin (1982), 'Taste-smell confusions' and the duality of the olfactory sense, Perception & Psychophysics 31(4):397–401 (https://pubmed.ncbi.nlm.nih.gov/7110896/).",
+    "Part 03b script & fact sheet — Contrasts orthonasal outside sniffing (using Rozin's Limburger cheese example) with retronasal aroma rising from the mouth blended with sweetness and cream."
+  ],
+  "voice_name": "am_puck"
+}

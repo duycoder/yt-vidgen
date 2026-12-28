@@ -1,0 +1,20 @@
+[
+  {
+    "asset": "assets/01_limburger_cheese.jpg",
+    "role": "Scene 2: Washed-rind Limburger cheese on wooden board (Rozin 1982 pungent food example)",
+    "source": "wikimedia",
+    "title": "File:Limburger, Poznan.JPG",
+    "author": "MOs810",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Limburger,_Poznan.JPG"
+  },
+  {
+    "asset": "olfactory_diagram.py",
+    "role": "Scene 1 & Scene 3: Orthonasal vs. Retronasal Olfactory Duality Diagrams (Rozin 1982)",
+    "source": "original",
+    "title": "Orthonasal vs. Retronasal Olfaction Diagrams",
+    "author": "Project Original Graphic",
+    "license": "Original work",
+    "page": ""
+  }
+]

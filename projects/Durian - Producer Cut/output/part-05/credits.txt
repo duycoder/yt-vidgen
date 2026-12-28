@@ -1,0 +1,10 @@
+# Part 05: The Catch — Visual Assets & Licenses (Calm 6-Scene Cut)
+# Zero duplicates from Parts 1-4. Every external photo verified commercial-safe (CC0 / CC BY / CC BY-SA).
+
+- 01_penang_hills.jpg | Scene 1: Balik Pulau lush green hills of Penang, Malaysia | Cmglee | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cmglee_Penang_Balik_Pulau_from_P14.jpg
+- 02_durian_on_tree.jpg | Scene 4 (Left): Mature durian still hanging on the tree branch (unused in Part 4 v2) | goosmurf | BY 2.0 | https://www.flickr.com/photos/19349404@N00/1189315753
+- 03_penang_ripe_durian.jpg | Scene 4 (Right): Ripe opened Penang durian pods (Pulau Pinang) | Encik Tekateki | CC0 | https://commons.wikimedia.org/wiki/File:Durian_Buffet_in_Pulau_Pinang.jpg
+- 04_morning_basket.jpg | Scene 6: Woven morning basket filled with gathered durians | Carlquist, Sherwin John, 1930-2021 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:(Basket_of_durian_fruit_in_street_market_Singapore)_-_DPLA_-_70a1f215d1a44c9a84a358b72a26a78e.jpg
+
+- orchard_diagrams.py | Scenes 2 & 3: Bespoke 30fps Hillside Catch-Net & Stem-Tie ('Seat Belt') physics diagrams | Original project graphic | Original graphic
+- map_penang.py | Scene 5: Animated regional travel atlas (Singapore & Hong Kong -> Penang, Malaysia) | Original project graphic | Original graphic

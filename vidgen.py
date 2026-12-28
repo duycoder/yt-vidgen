@@ -17,6 +17,8 @@ Usage:
     python vidgen.py all    "<project>" [...]
 """
 import argparse
+import hashlib
+from functools import lru_cache
 import json
 import math
 import os
@@ -72,6 +74,8 @@ def parse_script(md_path: Path):
 
 
 def find_voice(voices_dir: Path, num: int):
+    if not voices_dir.is_dir():
+        return None
     for f in sorted(voices_dir.iterdir()):
         if f.suffix.lower() in AUDIO_EXT:
             m = re.search(r"part\s*0*(\d+)", f.stem, re.I)
@@ -93,9 +97,27 @@ def duration(path: Path) -> float:
     return float(r.stdout.strip())
 
 
+def file_stamp(path):
+    path = Path(path)
+    try:
+        st = path.stat()
+        return [path.name, st.st_size, st.st_mtime_ns, st.st_ino]
+    except FileNotFoundError:
+        return None
+
+
 def silences(path: Path, noise_db=-35, min_d=0.2):
+    # A voice file is scanned once per version, even when every scene asks for it.
+    path = Path(path).resolve()
+    return list(_silences(path, tuple(file_stamp(path) or ()), noise_db, min_d))
+
+
+@lru_cache(maxsize=256)
+def _silences(path, stamp, noise_db, min_d):
     r = run(["ffmpeg", "-hide_banner", "-i", str(path), "-af",
              f"silencedetect=noise={noise_db}dB:d={min_d}", "-f", "null", "-"])
+    if r.returncode:
+        raise RuntimeError(f"Cannot analyze {path.name}: {r.stderr[-250:]}")
     out, start = [], None
     for line in r.stderr.splitlines():
         if "silence_start" in line:
@@ -216,12 +238,17 @@ def build_scenes(part, dur, markers, sil, split_pause=1.0, max_scene=25.0, min_l
 
 
 # --------------------------------------------------------------------------- plan
+def script_key(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def cmd_plan(proj: Path, args):
     md_files = sorted((proj / "texts").glob("*.md"))
     if not md_files:
         raise RuntimeError(f"No .md in {proj/'texts'}")
     parts = parse_script(md_files[0])
-    plan = {"script": str(md_files[0].name), "parts": []}
+    plan = {"script": str(md_files[0].name), "script_key": script_key(md_files[0]), "parts": [],
+            "options": {k: getattr(args, k) for k in ("split_pause", "max_scene", "min_scene") if hasattr(args, k)}}
     for part in parts:
         voice = find_voice(proj / "voices", part["num"])
         if not voice:
@@ -235,7 +262,7 @@ def cmd_plan(proj: Path, args):
         log(f"  Part {part['num']:02d} {dur:6.1f}s  {len(scenes)} scenes  "
               f"(markers snapped to silence: {snapped}/{len(markers)})")
         plan["parts"].append({"num": part["num"], "title": part["title"], "voice": voice.name,
-                              "duration": dur, "scenes": scenes})
+                              "duration": dur, "voice_stamp": file_stamp(voice), "scenes": scenes})
     out = proj / "output"
     out.mkdir(exist_ok=True)
     (out / "plan.json").write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -568,7 +595,6 @@ def part_timeline(proj, part, pics, args, effect_offset):
 
 def part_signature(proj, part, pics, args, effect_offset):
     """Hash of every input of a rendered part; unchanged hash -> the old part file can be reused."""
-    import hashlib
     dur, shots = part_timeline(proj, part, pics, args, effect_offset)
     voice = proj / "voices" / part["voice"]
     keys = ("width", "height", "fps", "xfade", "zoom", "gap", "titles", "font", "preset", "crf")

@@ -1,0 +1,50 @@
+{
+  "id": "02-did-you-know-two-chemicals-recreated-durians-smell",
+  "style": "did-you-know",
+  "title": "Two Chemicals Recreated Durian's Smell",
+  "upload_title": "Scientists Recreated Durian's Smell With 2 Chemicals 🧪 #shorts",
+  "caption": "Durian's smell sounds impossible to explain until you check the chemistry: researchers testing Monthong durian reproduced its overall aroma with just TWO key compounds—sweet fruit and roasted onion.\n\n▶ Watch the full story: [LONG VIDEO LINK]\n\n#Durian #FoodScience #Chemistry #DidYouKnow #Shorts",
+  "pinned_comment": "Apple pie + French onion soup in one fruit: genius or chaos? 🥧🧅\n▶ Watch the full story: [LONG VIDEO LINK]",
+  "idea": "In a 2017 food-chemistry study on Monthong durian (Li, Schieberle & Steinhaus, PubMed 28024392), just two key odorants—one fruity ester and one roasted-onion sulfur compound—reproduced the fruit's overall aroma.",
+  "hook": "How many chemicals does it take to recreate the smell of durian in a lab?",
+  "music": "Classical/Bach - Cello Suite No 1 Prelude.mp3",
+  "voice": "am_puck",
+  "speed": 0.98,
+  "scenes": [
+    {
+      "voice": "How many chemicals does it take to recreate the smell of durian in a lab?",
+      "text": "RECREATING DURIAN'S SMELL",
+      "visual": "Golden Monthong durian pods beside a spiky shell wedge on dark slate."
+    },
+    {
+      "voice": "Food chemists took a popular variety called Monthong and broke down every scent molecule inside its flesh.",
+      "text": "A WALL OF SCENT BOTTLES",
+      "visual": "Rows of amber laboratory scent vials lined across illuminated shelves."
+    },
+    {
+      "voice": "Out of a whole wall of bottles, how many did they need for its overall aroma? Just two.",
+      "text": "THE ANSWER: JUST TWO",
+      "visual": "Two small clear laboratory glass vials standing side by side on a bench."
+    },
+    {
+      "voice": "One smelled like sweet tropical fruit. The other was a sulfur compound that smelled like roasted onions.",
+      "text": "SWEET FRUIT + ROASTED ONION",
+      "visual": "Split view of tropical fruits beside a caramelized roasted onion in a cast-iron skillet."
+    },
+    {
+      "voice": "Real durian holds many more compounds, yet picture an apple pie cooling right next to simmering French onion soup.",
+      "text": "APPLE PIE + ONION SOUP",
+      "visual": "Split view of a golden lattice apple pie beside dark caramelized onions simmering in a Dutch oven."
+    },
+    {
+      "voice": "Both smells are delicious—just maybe in separate rooms. Would you take a bite? The full story is on the channel.",
+      "text": "SEPARATE ROOMS PLEASE",
+      "visual": "Laboratory glass pipette dropping golden extract onto durian flesh in a petri dish."
+    }
+  ],
+  "sources": [
+    "Li, Schieberle & Steinhaus (2017), Journal of Agricultural and Food Chemistry — Characterization of the major odor-active compounds in Thai Monthong durian pulp; mixing the fruity ester and roasted-onion sulfur compound at natural concentrations reproduced the overall aroma (https://pubmed.ncbi.nlm.nih.gov/28024392/).",
+    "Long video script (texts/script.md), Part 03 — Real Monthong contains many additional aroma compounds beyond those two primary odorants."
+  ],
+  "voice_name": "am_puck"
+}

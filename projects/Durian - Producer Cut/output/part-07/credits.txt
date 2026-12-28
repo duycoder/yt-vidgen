@@ -1,0 +1,10 @@
+# Part 07: The Second Bite — Visual Assets & Licenses (Calm 5-Scene Cut)
+# Zero duplicates from Parts 1-5. Every external photo verified commercial-safe (CC0 / CC BY / CC BY-SA).
+
+- 01_penang_air_itam_durian.jpg | Scene 1: Fresh green Penang durian with golden window cut (Air Itam, Penang) | The Wandering Angel | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Durian_Air_Itam_Penang.jpg
+- 02_open_table_durian.jpg | Scene 2: Opened Musang King durian halves resting on dark table | irrational_cat | BY-SA 2.0 | https://commons.wikimedia.org/w/index.php?curid=145759330
+- 03_first_bite_durian.jpg | Scene 4 (Left): Freshly opened golden durian pod (First Bite) | Mangiferamagnifica | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Durio_L13_fruit_open.jpg
+- 04_second_bite_durian.jpg | Scene 4 (Right): Moody split durian half (Second Bite) | Mfikriansori | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Duren.jpg
+- 05_shared_shell_durian.jpg | Scene 5: Freshly opened shared durian shell with pods inside | Kembangraps | CC0 | https://commons.wikimedia.org/wiki/File:Durian_fruit_opened_PJ_DSC_0802.jpg
+
+- tasting_diagrams.py | Scene 3: Bespoke 30fps editorial First-Taste -> Later-Taste subjective flavor-shift graphic | Original project graphic | Original graphic

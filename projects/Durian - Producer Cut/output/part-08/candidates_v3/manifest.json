@@ -1,0 +1,117 @@
+{
+  "sg_modern": [],
+  "sg_hotel_modern": [
+    {
+      "source": "wikimedia",
+      "title": "File:FULLERTON SQUARE CELEBRATED SG 50 IN 2015.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/FULLERTON_SQUARE_CELEBRATED_SG_50_IN_2015.jpg/1920px-FULLERTON_SQUARE_CELEBRATED_SG_50_IN_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:FULLERTON_SQUARE_CELEBRATED_SG_50_IN_2015.jpg",
+      "width": 5472,
+      "height": 3648,
+      "license": "CC BY-SA 4.0",
+      "author": "PinciiKee",
+      "file": "sg_hotel_modern_00.jpg"
+    },
+    {
+      "source": "wikimedia",
+      "title": "File:2023 Singapur 41.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/2023_Singapur_41.jpg/1920px-2023_Singapur_41.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:2023_Singapur_41.jpg",
+      "width": 4624,
+      "height": 2084,
+      "license": "CC BY-SA 4.0",
+      "author": "Iro Bosero",
+      "file": "sg_hotel_modern_01.jpg"
+    },
+    {
+      "source": "wikimedia",
+      "title": "File:Arcadia Hotel, Singapore - 20231209 RSKY.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Arcadia_Hotel%2C_Singapore_-_20231209_RSKY.jpg/1920px-Arcadia_Hotel%2C_Singapore_-_20231209_RSKY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Arcadia_Hotel,_Singapore_-_20231209_RSKY.jpg",
+      "width": 4624,
+      "height": 3472,
+      "license": "CC BY-SA 4.0",
+      "author": "Robert Sim",
+      "file": "sg_hotel_modern_02.jpg"
+    },
+    {
+      "source": "wikimedia",
+      "title": "File:Changi Cove.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Changi_Cove.jpg/1920px-Changi_Cove.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Changi_Cove.jpg",
+      "width": 4032,
+      "height": 2268,
+      "license": "CC BY-SA 4.0",
+      "author": "Lajmmoore",
+      "file": "sg_hotel_modern_03.jpg"
+    }
+  ],
+  "single_piece": [
+    {
+      "source": "wikimedia",
+      "title": "File:Durian flesh image 2.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Durian_flesh_image_2.jpg/1920px-Durian_flesh_image_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Durian_flesh_image_2.jpg",
+      "width": 6000,
+      "height": 4000,
+      "license": "CC BY-SA 4.0",
+      "author": "TarnishedPath",
+      "file": "single_piece_00.jpg"
+    },
+    {
+      "source": "wikimedia",
+      "title": "File:Durian flesh image 1.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Durian_flesh_image_1.jpg/1920px-Durian_flesh_image_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Durian_flesh_image_1.jpg",
+      "width": 6000,
+      "height": 4000,
+      "license": "CC BY-SA 4.0",
+      "author": "TarnishedPath",
+      "file": "single_piece_01.jpg"
+    },
+    {
+      "source": "wikimedia",
+      "title": "File:Lempok durian Pj IMG 20150301 191706.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Lempok_durian_Pj_IMG_20150301_191706.JPG/1920px-Lempok_durian_Pj_IMG_20150301_191706.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Lempok_durian_Pj_IMG_20150301_191706.JPG",
+      "width": 2532,
+      "height": 1455,
+      "license": "CC BY-SA 3.0",
+      "author": "Kembangraps",
+      "file": "single_piece_02.jpg"
+    },
+    {
+      "source": "wikimedia",
+      "title": "File:Cutting-durian-2402.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Cutting-durian-2402.jpg/1920px-Cutting-durian-2402.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Cutting-durian-2402.jpg",
+      "width": 2048,
+      "height": 1536,
+      "license": "CC BY-SA 3.0",
+      "author": "Vladimir Menkov",
+      "file": "single_piece_03.jpg"
+    },
+    {
+      "source": "wikimedia",
+      "title": "File:Orang Asli bei der Zubereitung einer Durian (2874318755).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Orang_Asli_bei_der_Zubereitung_einer_Durian_%282874318755%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "page": "https://commons.wikimedia.org/wiki/File:Orang_Asli_bei_der_Zubereitung_einer_Durian_(2874318755).jpg",
+      "width": 1024,
+      "height": 768,
+      "license": "CC BY 2.0",
+      "author": "Georg Wittberger",
+      "file": "single_piece_04.jpg"
+    },
+    {
+      "source": "wikimedia",
+      "title": "File:DSCF0613 Spiky durian fruits displayed on a market stall ready to be cut and served.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/DSCF0613_Spiky_durian_fruits_displayed_on_a_market_stall_ready_to_be_cut_and_served.jpg/1920px-DSCF0613_Spiky_durian_fruits_displayed_on_a_market_stall_ready_to_be_cut_and_served.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:DSCF0613_Spiky_durian_fruits_displayed_on_a_market_stall_ready_to_be_cut_and_served.jpg",
+      "width": 6240,
+      "height": 4160,
+      "license": "CC BY-SA 4.0",
+      "author": "PattayaPatrol",
+      "file": "single_piece_05.jpg"
+    }
+  ]
+}

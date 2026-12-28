@@ -12,4 +12,10 @@ if not errorlevel 1 (
 )
 start "" http://127.0.0.1:18765
 title vidgen server - dong cua so nay de tat
-python app.py
+rem Keep the selected interpreter when it has the web dependencies.
+python -c "import fastapi, uvicorn, multipart" >nul 2>&1
+if errorlevel 1 (
+  py -3.12 app.py
+) else (
+  python app.py
+)

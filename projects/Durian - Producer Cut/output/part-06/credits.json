@@ -1,0 +1,74 @@
+[
+  {
+    "asset": "assets/01_orchard_tree.jpg",
+    "role": "Scene 1: Malaysian durian orchard tree and hillside farm shed (Haw Kee)",
+    "source": "wikimedia",
+    "title": "File:Durio L13 tree Haw Kee.jpg",
+    "author": "Mangiferamagnifica",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durio_L13_tree_Haw_Kee.jpg"
+  },
+  {
+    "asset": "assets/02_shell_cluster.jpg",
+    "role": "Scene 3: Close-up sunlit whole spiky durian shells",
+    "source": "wikimedia",
+    "title": "File:Durian.jpg",
+    "author": "Kalai",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durian.jpg"
+  },
+  {
+    "asset": "assets/03_market_arrival.jpg",
+    "role": "Scene 4: Fresh stacks of durians arriving as shoppers gather",
+    "source": "wikimedia",
+    "title": "File:Bandar Seri Begawan Night Market 2.jpg",
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_Night_Market_2.jpg"
+  },
+  {
+    "asset": "assets/04_avocado_brunch.jpg",
+    "role": "Scene 5: Artisanal smashed avocado & poached egg brunch plate",
+    "source": "wikimedia",
+    "title": "File:Avocado & Egg Smash - Trading Post Coffee Roasters 2026-06-19.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Avocado_%26_Egg_Smash_-_Trading_Post_Coffee_Roasters_2026-06-19.jpg"
+  },
+  {
+    "asset": "assets/05_fruit_stand.jpg",
+    "role": "Scene 6: Durian fruit stand with variety baskets and Musang King sign",
+    "source": "wikimedia",
+    "title": "File:Durians Chinatown Singapore.jpg",
+    "author": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durians_Chinatown_Singapore.jpg"
+  },
+  {
+    "asset": "assets/06_single_durian.jpg",
+    "role": "Scene 8: Vibrant whole unopened spiky durians in basket",
+    "source": "wikimedia",
+    "title": "File:Durian at market in Singapore 01 - Dec 17, 2011.jpg",
+    "author": "Travis",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durian_at_market_in_Singapore_01_-_Dec_17,_2011.jpg"
+  },
+  {
+    "asset": "assets/07_musang_king.jpg",
+    "role": "Scene 7 (Inset): Verified opened Musang King durian flesh",
+    "source": "wikimedia",
+    "title": "File:Musang King durian (1298527252).jpg",
+    "author": "irrational_cat",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Musang_King_durian_(1298527252).jpg"
+  },
+  {
+    "asset": "sorting_diagrams.py",
+    "role": "Scene 2 (Pre-Opening Inspection & Padded-Room Cutaway) & Scene 7 (D11 vs. Musang King Comparison Board)",
+    "source": "original",
+    "title": "Penang Orchard Inspection & Durian Variety Tasting Diagrams",
+    "author": "Project Original Graphic",
+    "license": "Original work",
+    "page": ""
+  }
+]

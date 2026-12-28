@@ -25,6 +25,17 @@ nav button.on{background:var(--accent);color:#1a1205;border-color:var(--accent)}
 main{max-width:1280px;margin:0 auto;padding:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
 .card h2{font-size:15px;margin:0 0 12px}
+#ccPicker{position:relative;width:240px;max-width:100%}
+#ccPicker:after{content:"▾";position:absolute;right:10px;top:6px;pointer-events:none;color:var(--muted)}
+#cc_voice{width:100%;padding-right:24px;cursor:pointer;text-overflow:ellipsis}
+#ccMenu{position:absolute;top:calc(100% + 4px);left:0;z-index:4;width:min(305px,75vw);padding:7px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);box-shadow:0 8px 26px #0007}
+#ccMenu.above{top:auto;bottom:calc(100% + 4px)}
+#ccSearch{width:100%;margin-bottom:5px}
+#cc_voices{overflow-y:auto;max-height:min(245px,35vh);overscroll-behavior:contain}
+#cc_voices [role=option]{padding:7px;border-radius:5px;cursor:pointer;overflow-wrap:anywhere}
+#cc_voices [aria-selected=true]{color:var(--accent)}
+#cc_voices .active,#cc_voices [role=option]:hover{background:var(--bg)}
+#ccCount{font-size:12px}
 .modes{display:flex;gap:8px;margin-bottom:12px}
 .modes button{flex:1;max-width:280px;text-align:left;padding:10px 14px;border-radius:10px;font-weight:600}
 .modes button small{display:block;font-weight:normal;color:var(--muted);font-size:12px;margin-top:2px}
@@ -220,6 +231,10 @@ async function renderIdea() {
   S.ideaMode = S.ideaMode || localStorage.getItem('vg_ideamode') || 'auto';
   const sc = S.project ? await api(`${P()}/script`).catch(() => ({text: ''})) : {text: ''};
   const ro = (() => { try { return JSON.parse(localStorage.getItem('vg_idea') || '{}'); } catch { return {}; } })();
+  if (S.project && (ro.topic || '').toLowerCase() !== S.project.toLowerCase()) {
+    Object.assign(ro, {topic:S.project, title:sc.editorial?.title || '', request:'', hashtags:'', minutes:sc.dossier?.minutes || sc.editorial?.target || 9});
+  }
+  if (sc.editorial && !sc.dossier?.minutes && !ro.minutes) ro.minutes = sc.editorial.target;
   const fmtN = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : n;
   $('#main').innerHTML = `
   <div class="card"><h2><span class="step">1</span>Chọn chủ đề</h2>
@@ -233,7 +248,7 @@ async function renderIdea() {
       <label>Góc kể<select id="iAngle">${Object.entries(d.angles || {}).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
       <label>AI<select id="iSite"><option value="gemini">Gemini web (có tìm web)</option><option value="chatgpt">ChatGPT web</option><option value="grok">Grok web</option><option value="api_gemini">Gemini API ${d.api_keys.api_gemini ? '' : '(cần key)'}</option><option value="api_openai">OpenAI API ${d.api_keys.api_openai ? '' : '(cần key)'}</option></select></label>
       <button class="primary" onclick="suggestIdeas()">✨ ${S.ideaMode === 'pick' ? 'Gợi ý video cho quả này' : 'Gợi ý quả'}</button>
-      ${S.ideaMode === 'pick' ? `<button onclick="researchFruit()" title="YouTube thật (view, kênh) + AI phân tích góc kể, 3 tiêu đề (tiêu đề + hashtags ≤ 100 ký tự)">🔎 Nghiên cứu đối thủ</button>` : ''}
+      ${S.ideaMode === 'pick' ? `<button onclick="researchFruit()" title="YouTube thật (view, kênh) + AI phân tích góc kể, 3 tiêu đề (tiêu đề + hashtags ≤ 100 ký tự)">🔎 Nghiên cứu lịch sử và đối thủ</button>` : ''}
     </div>
     <p class="muted" style="font-size:12px;margin:8px 0 0">${S.ideaMode === 'pick'
       ? '✨ ra khoảng 12 video khác nhau về quả này · 🔎 xem đối thủ trên YouTube rồi đề xuất 1 góc + 3 tiêu đề'
@@ -270,6 +285,13 @@ async function renderIdea() {
       <label>AI viết<select id="iSite2"><option value="gemini">Gemini web</option><option value="chatgpt">ChatGPT web (cần đăng nhập)</option><option value="grok">Grok web</option><option value="api_gemini">Gemini API ${d.api_keys.api_gemini ? '' : '(cần key)'}</option><option value="api_openai">OpenAI API ${d.api_keys.api_openai ? '' : '(cần key)'}</option>
         <optgroup label="Agent"><option value="codex">Codex (chạy nền)</option><option value="claude">Claude Code (chạy nền)</option><option value="antigravity">Antigravity (dán prompt)</option></optgroup></select></label>
     </div>
+    <details id="factBox" style="margin:12px 0"><summary id="factTitle">Nguồn lịch sử</summary>
+      <p class="muted">Mở từng nguồn để kiểm tra. Chỉ những dẫn chứng đã đánh dấu mới được gửi cho AI viết.
+      Khi tạo kịch bản mới, nguồn sẽ được lưu cùng project.</p>
+      <div id="factRows"></div>
+      <button onclick="addFact()">+ Dẫn chứng</button>
+      <button onclick="saveFacts()">Lưu nguồn và mục tiêu</button>
+    </details>
     <label style="display:block;margin-top:8px">Yêu cầu của bạn (tuỳ chọn, viết tiếng Việt hay tiếng Anh đều được — kịch bản vẫn bằng tiếng Anh)
       <textarea id="iReq" rows="3" placeholder="vd: mở đầu bằng cảnh tắm yuzu ngày đông chí; thêm 1 part về cách chọn và bảo quản; bớt phần lịch sử Trung Quốc">${esc(ro.request || '')}</textarea></label>
     <div class="row" style="margin-top:10px;gap:8px"><button class="primary" onclick="genScript('new')">📝 Tạo kịch bản mới</button>
@@ -280,10 +302,11 @@ async function renderIdea() {
     ${S.project ? `<label style="margin-top:12px;display:block">Kịch bản của project <b>${esc(S.project)}</b> ${sc.name ? `<span class="muted">(${esc(sc.name)})</span>` : '— chưa có'}
       <span class="muted">· đọc lại, sửa số liệu nếu cần, rồi Lưu</span></label>
       <textarea id="iScript" rows="14" style="font-family:ui-monospace,monospace;font-size:13px">${esc(sc.text)}</textarea>
+      <div id="editorial"></div><div id="reviewJob"></div>
       <div id="lintBox" style="margin-top:8px"></div>
       <div class="row" style="margin-top:6px"><button onclick="saveScriptText()" title="Lưu những gì anh sửa trong khung trên, rồi kiểm tra đọc to lại">💾 Lưu kịch bản</button>
         <span id="saveState" class="muted" style="font-size:12px"></span>
-        <button id="polishBtn" onclick="polishScript()" title="AI viết lại CHỈ những part bị cảnh báo: câu ngắn hơn, it's/don't, câu hỏi cho người xem, nghỉ đa dạng — giữ nguyên ý, số liệu và chỗ chuyển ảnh">✨ AI sửa chỗ bị cảnh báo</button>
+        <button id="polishBtn" onclick="polishScript()" title="AI viết lại CHỈ những part bị cảnh báo: câu ngắn hơn, cách nói tự nhiên, nghỉ đa dạng — giữ nguyên ý, số liệu và chỗ chuyển ảnh">✨ AI sửa chỗ bị cảnh báo</button>
         <span class="muted" style="font-size:12px">AI chỉ viết lại các part có ⚠ ở trên · bản cũ lưu ở texts/script.md.bak</span></div>
       <div id="polishJob"></div><div id="polishResult"></div>` : ''}
   </div>
@@ -295,8 +318,10 @@ async function renderIdea() {
   $('#iSite').value = localStorage.getItem('vg_isite') || 'gemini';
   $('#iSite').addEventListener('change', e => localStorage.setItem('vg_isite', e.target.value));
   ['iTopic', 'iTitle', 'iParts', 'iMin', 'iSite2', 'iAngle2', 'iReq'].forEach(id => $('#' + id).addEventListener('change', saveIdeaForm));
+  showResearch($('#iTopic').value, S.project ? sc.dossier : null);
+  $('#iTopic').addEventListener('change', e => showResearch(e.target.value));
   renderVoiceCard(!!sc.text);
-  if (S.project && sc.text) loadScriptBox(false);
+  if (S.project && sc.text) loadScriptBox(false, sc);
   $('#iScript')?.addEventListener('input', markUnsaved);
   if (S.scriptDone) { $('#scriptJob').innerHTML = S.scriptDone; S.scriptDone = null; $('#scriptJob').scrollIntoView({behavior: 'smooth', block: 'center'}); }
 }
@@ -341,6 +366,7 @@ async function researchFruit() {
 function pickIdea(i, j) {
   const x = S.ideas[i], t = (x.titles || [])[j || 0];
   $('#iTopic').value = x.fruit.toLowerCase(); $('#iTitle').value = t ? t.title : (x.title || '');
+  showResearch($('#iTopic').value);
   $('#iTitle').dataset.hashtags = t ? t.hashtags : (x.hashtags || '');
   if (S.angles && S.angles[x.angle]) $('#iAngle2').value = x.angle;
   saveIdeaForm();
@@ -350,14 +376,16 @@ async function genScript(mode = 'new') {
   const o = saveIdeaForm();
   if (mode === 'revise') {
     if (!o.request.trim()) { $('#iReq').focus(); return toast('Viết yêu cầu sửa vào ô "Yêu cầu của bạn"'); }
-    if ($('#iScript')) await saveScriptText(true);  // send what's in the box now
+    if ($('#iScript') && !await saveScriptText(true)) return;
   } else if (!o.topic.trim()) return toast('Nhập chủ đề');
   if (await needApiKey(o.site, () => genScript(mode))) return;
   try {
     if (mode === 'new') {
+      if (!$('#factRows').dataset.ready) await showResearch(o.topic);
       const r = await api('/api/projects', {method: 'POST', json: {name: o.topic.trim()}});
       S.project = r.name; save(); await loadProjects();
     }
+    await persistResearch();
     const job = await api(`${P()}/script/generate`, {method: 'POST', json: {...o, mode, topic: (o.topic.trim() || S.project)}});
     if (job.prompt_only) return showAgentScript(job);
     watchScriptJob(job);
@@ -395,31 +423,33 @@ async function saveScriptText(quiet = false) {
     const info = r.format_error ? `⚠ ${r.format_error}` : `${r.parts} part · ${r.words} từ (~${r.minutes} phút đọc)`;
     if (st) { st.style.color = r.format_error ? '#f9a825' : ''; st.textContent = (r.unchanged ? `✓ Không có thay đổi (${t})` : `✓ Đã lưu lúc ${t} · bản cũ: texts/script.md.bak`) + ' · ' + info; }
     if (!quiet) toast(r.unchanged ? 'Không có gì thay đổi' : 'Đã lưu kịch bản');
-    loadScriptBox(false);
+    await loadScriptBox(false);
+    return !r.format_error;
   } catch (e) { toast(e.message); if (st) st.textContent = '⚠ Chưa lưu được: ' + e.message; }
 }
 function markUnsaved() { const st = $('#saveState'); if (st) { st.style.color = '#f9a825'; st.textContent = '● Có thay đổi chưa lưu — bấm 💾 Lưu kịch bản'; } }
 // script text + read-aloud check under it (reloadText=false keeps what's typed, refreshes only the check)
-async function loadScriptBox(reloadText = true) {
-  const sc = await api(`${P()}/script`);
+async function loadScriptBox(reloadText = true, saved) {
+  const sc = saved || await api(`${P()}/script`);
   if (reloadText && $('#iScript')) $('#iScript').value = sc.text;
   const box = $('#lintBox'); if (!box) return;
+  showReview(sc.editorial);
   const w = sc.lint;
   if (w === null) { box.innerHTML = ''; return; }
   const btn = $('#polishBtn'); if (btn) btn.disabled = !w.length;
   box.innerHTML = !w.length
-    ? `<div style="padding:8px 10px;border-radius:8px;background:#2e7d3222;font-size:13px">✓ <b>Kiểm tra đọc to: ổn</b> — câu ngắn, có câu hỏi, có it's/don't, nghỉ đa dạng. Có thể tạo giọng.</div>`
+    ? `<div style="padding:8px 10px;border-radius:8px;background:#2e7d3222;font-size:13px">✓ <b>Kiểm tra đọc to: ổn</b> — chưa thấy lỗi nhịp đọc thường gặp.</div>`
     : `<div style="padding:8px 10px;border-radius:8px;background:#f9a82522;font-size:13px">⚠ <b>Kiểm tra đọc to: ${w.length} chỗ nghe như văn viết</b> — bấm ✨ để AI sửa, hoặc sửa tay rồi 💾 Lưu
         <ul style="margin:6px 0 0;padding-left:18px">${w.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }
-async function polishScript() {
+async function polishScript(parts, review_key) {
   const site = $('#iSite2').value;
   if (['codex', 'claude', 'antigravity'].includes(site)) return toast('✨ dùng AI chat — chọn Gemini/ChatGPT ở ô "AI viết", hoặc dùng ✍ Sửa kịch bản theo yêu cầu với agent');
-  if (await needApiKey(site, polishScript)) return;
+  if (await needApiKey(site, () => polishScript(parts, review_key))) return;
   try {
-    await saveScriptText(true);
+    if (!await saveScriptText(true)) return;
     $('#polishResult').innerHTML = '';
-    const job = await api(`${P()}/script/polish`, {method: 'POST', json: {site}});
+    const job = await api(`${P()}/script/polish`, {method: 'POST', json: {site, parts, review_key}});
     $('#polishJob').scrollIntoView({behavior: 'smooth', block: 'center'});
     watchJob(job, '#polishJob', async () => {
       const r = (await api(`/api/jobs/${job.id}`)).result || {};
@@ -437,7 +467,7 @@ async function polishScript() {
 }
 /* ---- voice settings (saved per project in voice.json) ---- */
 const VF = [  // [id, label, type, extra]
-  ['speed', 'Tốc độ đọc', 'range', {min: 0.7, max: 1.3, step: 0.05, fmt: v => v.toFixed(2) + '×'}],
+  ['speed', 'Tốc độ đọc', 'range', {min: 0.7, max: 1.3, step: 0.01, fmt: v => v.toFixed(2) + '×'}],
   ['sentence_pause', 'Nghỉ sau mỗi câu (s)', 'range', {min: 0, max: 1, step: 0.05, fmt: v => v.toFixed(2) + 's'}],
   ['clause_pause', 'Nghỉ ở dấu phẩy (s)', 'range', {min: 0, max: 0.5, step: 0.05, fmt: v => v.toFixed(2) + 's'}],
   ['pause_scale', 'Kéo dài các [pause]', 'range', {min: 0.5, max: 2, step: 0.1, fmt: v => v.toFixed(1) + '×'}],
@@ -451,7 +481,17 @@ async function renderVoiceCard(hasScript) {
   const d = await api(`${P()}/voice`), c = d.cfg;
   S.voiceDefaults = d.defaults;
   const opts = sel => Object.entries(d.voices).map(([v, l]) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${esc(l)}</option>`).join('');
-  box.innerHTML = `<h2><span class="step">3</span>Giọng đọc <span class="muted" style="font-size:13px;font-weight:400">Kokoro · chạy trên máy · miễn phí · lưu riêng cho ${esc(S.project)}</span></h2>
+  const cc = d.clipchamp || {};
+  box.innerHTML = `<h2><span class="step">3</span>Giọng đọc</h2>
+    <div class="row" style="margin-bottom:12px">
+      <label for="voiceEngine">Công cụ đọc</label>
+      <select id="voiceEngine">
+        <option value="kokoro">Kokoro TTS · Local</option>
+        <option value="clipchamp">Clipchamp</option>
+      </select>
+    </div>
+    <div id="kokoroOptions">
+    <p class="muted">Tạo giọng Kokoro sẽ đổi giọng đang dùng. Bản trước được cất trong voices/_old.</p>
     <div class="form-grid">
       <label>Giọng chính<select id="v_voice">${opts(c.voice)}</select></label>
       <label>Trộn thêm giọng<select id="v_voice2"><option value="">— không —</option>${opts(c.voice2)}</select></label>
@@ -470,12 +510,44 @@ async function renderVoiceCard(hasScript) {
       <button onclick="playSample()">▶ Nghe thử</button><button id="v_stop" onclick="stopSample()" hidden title="Dừng nghe thử">■ Dừng</button><button onclick="resetVoice()" title="Về mặc định">↺</button></div>
     <p class="muted" style="font-size:12px">Chế độ Kể chuyện đọc chậm hơn ở câu có cụm đánh dấu như <code>It was **the seed**.</code></p>
     <div class="row" style="margin-top:12px">
-      <button class="primary" onclick="genVoices()" ${hasScript ? '' : 'disabled'}>🎙 Tạo giọng đọc cho ${esc(S.project)}</button>
+      <button class="primary" onclick="genVoices()" ${hasScript ? '' : 'disabled'}>🎙 Tạo giọng Kokoro cho ${esc(S.project)}</button>
+      <label class="row"><input type="checkbox" id="v_force"> Đọc lại cả phần không đổi</label>
       <label class="row" style="gap:4px">Chỉ part <input id="v_parts" placeholder="trống = tất cả ${d.parts}" style="width:150px"></label>
       <label class="row" style="gap:4px" title="Sau khi Kokoro đọc xong, agent tự đọc lại cả kịch bản và chỉnh nhịp (bản riêng voices_<agent>/, không đè giọng đang dùng)">Chỉnh nhịp bằng
         <select id="v_agent"><option value="">— không —</option>${agentOpts('voice').replace(/ selected/, '')}</select></label>
       <span class="muted" style="font-size:12px">Bản cũ cất vào voices/_old · ~30–50s mỗi phút giọng · xong tự phân cảnh</span></div>
     <div id="voiceJob"></div>
+    </div>
+    <div id="clipchampOptions" hidden>
+    <p class="muted">Lần đầu, đăng nhập Clipchamp trong cửa sổ trình duyệt mà app mở. Bản thu mới nằm riêng để nghe và chọn trước khi phân cảnh.</p>
+      <div class="row" style="align-items:center">
+        <div class="row" style="gap:5px"><label for="cc_voice">Giọng</label>
+          <div id="ccPicker">
+            <input id="cc_voice" readonly role="combobox" aria-expanded="false" aria-controls="cc_voices" value="${esc(cc.voice || localStorage.getItem('vg_ccvoice') || 'Adam Multilingual')}">
+            <div id="ccMenu" hidden>
+              <input id="ccSearch" type="search" autocomplete="off" aria-label="Tìm giọng" placeholder="Tìm giọng hoặc nhập tên mới…" role="combobox" aria-expanded="true" aria-controls="cc_voices" aria-autocomplete="list">
+              <div id="cc_voices" role="listbox" aria-label="Giọng Clipchamp"></div>
+            </div>
+          </div>
+        </div>
+        <button id="ccRefresh" title="Lấy giọng theo ngôn ngữ đang chọn trong Clipchamp">↻ Đồng bộ giọng</button>
+        <span id="ccCount" class="muted" aria-live="polite"></span>
+        <label class="row" style="gap:4px">Tốc độ <input id="cc_pace" type="number" min="0.5" max="2" step="0.05" value="${esc(cc.pace || localStorage.getItem('vg_ccpace') || 1)}" style="width:65px">x</label>
+        <label class="row" style="gap:4px" title="AI chỉ đặt lại dấu câu và xuống dòng (... , ? !) để giọng ngừng, lên xuống đúng chỗ; chữ giữ nguyên, AI đổi chữ thì giữ bản gốc">Nhấn nhá bằng
+          <select id="cc_polish"><option value="">— không (chữ gốc) —</option>${AI_TEXT_SITES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+        <label class="row" style="gap:4px">Chỉ part <input id="cc_parts" placeholder="trống = tất cả" style="width:100px"></label>
+        <label class="row" style="gap:4px" title="Đọc lại cả những part đã có file"><input id="cc_force" type="checkbox"> Đọc lại cả phần không đổi</label></div>
+      <label style="display:block;margin-top:10px">Đoạn nghe thử
+        <textarea id="cc_text" rows="3" maxlength="1500" placeholder="Nhập lời đọc thử">${esc(d.clipchamp_sample || '')}</textarea></label>
+      <div class="row" style="margin-top:6px">
+        <button class="primary" onclick="clipchampVoices()" ${hasScript ? '' : 'disabled'}>🎙 Cập nhật giọng Clipchamp</button>
+        <button onclick="clipchampSamples(true)">▶ Thử giọng đã chọn</button>
+        <button onclick="clipchampSamples()" title="Đọc đoạn mẫu bằng các giọng trong danh sách">▶ Nghe thử vài giọng</button>
+        <input id="cc_try" placeholder="giọng thử, cách nhau dấu phẩy" style="flex:1;min-width:200px" value="Adam Multilingual, Samuel Multilingual, Christopher Multilingual, Fable Turbo Multilingual"></div>
+      <div id="ccJob"></div><div id="ccSamples"></div>
+    <p class="muted" style="font-size:12px;margin-top:8px">Chỉ đọc những phần mới hoặc đã đổi. Để trống “Chỉ part” để kiểm tra cả bài. Bản cũ chưa có dữ liệu đối chiếu được lưu vào voices_clipchamp/_old khi thu lại.</p>
+    </div>
+    <div id="agentVoices"></div>
     <div style="margin-top:14px;padding:10px;border:1px solid #8886;border-radius:8px">
       <b style="font-size:13px">🎧 Nghe cả câu chuyện</b>
       <span class="muted" style="font-size:12px">— chỉ giọng đọc, nối mọi part liền nhau, không cần ảnh hay dựng video</span>
@@ -486,24 +558,6 @@ async function renderVoiceCard(hasScript) {
         <button class="primary" onclick="storyVoice()">▶ Nghe cả câu chuyện</button></div>
       <div id="storyVoice"></div></div>
     <div style="margin-top:14px;padding:10px;border:1px dashed #8886;border-radius:8px">
-      <b style="font-size:13px">🎙 Đọc bằng Clipchamp</b> <span class="muted" style="font-size:12px">— giọng neural của Microsoft, có nhấn nhá hơn Kokoro, miễn phí</span>
-      <p class="muted" style="font-size:12px;margin:4px 0 8px">App tự mở Edge (profile của Flow), gõ từng part vào Clipchamp và lấy file giọng về <code>voices_clipchamp/</code>.
-        Lần đầu cần <b>đăng nhập Clipchamp</b> trong cửa sổ Edge đó. Trong lúc chạy đừng bấm vào cửa sổ Edge. ~30–45 giây mỗi part.
-        Chữ đọc nằm ở <code>voices_clipchamp/texts/part N.txt</code> (sửa tay được; xoá file để soạn lại). <b>Không đè giọng đang dùng</b>: nghe xong mới chọn ở khung so sánh bên dưới.</p>
-      <div class="row" style="align-items:center">
-        <label class="row" style="gap:4px">Giọng <input id="cc_voice" list="cc_voices" value="${esc(localStorage.getItem('vg_ccvoice') || 'Adam Multilingual')}" style="width:210px"></label>
-        <datalist id="cc_voices"></datalist>
-        <label class="row" style="gap:4px">Tốc độ <input id="cc_pace" type="number" min="0.5" max="2" step="0.05" value="${localStorage.getItem('vg_ccpace') || 1}" style="width:65px">x</label>
-        <label class="row" style="gap:4px" title="AI chỉ đặt lại dấu câu và xuống dòng (... , ? !) để giọng ngừng, lên xuống đúng chỗ; chữ giữ nguyên, AI đổi chữ thì giữ bản gốc">Nhấn nhá bằng
-          <select id="cc_polish"><option value="">— không (chữ gốc) —</option>${AI_TEXT_SITES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
-        <label class="row" style="gap:4px">Chỉ part <input id="cc_parts" placeholder="trống = tất cả" style="width:100px"></label>
-        <label class="row" style="gap:4px" title="Đọc lại cả những part đã có file"><input id="cc_force" type="checkbox"> đọc lại</label></div>
-      <div class="row" style="margin-top:6px">
-        <button class="primary" onclick="clipchampVoices()" ${hasScript ? '' : 'disabled'}>🎙 Đọc cả bài bằng Clipchamp</button>
-        <button onclick="clipchampSamples()" title="Đọc đoạn ở ô nghe thử phía trên bằng vài giọng để chọn">▶ Nghe thử vài giọng</button>
-        <input id="cc_try" placeholder="giọng thử, cách nhau dấu phẩy" style="flex:1;min-width:200px" value="Adam Multilingual, Samuel Multilingual, Christopher Multilingual, Fable Turbo Multilingual"></div>
-      <div id="ccJob"></div><div id="ccSamples"></div></div>
-    <div style="margin-top:14px;padding:10px;border:1px dashed #8886;border-radius:8px">
       <b style="font-size:13px">🤖 Nhờ AI agent đọc lại cho tự nhiên hơn</b>
       <p class="muted" style="font-size:12px;margin:4px 0 8px">Agent đọc cả kịch bản như một "thám tử ẩm thực" rồi quyết định: đọc liền mạch cụm 2–3 câu,
         chậm lại ở con số / tên / bí ẩn chính, ngừng trước cú ngoặt, nhanh hơn ở đoạn kể lướt, đoạn trích lời người xưa dùng giọng thứ hai.
@@ -511,16 +565,29 @@ async function renderVoiceCard(hasScript) {
       <div class="row" style="align-items:center">Agent <select id="agentVoice" title="Mặc định đổi ở ⚙ Cài đặt">${agentOpts('voice')}</select>
         <button class="primary" onclick="agentRun('voice', $('#agentVoice').value, '#agentVoiceJob')">▶ Bắt đầu đọc lại</button>
         <button onclick="renderAgentVoices()" title="Agent làm xong thì bấm để hiện bản giọng mới bên dưới">↻ Xem kết quả</button></div></div>
-    <div id="agentVoiceJob"></div><div id="agentVoices"></div>`;
+    <div id="agentVoiceJob"></div>`;
+  const engine = $('#voiceEngine');
+  function showEngine() {
+    $('#kokoroOptions').hidden = engine.value !== 'kokoro';
+    $('#clipchampOptions').hidden = engine.value !== 'clipchamp';
+  }
+  engine.value = localStorage.getItem('vg_engine_' + S.project) === 'clipchamp' ? 'clipchamp' : 'kokoro';
+  engine.onchange = () => {
+    stopSample();
+    localStorage.setItem('vg_engine_' + S.project, engine.value);
+    showEngine();
+  };
+  showEngine();
   renderAgentVoices();
-  api('/api/clipchamp').then(d => { const dl = $('#cc_voices'); if (dl) dl.innerHTML = d.voices.map(v => `<option value="${esc(v)}">`).join(''); }).catch(() => {});
+  initClipchampPicker();
   $('#v_agent').value = localStorage.getItem('vg_vagent') || '';
   $('#v_agent').addEventListener('change', e => localStorage.setItem('vg_vagent', e.target.value));
   $('#v_lang').value = c.lang; $('#v_loudness').value = String(Math.round(c.loudness)); $('#v_delivery').value = c.delivery;
   VF.forEach(([id, , , x]) => $('#v_' + id).addEventListener('input', e => $(`#v_${id}_v`).textContent = x.fmt(+e.target.value)));
   $('#v_mix').addEventListener('input', e => $('#v_mix_v').textContent = Math.round(e.target.value * 100) + '%');
   $('#v_voice2').addEventListener('change', e => { $('#v_mix').disabled = !e.target.value; });
-  box.querySelectorAll('select,input[type=range],#v_lexicon').forEach(el => el.addEventListener('change', saveVoice));
+  $('#cc_polish').value = cc.polish || '';
+  box.querySelectorAll('#kokoroOptions select:not(#v_agent),#kokoroOptions input[type=range],#v_lexicon').forEach(el => el.addEventListener('change', saveVoice));
 }
 function voiceForm() {
   const o = {voice: $('#v_voice').value, voice2: $('#v_voice2').value, mix: +$('#v_mix').value, lang: $('#v_lang').value,
@@ -550,25 +617,35 @@ async function playSample() {
     if (id !== S.sampleId) return;  // ■ was pressed while it was being made
     S.sampleAudio = new Audio(URL.createObjectURL(blob));
     S.sampleAudio.onended = () => { if (id === S.sampleId && $('#v_stop')) $('#v_stop').hidden = true; };
-    S.sampleAudio.play();
-  } catch (e) { toast(e.message); if (id === S.sampleId && $('#v_stop')) $('#v_stop').hidden = true; }
+    await S.sampleAudio.play();
+  } catch (e) {
+    if (id !== S.sampleId) return;
+    toast(e.message);
+    stopSample();
+  }
 }
 async function clipchampVoices() {
-  if ($('#iScript') && $('#iScript').value.trim()) await saveScriptText();
+  if (!$('#iScript')?.value.trim() || !await saveScriptText(true)) return;
+  if (await needApiKey($('#cc_polish').value, clipchampVoices)) return;
   const voice = $('#cc_voice').value.trim(), pace = +$('#cc_pace').value || 1;
   localStorage.setItem('vg_ccvoice', voice); localStorage.setItem('vg_ccpace', pace);
   try {
     const job = await api(`${P()}/clipchamp/voices`, {method: 'POST', json: {voice, pace, polish: $('#cc_polish').value,
       parts: $('#cc_parts').value.trim(), force: $('#cc_force').checked}});
-    watchJob(job, '#ccJob', () => { toast('Xong giọng Clipchamp → nghe so sánh bên dưới'); renderAgentVoices(); });
+    $('#cc_force').checked = false;
+    watchJob(job, '#ccJob', j => {
+      toast(`Clipchamp · cập nhật ${j.result.updated} part · dùng lại ${j.result.reused} part`);
+      renderAgentVoices();
+    }, renderAgentVoices);
   } catch (e) { toast(e.message); }
 }
-async function clipchampSamples() {
-  const voices = $('#cc_try').value.split(',').map(x => x.trim()).filter(Boolean);
-  const text = ($('#v_text') && $('#v_text').value.trim()) || 'What does a ripe mango smell like? Sweet, with a hint of flowers.';
+async function clipchampSamples(single = false) {
+  const voices = single ? [$('#cc_voice').value] : $('#cc_try').value.split(',').map(x => x.trim()).filter(Boolean);
+  const text = $('#cc_text').value.trim();
+  if (!text) return toast('Nhập đoạn nghe thử.');
   $('#ccSamples').innerHTML = '';
   try {
-    const job = await api(`${P()}/clipchamp/samples`, {method: 'POST', json: {voices, text}});
+    const job = await api(`${P()}/clipchamp/samples`, {method: 'POST', json: {voices, text, pace:+$('#cc_pace').value || 1}});
     watchJob(job, '#ccJob', j => {
       $('#ccSamples').innerHTML = `<table style="margin-top:6px">${(j.result || []).map(x => `<tr><td>${esc(x.voice)}</td>
         <td><audio controls preload="none" src="${x.url}" style="height:30px;vertical-align:middle"></audio></td>
@@ -577,9 +654,9 @@ async function clipchampSamples() {
   } catch (e) { toast(e.message); }
 }
 async function genVoices() {
-  if ($('#iScript') && $('#iScript').value.trim()) await saveScriptText();
+  if ($('#iScript') && $('#iScript').value.trim() && !await saveScriptText()) return;
   const parts = $('#v_parts').value.trim().split(/[\s,]+/).filter(Boolean).map(Number);
-  try { const job = await api(`${P()}/voices/generate`, {method: 'POST', json: {...voiceForm(), parts}});
+  try { const job = await api(`${P()}/voices/generate`, {method: 'POST', json: {...voiceForm(), parts, force:$('#v_force').checked}});
         const agent = $('#v_agent').value;
         watchJob(job, '#voiceJob', () => {
           if (!agent) return toast('Xong giọng đọc + phân cảnh → tab ②');
@@ -720,16 +797,17 @@ async function renderScenes() {
         <span class="muted" style="font-size:12px">${st.plan.parts.length} part ≈ ${st.plan.parts.length * 5} credit · clip lẻ: nút 🎬 ở từng cảnh · ${all.filter(x => x.clip).length} ô đang có clip</span></div>
       <div class="row" style="margin-top:8px"><button class="primary" onclick="autofill(false)">⚡ Auto-fill ảnh thiếu</button>
       <button onclick="autofill(true)">Làm lại tất cả</button></div>
-      <div class="row" style="margin-top:8px"><span class="muted">🧩 Chia ý + minh hoạ cho mọi cảnh, tự chọn ảnh thật tốt nhất:</span>
+      <div class="row" style="margin-top:8px"><span class="muted">🧩 Lập storyboard theo part · tự giữ cảnh đã chỉnh</span>
         <select id="saSite">${AI_TEXT_SITES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
         <label class="row" style="gap:4px">ảnh: <select id="saFill" title="Ảnh cho mỗi ý">
+          <option value="none">Chỉ lập storyboard, chưa lấy ảnh</option>
           <option value="find_chatgpt">ChatGPT tìm ảnh thật trên mạng khớp câu thoại (bản quyền chưa rõ — tự kiểm tra)</option>
           <option value="find_gemini">Gemini tìm ảnh thật trên mạng khớp câu thoại</option>
           <option value="web_chatgpt">ChatGPT vẽ theo đúng câu thoại (khuyên dùng, ~1 phút/ảnh)</option>
           <option value="web_gemini">Gemini vẽ theo câu thoại</option>
           <option value="photo">Ảnh thật tìm trên mạng (nhanh, hay lệch ý)</option></select></label>
-        <label class="row" style="gap:4px"><input type="checkbox" id="saRedo"> chia lại cả cảnh đã chia</label>
-        <button class="primary" onclick="segmentAll()">🧩 Auto chia ý tất cả cảnh</button></div></div>
+        <label class="row" style="gap:4px"><input type="checkbox" id="saRedo"> bỏ qua bộ nhớ đệm, giữ cảnh đã chỉnh</label>
+        <button class="primary" onclick="segmentAll()">🧩 Lập storyboard</button></div></div>
     <div id="jobBox"></div>
   </div>
   <nav id="partNav" title="Nhảy nhanh tới part (chấm cam: part còn thiếu ảnh)">
@@ -744,7 +822,7 @@ async function renderScenes() {
       ${(() => { const shots = p.scenes.flatMap(s => s.shots), miss = shots.filter(x => !x.image).length,
           todo = shots.filter(x => x.image && !x.clip).length;
         return `<button style="padding:2px 10px" onclick="storyboardPart(${p.num})"
-            title="AI chia ý cả part theo lời đọc (mỗi ý 3–9s), giữ cùng nhân vật + bối cảnh cho mọi ảnh của part, rồi Flow vẽ. Ảnh cũ của part cất vào pics/_old_script">🧩 Chia ý + Flow</button>
+            title="AI chia ý cả part theo lời đọc (mỗi ý 3–9s), giữ cùng nhân vật + bối cảnh cho mọi ảnh của part, rồi Flow vẽ. Chỉ cất ảnh cũ khi chủ động lập lại toàn bộ part">🧩 Chia ý + Flow</button>
           <button style="padding:2px 10px" ${src.flow && miss ? '' : 'disabled'} onclick="flowFillPart(${p.num})"
             title="Google Flow tạo ${miss} ảnh còn thiếu của part ${p.num}, theo style + ảnh mẫu (~1–2 phút mỗi ảnh)">🍌 Ảnh Flow part ${p.num}${miss ? ` (${miss})` : ' ✓'}</button>
           <button style="padding:2px 10px" ${src.flow && todo ? '' : 'disabled'} onclick="clipsPart(${p.num},${todo})"
@@ -1094,24 +1172,25 @@ function storyboardPart(n) {
   const flowOk = !!S.settings?.sources?.flow?.enabled;
   modal(`<div class="mh"><b>🧩 Chia ý + Flow — part ${n}</b></div><div class="mb">
     <p class="muted" style="margin-top:0">AI đọc lời của cả part, chọn <b>một nhân vật + một bối cảnh cố định</b> cho mọi ảnh, chia mỗi cảnh thành các ý 3–9 giây
-      (ý quá ngắn tự gộp), viết mô tả cho từng ảnh. Ảnh + clip cũ của part được cất vào <code>pics/_old_script</code>.</p>
+      (ý quá ngắn tự gộp), viết mô tả cho từng ảnh. Mặc định giữ ảnh và các cảnh đã chỉnh.</p>
+    <p><label><input type="checkbox" id="sbRedo"> Lập lại toàn bộ part, cất ảnh và clip cũ vào pics/_old_script</label></p>
     <div class="row" style="gap:8px;flex-wrap:wrap">AI chia ý: <select id="sbSite">${AI_TEXT_SITES.map(([v, l]) => `<option value="${v}" ${v === last ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <label class="row" style="gap:4px"><input type="checkbox" id="sbFlow" ${flowOk ? 'checked' : 'disabled'}> vẽ luôn bằng Flow (~1–2 phút/ảnh)</label></div>
     <div class="row" style="margin-top:12px"><button class="primary" onclick="runStoryboard(${n})">Bắt đầu</button><button onclick="closeModal()">Huỷ</button></div></div>`);
 }
 async function runStoryboard(n) {
-  const site = $('#sbSite').value, flow = $('#sbFlow').checked;
+  const site = $('#sbSite').value, flow = $('#sbFlow').checked, redo = $('#sbRedo').checked;
   if (await needApiKey(site, () => storyboardPart(n))) return;
   try { localStorage.setItem('vg_sug', site); } catch {}
   closeModal();
   try {
-    const job = await api(`${P()}/storyboard`, {method: 'POST', json: {part: n, site}});
+    const job = await api(`${P()}/storyboard`, {method: 'POST', json: {part: n, site, redo, archive:redo}});
     $('#jobBox')?.scrollIntoView({behavior: 'smooth', block: 'center'});
     watchJob(job, '#jobBox', async j => {
       const r = j.result || {};
-      toast(`Part ${n}: chia xong ${r.ok ?? '?'} cảnh` + (r.bad ? `, ${r.bad} cảnh AI chép sai lời — bấm 🧩 lại (chưa vẽ Flow để khỏi vẽ theo cách chia cũ)` : (flow && r.ok ? ' — Flow bắt đầu vẽ' : '')), 12000);
+      storyboardReport(r);
       await renderAfter();
-      if (flow && r.ok && !r.bad) flowFillPart(n);
+      if (flow && r.ok && !r.bad && !r.protected.length) flowFillPart(n);
     });
   } catch (e) { toast(e.message); }
 }
@@ -1155,7 +1234,7 @@ async function segmentAll() {
   try { localStorage.setItem('vg_sug', site); } catch {}
   try {
     const job = await api(`${P()}/segment_all`, {method: 'POST', json: {site, redo: $('#saRedo').checked, fill: $('#saFill').value}});
-    watchJob(job, '#jobBox', () => { toast('Đã chia ý + chọn ảnh cho các cảnh'); renderAfter(); });
+    watchJob(job, '#jobBox', j => { storyboardReport(j.result); renderAfter(); });
   } catch (e) { toast(e.message); }
 }
 async function renderAfter() { S.state = await api(P()); renderScenes(); }
@@ -1400,15 +1479,18 @@ async function openSegment(sid) {
         <label class="row" style="gap:4px"><input type="checkbox" id="segOver"> tạo lại cả ô đã có ảnh</label>
         <button class="primary" onclick="genAllSegments('${base}')">✨ AI tạo ảnh cho tất cả ý</button></div>
       <div id="segGenJob"></div></div>`);
-  if (saved.segments.length) drawSegments(base, saved); else runSegment(base);
+  if (saved.segments.length) drawSegments(base, saved);
+  if (saved.stale || saved.protected || saved.segments.length) {
+    $('#sgJob').innerHTML = '<p>Phân tích lại sẽ lưu bản cũ trong pics/_old_script và thay bố cục hiện tại.</p>';
+  } else runSegment(base, false);
 }
-async function runSegment(base) {
+async function runSegment(base, archive = true) {
   const site = $('#sgSite').value;
   if (await needApiKey(site, () => openSegment(base))) return;
   try { localStorage.setItem('vg_sug', site); } catch {}
   $('#segList').innerHTML = ''; $('#segAll').hidden = true;
   try {
-    const job = await api(`${P()}/scene/${base}/segment`, {method: 'POST', json: {site}});
+    const job = await api(`${P()}/scene/${base}/segment`, {method: 'POST', json: {site, archive}});
     watchJob(job, '#sgJob', async () => {
       const j = await api(`/api/jobs/${job.id}`); $('#sgJob').innerHTML = '';
       S.state = await api(P()); rerenderCard(base); drawSegments(base, j.result);
@@ -2255,11 +2337,11 @@ async function renderAgentVoices() {
       <table style="margin-top:6px">${v.parts.map(x => `<tr><td>Part ${x.num}</td>
         <td><span class="muted" style="font-size:11px">mới</span> <audio class="agvNew" data-agent="${esc(v.agent)}" controls preload="none" src="${x.url}" style="height:30px;vertical-align:middle"></audio></td>
         <td>${x.current ? `<span class="muted" style="font-size:11px">đang dùng</span> <audio class="agvCur" data-agent="${esc(v.agent)}" controls preload="none" src="${x.current}" style="height:30px;vertical-align:middle"></audio>` : ''}</td>
-        <td>${x.in_use ? `<span style="color:#81c784;font-size:13px">✓ Đang dùng bản mới</span>
+        <td>${x.stale ? `<span class="tag bad">Cần cập nhật giọng</span>` : x.in_use ? `<span style="color:#81c784;font-size:13px">✓ Đang dùng bản mới</span>
             <button class="vapply" onclick="revertVoice([${x.num}],this)" title="Lấy lại giọng trước đó của part ${x.num} từ voices/_old">↶ Quay lại bản cũ</button>`
           : `<button class="vapply" onclick="useAgentVoice('${v.agent}',[${x.num}],this)" title="Thay giọng part ${x.num} bằng bản mới (bản cũ cất vào voices/_old), rồi phân cảnh lại">Dùng bản mới cho part ${x.num}</button>`}</td></tr>`).join('')}</table>
       ${v.notes ? `<details style="margin-top:6px"><summary class="muted">Ghi chú của agent</summary><pre style="white-space:pre-wrap;font-size:12px">${esc(v.notes)}</pre></details>` : ''}
-      <div class="row" style="margin-top:6px">${v.parts.every(x => x.in_use) ? `<span style="color:#81c784">✓ Tất cả các part đang dùng bản mới</span>`
+      <div class="row" style="margin-top:6px">${v.parts.some(x => x.stale) ? `<span class="tag bad">Cập nhật các part đã đổi trước khi dùng cả bài.</span>` : v.parts.every(x => x.in_use) ? `<span style="color:#81c784">✓ Tất cả các part đang dùng bản mới</span>`
         : `<button class="primary vapply" onclick="useAgentVoice('${v.agent}',[],this)">✓ Dùng bản mới cho tất cả các part</button>`}
         ${v.parts.some(x => x.in_use) ? `<button class="vapply" onclick="revertVoice([${v.parts.filter(x => x.in_use).map(x => x.num)}],this)"
             title="Lấy lại giọng trước đó cho mọi part đang dùng bản mới">↶ Quay lại bản cũ cho các part đang dùng bản mới</button>` : ''}
@@ -2294,9 +2376,11 @@ async function useAgentVoice(agent, parts, btn) {
   if (state) { state.innerHTML = box('#1e88e522', `⏳ <b>Đang thay giọng ${what}</b> rồi phân cảnh lại theo giọng mới… (vài giây đến ~30 giây, đừng đóng trang)`);
                state.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
   try {
+    if (agent === 'clipchamp' && $('#iScript') && !await saveScriptText(true)) throw Error('Kiểm tra lại kịch bản.');
     const r = await api(`${P()}/agent_voices/${agent}/apply`, {method: 'POST', json: {parts}});
     const t = new Date().toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'});
     await renderAgentVoices();
+    if ($('#iScript')) await loadScriptBox(false);
     const st = $('#voiceApplyState');
     if (st) st.innerHTML = box('#2e7d3222', `✓ <b>Xong (${t}):</b> part ${r.parts.join(', ')} đang dùng giọng mới · giọng cũ cất ở voices/_old ·
       đã phân cảnh lại (${r.secs}s). Ảnh giữ nguyên; nên xem lại tab ② vì thời điểm chuyển ảnh có thể xê dịch.`);
@@ -2441,7 +2525,22 @@ async function saveKeys() {
   S.settings = await api('/api/settings', {method: 'PUT', json: d}); toast('Đã lưu'); renderSettings();
 }
 
-(async () => { await loadProjects(); setTab(S.tab); })();
+</script>
+<script src="/static/clipchamp.js"></script>
+<script src="/static/editorial.js"></script>
+<script>
+(async () => {
+  await loadProjects();
+  const link = new URLSearchParams(location.search);
+  const requested = link.get('project');
+  if (requested && Array.from($('#projSel').options).some(o => o.value === requested)) {
+    S.project = requested;
+    $('#projSel').value = requested;
+    if (link.get('tab') === 'idea') S.tab = 'idea';
+    history.replaceState(null, '', location.pathname);
+  }
+  setTab(S.tab);
+})();
 </script>
 <script src="/static/thumbs.js"></script>
 <script src="/static/tiktok.js"></script>

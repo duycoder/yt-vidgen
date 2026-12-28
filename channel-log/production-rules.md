@@ -7,13 +7,14 @@ These come from the persimmon, sea buckthorn and mango reviews (2026-12-02). Mos
 |---|---|
 | Open on a concrete moment (a taste, a place, an event), not a summary | ✅ script prompt |
 | Short sentences, contractions, talk to "you" | ✅ prompt + read-aloud check |
-| At least one question to the viewer in every part | ✅ prompt + check |
-| React once per part (warmth or humour), use the senses | ✅ prompt |
+| Ask questions when they add curiosity. Avoid repeating the same question pattern across chapters. | ✅ script prompt + local review |
+| Add sensory detail and let humor arise from specific moments | ✅ prompt |
 | No essay words (possesses, remarkable, delve…) | ✅ prompt + check |
 | Varied pauses (0.3s / 0.5s / 1s) for rhythm | ✅ prompt + check |
-| One practical part: taste, how to pick, eat, store, buy | ✅ prompt |
+| Include practical advice when it advances the story | ✅ prompt |
 | Legends labelled as legends; no medical promises | ✅ prompt |
-| Ending: call back to the opening moment, one small thing to do next time, a short punchy line, and stop on an easy comment question ("Which … did you grow up with?"). No "Thanks for watching" (too passive; the end screen takes over), no vague morals, no mention of other videos | ✅ script prompt |
+| Ending should resolve the main question with a memorable observation or an earned question. Avoid generic sign-offs. | ✅ script prompt |
+| Attach historical evidence to the project. Check each source before marking it reviewed. | ✅ manual review in the script tab |
 | Audience: ages 25–34 in the USA, plus Southeast Asia; everyday words | ✅ prompt |
 
 **Read-aloud check:** it runs after the AI writes a script and again before voices are made. Warnings show in the job log. Fix them before making voices: press **✨ AI sửa chỗ bị cảnh báo** in the script tab (the AI rewrites only the flagged parts and keeps the facts and picture cuts; the old version is saved as `texts/script.md.bak`), or edit by hand.
@@ -21,7 +22,8 @@ These come from the persimmon, sea buckthorn and mango reviews (2026-12-02). Mos
 ## Voice
 | Rule | Built in? |
 |---|---|
-| **One channel voice: `bm_george`** (gentle British narrator), the same in every episode so viewers recognise the channel. Chosen 2026-12-03; earlier videos used Emma, Fable and Isabella | ✅ default voice for new projects (older projects keep their own `voice.json`) |
+| Clipchamp is the default for long-form narration. Start with Adam Multilingual at 1× or reuse the project’s saved voice and pace. Listen before applying. | ✅ Clipchamp first in Giọng đọc |
+| Kokoro remains available for local drafts. Keep George as its starting voice. | ✅ collapsed alternative |
 
 ## Pictures
 | Rule | Built in? |
@@ -44,7 +46,7 @@ These come from the persimmon, sea buckthorn and mango reviews (2026-12-02). Mos
 
 ## Not solved by the tool
 - **A human voice.** The biggest remaining "AI" signal. See Phase 1 of [the plan](2026-12-02-persimmon-review-and-phase-plan.md).
-- **Real video clips.** Phase 2.
+- **Real video clips.** Supported for individual shots. Review the match to the story.
 - **Animated map routes** (a dotted line from India to Southeast Asia, Africa, Brazil…). Phase 2.
 - **Quiet sound effects** (knife slice, waves, market chatter) under the music. Phase 2: needs a licensed SFX library.
 - **Human check before upload:** watch every history picture with the sound on.

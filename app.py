@@ -22,6 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
 import agents
+import editorial
 import chapters
 import sound
 import clipchamp
@@ -404,8 +405,7 @@ def script_summary(f: Path):
         parts = vidgen.parse_script(f)
     except Exception:  # noqa: BLE001
         return {"parts": 0, "words": 0, "minutes": 0, "format_error": "Không thấy tiêu đề '## Part 01. …' — app không đọc được kịch bản này"}
-    words = sum(sum(1 for k, _ in pt["tokens"] if k == "w") for pt in parts)
-    return {"parts": len(parts), "words": words, "minutes": round(words / 150, 1), "format_error": None}
+    return {**studio.estimate(f.parent.parent, parts), "format_error": None}
 
 
 @app.post("/api/projects/{name}/plan")
@@ -1650,19 +1650,25 @@ def agent_voices(name: str):
     """Voices made by agents (voices_<agent>/part N.m4a) next to the current ones, to compare before adopting."""
     p = proj_dir(name)
     out = []
-    for a in VOICE_SOURCES:
+    for a in sorted(VOICE_SOURCES, key=lambda item: item != "clipchamp"):
         d = p / agents.voice_dir(a)
         files = {int(m.group(1)): f for f in d.glob("part *.m4a") for m in [re.match(r"part (\d+)\.m4a$", f.name)] if m} if d.is_dir() else {}
         if not files:
             continue
         rows = []
+        cc = clipchamp.plain_texts(p) if a == "clipchamp" and any((p / "texts").glob("*.md")) else None
         for n, f in sorted(files.items()):
+            if cc is not None and n not in cc:
+                continue
             cur = vidgen.find_voice(p / "voices", n)
             import filecmp
             rows.append(dict(num=n, url=f"/files/{name}/{agents.voice_dir(a)}/{f.name}?v={int(f.stat().st_mtime)}",
+                             stale=cc is not None and clipchamp.is_outdated(p, n, cc),
                              in_use=bool(cur) and filecmp.cmp(cur, f, shallow=False),
                              secs=round(vidgen.duration(f), 1),
                              current=f"/files/{name}/voices/{cur.name}?v={int(cur.stat().st_mtime)}" if cur else None))
+        if not rows:
+            continue
         notes = d / "notes.md"
         out.append(dict(agent=a, label=VOICE_SOURCES[a], parts=rows,
                         notes=notes.read_text(encoding="utf-8")[:4000] if notes.exists() else ""))
@@ -1672,7 +1678,27 @@ def agent_voices(name: str):
 # ----------------------------------------------------------------- Clipchamp voices (voices_clipchamp/)
 @app.get("/api/clipchamp")
 def clipchamp_info():
-    return {"voices": clipchamp.VOICES, "default": clipchamp.DEFAULT_VOICE}
+    return clipchamp.voice_catalog()
+
+
+_CLIPCHAMP_LOCK = threading.Lock()
+
+
+def _clipchamp_job(work, key):
+    # All projects share one editor, including its voice dropdown.
+    with _CLIPCHAMP_LOCK:
+        if any(j["kind"] == "clipchamp" and j["status"] == "running" for j in list(JOBS.values())):
+            raise HTTPException(409, "Clipchamp đang bận. Chờ tác vụ hiện tại xong rồi thử lại.")
+        return start_job("clipchamp", work, key=key, heavy=False)
+
+
+@app.post("/api/clipchamp/refresh")
+def clipchamp_refresh():
+    def work(job, emit):
+        emit("Đang lấy danh sách giọng từ Clipchamp…")
+        job["result"] = clipchamp.sync_voices(emit, lambda: job["cancel"], keys())
+
+    return _clipchamp_job(work, "clipchamp:refresh")
 
 
 @app.post("/api/projects/{name}/clipchamp/voices")
@@ -1682,8 +1708,11 @@ def clipchamp_voices(name: str, opts: dict = Body(default={})):
     if not (p / "texts").exists() or not any((p / "texts").glob("*.md")):
         raise HTTPException(400, "chưa có kịch bản")
     voice = str(opts.get("voice") or clipchamp.DEFAULT_VOICE).strip()
-    pace = float(opts["pace"]) if opts.get("pace") not in (None, "", 1, 1.0, "1") else None
-    if pace is not None and not 0.5 <= pace <= 2:
+    try:
+        pace = float(opts.get("pace") if opts.get("pace") not in (None, "") else 1)
+    except (ValueError, TypeError):
+        raise HTTPException(400, "Tốc độ không hợp lệ")
+    if not voice or not 0.5 <= pace <= 2:
         raise HTTPException(400, "pace 0.5-2")
     site = opts.get("polish") or None
     if site and site not in AI_SITES:
@@ -1694,17 +1723,22 @@ def clipchamp_voices(name: str, opts: dict = Body(default={})):
         if not m:
             raise HTTPException(400, "parts: 3 hoặc 2-5")
         rng = (int(m.group(1)), int(m.group(2) or m.group(1)))
-    total = len(vidgen.parse_script(next((p / "texts").glob("*.md"))))
-    count = (rng[1] - rng[0] + 1) if rng else total
+    nums = set(clipchamp.plain_texts(p))
+    selected = sorted(n for n in nums if not rng or rng[0] <= n <= rng[1])
+    if not selected:
+        raise HTTPException(400, "Không tìm thấy part trong khoảng đã chọn.")
+    count = len(selected)
 
     def work(job, emit):
         def part_done(n):
             job["progress"] = min(0.95, job["progress"] + 0.9 / max(1, count))
         done = clipchamp.run(p, voice, rng, pace, site, {**keys(), "_CANCEL": lambda: job["cancel"]},
                              bool(opts.get("force")), emit, lambda: job["cancel"], part_done)
-        emit(f"✓ xong {len(done)} file giọng trong voices_clipchamp/ — nghe và chọn ở khung so sánh bên dưới")
+        write_json(p / clipchamp.DIR / "settings.json", dict(voice=voice, pace=pace, polish=site))
+        job["result"] = dict(updated=len(done), reused=count - len(done), files=done)
+        emit(f"✓ Cập nhật {len(done)} part, giữ {count - len(done)} part. Nghe và chọn bản ở dưới.")
 
-    return start_job("clipchamp", work, key=f"clipchamp:{name}", heavy=False)
+    return _clipchamp_job(work, f"clipchamp:{name}")
 
 
 @app.post("/api/projects/{name}/clipchamp/samples")
@@ -1715,15 +1749,21 @@ def clipchamp_samples(name: str, body: dict = Body(default={})):
     text = str(body.get("text") or "").strip()[:1500]
     if not text:
         raise HTTPException(400, "cần đoạn chữ để đọc thử")
+    try:
+        pace = float(body.get("pace", 1))
+    except (TypeError, ValueError):
+        raise HTTPException(400, "Tốc độ không hợp lệ")
+    if not 0.5 <= pace <= 2:
+        raise HTTPException(400, "pace 0.5-2")
 
     def work(job, emit):
         emit(f"Clipchamp đọc thử {len(voices)} giọng…")
-        names = clipchamp.samples(p, voices, text, emit, lambda: job["cancel"], keys())
+        names = clipchamp.samples(p, voices, text, emit, lambda: job["cancel"], keys(), pace)
         job["result"] = [dict(voice=v, url=f"/files/{name}/{clipchamp.DIR}/samples/{f}?v={int(time.time())}")
                          for v, f in zip(voices, names)]
         emit("✓ xong — nghe bên dưới")
 
-    return start_job("clipchamp", work, key=f"clipchamp:{name}", heavy=False)
+    return _clipchamp_job(work, f"clipchamp:{name}")
 
 
 @app.get("/api/projects/{name}/story_voice")
@@ -1737,6 +1777,12 @@ def story_voice(name: str, src: str = "voices", gap: float = 1.5):
     vdir = p / src
     nums = sorted({int(m.group(1)) for f in (vdir.iterdir() if vdir.is_dir() else [])
                    if f.suffix.lower() in vidgen.AUDIO_EXT for m in [re.search(r"part\s*0*(\d+)", f.stem, re.I)] if m})
+    if src == clipchamp.DIR and any((p / "texts").glob("*.md")):
+        plain = clipchamp.plain_texts(p)
+        nums = [n for n in nums if n in plain]
+        stale = [n for n in nums if clipchamp.is_outdated(p, n, plain)]
+        if stale:
+            raise HTTPException(409, f"Cần cập nhật giọng Clipchamp ở part {', '.join(map(str, stale))}.")
     files = [(n, vidgen.find_voice(vdir, n)) for n in nums]
     if not files:
         raise HTTPException(400, "chưa có giọng đọc nào — tạo giọng trước")
@@ -1820,12 +1866,20 @@ def apply_agent_voices(name: str, agent: str, body: dict = Body(default={})):
     want = {int(x) for x in body.get("parts") or []}
     files = [(int(m.group(1)), f) for f in d.glob("part *.m4a") for m in [re.match(r"part (\d+)\.m4a$", f.name)] if m
              and (not want or int(m.group(1)) in want)]
+    if agent == "clipchamp":
+        if not any((p / "texts").glob("*.md")):
+            raise HTTPException(400, "Chưa có kịch bản.")
+        plain = clipchamp.plain_texts(p)
+        files = [(n, f) for n, f in files if n in plain]
+        stale = [n for n, _ in files if clipchamp.is_outdated(p, n, plain)]
+        if stale:
+            raise HTTPException(409, f"Bản Clipchamp đã cũ ở part {', '.join(map(str, stale))}. Cập nhật giọng trước khi dùng.")
     if not files:
         raise HTTPException(400, "agent chưa có giọng nào")
     import shutil
     vdir = p / "voices"
     (vdir / "_old").mkdir(parents=True, exist_ok=True)
-    stamp = int(time.time())
+    stamp = time.time_ns()
     import filecmp
     for n, f in files:
         cur = vidgen.find_voice(vdir, n)
@@ -1835,7 +1889,8 @@ def apply_agent_voices(name: str, agent: str, body: dict = Body(default={})):
             cur.replace(vdir / "_old" / f"{stamp}_{cur.name}")
         shutil.copy2(f, vdir / f"part {n}.m4a")
     t = time.time()
-    vidgen.cmd_plan(p, SimpleNamespace(**PLAN_DEFAULTS))
+    previous = read_json(p / "output" / "plan.json", {})
+    vidgen.cmd_plan(p, SimpleNamespace(**{**PLAN_DEFAULTS, **previous.get("options", {})}))
     return {"ok": True, "parts": sorted(n for n, _ in files), "secs": round(time.time() - t, 1)}
 
 
@@ -1861,6 +1916,7 @@ def render(name: str, opts: dict = Body(default={})):
             if a and "done in" in str(a[0]):
                 job["progress"] = min(0.98, job["progress"] + 1 / (total + 0.2))
         vidgen.log = tracking
+        plan_current(p, plan)
         for w in long_holds(p, plan, args):
             emit("⚠ " + w)
         unk = unlicensed(p, plan)
@@ -2820,7 +2876,8 @@ def research_idea(opts: dict = Body(...)):
                 "hashtags": titles[0]["hashtags"] if titles else " ".join(hs), "titles": titles,
                 "hook": r.get("hook", ""), "why_now": r.get("why_now", ""), "covered": r.get("covered", ""),
                 "angle_note": r.get("angle", ""), "angle": opts.get("angle") if opts.get("angle") in studio.ANGLES else "auto",
-                "yt": yt, "researched": True}
+                "yt": yt, "researched": True, "facts": editorial.facts(r.get("facts"))}
+        emit(f"{len(idea['facts'])} dẫn chứng đề xuất. Mở nguồn và đối chiếu trước khi dùng.")
         data = read_json(studio.IDEAS_FILE, {"ideas": []})
         low = idea["fruit"].lower()
         data["ideas"] = [idea] + [x for x in data.get("ideas", []) if (x.get("fruit") or "").lower() not in (low, fruit.lower())]
@@ -2834,26 +2891,95 @@ def research_idea(opts: dict = Body(...)):
 SCRIPT_AGENTS = ("codex", "claude", "antigravity")
 
 
+def dossier(p):
+    return read_json(p / "documentary" / "research.json", {})
+
+
+@app.put("/api/projects/{name}/research")
+def save_research(name: str, body: dict = Body(...)):
+    p = proj_dir(name)
+    rows = body.get("facts", [])
+    clean = editorial.facts(rows, reviewed=True)
+    if not isinstance(rows, list) or len(clean) != len(rows):
+        raise HTTPException(400, "Mỗi dẫn chứng cần nội dung và URL http(s) hợp lệ, không trùng nhau.")
+    minutes = float(body.get("minutes") or 9)
+    if not 2 <= minutes <= 30:
+        raise HTTPException(400, "Độ dài cần từ 2 đến 30 phút.")
+    doc = dict(facts=clean, minutes=minutes)
+    write_json(p / "documentary" / "research.json", doc)
+    return doc
+
+
+def editorial_status(p, md):
+    doc = dossier(p)
+    text = md.read_text(encoding="utf-8")
+    pts = vidgen.parse_script(md)
+    ends = re.findall(r"^##\s*Part[^\n]*?\d+:\d+\s*[-–—]\s*(\d+):(\d+)", text, re.M | re.I)
+    target = doc.get("minutes") or (round(int(ends[-1][0]) + int(ends[-1][1]) / 60, 1) if ends else 9)
+    stats = studio.estimate(p, pts)
+    title = read_json(p / "youtube.json", {}).get("title", p.name)
+    key = editorial.digest([editorial.REVIEW, text, doc, title, stats])
+    saved = read_json(p / "documentary" / "review.json", {})
+    current = saved.get("key") == key
+    return dict(key=key, title=title, stats=stats, target=target, reviewed=current,
+                issues=editorial.local_review(pts, stats, target, doc),
+                review=saved.get("rows", []) if current else [])
+
+
+@app.post("/api/projects/{name}/script/review")
+def review_script(name: str, opts: dict = Body(default={})):
+    p = proj_dir(name)
+    site = opts.get("site", "gemini")
+    if site not in AI_SITES:
+        raise HTTPException(400, "Chọn một AI chat để đánh giá.")
+    md = next((p / "texts").glob("*.md"), None)
+    if not md or lint_of(md) is None:
+        raise HTTPException(400, "Cần kịch bản có tiêu đề ## Part 01.")
+
+    def work(job, emit):
+        report = editorial_status(p, md)
+        if report["reviewed"] and not opts.get("force"):
+            emit("Giữ đánh giá vì nội dung chưa đổi.")
+        else:
+            doc = dossier(p)
+            prompt = editorial.review_prompt(md.read_text(encoding="utf-8"), doc, report["title"],
+                                             report["stats"], report["target"])
+            emit("Đang kiểm tra câu chuyện, bối cảnh lịch sử và đoạn kết…")
+            answer = studio.ask(site, prompt, keys(), log=emit)
+            if job["cancel"] or report["key"] != editorial_status(p, md)["key"]:
+                raise RuntimeError("Dữ liệu đã thay đổi hoặc đã hủy. Không lưu đánh giá cũ.")
+            rows = [] if re.fullmatch(r"\s*(?:```(?:json)?\s*)?\[\s*\]\s*(?:```)?\s*", answer) else studio.parse_json_block(answer)
+            result = editorial.review_rows(rows, vidgen.parse_script(md), doc)
+            write_json(p / "documentary" / "review.json", dict(key=report["key"], rows=result))
+            emit(f"✓ Có {len(result)} góp ý. Kịch bản vẫn giữ nguyên.")
+        job["result"] = editorial_status(p, md)
+
+    return start_job("script", work, key=f"review:{name}")
+
+
 def script_prompt(p: Path, opts: dict):
     """mode new: the channel's script rules (+ the creator's request); mode revise: current script + request."""
     topic, req = (opts.get("topic") or p.name).strip(), (opts.get("request") or "").strip()
+    evidence = editorial.brief(dossier(p))
     if opts.get("mode") == "revise":
         f = p / "texts" / "script.md"
         if not f.exists():
             raise HTTPException(400, "chưa có kịch bản để sửa — bấm 📝 Tạo kịch bản mới")
         if not req:
             raise HTTPException(400, "viết yêu cầu sửa vào ô 'Yêu cầu của bạn'")
-        return studio.REVISE_PROMPT.format(topic=topic, request=req, script=f.read_text(encoding="utf-8").strip())
-    next_line = ("one easy question the viewer can answer in the comments, about their own life (e.g. \"Which mango did you grow up with? Tell me in the comments.\"). "
-                 "Do NOT mention any other video, fruit or episode.")
+        return studio.REVISE_PROMPT.format(topic=topic, request=req, script=f.read_text(encoding="utf-8").strip()) + evidence
+    minutes = float(opts.get("minutes") or 9)
+    parts = int(opts.get("parts") or 10)
+    cfg = studio.voice_cfg(p)
+    budget = round(max(minutes * 0.8, minutes - parts * (cfg["pad_start"] + cfg["pad_end"] + 4 * cfg["pause_scale"]) / 60)
+                   * 143 * cfg["speed"])
     ang = studio.angle(opts.get("angle"))
     prompt = studio.SCRIPT_PROMPT.format(topic=topic, title=opts.get("title") or topic.title(),
                                          angle=ang[1], coverage=ang[2],
-                                         parts=int(opts.get("parts") or 10), minutes=int(opts.get("minutes") or 9),
-                                         next_line=next_line,
-                                         hook_style=__import__("random").choice(studio.HOOK_STYLES),
+                                         parts=parts, minutes=minutes, budget=budget,
+                                         next_line="Only end on a question if it earns a genuine response.",
                                          used_openings=studio.used_openings(p.parent, skip=p.name))
-    return prompt + (studio.REQUEST_BLOCK.format(request=req) if req else "")
+    return prompt + evidence + (studio.REQUEST_BLOCK.format(request=req) if req else "")
 
 
 @app.post("/api/projects/{name}/script/generate")
@@ -2939,11 +3065,10 @@ def install_script(p: Path, raw: str, opts: dict, job, emit):
     f = p / "texts" / "script.md"
     f.write_text(text, encoding="utf-8")
     parts = vidgen.parse_script(f)
-    words = sum(sum(1 for k, _ in pt["tokens"] if k == "w") for pt in parts)
-    emit(f"3/3 ✓ {len(parts)} part, {words} từ (~{words / 150:.1f} phút đọc) → texts/script.md")
+    stats = studio.estimate(p, parts)
+    emit(f"3/3 ✓ {len(parts)} part, {stats['words']} từ (~{stats['minutes']} phút đọc) → texts/script.md")
     warn = studio.script_lint(f)
-    job["result"] = {"parts": len(parts), "words": words, "minutes": round(words / 150, 1),
-                     "lint": len(warn), "backup": had_old}
+    job["result"] = {**stats, "lint": len(warn), "backup": had_old}
     emit("✓ Kiểm tra đọc to: ổn" if not warn else "⚠ Kiểm tra đọc to (bấm ✨ AI sửa chỗ bị cảnh báo, hoặc sửa tay):\n  " + "\n  ".join(warn))
     yt = read_json(p / "youtube.json", {})
     if opts.get("title") and not yt.get("title"):
@@ -2977,14 +3102,19 @@ def polish_script(name: str, opts: dict = Body(default={})):
         prompt = studio.POLISH_PROMPT.format(
             topic=p.name, problems="\n".join(w for w in warn if studio.lint_parts([w]) and studio.lint_parts([w])[0] in nums) or "-",
             parts="\n\n".join(secs[n][2] + "\n\n" + secs[n][3].strip() for n in nums if n in secs))
-        tmp = p / "texts" / "_polish.md"
-        tmp.write_text(studio.normalize_script(studio.ask(site, prompt, keys(), log=emit)), encoding="utf-8")
+        report = editorial_status(p, f)
+        if opts.get("review_key") and report["key"] != opts["review_key"]:
+            raise RuntimeError("Đánh giá đã cũ. Đánh giá lại trước khi sửa.")
+        fixes = [x for x in report.get("review", []) if x["part"] in nums] if opts.get("review_key") else []
+        if fixes:
+            prompt += "\nEditorial notes for the selected parts. Preserve supported facts and do not invent new ones.\n"
+            prompt += json.dumps(fixes, ensure_ascii=False) + editorial.brief(dossier(p))
+        reply = studio.normalize_script(studio.ask(site, prompt, keys(), log=emit))
         job["progress"] = 0.8
         emit("2/3 AI đã trả lời, đang ghép vào kịch bản…")
-        try:
-            new = {pt: secs_b[3] for pt, secs_b in studio.part_sections(tmp.read_text(encoding="utf-8")).items() if pt in nums}
-        finally:
-            tmp.unlink(missing_ok=True)
+        new = {pt: sec[3] for pt, sec in studio.part_sections(reply).items() if pt in nums and sec[3].strip()}
+        if f.read_text(encoding="utf-8") != text:
+            raise RuntimeError("Kịch bản vừa thay đổi. Đã giữ bản mới nhất.")
         if not new:
             raise RuntimeError("AI trả lời sai định dạng (không thấy '## Part'). Thử lại hoặc sửa tay.")
         f.replace(f.with_suffix(".md.bak"))
@@ -3005,7 +3135,9 @@ def polish_script(name: str, opts: dict = Body(default={})):
 def get_script(name: str):
     p = proj_dir(name)
     md = next((p / "texts").glob("*.md"), None) if (p / "texts").exists() else None
-    return {"name": md.name if md else None, "text": md.read_text(encoding="utf-8") if md else "", "lint": lint_of(md)}
+    lint = lint_of(md)
+    return {"name": md.name if md else None, "text": md.read_text(encoding="utf-8") if md else "", "lint": lint,
+            "dossier": dossier(p), "editorial": editorial_status(p, md) if lint is not None else None}
 
 
 def lint_of(md):
@@ -3117,57 +3249,126 @@ def free_sources(k):
             and s in ("wikimedia", "openverse", "pexels", "pixabay", "unsplash", "flickr", "google")]
 
 
+def segment_key(p, part, scene):
+    return editorial.digest([2, scene["id"], scene["text"], scene["start"], scene["end"],
+                             vidgen.file_stamp(p / "voices" / part["voice"])])
+
+
+def segment_file(p, base):
+    return p / "output" / "segments" / f"{base}.json"
+
+
+def layout_key(pr, base):
+    """Record the generated layout so automatic replans can distinguish manual edits."""
+    slots = slots_of(pr, base)
+    return editorial.digest([pr.get("queries", {}).get(base), pr.get("shot_times", {}).get(base),
+                             [[pr.get(field, {}).get(s) for s in slots] for field in
+                              ("scenes", "framing", "callouts", "shot_text", "shot_query")]])
+
+
+def segment_matches(saved, scene):
+    rows = saved.get("segments", [])
+    if not isinstance(rows, list) or not all(isinstance(r, dict) and isinstance(r.get("text"), str)
+                                             and isinstance(r.get("prompt"), str) and r["prompt"].strip() for r in rows):
+        return False
+    text = " ".join(r["text"] for r in rows)
+    return bool(rows) and text.split() == scene["text"].split() and all(
+        row.get("slot") == vidgen.shot_id(scene["id"], i) for i, row in enumerate(rows, 1))
+
+
+def plan_current(p, plan):
+    script = p / "texts" / plan.get("script", "script.md")
+    if plan.get("script_key") and (not script.is_file() or
+            plan["script_key"] != vidgen.script_key(script)):
+        raise ValueError("Kịch bản đã đổi. Kiểm tra giọng và phân cảnh lại.")
+    for part in plan["parts"]:
+        if "voice_stamp" in part and part["voice_stamp"] != vidgen.file_stamp(p / "voices" / part["voice"]):
+            raise ValueError(f"Part {part['num']}: giọng đã đổi. Phân cảnh lại trước khi chia ý.")
+
+
 @app.get("/api/projects/{name}/scene/{sid}/segment")
 def get_segment(name: str, sid: str):
     p = proj_dir(name)
-    return read_json(p / "output" / "segments" / f"{base_sid(sid)}.json", {"segments": []})
+    plan = read_json(p / "output" / "plan.json", {"parts": []})
+    base = base_sid(sid)
+    try:
+        plan_current(p, plan)
+        part, scene, _, _ = studio.scene_context(plan, base)
+    except (KeyError, ValueError):
+        return {"segments": [], "stale": True}
+    saved = read_json(segment_file(p, base), {})
+    if (saved.get("key") == segment_key(p, part, scene) and segment_matches(saved, scene)
+            and compatible_layout(prompts_of(p), base, saved["segments"])):
+        return saved
+    return {"segments": [], "stale": bool(saved), "protected": protected_scene(p, scene, prompts_of(p))}
 
 
-def segment_scene(p: Path, base: str, site: str, k: dict, emit, plan=None):
-    """AI splits one scene's narration into visual ideas -> image slots timed to the voice, with real-photo candidates.
-    Saves prompts.json + output/segments/<base>.json and returns that result."""
+def photo_candidates(rows, k):
+    from concurrent.futures import ThreadPoolExecutor
+    free = free_sources(k)
+    todo = [r for r in rows if not r.get("cands")]
+    with ThreadPoolExecutor(6) as ex:
+        for r, c in zip(todo, ex.map(lambda r: studio.real_candidates(r, k, free, sources), todo)):
+            r["cands"] = c
+
+
+def save_segments(p, part, scene, rows, fr, site, *, timing_only=False):
+    base = scene["id"]
+    secs = scene["end"] - scene["start"]
+    d = prompts_of(p)
+    previous = read_json(segment_file(p, base), {})
+    can_track = not timing_only or previous.get("layout") == layout_key(d, base)
+    d.setdefault("shots", {})[base] = len(rows)
+    d.setdefault("shot_times", {})[base] = fr
+    for i, r in enumerate(rows):
+        slot = vidgen.shot_id(base, i + 1)
+        r.update(slot=slot, t0=round(scene["start"] + fr[i] * secs, 2),
+                 t1=round(scene["start"] + (fr[i + 1] if i + 1 < len(fr) else 1) * secs, 2))
+        if timing_only:
+            continue
+        query = (r.get("queries") or [None])[0] or r.get("short") or r.get("query") or ""
+        d["scenes"][slot] = r["prompt"].strip()
+        d.setdefault("shot_text", {})[slot] = r["text"].strip()
+        d.setdefault("shot_query", {})[slot] = query.strip()
+        if not i:
+            d["queries"][base] = query.strip()
+        lab = {"text": r["label"].strip()[:40], "sub": r["sub"].strip()[:60]}
+        if lab["text"]:
+            d.setdefault("callouts", {})[slot] = lab
+        else:
+            d.get("callouts", {}).pop(slot, None)
+    res = {"sid": base, "site": site, "key": segment_key(p, part, scene),
+           "at": time.strftime("%Y-%m-%d %H:%M"), "segments": rows}
+    if can_track:
+        res["layout"] = layout_key(d, base)
+    res["fractions"] = fr
+    write_json(p / "prompts.json", d)
+    write_json(segment_file(p, base), res)
+    return res
+
+
+def segment_scene(p: Path, base: str, site: str, k: dict, emit, plan=None, archive=False):
+    """Single scene retry uses the same validation, timing and storage as a full part."""
     plan = plan or read_json(p / "output" / "plan.json", None)
+    plan_current(p, plan)
     part, scene, prev, nxt = studio.scene_context(plan, base)
     secs = scene["end"] - scene["start"]
     hook = part["num"] == 1 and scene["start"] < 30
-    hi = max(1, min(6, round(secs / (4 if hook else 6))))  # a new picture every ~4-8s (faster in the hook)
+    hi = max(1, min(6, round(secs / (4 if hook else 6))))
     yt = read_json(p / "youtube.json", {})
     prompt = studio.SEGMENT_PROMPT.format(rules=studio.IMAGE_RULES, title=yt.get("title") or f"The History of {p.name}", topic=p.name,
                                           part=part["num"], part_title=part["title"], text=scene["text"], secs=secs,
                                           prev=prev, next=nxt, lo=1, hi=hi,
                                           hook="; this is the HOOK of the video, so change every 3-5 seconds" if hook else "")
-    rows = [r for r in studio.parse_json_block(studio.ask(site, prompt, k, log=emit)) if r.get("text")]
-    if not rows:
-        raise RuntimeError("AI không trả về đoạn nào")
-    rows, fr = studio.segment_times(rows, scene, p / "voices" / part["voice"], min_len=3.0 if hook else 4.0)
-    emit(f"{base}: {len(rows)} ý: " + " | ".join(f"{f * secs:.1f}s" for f in fr))
-    d = prompts_of(p)
-    d.setdefault("shots", {})[base] = len(rows)
-    d.setdefault("shot_times", {})[base] = fr
-    for j, r in enumerate(rows):
-        slot = vidgen.shot_id(base, j + 1)
-        d["scenes"][slot] = r.get("prompt", "").strip()
-        d.setdefault("shot_text", {})[slot] = r.get("text", "").strip()
-        d.setdefault("shot_query", {})[slot] = ((r.get("queries") or [None])[0] or r.get("short") or r.get("query") or "").strip()
-        lab = {"text": (r.get("label") or "").strip()[:40], "sub": (r.get("sub") or "").strip()[:60]}
-        if lab["text"]:
-            d.setdefault("callouts", {})[slot] = lab
-        else:
-            d.get("callouts", {}).pop(slot, None)
-    d["queries"][base] = (rows[0].get("short") or rows[0].get("query") or d["queries"].get(base, "")).strip()
-    write_json(p / "prompts.json", d)
-    emit(f"{base}: đang tìm ảnh thật cho từng ý…")
-    from concurrent.futures import ThreadPoolExecutor
-    free = free_sources(k)
-    with ThreadPoolExecutor(6) as ex:
-        for r, c in zip(rows, ex.map(lambda r: studio.real_candidates(r, k, free, sources), rows)):
-            r["cands"] = c
-    res = {"sid": base, "site": site, "at": time.strftime("%Y-%m-%d %H:%M"),
-           "segments": [{**r, "slot": vidgen.shot_id(base, j + 1), "t0": round(scene["start"] + fr[j] * secs, 2),
-                         "t1": round(scene["start"] + (fr[j + 1] if j + 1 < len(fr) else 1) * secs, 2)}
-                        for j, r in enumerate(rows)]}
-    write_json(p / "output" / "segments" / f"{base}.json", res)
-    return res
+    rows = studio.parse_json_block(studio.ask(site, prompt, k, log=emit))
+    rows, fr = storyboard_rows(p, part, scene, rows)
+    photo_candidates(rows, k)
+    plan_current(p, plan)
+    if protected_scene(p, scene, prompts_of(p)):
+        if not archive:
+            raise ValueError("Cảnh đã chỉnh. Chọn phân tích lại để lưu bản cũ trước khi thay.")
+        archive_storyboard(p, base, rows)
+    return save_segments(p, part, scene, rows, fr, site)
 
 
 FIND_PROMPT = """Search the web and show me real photos (not AI generated, do not draw anything) for this moment
@@ -3317,7 +3518,7 @@ def segment(name: str, sid: str, opts: dict = Body(default={})):
         raise HTTPException(404, "scene not found")
 
     def work(job, emit):
-        res = segment_scene(p, base, site, keys(), emit, plan)
+        res = segment_scene(p, base, site, keys(), emit, plan, archive=opts.get("archive", False))
         if opts.get("auto_pick", True):
             autopick_segments(p, res, {c.get("url") for c in credits_of(p).values()}, emit)
         job["result"] = res
@@ -3333,11 +3534,18 @@ def _norm_words(s):
 def storyboard_rows(p: Path, part, scene, rows, min_len=2.8):
     """AI segments of one scene -> (rows, start fractions). Checks the words match the narration, times each segment
     by its words (snapped to a pause in the voice) and glues segments shorter than min_len seconds onto a neighbour."""
-    rows = [r for r in rows if (r.get("text") or "").strip()]
-    if not rows:
-        raise ValueError("AI không trả về ý nào")
+    rows = [r for r in rows if isinstance(r, dict) and (r.get("text") or "").strip()]
+    if not rows or not all(isinstance(r.get("prompt"), str) and r["prompt"].strip() for r in rows):
+        raise ValueError("Thiếu lời hoặc mô tả ảnh")
+    for r in rows:
+        if not isinstance(r.get("queries"), list):
+            r["queries"] = []
+        r["queries"] = [q for q in r["queries"] if isinstance(q, str)]
+        for field in ("label", "sub", "query", "short"):
+            if not isinstance(r.get(field), str):
+                r[field] = ""
     words = scene["text"].split()
-    if _norm_words(" ".join(r["text"] for r in rows)) != _norm_words(scene["text"]):
+    if " ".join(r["text"] for r in rows).split() != words:
         # the AI changed a few words ("it's" -> "it is"): find where each of its segments starts in the real
         # narration and cut the narration itself there
         import difflib
@@ -3358,7 +3566,7 @@ def storyboard_rows(p: Path, part, scene, rows, min_len=2.8):
         for j in range(1, len(rows)):
             first = [i for i, s in enumerate(seg_of) if s == j]
             hit = next((to_nar[i] - (i - first[0]) for i in first if i in to_nar), None)
-            if hit is None or hit <= starts[-1] or hit >= len(words):
+            if hit is None or hit <= next(v for v in reversed(starts) if v is not None) or hit >= len(words):
                 starts.append(None)  # segment not found: its words join the previous one
                 continue
             starts.append(hit)
@@ -3385,33 +3593,25 @@ def storyboard_rows(p: Path, part, scene, rows, min_len=2.8):
         rows[a:b + 1] = [{**keep, "text": f'{rows[a]["text"]} {rows[b]["text"]}'}]
 
 
-def apply_storyboard(p: Path, base: str, rows, fr, emit=print):
-    """Writes one scene's new split into prompts.json; the scene's old pictures and clips go to pics/_old_script."""
+def archive_storyboard(p, base, rows):
+    """Save editable metadata with archived media on an explicit reset."""
+    backup = p / "pics" / "_old_script" / f"{base}-{time.time_ns()}"
+    backup.mkdir(parents=True, exist_ok=True)
+    for path in (p / "prompts.json", p / "pics" / "credits.json", p / "output" / "clip_motions.json",
+                 segment_file(p, base)):
+        if path.is_file():
+            shutil.copy2(path, backup / path.name)
     d = prompts_of(p)
-    pics, bak = p / "pics", p / "pics" / "_old_script"
+    pics, bak = p / "pics", backup
     old_n = d.get("shots", {}).get(base, 1)
     slots_old = [base] + [vidgen.shot_id(base, k) for k in range(2, max(old_n, len(rows)) + 1)]
-    stamp = time.strftime("%m%d%H%M")
     for s in slots_old:
         for k in ("shot_text", "shot_query", "callouts", "framing"):
             d.get(k, {}).pop(s, None)
         d["scenes"].pop(s, None)
         for f in list(pics.glob(s + ".*")):
-            if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".mp4"):
-                bak.mkdir(exist_ok=True)
-                dest = bak / f.name
-                if dest.exists():
-                    dest = bak / f"{f.stem}.{stamp}{f.suffix}"
-                shutil.move(f, dest)
-    d.setdefault("shots", {})[base] = len(rows)
-    d.setdefault("shot_times", {})[base] = fr
-    for j, r in enumerate(rows, 1):
-        s = vidgen.shot_id(base, j)
-        d["scenes"][s] = (r.get("prompt") or "").strip()
-        d.setdefault("shot_text", {})[s] = r["text"].strip()
-        lab = {"text": (r.get("label") or "").strip()[:40], "sub": (r.get("sub") or "").strip()[:60]}
-        if lab["text"]:
-            d.setdefault("callouts", {})[s] = lab
+            if f.suffix.lower() in vidgen.IMG_EXT + vidgen.CLIP_EXT:
+                shutil.move(f, bak / f.name)
     write_json(p / "prompts.json", d)
     cr = credits_of(p)
     gone = [k for k in cr if k.split(".")[0] in slots_old]
@@ -3425,102 +3625,158 @@ def apply_storyboard(p: Path, base: str, rows, fr, emit=print):
         write_json(mf, {k: v for k, v in mot.items() if k not in slots_old})
 
 
+def plan_part(p, plan, part, pending, site, k, emit):
+    """One model request for all new scenes in a part. Other scenes supply context only."""
+    title = read_json(p / "youtube.json", {}).get("title") or f"The History of {p.name}"
+    _, _, prev, _ = studio.scene_context(plan, part["scenes"][0]["id"])
+    _, _, _, nxt = studio.scene_context(plan, part["scenes"][-1]["id"])
+    lines = "\n".join(f'{s["id"]} | {s["end"] - s["start"]:.1f}s | {len(s["text"].split())} | {s["text"]}'
+                      for s in part["scenes"])
+    prompt = studio.STORYBOARD_PROMPT.format(title=title, topic=p.name, part=part["num"], part_title=part["title"],
+                                              prev=prev, next=nxt, scenes=lines, rules=studio.IMAGE_RULES)
+    if any(r.get("approved") for r in dossier(p).get("facts", [])):
+        prompt += editorial.brief(dossier(p))
+    prompt += "\nReturn only these scene IDs: " + ", ".join(pending)
+    if part["num"] == 1:
+        prompt += "\nFor the first thirty seconds aim for a new shot every 3-5 seconds."
+    answer = studio.parse_json_block(studio.ask(site, prompt, k, log=emit))
+    return {r["id"]: r.get("segments", []) for r in answer if isinstance(r, dict) and r.get("id") in pending}
+
+
+def protected_scene(p, scene, pr):
+    base = scene["id"]
+    slots = slots_of(pr, base)
+    if any(vidgen.find_image(p / "pics", s) or vidgen.find_clip(p / "pics", s) for s in slots):
+        return True
+    saved = read_json(segment_file(p, base), {})
+    if saved.get("layout") == layout_key(pr, base):
+        return False
+    for slot in slots:
+        if any(slot in pr.get(field, {}) for field in ("framing", "callouts", "shot_text", "shot_query")):
+            return True
+    default = " ".join(re.split(r"(?<=[.!?])\s", scene["text"])[:2])[:300]
+    return bool(pr["scenes"].get(base, "") not in ("", default) or pr["queries"].get(base)
+                or base in pr.get("shot_times", {}) or len(slots_of(pr, base)) > 1)
+
+
+def compatible_layout(pr, base, rows):
+    if len(slots_of(pr, base)) != len(rows):
+        return False
+    return all(pr.get("shot_text", {}).get(row["slot"], row["text"]).split() == row["text"].split()
+               for row in rows)
+
+
+def run_storyboard(p, plan, parts, opts, job, emit):
+    site, fill = opts.get("site", "gemini"), opts.get("fill", "none")
+    redo, archive = opts.get("redo", False), opts.get("archive", False)
+    k = {**keys(), "_CANCEL": lambda: job["cancel"]}
+    used = {c.get("url") for c in credits_of(p).values()}
+    result = job["result"] = dict(ok=0, bad=0, reused=0, retimed=0, picked=0, calls=0, protected=[])
+    plan_current(p, plan)
+    for i, part in enumerate(parts):
+        if job["cancel"]:
+            return
+        pending, ready = {}, {}
+        pr = prompts_of(p)
+        for s in part["scenes"]:
+            base = s["id"]
+            saved = read_json(segment_file(p, base), {})
+            if not redo and segment_matches(saved, s) and compatible_layout(pr, base, saved["segments"]):
+                if saved.get("key") == segment_key(p, part, s):
+                    ready[base] = saved
+                    result["reused"] += 1
+                    continue
+                # Same words, new timing or legacy file. Keep the original shot boundaries and artwork.
+                if "fractions" in saved and saved["fractions"] != pr.get("shot_times", {}).get(base):
+                    result["protected"].append(base)
+                    emit(f"⚠ {base}: giữ mốc thời gian chỉnh tay.")
+                    continue
+                rows = saved["segments"]
+                updated, fr = storyboard_rows(p, part, s, rows)
+                if len(updated) == len(rows):
+                    ready[base] = save_segments(p, part, s, updated, fr, site, timing_only=True)
+                    result["retimed"] += 1
+                    continue
+            if not archive and protected_scene(p, s, pr):
+                result["protected"].append(base)
+                emit(f"⚠ {base}: giữ ảnh hoặc chỉnh sửa hiện có. Kiểm tra trước khi chia lại.")
+                continue
+            pending[base] = s
+
+        if pending:
+            emit(f"Part {part['num']}: chia {len(pending)} cảnh trong một yêu cầu.")
+            result["calls"] += 1
+            try:
+                got = plan_part(p, plan, part, pending, site, k, emit)
+            except Exception as exc:
+                emit(f"⚠ Part {part['num']}: {exc}")
+                got = {}
+            plan_current(p, plan)
+            for base, s in pending.items():
+                if job["cancel"]:
+                    return
+                try:
+                    rows, fr = storyboard_rows(p, part, s, got.get(base, []))
+                    if not archive and protected_scene(p, s, prompts_of(p)):
+                        result["protected"].append(base)
+                        continue
+                    if archive:
+                        archive_storyboard(p, base, rows)
+                    ready[base] = save_segments(p, part, s, rows, fr, site)
+                except (ValueError, TypeError, KeyError, AttributeError) as e:
+                    result["bad"] += 1
+                    emit(f"{base}: {e}. Giữ bản trước, có thể thử lại riêng cảnh này.")
+
+        for base, res in ready.items():
+            if job["cancel"]:
+                return
+            result["ok"] += 1
+            try:
+                if fill == "photo":
+                    missing = [r for r in res["segments"] if not vidgen.find_image(p / "pics", r["slot"])]
+                    if missing:
+                        photo_candidates(missing, k)
+                        write_json(segment_file(p, base), res)
+                    result["picked"] += autopick_segments(p, res, used, emit)
+                elif fill.startswith("find_"):
+                    result["picked"] += find_segments(p, res, fill[5:], k, emit, used=used)
+                elif fill != "none":
+                    result["picked"] += ai_fill_segments(p, res, fill, k, emit)
+            except Exception as e:
+                result["bad"] += 1
+                emit(f"{base}: {e}")
+        job["progress"] = (i + 1) / len(parts)
+    emit(f"✓ {result['ok']} cảnh · {result['calls']} yêu cầu chia ý · giữ {result['reused']} · "
+         f"căn lại {result['retimed']} · bảo vệ {len(result['protected'])} · lỗi {result['bad']}")
+
+
 @app.post("/api/projects/{name}/storyboard")
 def storyboard_part(name: str, opts: dict = Body(...)):
-    """🧩 Chia ý + Flow for one part: an AI plans the whole part at once - fixed cast and places so every picture of
-    the part matches, the narration split into ideas of 3-9 s, one image prompt per idea. Saves the new slots (old
-    pictures go to pics/_old_script); the page then lets Flow draw them (🍌 Ảnh Flow part N)."""
-    p = proj_dir(name)
-    site = opts.get("site", "gemini")
-    if site not in AI_SITES:
-        raise HTTPException(400, "site must be " + "/".join(AI_SITES))
-    plan = read_json(p / "output" / "plan.json", None)
-    if not plan:
-        raise HTTPException(400, "run plan first")
     num = int(opts.get("part") or 0)
-    parts = {pt["num"]: pt for pt in plan["parts"]}
-    if num not in parts:
-        raise HTTPException(404, "part not found")
-    part = parts[num]
-
-    def work(job, emit):
-        k = {**keys(), "_CANCEL": lambda: job["cancel"]}
-        yt = read_json(p / "youtube.json", {})
-        prev = parts[num - 1]["scenes"][-1]["text"] if num - 1 in parts else "(start of the video)"
-        nxt = parts[num + 1]["scenes"][0]["text"] if num + 1 in parts else "(end of the video)"
-        scenes = "\n".join(f'{s["id"]} | {s["end"] - s["start"]:.1f}s | {len(s["text"].split())} | {s["text"]}'
-                           for s in part["scenes"])
-        prompt = studio.STORYBOARD_PROMPT.format(title=yt.get("title") or f"The History of {p.name}", topic=p.name,
-                                                 part=num, part_title=part["title"], prev=prev, next=nxt,
-                                                 scenes=scenes, rules=studio.IMAGE_RULES)
-        emit(f"Part {num}: AI ({site}) đang chia ý + viết mô tả ảnh cho {len(part['scenes'])} cảnh…")
-        got = {str(x.get("id")): x.get("segments") or [] for x in studio.parse_json_block(studio.ask(site, prompt, k, log=emit))}
-        ok = bad = 0
-        for s in part["scenes"]:
-            try:
-                rows, fr = storyboard_rows(p, part, s, list(got.get(s["id"]) or []))
-            except ValueError as e:
-                bad += 1
-                emit(f"{s['id']}: ✗ {e} — giữ nguyên cách chia cũ")
-                continue
-            apply_storyboard(p, s["id"], rows, fr, emit)
-            secs = s["end"] - s["start"]
-            lens = [((fr[j + 1] if j + 1 < len(fr) else 1) - fr[j]) * secs for j in range(len(fr))]
-            emit(f"{s['id']}: {len(rows)} ý ({' · '.join(f'{x:.1f}s' for x in lens)})")
-            ok += 1
-        job["result"] = {"part": num, "ok": ok, "bad": bad}
-        emit(f"✓ chia xong {ok}/{len(part['scenes'])} cảnh" + (f", {bad} cảnh AI trả sai chữ (bấm lại)" if bad else "")
-             + " · ảnh cũ ở pics/_old_script")
-
-    return start_job("segment", work, key=f"storyboard:{name}:{num}")
+    if not num:
+        raise HTTPException(400, "Cần số part.")
+    return segment_all(name, {**opts, "part": num, "fill": "none"})
 
 
 @app.post("/api/projects/{name}/segment_all")
 def segment_all(name: str, opts: dict = Body(default={})):
-    """🧩 for every scene: AI splits it into ideas (skips scenes already split unless redo=true),
-    then fills each empty idea slot with the best real photo. Long job - can be cancelled between scenes."""
     p = proj_dir(name)
-    site = opts.get("site", "gemini")
+    site, fill = opts.get("site", "gemini"), opts.get("fill", "photo")
     if site not in AI_SITES:
-        raise HTTPException(400, "site must be " + "/".join(AI_SITES))
-    plan = read_json(p / "output" / "plan.json", None)
-    if not plan:
-        raise HTTPException(400, "run plan first")
-    redo = bool(opts.get("redo"))
-    fill = opts.get("fill") or "photo"  # "photo" = best real photo, or an AI source (e.g. web_chatgpt) generates each idea
-    if fill not in ("photo", "find_chatgpt", "find_gemini") and sources.SOURCES.get(fill, {}).get("kind") != "ai":
+        raise HTTPException(400, "unknown site")
+    if fill not in ("none", "photo", "find_chatgpt", "find_gemini") and sources.SOURCES.get(fill, {}).get("kind") != "ai":
         raise HTTPException(400, "unknown AI source")
-    ids = [s["id"] for pt in plan["parts"] for s in pt["scenes"]]
+    plan = read_json(p / "output" / "plan.json", {})
+    num = int(opts.get("part") or 0)
+    parts = [pt for pt in plan.get("parts", []) if not num or pt["num"] == num]
+    if not parts:
+        raise HTTPException(400, "Cần phân cảnh trước.")
+    options = dict(opts, fill=fill, archive=bool(num and opts.get("archive") and opts.get("redo")))
 
     def work(job, emit):
-        k = {**keys(), "_CANCEL": lambda: job["cancel"]}
-        used = {c.get("url") for c in credits_of(p).values()}
-        done = fail = picked = 0
-        for i, base in enumerate(ids):
-            if job["cancel"]:
-                emit("đã dừng theo yêu cầu")
-                break
-            job["progress"] = i / len(ids)
-            saved = p / "output" / "segments" / f"{base}.json"
-            try:
-                if saved.exists() and not redo:
-                    res = read_json(saved, {"segments": []})
-                else:
-                    emit(f"── {base} ({i + 1}/{len(ids)})")
-                    res = segment_scene(p, base, site, k, emit, plan)
-                    done += 1
-                if fill == "photo":
-                    picked += autopick_segments(p, res, used, emit)
-                elif fill.startswith("find_"):
-                    picked += find_segments(p, res, fill[5:], k, emit, overwrite=redo, used=used)
-                else:
-                    picked += ai_fill_segments(p, res, fill, k, emit, overwrite=redo)
-            except Exception as e:  # noqa: BLE001
-                fail += 1
-                emit(f"{base}: lỗi — {e}")
-        emit(f"✓ xong: chia {done} cảnh, tự chọn {picked} ảnh" + (f", {fail} cảnh lỗi (bấm chạy lại)" if fail else ""))
+        run_storyboard(p, plan, parts, options, job, emit)
 
-    return start_job("segment", work, key=f"segment_all:{name}")
+    return start_job("segment", work, key=f"storyboard:{name}:{num}")
 
 
 @app.post("/api/projects/{name}/scene/{sid}/generate_all")
@@ -3577,6 +3833,8 @@ def get_voice(name: str):
     parts = vidgen.parse_script(md) if md else []
     first = studio.sample_text(parts[0]) if parts else ""
     return {"cfg": studio.voice_cfg(p), "voices": studio.VOICES, "defaults": studio.VOICE_DEFAULTS, "first": first,
+            "clipchamp": read_json(p / clipchamp.DIR / "settings.json", {}),
+            "clipchamp_sample": next(iter(clipchamp.plain_texts(p).values()), "")[:800] if parts else "",
             "parts": len(parts)}
 
 
@@ -3615,9 +3873,18 @@ def gen_voices(name: str, opts: dict = Body(default={})):
         warn = studio.script_lint(next((p / "texts").glob("*.md")))
         if warn:
             emit(f"⚠ Có {len(warn)} gợi ý để lời đọc có nhịp hơn. Xem nút ✨ AI sửa chỗ bị cảnh báo ở tab Kịch bản.\n  " + "\n  ".join(warn))
-        studio.make_voices(p, cfg, parts, log=tracking)
+        changed = studio.make_voices(p, cfg, parts, log=tracking, force=bool(opts.get("force")))
+        previous = read_json(p / "output" / "plan.json", {})
+        if not changed and previous.get("script_key"):
+            try:
+                plan_current(p, previous)
+                if len(previous["parts"]) == n:
+                    emit("✓ Giọng không đổi, giữ phân cảnh hiện tại.")
+                    return
+            except ValueError:
+                pass
         emit("Phân cảnh lại theo giọng mới…")
-        vidgen.cmd_plan(p, SimpleNamespace(**PLAN_DEFAULTS))
+        vidgen.cmd_plan(p, SimpleNamespace(**{**PLAN_DEFAULTS, **previous.get("options", {})}))
         emit("✓ xong — sang tab ② để lấy ảnh")
 
     return start_job("voices", work, key=f"voices:{name}")

@@ -1,0 +1,56 @@
+[
+  {
+    "asset": "assets/01_penang_air_itam_durian.jpg",
+    "role": "Scene 1: Fresh green Penang durian with golden window cut (Air Itam, Penang)",
+    "source": "wikimedia",
+    "title": "File:Durian Air Itam Penang.jpg",
+    "author": "The Wandering Angel",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durian_Air_Itam_Penang.jpg"
+  },
+  {
+    "asset": "assets/02_open_table_durian.jpg",
+    "role": "Scene 2: Opened Musang King durian halves resting on dark table",
+    "source": "openverse",
+    "title": "Musang King durian (1298527252)",
+    "author": "irrational_cat",
+    "license": "BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=145759330"
+  },
+  {
+    "asset": "assets/03_first_bite_durian.jpg",
+    "role": "Scene 4 (Left): Freshly opened golden durian pod (First Bite)",
+    "source": "wikimedia",
+    "title": "File:Durio L13 fruit open.jpg",
+    "author": "Mangiferamagnifica",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durio_L13_fruit_open.jpg"
+  },
+  {
+    "asset": "assets/04_second_bite_durian.jpg",
+    "role": "Scene 4 (Right): Moody split durian half (Second Bite)",
+    "source": "wikimedia",
+    "title": "File:Duren.jpg",
+    "author": "Mfikriansori",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Duren.jpg"
+  },
+  {
+    "asset": "assets/05_shared_shell_durian.jpg",
+    "role": "Scene 5: Freshly opened shared durian shell with pods inside",
+    "source": "wikimedia",
+    "title": "File:Durian fruit opened PJ DSC 0802.jpg",
+    "author": "Kembangraps",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durian_fruit_opened_PJ_DSC_0802.jpg"
+  },
+  {
+    "asset": "tasting_diagrams.py",
+    "role": "Scene 3: Bespoke 30fps editorial First-Taste -> Later-Taste subjective flavor-shift graphic",
+    "source": "Generated locally in Python/PIL",
+    "title": "First Taste vs. Returning Later Diagram",
+    "author": "Original project graphic",
+    "license": "Original graphic",
+    "page": ""
+  }
+]

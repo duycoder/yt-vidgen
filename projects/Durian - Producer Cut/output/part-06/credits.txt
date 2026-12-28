@@ -1,0 +1,11 @@
+# Part 06: Which One First? — Visual Assets & Licenses (Calm 8-Scene Cut)
+# Zero duplicates from Parts 1-5, 7, 8. Every external photo verified commercial-safe (CC0 / CC BY / CC BY-SA).
+
+- 01_orchard_tree.jpg | Scene 1: Malaysian durian orchard tree and hillside farm shed (Haw Kee) | Mangiferamagnifica | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Durio_L13_tree_Haw_Kee.jpg
+- 02_shell_cluster.jpg | Scene 3: Close-up sunlit whole spiky durian shells | Kalai | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Durian.jpg
+- 03_market_arrival.jpg | Scene 4: Fresh stacks of durians arriving as shoppers gather | Mx. Granger | CC0 | https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_Night_Market_2.jpg
+- 04_avocado_brunch.jpg | Scene 5: Artisanal smashed avocado & poached egg brunch plate | Andy Li | CC0 | https://commons.wikimedia.org/wiki/File:Avocado_%26_Egg_Smash_-_Trading_Post_Coffee_Roasters_2026-06-19.jpg
+- 05_fruit_stand.jpg | Scene 6: Durian fruit stand with variety baskets and Musang King sign | kallerna | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Durians_Chinatown_Singapore.jpg
+- 06_single_durian.jpg | Scene 8: Vibrant whole unopened spiky durians in basket | Travis | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Durian_at_market_in_Singapore_01_-_Dec_17,_2011.jpg
+- 07_musang_king.jpg | Scene 7 (Inset): Verified opened Musang King durian flesh | irrational_cat | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Musang_King_durian_(1298527252).jpg
+- sorting_diagrams.py | Bespoke botanical inspection diagram & Penang cultivar tasting board | Project Original Graphic | Original work

@@ -47,7 +47,8 @@ try {
   const r = job.kind === 'video'
     ? await handleGenerateVideo({
       prompt: job.prompt, start_frame: job.start_frame, ratio: job.ratio || '16:9', duration: job.duration || 8,
-      quantity: 1, model: job.model || 'Veo 3.1 - Lite', auto_confirm: !job.dry, // dry: set up, stop before Generate max_credits: job.max_credits || 10,
+      quantity: 1, model: job.model || 'Veo 3.1 - Lite', auto_confirm: !job.dry, // dry: set up, stop before Generate
+      max_credits: job.max_credits ?? 10, audio: false,
       output_folder: job.out_dir,
     })
     : await handleGenerateImage({

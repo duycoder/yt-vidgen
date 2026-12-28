@@ -1,0 +1,3 @@
+# Part 03b: Why Your Brain Flips — Visual Assets & Licenses
+- 01_limburger_cheese.jpg | Scene 2: Limburger cheese on wooden board | MOs810 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Limburger,_Poznan.JPG
+- olfactory_diagram.py | Bespoke Orthonasal vs. Retronasal diagrams | Project Original Graphic | Original work

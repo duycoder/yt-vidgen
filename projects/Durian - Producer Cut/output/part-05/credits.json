@@ -1,0 +1,56 @@
+[
+  {
+    "asset": "assets/01_penang_hills.jpg",
+    "role": "Scene 1: Balik Pulau lush green hills of Penang, Malaysia",
+    "source": "wikimedia",
+    "title": "File:Cmglee Penang Balik Pulau from P14.jpg",
+    "author": "Cmglee",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cmglee_Penang_Balik_Pulau_from_P14.jpg"
+  },
+  {
+    "asset": "assets/02_durian_on_tree.jpg",
+    "role": "Scene 4 (Left): Mature durian still hanging on the tree branch (unused in Part 4 v2)",
+    "source": "openverse",
+    "title": "Durian hanging",
+    "author": "goosmurf",
+    "license": "BY 2.0",
+    "page": "https://www.flickr.com/photos/19349404@N00/1189315753"
+  },
+  {
+    "asset": "assets/03_penang_ripe_durian.jpg",
+    "role": "Scene 4 (Right): Ripe opened Penang durian pods (Pulau Pinang)",
+    "source": "wikimedia",
+    "title": "File:Durian Buffet in Pulau Pinang.jpg",
+    "author": "Encik Tekateki",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durian_Buffet_in_Pulau_Pinang.jpg"
+  },
+  {
+    "asset": "assets/04_morning_basket.jpg",
+    "role": "Scene 6: Woven morning basket filled with gathered durians",
+    "source": "wikimedia",
+    "title": "File:(Basket of durian fruit in street market Singapore) - DPLA - 70a1f215d1a44c9a84a358b72a26a78e.jpg",
+    "author": "Carlquist, Sherwin John, 1930-2021",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:(Basket_of_durian_fruit_in_street_market_Singapore)_-_DPLA_-_70a1f215d1a44c9a84a358b72a26a78e.jpg"
+  },
+  {
+    "asset": "orchard_diagrams.py",
+    "role": "Scenes 2 & 3: Bespoke 30fps Hillside Catch-Net & Stem-Tie ('Seat Belt') physics diagrams",
+    "source": "Generated locally in Python/PIL",
+    "title": "Penang Orchard Hillside Net & Stem-Tie Diagrams",
+    "author": "Original project graphic",
+    "license": "Original graphic",
+    "page": ""
+  },
+  {
+    "asset": "map_penang.py",
+    "role": "Scene 5: Animated regional travel atlas (Singapore & Hong Kong -> Penang, Malaysia)",
+    "source": "Generated locally in Python/PIL",
+    "title": "Singapore & Hong Kong to Penang Travel Map",
+    "author": "Original project graphic",
+    "license": "Original graphic",
+    "page": ""
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "id": "01-did-you-know-the-fruit-that-evacuated-a-library",
+  "style": "did-you-know",
+  "title": "The Fruit That Evacuated a Library",
+  "upload_title": "A Single Fruit Evacuated an Entire Library 🤯 #shorts",
+  "caption": "In 2018, hundreds of people evacuated a university library in Melbourne over a suspected gas leak—and firefighters tracked the smell straight to one rotting durian in a cupboard. Yet people fly across Asia just to eat it!\n\n▶ Watch the full story: [LONG VIDEO LINK]\n\n#Durian #DidYouKnow #FoodScience #StrangeFood #Shorts",
+  "pinned_comment": "Would you evacuate the room—or pull up a chair? 🏃‍♂️ vs 🍽️\n▶ Watch the full story: [LONG VIDEO LINK]",
+  "idea": "In 2018, a rotting durian left in a cupboard triggered a suspected gas leak evacuation at RMIT's library in Melbourne—yet across Southeast Asia, travelers cross borders just to eat it at peak ripeness.",
+  "hook": "In twenty eighteen, a suspected gas leak emptied an entire university library in Melbourne.",
+  "music": "Classical/Satie - Gnossienne No 1.mp3",
+  "voice": "am_puck",
+  "speed": 0.98,
+  "scenes": [
+    {
+      "voice": "In twenty eighteen, a suspected gas leak forced hundreds of people out of a university library in Melbourne.",
+      "text": "GAS LEAK AT A LIBRARY?!",
+      "visual": "University library evacuation in Melbourne with fire truck parked outside."
+    },
+    {
+      "voice": "Firefighters walked down the aisles and tracked the smell straight to a closed cupboard.",
+      "text": "FIREFIGHTERS FOUND THIS",
+      "visual": "Firefighter in full gear opening a wooden cupboard inside a quiet library."
+    },
+    {
+      "voice": "Inside wasn't a broken pipe at all. It was a single rotting durian.",
+      "text": "ONE ROTTING DURIAN",
+      "visual": "Spiky rotting durian resting inside a dark wooden cupboard beside old books."
+    },
+    {
+      "voice": "Yet across Southeast Asia, people happily book flights just to eat the exact same fruit.",
+      "text": "YET PEOPLE FLY FOR IT",
+      "visual": "Misty green tropical hills of Penang, Malaysia at dawn."
+    },
+    {
+      "voice": "Freshly opened in Penang, its golden pods fold like rich custard—sweet, bitter, and intensely savory.",
+      "text": "FRESH AT PEAK RIPENESS",
+      "visual": "Bare hands splitting open a fresh spiky durian to reveal glossy golden pods."
+    },
+    {
+      "voice": "Same fruit, same spiky shell—completely different reputation. Would you try it? The full story is on the channel.",
+      "text": "WOULD YOU TRY IT?",
+      "visual": "Whole spiky ripe durian resting on weathered orchard wood in warm sunlight."
+    }
+  ],
+  "sources": [
+    "TIME (2018) — Rotting durian in a cupboard triggered a suspected gas leak evacuation at RMIT University library in Melbourne (https://time.com/5259241/rotting-durian-gas-leak-scare-rmit-library/).",
+    "Long video script (texts/script.md), Part 01 & Part 02 — Fresh Penang durian pods open into soft, custard-like flesh people travel across Southeast Asia to taste."
+  ],
+  "voice_name": "am_puck"
+}

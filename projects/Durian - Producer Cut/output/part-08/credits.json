@@ -1,0 +1,38 @@
+[
+  {
+    "asset": "assets/01_sg_mrt_no_durians.jpg",
+    "role": "Scene 1: Singapore MRT prohibition wall sign including No Durians",
+    "source": "wikimedia",
+    "title": "File:新加坡地鐵裡的提示禁止號誌包含禁止榴槤.jpg",
+    "author": "Winnie Chloé Chen",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%8A%A0%E5%9D%A1%E5%9C%B0%E9%90%B5%E8%A3%A1%E7%9A%84%E6%8F%90%E7%A4%BA%E7%A6%81%E6%AD%A2%E8%99%9F%E8%AA%8C%E5%8C%85%E5%90%AB%E7%A6%81%E6%AD%A2%E6%A6%B4%E6%A7%A4.jpg"
+  },
+  {
+    "asset": "assets/02_sg_hotel_district.jpg",
+    "role": "Scene 2: Modern Singapore city/hotel district architecture (unbranded)",
+    "source": "wikimedia",
+    "title": "File:2023 Singapur 41.jpg",
+    "author": "Iro Bosero",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Singapur_41.jpg"
+  },
+  {
+    "asset": "assets/03_sg_durian_stand.jpg",
+    "role": "Scene 3: Evening durian market stand with golden spiky durians",
+    "source": "wikimedia",
+    "title": "File:DSCF0613 Spiky durian fruits displayed on a market stall ready to be cut and served.jpg",
+    "author": "PattayaPatrol",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DSCF0613_Spiky_durian_fruits_displayed_on_a_market_stall_ready_to_be_cut_and_served.jpg"
+  },
+  {
+    "asset": "assets/04_last_piece_plate.jpg",
+    "role": "Scene 4: Creamy golden durian pieces in glass bowl on dark table",
+    "source": "wikimedia",
+    "title": "File:Durian flesh image 2.jpg",
+    "author": "TarnishedPath",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durian_flesh_image_2.jpg"
+  }
+]

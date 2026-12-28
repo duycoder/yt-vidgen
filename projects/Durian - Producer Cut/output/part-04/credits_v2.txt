@@ -1,0 +1,20 @@
+# Part 04 v2: A Taste of Borneo — Visual Assets & Licenses (9-Shot Calm Cut)
+# Zero duplicates from Parts 1-3. Every external asset verified commercial-safe (PD / CC0 / CC BY / CC BY-SA).
+
+- 02_wallace_1862.jpg | Shot 1: Alfred Russel Wallace portrait, Singapore 1862 (BHL) | Marchant, James; Wallace, Alfred Russel | Public domain | https://commons.wikimedia.org/wiki/File:Alfred_Russel_Wallace_BHL21397137.jpg
+- 03_wallace_1869.jpg | Shot 1: Alfred Russel Wallace portrait, ca. 1869 (NHM London) | User  de:User:Fährtenleser | Public domain | https://commons.wikimedia.org/wiki/File:Alfred_Russel_Wallace,_ca._1869.jpg
+- 04_wallace_map_1869.jpg | Shot 1 backdrop: Wallace 1869 Malay Archipelago fold-out map | Alfred Russel Wallace | Public domain | https://commons.wikimedia.org/wiki/File:Map_of_Malay_Archipelago_Wallace_1869.jpg
+- 20_marianne_north_sarawak.jpg | Shot 3: Marianne North (1876) Durian Fruit from a Large Tree, Sarawak, Borneo | Marianne North | Public domain | https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Durian_Fruit_from_a_Large_Tree,_Sarawak,_Borneo_-_MN550_-_Marianne_North_Gallery.jpg
+- 06_dayak_village_1861.jpg | Shot 4: 1861 lithograph: Dayak riverside kampong, West Coast of Borneo (Buddingh) | Unknown / Historical Archive | Public domain | https://commons.wikimedia.org/wiki/File:BUDDINGH(3)_p452_-_EENE_DAYAKSCHE_FAMPONG,_Westkust_van_Borneo.jpg
+- 08_salt_crystals.jpg | Shot 5 (Q1): Natural coarse salt crystals | James St. John | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Rock_salt_(halitite)_(Billianwala_Salt_Member,_Salt_Range_Formation,_Ediacaran_to_Lower_Cambrian;_Khewra_Salt_Mine,_Salt_Range,_Pakistan)_14.jpg
+- 09_borneo_jar.jpg | Shot 5 (Q2): Traditional Indonesian/Borneo tempayan earthenware storage jar | Enziee | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Pameran_tempayan.jpg
+- 10_bamboo_stalks.jpg | Shot 5 (Q3): Tropical bamboo culms | Kamakura | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bamboo_forest.jpg
+- 11_white_rice.jpg | Shot 5 (Q4): Clean bowl of steamed white rice | Douglas Perkins | CC0 | https://commons.wikimedia.org/wiki/File:Bowl_of_white_rice_02.jpg
+- 12_custard.jpg | Shot 7 (Col 1): Rich golden custard | No machine-readable author provided.  Interiot~commonswiki  assumed (based on copyright claims). | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Custard.jpg
+- 15_cream_cheese.jpg | Shot 7 (Col 2): Smooth cream cheese / mascarpone | Alex Sirac | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Crema_di_mascarpone_Trattoria_Tony.jpg
+- 16_onion_sauce.jpg | Shot 7 (Col 3): Golden caramelizing onion sauce | ccbarr | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Starting_To_Get_Sticky.jpg
+- 17_sherry_copita.jpg | Shot 7 (Col 4): Amber amontillado sherry in copita glass | Matt Saunders | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Copita-of-amontillado.jpg
+- 19_durian_canopy.jpg | Shot 9: Spiky durians hanging high overhead in canopy | Zaqqy J. | BY 2.0 | https://www.flickr.com/photos/33488462@N04/3670599553
+
+- map_borneo.py | Shot 2: Animated Southeast Asia & Malacca-to-Borneo maritime route map | Original project graphic | Original graphic | 
+- book_1869.py | Shots 6 & 8: Typeset 1869 plates quoting Wallace's The Malay Archipelago (1869, public domain text) | Alfred Russel Wallace (1869 text, Public Domain); original layout | Public Domain text / Original graphic | https://www.gutenberg.org/cache/epub/2530/pg2530-images.html

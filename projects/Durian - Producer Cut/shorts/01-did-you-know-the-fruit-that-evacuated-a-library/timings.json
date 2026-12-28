@@ -1,0 +1,38 @@
+[
+  {
+    "scene": 1,
+    "start": 0.25,
+    "end": 6.84,
+    "voice": "In twenty eighteen, a suspected gas leak forced hundreds of people out of a university library in Melbourne."
+  },
+  {
+    "scene": 2,
+    "start": 7.14,
+    "end": 11.56,
+    "voice": "Firefighters walked down the aisles and tracked the smell straight to a closed cupboard."
+  },
+  {
+    "scene": 3,
+    "start": 11.86,
+    "end": 15.81,
+    "voice": "Inside wasn't a broken pipe at all. It was a single rotting durian."
+  },
+  {
+    "scene": 4,
+    "start": 16.11,
+    "end": 21.38,
+    "voice": "Yet across Southeast Asia, people happily book flights just to eat the exact same fruit."
+  },
+  {
+    "scene": 5,
+    "start": 21.68,
+    "end": 28.44,
+    "voice": "Freshly opened in Penang, its golden pods fold like rich custard\u2014sweet, bitter, and intensely savory."
+  },
+  {
+    "scene": 6,
+    "start": 28.74,
+    "end": 35.31,
+    "voice": "Same fruit, same spiky shell\u2014completely different reputation. Would you try it? The full story is on the channel."
+  }
+]

@@ -5,11 +5,31 @@ Công cụ biến kịch bản + giọng đọc (voice-over) thành video có �
 Yêu cầu: Python 3.10+ (`pip install requests pillow fastapi uvicorn python-multipart playwright`), ffmpeg/ffprobe trong PATH.
 Copy `settings.example.json` thành `settings.json` (hoặc nhập key trong tab ⚙ là tự tạo file).
 
+## Làm phim lịch sử trái cây
+
+Mở project **Durian - Producer Cut** để thử bản tám phần. Project Durian gốc giữ nguyên. Bản thử có lời đọc và tám nguồn tham khảo, chưa có giọng hay hình.
+
+1. Vào **⓪ Ý tưởng → Chọn quả → Nghiên cứu lịch sử và đối thủ**. Chọn ý tưởng rồi mở từng đường dẫn trong **Nguồn**. Chỉ đánh dấu **Đã đối chiếu** khi trang thực sự hỗ trợ thông tin. Có thể thêm nguồn thủ công. Các URL đề xuất chưa được phần mềm xác minh. Sửa câu hoặc URL sẽ bỏ dấu xác nhận.
+2. Chọn thời lượng và lưu nguồn cho project hiện tại, hoặc tạo kịch bản mới để lưu cùng project. File `documentary/research.json` giữ các dẫn chứng. Chỉ các dòng đã đánh dấu được gửi kèm yêu cầu viết, sửa hoặc đánh giá nội dung. Nếu nhà cung cấp không duyệt web, kết quả nghiên cứu có thể trống.
+3. Hộp **Biên tập** kiểm tra tại máy khi mở hoặc lưu. Thời lượng dự kiến dùng bản thu khớp trong kế hoạch hiện tại hoặc giọng Kokoro đã lưu, nhịp trung vị của những phần đó hoặc 143 từ/phút theo tốc độ cấu hình, cộng khoảng nghỉ và đệm đầu cuối. Chưa tính thẻ chương. **Đánh giá nội dung bằng AI** gửi kịch bản cho AI chat đã chọn. Xem góp ý, chọn phần cần sửa, kiểm tra thay đổi và bản dự phòng. Đổi kịch bản, thời lượng, tiêu đề hay nguồn có thể làm đánh giá hết hiệu lực.
+4. **Giọng đọc · Clipchamp** là lựa chọn mặc định cho video dài. Bấm **Nghe thử vài giọng**, chọn giọng và tốc độ rồi bấm **Cập nhật giọng Clipchamp**. Lần đầu đăng nhập Clipchamp trong cửa sổ trình duyệt vừa mở nếu cần. Để trống **Chỉ part** cho cả bài hoặc nhập `2`, `2-5`. Nghe so sánh rồi bấm **Dùng bản mới cho tất cả các part** để thay giọng và căn lại cảnh. Kokoro nằm trong mục thu gọn bên dưới.
+5. Trong **② Cảnh & Ảnh**, **Lập storyboard** mặc định chỉ chia ý. Mỗi part có cảnh cần viết dùng một yêu cầu AI. Chọn nguồn ảnh rồi chạy lại để lấp chỗ thiếu. Hệ thống dùng lại cảnh phù hợp, căn lại cảnh chỉ đổi thời gian và giữ cảnh có chỉnh sửa cần kiểm tra. Muốn thay hẳn, mở từng cảnh hoặc dùng tùy chọn lập lại toàn bộ part trong **Chia ý + Flow**. Bản cũ được lưu ở `pics/_old_script`.
+
+Kiểm thử ngoại tuyến bằng `py -3.12 -B -m unittest discover -s tests -v`. Bộ kiểm thử dùng thư mục tạm và phản hồi giả lập, không gọi dịch vụ AI.
+
+### Khi cập nhật Clipchamp
+
+- Bấm vào tên giọng để xem danh sách. Gõ vào ô tìm kiếm, bấm Enter để chọn hoặc Esc để giữ nguyên. **Thử giọng đã chọn** đọc bằng một giọng. **Nghe thử vài giọng** dùng các tên trong ô bên cạnh.
+- App có sẵn 89 giọng English (United States). **Đồng bộ giọng** đọc danh sách theo ngôn ngữ trong Clipchamp và lưu vào `data/clipchamp-voices.json` để dùng cho các project. Khi chưa kết nối được trình duyệt Flow, app dùng hồ sơ trình duyệt riêng `browser-profile-clipchamp/` và mở lại bản nháp của nó. Đồng bộ không tạo bản thu.
+- Ứng dụng lưu giọng, tốc độ và lựa chọn nhấn nhá theo project sau lần chạy thành công. Lần tiếp theo chỉ gửi những phần mới hoặc đã đổi cho Clipchamp. Chỉnh âm lượng hay khoảng lặng đầu cuối chỉ cần xử lý lại MP3 gốc nếu còn file. Khi chạy lại sau lỗi, các part đã hoàn thành vẫn được giữ.
+- Có thể sửa dấu câu trong `voices_clipchamp/texts/part N.txt`. Nếu lời sửa tay khác kịch bản hoặc file giọng đã sửa bên ngoài, ứng dụng dừng để giữ bản cũ. Để thay thế, chọn riêng part đó và bật **Đọc lại cả phần không đổi**. Bản sao lưu ở `voices_clipchamp/_old/`. Không đánh dấu tùy chọn này nếu vẫn muốn giữ bản sửa tay đang xung đột.
+- File cũ chưa có thông tin đối chiếu có thể cần thu lại một lần. File đang dùng trong `voices/` chỉ đổi khi áp dụng bản mới. Muốn chỉnh khoảng lặng đầu cuối hoặc âm lượng chung, mở mục Kokoro bên dưới.
+
 ## GUI (khuyên dùng)
 
 Chạy `start.bat` (hoặc `python app.py`) rồi mở http://127.0.0.1:18765
 
-Trong **Giọng đọc**, chế độ **Kể chuyện** đọc chậm hơn ở câu có cụm đánh dấu như `**the seed**`. **Nghe thử** phát WAV trực tiếp từ Kokoro. Khi lưu M4A, app dùng một mức âm lượng cho cả phần. Tạo giọng cần `kokoro-onnx` và `soundfile`.
+Trong **Kokoro**, chế độ **Kể chuyện** đọc chậm hơn ở câu có cụm đánh dấu như `**the seed**`. **Nghe thử** phát WAV trực tiếp từ Kokoro. Khi lưu M4A, app dùng một mức âm lượng cho cả phần. Tạo giọng cần `kokoro-onnx` và `soundfile`.
 
 1. **① Dữ liệu**: tạo project, kéo thả file kịch bản `.md` + các file voice → kiểm tra bảng ghép part ↔ voice → **Phân cảnh**.
 2. **② Cảnh & Ảnh**: mỗi cảnh có lời thoại, nút ▶ nghe đúng đoạn voice, từ khoá tìm ảnh, prompt AI.

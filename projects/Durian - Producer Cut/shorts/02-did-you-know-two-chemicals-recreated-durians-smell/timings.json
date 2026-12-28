@@ -1,0 +1,38 @@
+[
+  {
+    "scene": 1,
+    "start": 0.25,
+    "end": 4.5,
+    "voice": "How many chemicals does it take to recreate the smell of durian in a lab?"
+  },
+  {
+    "scene": 2,
+    "start": 4.8,
+    "end": 11.58,
+    "voice": "Food chemists took a popular variety called Monthong and broke down every scent molecule inside its flesh."
+  },
+  {
+    "scene": 3,
+    "start": 11.88,
+    "end": 17.21,
+    "voice": "Out of a whole wall of bottles, how many did they need for its overall aroma? Just two."
+  },
+  {
+    "scene": 4,
+    "start": 17.51,
+    "end": 23.7,
+    "voice": "One smelled like sweet tropical fruit. The other was a sulfur compound that smelled like roasted onions."
+  },
+  {
+    "scene": 5,
+    "start": 24.0,
+    "end": 31.26,
+    "voice": "Real durian holds many more compounds, yet picture an apple pie cooling right next to simmering French onion soup."
+  },
+  {
+    "scene": 6,
+    "start": 31.56,
+    "end": 37.68,
+    "voice": "Both smells are delicious\u2014just maybe in separate rooms. Would you take a bite? The full story is on the channel."
+  }
+]

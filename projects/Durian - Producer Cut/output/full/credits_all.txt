@@ -1,0 +1,59 @@
+# Consolidated Visual Credits & Licenses — Durian: Producer Cut (Parts 3b, 4–8, 7b)
+# All external photographs verified commercial-safe (Public Domain / CC0 / CC BY / CC BY-SA).
+
+## Part 03b (Why Your Brain Flips)
+- 01_limburger_cheese.jpg | Scene 2: Limburger cheese on wooden board | MOs810 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Limburger,_Poznan.JPG
+- olfactory_diagram.py | Bespoke Orthonasal vs. Retronasal diagrams | Project Original Graphic | Original work
+
+## Part 04 (A Taste of Borneo)
+- 02_wallace_1862.jpg | Shot 1: Alfred Russel Wallace portrait, Singapore 1862 (BHL) | Marchant, James; Wallace, Alfred Russel | Public domain | https://commons.wikimedia.org/wiki/File:Alfred_Russel_Wallace_BHL21397137.jpg
+- 03_wallace_1869.jpg | Shot 1: Alfred Russel Wallace portrait, ca. 1869 (NHM London) | User  de:User:Fährtenleser | Public domain | https://commons.wikimedia.org/wiki/File:Alfred_Russel_Wallace,_ca._1869.jpg
+- 04_wallace_map_1869.jpg | Shot 1 backdrop: Wallace 1869 Malay Archipelago fold-out map | Alfred Russel Wallace | Public domain | https://commons.wikimedia.org/wiki/File:Map_of_Malay_Archipelago_Wallace_1869.jpg
+- 20_marianne_north_sarawak.jpg | Shot 3: Marianne North (1876) Durian Fruit from a Large Tree, Sarawak, Borneo | Marianne North | Public domain | https://commons.wikimedia.org/wiki/File:Marianne_North_(1830-1890)_-_Durian_Fruit_from_a_Large_Tree,_Sarawak,_Borneo_-_MN550_-_Marianne_North_Gallery.jpg
+- 06_dayak_village_1861.jpg | Shot 4: 1861 lithograph: Dayak riverside kampong, West Coast of Borneo (Buddingh) | Unknown / Historical Archive | Public domain | https://commons.wikimedia.org/wiki/File:BUDDINGH(3)_p452_-_EENE_DAYAKSCHE_FAMPONG,_Westkust_van_Borneo.jpg
+- 08_salt_crystals.jpg | Shot 5 (Q1): Natural coarse salt crystals | James St. John | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Rock_salt_(halitite)_(Billianwala_Salt_Member,_Salt_Range_Formation,_Ediacaran_to_Lower_Cambrian;_Khewra_Salt_Mine,_Salt_Range,_Pakistan)_14.jpg
+- 09_borneo_jar.jpg | Shot 5 (Q2): Traditional Indonesian/Borneo tempayan earthenware storage jar | Enziee | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Pameran_tempayan.jpg
+- 10_bamboo_stalks.jpg | Shot 5 (Q3): Tropical bamboo culms | Kamakura | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bamboo_forest.jpg
+- 11_white_rice.jpg | Shot 5 (Q4): Clean bowl of steamed white rice | Douglas Perkins | CC0 | https://commons.wikimedia.org/wiki/File:Bowl_of_white_rice_02.jpg
+- 12_custard.jpg | Shot 7 (Col 1): Rich golden custard | No machine-readable author provided.  Interiot~commonswiki  assumed (based on copyright claims). | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Custard.jpg
+- 15_cream_cheese.jpg | Shot 7 (Col 2): Smooth cream cheese / mascarpone | Alex Sirac | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Crema_di_mascarpone_Trattoria_Tony.jpg
+- 16_onion_sauce.jpg | Shot 7 (Col 3): Golden caramelizing onion sauce | ccbarr | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Starting_To_Get_Sticky.jpg
+- 17_sherry_copita.jpg | Shot 7 (Col 4): Amber amontillado sherry in copita glass | Matt Saunders | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Copita-of-amontillado.jpg
+- 19_durian_canopy.jpg | Shot 9: Spiky durians hanging high overhead in canopy | Zaqqy J. | BY 2.0 | https://www.flickr.com/photos/33488462@N04/3670599553
+- map_borneo.py | Shot 2: Animated Southeast Asia & Malacca-to-Borneo maritime route map | Original project graphic | Original graphic | 
+- book_1869.py | Shots 6 & 8: Typeset 1869 plates quoting Wallace's The Malay Archipelago (1869, public domain text) | Alfred Russel Wallace (1869 text, Public Domain); original layout | Public Domain text / Original graphic | https://www.gutenberg.org/cache/epub/2530/pg2530-images.html
+
+## Part 05 (The Catch)
+- 01_penang_hills.jpg | Scene 1: Balik Pulau lush green hills of Penang, Malaysia | Cmglee | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cmglee_Penang_Balik_Pulau_from_P14.jpg
+- 02_durian_on_tree.jpg | Scene 4 (Left): Mature durian still hanging on the tree branch (unused in Part 4 v2) | goosmurf | BY 2.0 | https://www.flickr.com/photos/19349404@N00/1189315753
+- 03_penang_ripe_durian.jpg | Scene 4 (Right): Ripe opened Penang durian pods (Pulau Pinang) | Encik Tekateki | CC0 | https://commons.wikimedia.org/wiki/File:Durian_Buffet_in_Pulau_Pinang.jpg
+- 04_morning_basket.jpg | Scene 6: Woven morning basket filled with gathered durians | Carlquist, Sherwin John, 1930-2021 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:(Basket_of_durian_fruit_in_street_market_Singapore)_-_DPLA_-_70a1f215d1a44c9a84a358b72a26a78e.jpg
+- orchard_diagrams.py | Scenes 2 & 3: Bespoke 30fps Hillside Catch-Net & Stem-Tie ('Seat Belt') physics diagrams | Original project graphic | Original graphic
+- map_penang.py | Scene 5: Animated regional travel atlas (Singapore & Hong Kong -> Penang, Malaysia) | Original project graphic | Original graphic
+
+## Part 06 (Which One First?)
+- 01_orchard_tree.jpg | Scene 1: Malaysian durian orchard tree and hillside farm shed (Haw Kee) | Mangiferamagnifica | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Durio_L13_tree_Haw_Kee.jpg
+- 02_shell_cluster.jpg | Scene 3: Close-up sunlit whole spiky durian shells | Kalai | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Durian.jpg
+- 03_market_arrival.jpg | Scene 4: Fresh stacks of durians arriving as shoppers gather | Mx. Granger | CC0 | https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_Night_Market_2.jpg
+- 04_avocado_brunch.jpg | Scene 5: Artisanal smashed avocado & poached egg brunch plate | Andy Li | CC0 | https://commons.wikimedia.org/wiki/File:Avocado_%26_Egg_Smash_-_Trading_Post_Coffee_Roasters_2026-06-19.jpg
+- 05_fruit_stand.jpg | Scene 6: Durian fruit stand with variety baskets and Musang King sign | kallerna | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Durians_Chinatown_Singapore.jpg
+- 06_single_durian.jpg | Scene 8: Vibrant whole unopened spiky durians in basket | Travis | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Durian_at_market_in_Singapore_01_-_Dec_17,_2011.jpg
+- 07_musang_king.jpg | Scene 7 (Inset): Verified opened Musang King durian flesh | irrational_cat | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Musang_King_durian_(1298527252).jpg
+- sorting_diagrams.py | Bespoke botanical inspection diagram & Penang cultivar tasting board | Project Original Graphic | Original work
+
+## Part 07 (The Second Bite)
+- 01_penang_air_itam_durian.jpg | Scene 1: Fresh green Penang durian with golden window cut (Air Itam, Penang) | The Wandering Angel | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Durian_Air_Itam_Penang.jpg
+- 02_open_table_durian.jpg | Scene 2: Opened Musang King durian halves resting on dark table | irrational_cat | BY-SA 2.0 | https://commons.wikimedia.org/w/index.php?curid=145759330
+- 03_first_bite_durian.jpg | Scene 4 (Left): Freshly opened golden durian pod (First Bite) | Mangiferamagnifica | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Durio_L13_fruit_open.jpg
+- 04_second_bite_durian.jpg | Scene 4 (Right): Moody split durian half (Second Bite) | Mfikriansori | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Duren.jpg
+- 05_shared_shell_durian.jpg | Scene 5: Freshly opened shared durian shell with pods inside | Kembangraps | CC0 | https://commons.wikimedia.org/wiki/File:Durian_fruit_opened_PJ_DSC_0802.jpg
+- tasting_diagrams.py | Scene 3: Bespoke 30fps editorial First-Taste -> Later-Taste subjective flavor-shift graphic | Original project graphic | Original graphic
+
+## Part 07b (The Real Reason)
+- render.py | Original editorial synthesis board | Project Original Graphic | Original work
+
+## Part 08 (The Last Piece)
+- 01_sg_mrt_no_durians.jpg | Scene 1: Singapore MRT prohibition wall sign including No Durians | Winnie Chloé Chen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%8A%A0%E5%9D%A1%E5%9C%B0%E9%90%B5%E8%A3%A1%E7%9A%84%E6%8F%90%E7%A4%BA%E7%A6%81%E6%AD%A2%E8%99%9F%E8%AA%8C%E5%8C%85%E5%90%AB%E7%A6%81%E6%AD%A2%E6%A6%B4%E6%A7%A4.jpg
+- 02_sg_hotel_district.jpg | Scene 2: Modern Singapore city/hotel district architecture (unbranded) | Iro Bosero | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2023_Singapur_41.jpg
+- 03_sg_durian_stand.jpg | Scene 3: Evening durian market stand with golden spiky durians | PattayaPatrol | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:DSCF0613_Spiky_durian_fruits_displayed_on_a_market_stall_ready_to_be_cut_and_served.jpg
+- 04_last_piece_plate.jpg | Scene 4: Creamy golden durian pieces in glass bowl on dark table | TarnishedPath | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Durian_flesh_image_2.jpg

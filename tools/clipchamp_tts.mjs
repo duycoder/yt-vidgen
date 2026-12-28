@@ -11,7 +11,8 @@
 // Used by vidgen (clipchamp.py / the app's Voice tab); the Claude Code skill clipchamp-tts points here.
 import fs from 'fs';
 import path from 'path';
-import { pathToFileURL } from 'url';
+import { pathToFileURL, fileURLToPath } from 'url';
+import { listVoices, setVoice } from './clipchamp_voices.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) => {
   if (a.startsWith('--')) acc.push([a.slice(2), all[i + 1] && !all[i + 1].startsWith('--') ? all[i + 1] : true]);
@@ -56,7 +57,7 @@ const panelOpen = (p) => p.getByRole('button', { name: 'Preview' }).isVisible().
 async function openEditor() {
   if (p.url().includes('/login')) {
     // wait for the user to sign in in this window (the session does not always survive a browser restart)
-    log('WAITING: Clipchamp is not signed in - sign in in the Edge window (up to 5 minutes)…');
+    log('WAITING: Clipchamp is not signed in - sign in in the browser window (up to 5 minutes)…');
     const t0 = Date.now();
     while (Date.now() - t0 < 300000) {
       await p.waitForTimeout(3000);
@@ -94,32 +95,6 @@ async function ensurePanel(p) {
   await clickWhere(p, `e.tagName==='BUTTON' && t==='Text to speech' && r.x<400`, 'Text to speech card', 15000);
   for (let i = 0; i < 10 && !(await panelOpen(p)); i++) await p.waitForTimeout(1000);
   if (!(await panelOpen(p))) throw new Error('text-to-speech panel did not open');
-}
-
-async function voiceInput(p) {
-  // the panel's second text input (first = language)
-  const inputs = p.locator('input[type=text]');
-  return inputs.nth((await inputs.count()) > 1 ? 1 : 0);
-}
-
-async function listVoices(p) {
-  const inp = await voiceInput(p);
-  await inp.click(); await p.waitForTimeout(1000);
-  const v = await p.evaluate(() => [...document.querySelectorAll('[role=option]')].map(o => o.innerText.trim().replace(/\s+/g, ' ')));
-  await inp.click(); await p.waitForTimeout(500);
-  return v;
-}
-
-async function setVoice(p, name) {
-  const inp = await voiceInput(p);
-  if ((await inp.inputValue()) === name) return name;
-  await inp.click(); await p.waitForTimeout(800);
-  const opt = p.locator('[role=option]').filter({ hasText: name }).first();
-  if (!(await opt.count())) throw new Error('voice not in list: ' + name);
-  await opt.scrollIntoViewIfNeeded(); await opt.click(); await p.waitForTimeout(800);
-  const got = await inp.inputValue();
-  if (!got.startsWith(name)) throw new Error(`voice is "${got}", wanted "${name}"`);
-  return got;
 }
 
 async function setPace(p, pace) {
@@ -181,27 +156,56 @@ const chromium = await loadPlaywright();
 async function connect() {
   try { return await chromium.connectOverCDP(`http://127.0.0.1:${port}`); } catch { return null; }
 }
+const ownProfile = fileURLToPath(new URL('../browser-profile-clipchamp/', import.meta.url));
+const launcher = path.join(FLOW_MCP, 'src/browser/connect.js');
 let browser = await connect();
-if (!browser) {
-  const launcher = path.join(FLOW_MCP, 'src/browser/connect.js');
-  if (!fs.existsSync(launcher)) die(`no browser on port ${port}; start Edge with --remote-debugging-port=${port}`);
+if (!browser && fs.existsSync(launcher) && (args.port || !fs.existsSync(ownProfile))) {
   log('starting the browser (Flow profile)…');
-  process.chdir(FLOW_MCP); // its config is read relative to the checkout
-  try { await (await import(pathToFileURL(launcher).href)).launchChromeDirect({ headless: false, cdpPort: Number(port) }); }
-  catch (e) { log('launcher:', e.message.split('\n')[0]); }
-  for (let i = 0; i < 20 && !browser; i++) { await new Promise(r => setTimeout(r, 1500)); browser = await connect(); }
-  if (!browser) die(`could not start the browser on port ${port}`);
+  const cwd = process.cwd();
+  process.chdir(FLOW_MCP);
+  try {
+    await (await import(pathToFileURL(launcher).href)).launchChromeDirect({ headless: false, cdpPort: Number(port) });
+    browser = await connect();
+  } catch (e) {
+    log('launcher:', e.message.split('\n')[0]);
+  } finally { process.chdir(cwd); }
 }
-const ctx = browser.contexts()[0];
+if (!browser && args.port) die('could not connect on port ' + port);
+async function dedicatedContext() {
+  log('Đang mở trình duyệt riêng cho Clipchamp…');
+  const channel = process.platform === 'win32' && fs.existsSync('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe') ? 'msedge' : 'chrome';
+  return chromium.launchPersistentContext(ownProfile, {channel, headless: false, viewport: {width: 1440, height: 900}});
+}
+const ctx = browser ? browser.contexts()[0] : await dedicatedContext().catch(e => die(e.message.split('\n')[0]));
 let p = ctx.pages().find(x => x.url().includes('clipchamp.com'));
-if (!p) { p = await ctx.newPage(); await p.goto('https://app.clipchamp.com/', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(8000); }
+const editorFile = path.join(ownProfile, 'vidgen-editor.txt');
+if (!p) {
+  let url = 'https://app.clipchamp.com/';
+  if (!browser && fs.existsSync(editorFile)) {
+    const saved = fs.readFileSync(editorFile, 'utf8').trim();
+    if (/^https:\/\/app\.clipchamp\.com\/(?:consumer\/)?editor(?:\/|\?|$)/.test(saved)) url = saved;
+  }
+  p = !browser && ctx.pages().length ? ctx.pages()[0] : await ctx.newPage();
+  await p.goto(url, { waitUntil: 'domcontentloaded' });
+  await p.waitForTimeout(8000);
+}
 await p.bringToFront();
 await openEditor();
+if (!browser && /^https:\/\/app\.clipchamp\.com\/(?:consumer\/)?editor(?:\/|\?|$)/.test(p.url())) {
+  fs.writeFileSync(editorFile, p.url());
+}
 await ensurePanel(p);
 
-if (args['list-voices']) {
-  for (const v of await listVoices(p)) console.log(v);
-  process.exit(0);
+async function finish(code) {
+  if (!browser) await ctx.close();
+  process.exit(code);
+}
+
+if (args['list-voices'] || args['list-voices-json']) {
+  const catalog = await listVoices(p).catch(e => die(e.message.split('\n')[0]));
+  if (args['list-voices-json']) console.log('VIDGEN_VOICES=' + JSON.stringify(catalog));
+  else for (const v of catalog.voices) console.log(v);
+  await finish(0);
 }
 
 if (args.sample) {
@@ -212,7 +216,7 @@ if (args.sample) {
     if (await once(p, v, String(args.sample), f)) log('sample', v, '->', f); else { log('FAILED', v); bad++; }
     await p.waitForTimeout(3000);
   }
-  process.exit(bad ? 1 : 0);
+  await finish(bad ? 1 : 0);
 }
 
 if (!args.texts || !args.out) die('need --texts <dir> --out <dir> (or --sample / --list-voices)');
@@ -230,4 +234,4 @@ for (const [i, [n, f]] of todo.entries()) {
   if (i < todo.length - 1) await p.waitForTimeout(1000 * (g1 + Math.random() * ((g2 || g1) - g1)));
 }
 log('ALL DONE');
-process.exit(0);
+await finish(0);

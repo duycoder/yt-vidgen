@@ -1,0 +1,53 @@
+{
+  "key": "09ca439d5f9192014c7bb34107850a2ef0c025eae951a340c534f17df0b5617f",
+  "rows": [
+    {
+      "part": 1,
+      "issue": "The opening is strong, surprising, and easy to understand. However, the transition from the Melbourne gas-leak incident to the Penang grower feels slightly abrupt. The opening also introduces the second-bite mystery without explaining why the grower considers it special.",
+      "fix": "Keep the Melbourne incident as the hook. Add one short transition connecting the extreme smell to the surprising eating experience in Southeast Asia. Make the second-bite question more clearly about how the same fruit can produce different taste experiences.",
+      "url": "https://time.com/5259241/rotting-durian-gas-leak-scare-rmit-library/"
+    },
+    {
+      "part": 2,
+      "issue": "The physical description is engaging, but several descriptions are subjective or potentially confusing. 'Each piece gets its own padded room' and 'heavy enough that the soft part starts to fold over your fingers' may create an exaggerated picture. The comparison with mango also interrupts the description of durian's distinctive texture.",
+      "fix": "Retain the padded-room metaphor because it makes the fruit's structure easy to visualize. Simplify the remaining descriptions and distinguish the creamy flesh from the large seed. Consider adding a short explanation that different varieties have different textures and sweetness levels.",
+      "url": "https://mypenang.gov.my/uploads/downloads/DurianBrochure.pdf#page=2"
+    },
+    {
+      "part": 3,
+      "issue": "The chemistry explanation is interesting but risks oversimplifying the research. The script says two compounds recreated the overall aroma, then introduces cabbage and rotten-onion notes without supporting evidence in the reviewed source summary. The phrase 'remarkably close' also needs to reflect the actual study's findings rather than imply that two compounds reproduce the complete smell of durian.",
+      "fix": "Clarify that two compounds with fruity and roasted-onion notes reproduced the overall aroma of Monthong pulp in a laboratory study. Explicitly state that real durian contains many more aroma compounds. Remove the cabbage and rotten-onion claim unless the original paper independently confirms it. Keep the apple-pie and French-onion-soup comparison.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28024392/"
+    },
+    {
+      "part": 4,
+      "issue": "Wallace provides valuable historical context, but the section relies heavily on a British naturalist's perspective. The Dayak preservation technique is arguably the most culturally interesting detail, yet it receives less attention than Wallace's personal tasting experience. The phrase 'worth the voyage' should also be checked against the original wording.",
+      "fix": "Give the Dayak preservation practice more narrative importance. Explain that salted durian was preserved in jars and bamboo containers and served with rice. Present Wallace as an outside observer documenting an existing local food tradition, rather than making him the central authority on durian. Verify the final quotation or paraphrase against the original 1869 account.",
+      "url": "https://www.gutenberg.org/cache/epub/2530/pg2530-images.html"
+    },
+    {
+      "part": 5,
+      "issue": "This is one of the strongest visual sections, especially the nets and stem ties. However, the Thailand harvesting explanation introduces a factual ambiguity: the reviewed source confirms that growers can cut mature fruit before it falls and that harvesting too early affects flavor and quality. It does not establish the specific claim that the fruit finishes ripening on its way to market. The contrast between Thailand's harvesting practice and Penang's preference for naturally fallen fruit also needs more precise attribution.",
+      "fix": "Keep the net and stem-tie visuals. Explain that growers can harvest mature fruit before it falls, but cutting it too early compromises quality. Remove the claim about finishing ripening during transportation unless independently verified. Clearly distinguish the documented practices of individual growers from general practices across Thailand and Penang.",
+      "url": "https://journals.openedition.org/ethnoecologie/pdf/3869"
+    },
+    {
+      "part": 6,
+      "issue": "The sorting scene has excellent documentary potential, but the script presents several specific techniques as established facts: checking sap, spike spacing, weight, shaking, and interpreting hollow sounds. The reviewed source confirms sorting by sound and smell, but the supplied evidence does not independently establish every individual technique. The D11 and Musang King comparison is useful but could better explain why variety selection matters.",
+      "fix": "Keep the sound-and-smell sorting process, which is supported by the research. Manually verify the additional inspection techniques before presenting them as Tim's actual routine. Preserve the distinction between D11's soft, sticky sweetness and Musang King's creamy sweetness with some bitterness. Consider briefly explaining that choosing a variety is part of choosing the eating experience.",
+      "url": "https://journals.openedition.org/ethnoecologie/pdf/3869"
+    },
+    {
+      "part": 7,
+      "issue": "The second-bite experiment is a compelling payoff to Part 1. However, the explanation of the tingling sensation is too confident. The reviewed evidence only establishes that some guests reported a brief tingling sensation. It does not establish that freshness causes it, that it disappears after leaving the fruit open, or that sweetness and bitterness change because of it. Tim's preference for the first bite is also not established by the supplied evidence.",
+      "fix": "Present tingling as an experience reported by some guests, not a universal characteristic of fresh durian. Separate documented observations from speculation about changing flavors. Attribute personal preferences to Tim only if the original research explicitly supports them. Keep the contrast between the first and second tasting as the emotional centerpiece.",
+      "url": "https://journals.openedition.org/ethnoecologie/pdf/3869"
+    },
+    {
+      "part": 8,
+      "issue": "The Singapore ending is memorable and creates a humorous connection between loving durian and dealing with its smell. However, 'Some hotels won't let you bring one inside' risks suggesting a widespread hotel policy. The supplied evidence documents one specific hotel's prohibition, not a general policy across Singapore. The ending also leaves the title's central question only partially answered: why do people love this fruit despite its smell?",
+      "fix": "Keep the MRT prohibition sign, supported by the Singapore Tourism Board guide. Describe the hotel restriction as an example of an individual hotel's policy rather than a general rule. Strengthen the final emotional resolution with one short reflection connecting durian's distinctive taste, cultural importance, and shared eating experience. End with the existing question about the last piece, which is an effective conversational closing.",
+      "url": "https://www.visitsingapore.com/content/dam/desktop/global/about-singapore/traveller-information/tos_SingaporeLBBB-Full.pdf#page=49"
+    }
+  ]
+}

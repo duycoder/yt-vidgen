@@ -1,0 +1,28 @@
+# Part 04: A Taste of Borneo — Visual Assets & Licenses
+# All external assets verified commercial-safe (Public Domain / CC0 / CC BY / CC BY-SA; zero NC/ND).
+
+- 01_farquhar_durian.jpg | Opening: 1819-1823 Malacca botanical watercolor of Durio zibethinus | Unknown author Unknown author  (anonymous Chinese artist). | Public domain | https://commons.wikimedia.org/wiki/File:Doorean;_Durio_stercorae;_D._zibethina_Linn_(William_Farquhar_Collection,_1819%E2%80%931823).jpg
+- 02_wallace_1862.jpg | Alfred Russel Wallace portrait, Singapore 1862 (BHL) | Marchant, James; Wallace, Alfred Russel | Public domain | https://commons.wikimedia.org/wiki/File:Alfred_Russel_Wallace_BHL21397137.jpg
+- 03_wallace_1869.jpg | Alfred Russel Wallace portrait, ca. 1869 (NHM London) | User  de:User:Fährtenleser | Public domain | https://commons.wikimedia.org/wiki/File:Alfred_Russel_Wallace,_ca._1869.jpg
+- 04_wallace_map_1869.jpg | Wallace 1869 Malay Archipelago fold-out map (subtle gallery backdrop) | Alfred Russel Wallace | Public domain | https://commons.wikimedia.org/wiki/File:Map_of_Malay_Archipelago_Wallace_1869.jpg
+- 05_borneo_forest.jpg | Sarawak, Borneo rainforest (Bako National Park) | diego_cue | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tajor_waterfall_-_Natural_pool_-_Bako_National_Park_-_Sarawak_-_Borneo_-_Malaysia_-_panoramio.jpg
+- 06_dayak_village_1861.jpg | 1861 lithograph: Dayak riverside kampong, West Coast of Borneo (Buddingh) | Unknown / Historical Archive | Public domain | https://commons.wikimedia.org/wiki/File:BUDDINGH(3)_p452_-_EENE_DAYAKSCHE_FAMPONG,_Westkust_van_Borneo.jpg
+- 07_dayak_bamboo_1869.jpg | 1869 engraving: Dayak crossing a bamboo bridge in Borneo (The Malay Archipelago) | Drawn on wood by Fitch, based on a sketch by A. R. Wallace. | Public domain | https://commons.wikimedia.org/wiki/File:Malay_Archipelago_Dyak_crossing_a_bamboo_bridge.jpg
+- 08_salt_crystals.jpg | Natural coarse salt crystals macro | James St. John | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Rock_salt_(halitite)_(Billianwala_Salt_Member,_Salt_Range_Formation,_Ediacaran_to_Lower_Cambrian;_Khewra_Salt_Mine,_Salt_Range,_Pakistan)_14.jpg
+- 09_borneo_jar.jpg | Traditional Indonesian/Borneo tempayan earthenware storage jar | Enziee | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Pameran_tempayan.jpg
+- 10_bamboo_stalks.jpg | Tropical bamboo culms | Kamakura | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bamboo_forest.jpg
+- 11_white_rice.jpg | Clean bowl of steamed white rice | Douglas Perkins | CC0 | https://commons.wikimedia.org/wiki/File:Bowl_of_white_rice_02.jpg
+- 12_custard.jpg | Rich golden custard in glass bowl | No machine-readable author provided.  Interiot~commonswiki  assumed (based on copyright claims). | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Custard.jpg
+- 13_almonds.jpg | Almonds (shelled and blanched) | Ivar Leidus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg
+- 14_creme_anglaise.jpg | Pouring rich vanilla custard | David Monniaux | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Creme_anglaise_p1050164.jpg
+- 15_cream_cheese.jpg | Smooth cream cheese / mascarpone in glass bowl | Alex Sirac | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Crema_di_mascarpone_Trattoria_Tony.jpg
+- 16_onion_sauce.jpg | Caramelizing golden onion sauce in skillet | ccbarr | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Starting_To_Get_Sticky.jpg
+- 17_sherry_copita.jpg | Amber amontillado sherry in copita glass | Matt Saunders | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Copita-of-amontillado.jpg
+- 18_durian_branch.jpg | Single spiky durian hanging from stem on branch | goosmurf | BY 2.0 | https://www.flickr.com/photos/19349404@N00/1189315753
+- 19_durian_canopy.jpg | Multiple durians hanging high overhead on tree branches | Zaqqy J. | BY 2.0 | https://www.flickr.com/photos/33488462@N04/3670599553
+
+- ../part-02/asset15.jpg | Ripe whole durian outdoors (reused from Part 2) | Project asset (Flow still from Part 2) | Project asset | 
+- ../part-02/asset25.jpg | Lifting ripe golden durian flesh (reused from Part 2) | Project asset (Flow still from Part 2) | Project asset | 
+- ../part-02/asset16.jpg | Fresh opened golden durian pods (reused from Part 2) | Project asset (Flow still from Part 2) | Project asset | 
+- map_borneo.py | Animated Southeast Asia & Malacca-to-Borneo route map | Original project graphic | Original graphic | 
+- book_1869.py | Typeset 1869 book plates quoting Wallace's The Malay Archipelago (1869, public domain text) | Alfred Russel Wallace (1869 text, Public Domain); original layout | Public Domain text / Original graphic | https://www.gutenberg.org/cache/epub/2530/pg2530-images.html

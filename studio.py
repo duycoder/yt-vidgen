@@ -1,5 +1,7 @@
 """Step ⓪ of the pipeline: topic ideas -> voice-over script -> voices (Kokoro TTS, local & free)."""
 import json
+import hashlib
+import statistics
 import math
 import re
 import subprocess
@@ -113,7 +115,12 @@ Use web search to research "{fruit}" for this angle: history, legends, surprisin
 (health trends, news, social media, supermarkets), and what the competitors above already cover.
 Then answer in JSON:
 - "fruit": the fruit's common English name
-- "hook": one surprising sentence that makes people want to watch (English)
+- "hook": the strongest opening grounded in the evidence below, in English
+- "facts": 5-10 historical claims in chronological order. Include local knowledge before foreign accounts,
+  documented turning points and modern relevance. Each entry has "claim" (one precise English statement
+  with date, place and caveats as applicable) and "url" (direct supporting page you inspected).
+  Prefer primary records and scholarship. Never invent links. If browsing is unavailable return an empty array.
+  Separate tradition from documented history. Avoid claiming foreigners discovered a locally known crop.
 - "why_now": why it gets attention now (Vietnamese)
 - "covered": what the competitors already cover and how (Vietnamese, 1-2 sentences)
 - "angle": the unique story angle WE should take that competitors miss (Vietnamese, 1-2 sentences)
@@ -122,7 +129,7 @@ Then answer in JSON:
 RULE: each title + " " + hashtags must be at most 100 characters in total.
 Return ONLY one code block with a JSON array of one object, no other text:
 ```json
-[{{"fruit": "...", "hook": "...", "why_now": "...", "covered": "...", "angle": "...", "titles": ["...", "...", "..."], "hashtags": "#a #b"}}]
+[{{"fruit": "...", "hook": "...", "why_now": "...", "covered": "...", "angle": "...", "titles": ["...", "...", "..."], "hashtags": "#a #b", "facts": [{{"claim":"...", "url":"..."}}]}}]
 ```"""
 
 
@@ -134,20 +141,6 @@ def fit_title(title, hashtags, limit=100):
     if len(title) > limit:
         title = title[:limit].rsplit(" ", 1)[0]
     return title, " ".join(hs)
-
-
-HOOK_STYLES = [
-    "start in the middle of a real historical event with a date and a real place (a ship, a royal court, an expedition)",
-    "start with one hard-to-believe true number or fact about this fruit, said plainly, then react to it",
-    "start with a mistake: someone eats, cuts or cooks this fruit the wrong way and pays for it",
-    "start with a common belief about this fruit that turns out to be wrong",
-    "start at the tree or the farm: the moment of growing or harvest, told from the plant's side",
-    "start with a direct question to the viewer about this fruit that most people get wrong",
-    "start with a real, named person from history whose life was changed by this fruit",
-    "start with a strange law, ban, price or record connected to this fruit",
-    "start in a home kitchen with a family recipe or a grandmother's habit, then twist it",
-    "start with the science: what happens inside the fruit (or your mouth) in one second, as a tiny scene",
-]
 
 
 def used_openings(projects_dir: Path, skip: str = "", limit: int = 8):
@@ -174,37 +167,32 @@ SCRIPT_PROMPT = """Write the voice-over script for a YouTube fruit documentary: 
 AUDIENCE: curious adults aged 25-34, mostly in the USA, also Southeast Asia. Many are not native English speakers, \
 so use everyday words. The goal is to EDUCATE: they should finish knowing something true and useful about this fruit.
 
-LENGTH: about {minutes} minutes in total, exactly {parts} parts, each part 110-140 words (about 50 seconds of speech).
-TELL A STORY, NOT A LIST OF FACTS:
-- Part 1 = the hook, NOT a summary. THIS episode's opening style: {hook_style}. \
-Raise ONE central question or mystery that the whole video answers, specific to THIS fruit.
-- The opening must feel fresh: do NOT start with "Imagine", "Picture this" or "You're standing", and do NOT open \
-in a market, shop or supermarket. Other episodes of this channel already open like this, so do not copy their \
-setting, sentence shape or first words:
+LENGTH: {minutes} minutes. Aim for {budget} spoken words TOTAL over {parts} numbered parts.
+Vary chapter lengths by story importance. Allow for pauses. Keep the opening short.
+Before drafting, privately compare three evidence-backed openings for curiosity, specificity, visual potential,
+freshness and fit to the title. Select the best. Show a concrete moment in the first two sentences and make
+the promise clear within about 50 words. Avoid repeating the setting or phrasing of these previous openings:
 {used_openings}
-- Every part after that is a SCENE: a specific person, place and moment (a trader in a sixteenth-century port, \
-a farmer at dawn, a scientist at a microscope) with something at stake, not a general overview. Show, then explain.
-- End each part (except the last) with a small open loop that pulls into the next ("But the ship never arrived.", \
-"And that's where things get strange."), and bring the central question back in the middle of the video.
-- VIDEO ANGLE: {angle}. Across the parts cover {coverage}, in whatever order makes the best story. \
-The last part answers the central question.
-- At least one part must be PRACTICAL: what it tastes like, how to pick, eat or store it, where people can buy it.
+
+Plan one central question, the turning points and an earned answer. Write the narration only.
+Each part should add a discovery or change our understanding. Allow natural transitions and quiet moments.
+Do not force a cliffhanger, reaction, question or practical lesson into each chapter.
+ANGLE: {angle}. Consider {coverage} only where it advances this episode.
+For history, show what changed, who was affected and why. Establish local knowledge before outsiders' accounts.
+Distinguish earliest surviving records from origins. Use specific human stories only when documented.
+Show why the history matters to someone eating this fruit now. Honor the promise of the title.
 
 THE NARRATOR (the same in every episode): a curious FOOD DETECTIVE who solves the puzzle WITH the viewer, \
 not someone reading a finished encyclopedia. Calm, warm, a little dry wit: deliver strange facts in a matter-of-fact \
 tone and let the absurdity speak for itself. In sensory moments (taste, smell, a kitchen, an orchard) the detective \
 slows down like a field explorer describing what's in front of them.
-- Think out loud: "So why...?", "Here's the catch.", "Turns out...", "That didn't last.", "Which raises a question."
-- Use dashes for pivots: "People thought it was poisonous — until one sailor tried it."
+- Let humor come from specific details. Avoid stock transitions and repetitive verbal tics.
 - Never hype ("insane", "mind-blowing"), never shout.
 
 SOUND LIKE A PERSON TALKING TO A FRIEND, NOT AN ENCYCLOPEDIA (viewers call encyclopedia narration "AI slop"):
 - Short sentences, mostly under 18 words. Mix very short ones in ("It thrived.").
 - Use contractions (it's, didn't, you'd, that's) and talk to the viewer as "you".
-- Ask the viewer at least one question in every part ("Would you eat that?", "So where did it come from?").
-- React at least once per part, with a little warmth or humour ("Honestly? It looks dangerous.", "You can. Just maybe not twice.").
-- Make the question specific to the story and answer it soon after. Let a short reaction or reveal land on its own, \
-and place the key word near its end ("It was the seed."). Use longer, flowing sentences around those short beats.
+- When a question earns its place, give it a satisfying answer. Vary sentence length for reveals.
 - Mark two to four key phrases per part using **bold**, such as "It travelled **thousands of kilometres**." \
 Each marked sentence will be read at a slightly slower pace. Put the surprising word where the sentence \
 naturally stresses it, often near the end, and keep the punctuation outside the bold text.
@@ -221,20 +209,22 @@ PAUSES: Use [pause 0.3s] for an occasional breath, [pause 0.5s] when a reveal ne
 when the picture should change. Use 3 to 7 picture changes per part at natural shifts in the story. Let punctuation \
 carry the other pauses, especially when a question leads straight into its answer.
 
-ENDING (last part): come back to the opening moment of part 1 (same image, now with new meaning), give the viewer one small thing to do next time they meet this fruit, end on a short punchy line, then {next_line} Stop there: do NOT end with "Thanks for watching" (the end screen takes over). Avoid vague morals ("perhaps the best ... is ...").
+ENDING: Resolve the central question. Leave a memorable image or specific observation. {next_line}
+Avoid generic morals, thanks or requests to subscribe.
 
 OUTPUT: ONLY one markdown code block, nothing before or after it, in exactly this format:
 ```markdown
 # {topic}: voice-over
 
-## Part 01. <Part title> (0:00–0:50) · ~120 words
+## Part 01. <Part title>
 
 <text with [pause ...] markers>
 
-## Part 02. <Part title> (0:50–1:45) · ~120 words
+## Part 02. <Part title>
 
 <text>
 ```"""
+
 
 REQUEST_BLOCK = """
 
@@ -410,7 +400,7 @@ Return ONLY one code block with a JSON array, no other text:
 
 
 STORYBOARD_PROMPT = """You are the picture editor for a YouTube history documentary: "{title}" (topic: {topic}).
-Every picture is drawn by an AI image generator (photorealistic film stills). Plan the pictures for Part {part}:
+Use real photos, period documents and maps where possible. Plan the pictures for Part {part}:
 "{part_title}". The narration of each scene is read while its pictures are on screen.
 
 (Before this part: "{prev}" / After it: "{next}")
@@ -430,7 +420,8 @@ more) and at most about 9 seconds. Glue a very short sentence ("Think about what
 to it. Copy the narration words EXACTLY and in order, covering the whole scene with no gaps; never move words between
 scenes.
 
-STEP 3 - PROMPTS. For each segment write an English prompt for the image generator that shows exactly that idea:
+STEP 3 - PROMPTS. Give two short English image search queries ("queries") per segment, action first, subject next.
+Write an English prompt for each shot to show exactly that idea:
 - whenever a cast member appears, include their FULL fixed description word for word; when only hands are shown,
   write "the hands and <clothing colour> sleeves of <their description>";
 - whenever a set appears, include its FULL fixed description word for word, so the background stays the same;
@@ -443,39 +434,8 @@ a key term, a key date); optional "sub": second line, max 6 words. Leave both em
 
 Return ONLY one code block with a JSON array, one entry per scene, no other text:
 ```json
-[{{"id": "p01_s01", "segments": [{{"text": "...", "prompt": "...", "label": "", "sub": ""}}]}}]
+[{{"id": "p01_s01", "segments": [{{"text": "...", "prompt": "...", "queries": ["...", "..."], "label": "", "sub": ""}}]}}]
 ```"""
-
-
-def segment_times(rows, scene, voice_path, min_len=2.5):
-    """Fractions (0..1 of the scene) where each segment starts: by word count, snapped to a real pause in the voice.
-    Segments shorter than min_len seconds are merged into the previous one."""
-    start, end = scene["start"], scene["end"]
-    dur = max(end - start, 0.1)
-    counts = [max(1, len((r.get("text") or "").split())) for r in rows]
-    total = sum(counts)
-    sil = vidgen.silences(voice_path) if voice_path and Path(voice_path).exists() else []
-    mids = [(a + b) / 2 for a, b in sil if start + 1.5 < (a + b) / 2 < end - 1.5]
-    fr, acc = [0.0], 0
-    for c in counts[:-1]:
-        acc += c
-        t = start + dur * acc / total
-        near = min(mids, key=lambda m: abs(m - t), default=None)
-        if near is not None and abs(near - t) < 1.5:
-            t = near
-        fr.append((t - start) / dur)
-    keep_rows, keep_fr = [rows[0]], [0.0]
-    for r, f in zip(rows[1:], fr[1:]):
-        if (f - keep_fr[-1]) * dur < min_len:  # too short: glue its words onto the previous segment
-            keep_rows[-1] = {**keep_rows[-1], "text": f'{keep_rows[-1].get("text", "")} {r.get("text", "")}'.strip()}
-            continue
-        keep_rows.append(r)
-        keep_fr.append(f)
-    if len(keep_fr) > 1 and (1 - keep_fr[-1]) * dur < min_len:
-        last = keep_rows.pop()
-        keep_fr.pop()
-        keep_rows[-1] = {**keep_rows[-1], "text": f'{keep_rows[-1].get("text", "")} {last.get("text", "")}'.strip()}
-    return keep_rows, [round(f, 4) for f in keep_fr]
 
 
 def real_candidates(row, keys, free, sources, per=4, want=8):
@@ -558,9 +518,7 @@ Problems found:
 HOW TO FIX (sound like a person talking to a friend):
 - Short sentences, mostly under 18 words; break up any sentence over 25 words.
 - Use contractions (it's, don't, you'd, that's, isn't) and talk to the viewer as "you".
-- Include at least one question to the viewer in every part (in the last part, e.g. "Would you try one?").
-- Ask about something specific the viewer just heard and follow it with the payoff where the story allows. \
-Let a short reaction or reveal land on its own, with the key word near the end. Let surrounding sentences flow.
+- Use questions only where natural. Keep the narrator's timing and dry humor.
 - Mark two to four short phrases per part using **bold** to have their sentences read slightly slower. \
 Choose the words that carry the surprise, contrast or emotion and place punctuation outside the bold text.
 - Replace essay words (possesses, remarkable, renowned, boasts, myriad, testament, delve, moreover, furthermore, thus) \
@@ -570,7 +528,7 @@ with everyday words.
 new picture in the video.
 
 KEEP: every fact, name, number and the order of ideas; about the same length (within 10%); numbers written as words; \
-the last part's ending (closing question); never add "Thanks for watching" or a mention of another video. Do not add new facts. Do not touch other parts.
+the ending's intent; never add "Thanks for watching" or a mention of another video. Do not add new facts. Do not touch other parts.
 
 Parts to rewrite:
 {parts}
@@ -639,9 +597,7 @@ def script_lint(md_path):
             out.append(f"{tag}: chưa đánh dấu từ cần nhấn bằng **chữ đậm**")
         if long:
             out.append(f"{tag}: {len(long)} câu quá dài (>25 từ), vd: \"{' '.join(long[0].split()[:10])}…\"")
-        if "?" not in text:
-            out.append(f"{tag}: không có câu hỏi nào cho người xem")
-        if len(CONTRACTION.findall(text)) < 2:
+        if len(text.split()) >= 90 and not CONTRACTION.search(text):
             out.append(f"{tag}: gần như không dùng it's / don't / you'd… → nghe như văn viết")
         low = " " + text.lower()
         bad = [w.strip() for w in ESSAY_WORDS if w in low]
@@ -899,20 +855,79 @@ def write_m4a(wav, sr, dest: Path, loudness=-16, *, constant_level=False):
         raise RuntimeError(r.stderr[-500:])
 
 
-def make_voices(proj: Path, cfg, parts=None, log=print):
-    """Read the script and write voices/part N.m4a for each part. Existing voices are moved to voices/_old/."""
+def voice_key(part, cfg):
+    data = [VOICE_SAMPLE_VERSION, chunks_of(part, keep_emphasis=True),
+            {k: cfg[k] for k in VOICE_DEFAULTS},
+            [vidgen.file_stamp(MODELS / f) for f in KOKORO_FILES]]
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+def cached_voice(proj, part, cfg):
+    num = part["num"]
+    dest = proj / "voices" / f"part {num}.m4a"
+    try:
+        info = json.loads((proj / "output" / "voice_cache" / f"{num}.json").read_text(encoding="utf-8"))
+        if (dest.exists() and vidgen.find_voice(dest.parent, num) == dest
+                and info["file"] == vidgen.file_stamp(dest) and info["key"] == voice_key(part, cfg)
+                and float(info["seconds"]) > 0):
+            return float(info["seconds"])
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    return None
+
+
+def _planned_durations(proj):
+    """Use measured active takes, including Clipchamp, only while the plan is current."""
+    try:
+        plan = json.loads((proj / "output/plan.json").read_text(encoding="utf-8"))
+        script = next((proj / "texts").glob("*.md"))
+        if plan.get("script_key") != vidgen.script_key(script):
+            return {}
+        return {pt["num"]: float(pt["duration"]) for pt in plan["parts"]
+                if pt.get("voice_stamp") and pt["voice_stamp"] == vidgen.file_stamp(proj / "voices" / pt["voice"])}
+    except (OSError, ValueError, KeyError, TypeError, StopIteration):
+        return {}
+
+
+def estimate(proj, parts):
+    cfg = voice_cfg(proj)
+    active = _planned_durations(proj)
+    stats = []
+    rates = []
+    padding = cfg["pad_start"] + cfg["pad_end"]
+    for pt in parts:
+        words = sum(k == "w" and bool(re.search(r"\w", v)) for k, v in pt["tokens"])
+        pauses = sum(v for k, v in pt["tokens"] if k == "p") * cfg["pause_scale"] + padding
+        measured = active.get(pt["num"]) or cached_voice(proj, pt, cfg)
+        if measured and measured > pauses and words >= 30:
+            rates.append(60 * words / (measured - pauses))
+        stats.append((words, pauses, measured))
+    wpm = statistics.median(rates) if rates else 143 * cfg["speed"]
+    seconds = sum(m or (60 * n / wpm + gaps) for n, gaps, m in stats)
+    return dict(words=sum(n for n, _, _ in stats), seconds=round(seconds), minutes=round(seconds / 60, 1),
+                measured=sum(bool(m) for _, _, m in stats), wpm=round(wpm), parts=len(stats))
+
+
+def make_voices(proj: Path, cfg, parts=None, log=print, force=False):
+    """Reuse only matching Kokoro outputs. Archive previous takes when replacing them."""
     md = next((proj / "texts").glob("*.md"), None)
     if not md:
         raise RuntimeError("chưa có kịch bản")
     script = vidgen.parse_script(md)
     vdir = proj / "voices"
     vdir.mkdir(exist_ok=True)
-    kokoro(log)
     story = cfg.get("delivery", VOICE_DEFAULTS["delivery"]) == "story"
+    cache = proj / "output" / "voice_cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    changed = []
     for part in script:
         if parts and part["num"] not in parts:
             continue
+        if not force and cached_voice(proj, part, cfg):
+            log(f"  part {part['num']:02d}: giữ giọng không đổi (done in 0s)")
+            continue
         t = time.time()
+        kokoro(log)
         wav, sr = synth(chunks_of(part, keep_emphasis=True), cfg)
         dest = vdir / f"part {part['num']}.m4a"
         with tempfile.TemporaryDirectory(dir=vdir) as work:
@@ -923,7 +938,11 @@ def make_voices(proj: Path, cfg, parts=None, log=print):
                     (vdir / "_old").mkdir(exist_ok=True)
                     old.replace(vdir / "_old" / f"{time.time_ns()}_{old.name}")
             ready.replace(dest)
+        changed.append(part["num"])
+        info = dict(key=voice_key(part, cfg), file=vidgen.file_stamp(dest), seconds=len(wav) / sr)
+        (cache / f"{part['num']}.json").write_text(json.dumps(info), encoding="utf-8")
         log(f"  part {part['num']}: {len(wav) / sr:.0f}s giọng ({time.time() - t:.0f}s) (done in)")
+    return changed
 
 
 def sample(cfg, text, dest: Path):

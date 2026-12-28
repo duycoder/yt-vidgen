@@ -1,0 +1,102 @@
+[
+  {
+    "part": "1",
+    "title": "The Cupboard",
+    "start_sec": 0.0,
+    "yt_ts": "0:00",
+    "chapter_dur": 34.867,
+    "bridge_after_sec": 0.6,
+    "bridge_kind": "dissolve",
+    "boundary_mid": 35.167
+  },
+  {
+    "part": "2",
+    "title": "The First Bite",
+    "start_sec": 35.467,
+    "yt_ts": "0:35",
+    "chapter_dur": 46.167,
+    "bridge_after_sec": 0.6,
+    "bridge_kind": "pan_dissolve",
+    "boundary_mid": 81.933
+  },
+  {
+    "part": "3",
+    "title": "Two Smells",
+    "start_sec": 82.233,
+    "yt_ts": "1:22",
+    "chapter_dur": 58.833,
+    "bridge_after_sec": 0.867,
+    "bridge_kind": "curtain_p3_p3b",
+    "boundary_mid": 141.5
+  },
+  {
+    "part": "3b",
+    "title": "Why Your Brain Flips",
+    "start_sec": 141.933,
+    "yt_ts": "2:22",
+    "chapter_dur": 38.1,
+    "bridge_after_sec": 0.9,
+    "bridge_kind": "dissolve",
+    "boundary_mid": 180.483
+  },
+  {
+    "part": "4",
+    "title": "A Taste of Borneo",
+    "start_sec": 180.933,
+    "yt_ts": "3:01",
+    "chapter_dur": 76.433,
+    "bridge_after_sec": 0.867,
+    "bridge_kind": "dissolve",
+    "boundary_mid": 257.8
+  },
+  {
+    "part": "5",
+    "title": "The Catch",
+    "start_sec": 258.233,
+    "yt_ts": "4:18",
+    "chapter_dur": 68.833,
+    "bridge_after_sec": 0.667,
+    "bridge_kind": "dissolve",
+    "boundary_mid": 327.4
+  },
+  {
+    "part": "6",
+    "title": "Which One First?",
+    "start_sec": 327.733,
+    "yt_ts": "5:28",
+    "chapter_dur": 74.433,
+    "bridge_after_sec": 0.867,
+    "bridge_kind": "dissolve",
+    "boundary_mid": 402.6
+  },
+  {
+    "part": "7",
+    "title": "The Second Bite",
+    "start_sec": 403.033,
+    "yt_ts": "6:43",
+    "chapter_dur": 46.067,
+    "bridge_after_sec": 0.8,
+    "bridge_kind": "dissolve",
+    "boundary_mid": 449.5
+  },
+  {
+    "part": "7b",
+    "title": null,
+    "start_sec": 449.9,
+    "yt_ts": "7:30",
+    "chapter_dur": 12.267,
+    "bridge_after_sec": 0.867,
+    "bridge_kind": "dissolve",
+    "boundary_mid": 462.6
+  },
+  {
+    "part": "8",
+    "title": "The Last Piece",
+    "start_sec": 463.033,
+    "yt_ts": "7:43",
+    "chapter_dur": 41.833,
+    "bridge_after_sec": 0.0,
+    "bridge_kind": "none",
+    "boundary_mid": 504.867
+  }
+]
