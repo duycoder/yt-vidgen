@@ -1,0 +1,230 @@
+[2026-12-30T04:53:08.722Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T04:53:08.951Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T04:53:09.066Z] INFO  Navigating to Google Flow {"url":"https://flow.google.com/"}
+[2026-12-30T04:54:08.646Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T04:54:08.747Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T04:54:08.748Z] INFO  Already in the Flow app — not navigating {"url":"https://flow.google.com/"}
+[2026-12-30T04:54:08.753Z] INFO  Job created {"jobId":"44966720","type":"image_generation"}
+[2026-12-30T04:54:08.755Z] INFO  Creating new project... 
+[2026-12-30T04:54:15.145Z] INFO  New project created {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/new"}
+[2026-12-30T04:54:15.351Z] INFO  Screenshot saved {"name":"new-project","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-54-15-232Z_new-project.png"}
+[2026-12-30T04:54:15.351Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T04:54:15.355Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T04:54:16.899Z] INFO  Uploading image {"name":"codex-clipboard-4de40eab-87a2-491d-8873-c0331cbbb5e5_481aee58.png"}
+[2026-12-30T04:54:26.119Z] INFO  Image attached {"name":"codex-clipboard-4de40eab-87a2-491d-8873-c0331cbbb5e5_481aee58.png"}
+[2026-12-30T04:54:26.665Z] INFO  Found prompt input on page 
+[2026-12-30T04:54:27.982Z] INFO  Prompt filled {"promptLength":488}
+[2026-12-30T04:54:27.982Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T04:54:28.102Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-54-27-983Z_pre-generate-verification.png"}
+[2026-12-30T04:54:28.115Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T04:54:28.250Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T04:54:33.478Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T04:54:33.479Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T04:54:59.651Z] INFO  Generated images detected in DOM {"count":1}
+[2026-12-30T04:54:59.651Z] INFO  Downloading generated images {"count":1}
+[2026-12-30T04:54:59.675Z] WARN  Failed to download image {"uuid":"37afc3f5-d25f-49ec-b945-c13d1f1ba3be","error":"apiRequestContext.get: getaddrinfo ENOTFOUND flow.google.com\nCall log:\n\u001b[2m  - → GET https://flow.google.com/asb/AEOJRHdDpYu46M1BxqoM2Sx_KY69YQ4vQe6_Ixz5Jz_ECkDr8b3hQ6pwqp9MDlnyyM9lZmBHqrLohEV_CUbkke-Hkl-Ofs-YVukGzQrImrpTrWMB8BJrzn04Fg2xsc23FLwfpmde79PQu--ABUYnklcTN8WLPOm5I7xIJ2qNbRgseg=s1600-rw\u001b[22m\n\u001b[2m    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - cookie: _ga=GA1.1.857386298.1794366996; HSID=A8xTZXhkubY4rjug1; SSID=AbBVGezqCg681qIsw; APISID=6VvBtwP8rItySrYx/AkdpA6KWiF1yKy5yO; SAPISID=aOlgWvNgs3g0ZPjw/ACN4QD5YoX177LoyP; __Secure-1PAPISID=aOlgWvNgs3g0ZPjw/ACN4QD5YoX177LoyP; __Secure-3PAPISID=aOlgWvNgs3g0ZPjw/ACN4QD5YoX177LoyP; SEARCH_SAMESITE=CgQIqaIB; AEC=Aaa9EJoz62jylrs4Vb3hhLHEcj4Q40fja7ltUTiwMtcogzH0pLZlK2-k3jA; SID=g.a000FwlSCeCM1YOJhOJ7zFFEKn6aa8jwGEkZLVcYSSqKlZDEdTkxLcHBFOvfMwGr4v-QEsfvTwACgYKAVMSARUSFQHGX2MiQq-eNQ-oG67APVBeooV0rBoVAUF8yKrhOx2GP-zoNvU5a00eZwm80076; __Secure-1PSID=g.a000FwlSCeCM1YOJhOJ7zFFEKn6aa8jwGEkZLVcYSSqKlZDEdTkxq7dsg46pA9U9vr5587yBMgACgYKAbUSARUSFQHGX2MijiP5sNkLWbRmkM1ZeUaLBRoVAUF8yKoOc6HN_smrRNbNh8Y5Snsu0076; __Secure-3PSID=g.a000FwlSCeCM1YOJhOJ7zFFEKn6aa8jwGEkZLVcYSSqKlZDEdTkxCpxqncT-Vkh7FRNt7gJmWwACgYKAdkSARUSFQHGX2Milvv2nI_ppH8aKsdUUIQ5sxoVAUF8yKr6nPGiQvtu8sTklWqAqO060076; OSID=g.a000GAlSCT8TjKlj_df5z293q8-66AI0eiNX7-D7rhekyd0KVTTDm4mr1z4AAQRpFiQe8SkAJgACgYKATUSARUSFQHGX2MiuDZtjHG6qZ9KYtY0r8_DERoVAUF8yKq4Fk2YPQ2eiPxJYax7znIj0076; __Secure-OSID=g.a000GAlSCT8TjKlj_df5z293q8-66AI0eiNX7-D7rhekyd0KVTTD8h4fTOnrQ1I9otTEHficwwACgYKAeESARUSFQHGX2MinI1EDoUjLKrmf9TLlP2oKBoVAUF8yKrxxCK6vGhYLvAlx_cbibGQ0076; NID=CpkDCAESywIBktb8T1knQMrRXvGXtmLvlt_IZNRZdA7x1ua50398pNh_Qt4DSuKPm4NgjjTkdHoJLLFp-iwfJhfu7LGME0g8Nx9gMAKN7TuYXQUxGojFJxXyrdam7mH0irfA3GXpxpAaxSK9bV2akYxZQ9ZEC6TV00xQapplFCXE5stAy8B_TFlHYOCrrbAPHwg0HH4dIXDYUMRgx05t5aTQ6udMDGidyztkwVsgTlaV1DSpQITORRcyzZWeXn5ziW-a0gF5EuJ5SgzloNeN8BMOwEqmNfLDQEdEy2-UuGoyzoGLhhneizCdq_eirQsZ6MllspeoTHsuZmsg6SGGetHIPJRBrimfG5w92RCPNYiYbsvHsfvUQmntmG-C1TwZ5N5x5Bp0P6qcyakWQWJjp52K3iipQfyj0yTs7CUbBTnaPurLqXPfuguET9u0_DkC0EN5KAEyRQFG1o4fcsWN1vgRF-srRQkuBQtHKk56dEDlyQSmSXWGmkQ-zKXA5qWujYBmWXe8G8AegbMiEYgUawTWFbLD6kCD4A7nDg; __Secure-1PSIDTS=sidts-CjEBHe78gRmWXHt2ZK6GHXRzjomd5QM1r-Y4lwRWdrGlu_zEaDiN8Ihvdq6YEnbiuB7pEAA; __Secure-3PSIDTS=sidts-CjEBHe78gRmWXHt2ZK6GHXRzjomd5QM1r-Y4lwRWdrGlu_zEaDiN8Ihvdq6YEnbiuB7pEAA; _ga_X2GNH8R5NS=GS2.1.s1798606390$o11$g1$t1798606468$j44$l0$h38861075; SIDCC=APD_SKFDTe-FeJw7IC6x234hjP_mCvrbM86wnm_Ysvt8SGil3wLLPR4bTuiZUZrFGdA37OlRE3M; __Secure-1PSIDCC=APD_SKEjok3-7f3-E-88gE2zGdESaFysH1Sxu6v6er9ik6ROCbXA75vZQPkNOgK1L-JkfVdieWQ; __Secure-3PSIDCC=APD_SKG-O3JwO77QE-T2OXSLUzFV1N7__2hkRbH_GducjOWtgxJ5h908_zfDjDq03w6AjgzF3x4\u001b[22m\n"}
+[2026-12-30T04:54:59.834Z] INFO  Screenshot saved {"name":"download-failed","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-54-59-676Z_download-failed.png"}
+[2026-12-30T04:54:59.835Z] ERROR Job failed {"jobId":"44966720","type":"image_generation","error":"Failed to download any generated images via the authenticated session"}
+[2026-12-30T04:55:00.013Z] INFO  Screenshot saved {"name":"generate-image-error","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-54-59-835Z_generate-image-error.png"}
+[2026-12-30T04:56:08.062Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T04:56:08.150Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T04:56:08.158Z] INFO  Job created {"jobId":"24a81418","type":"image_generation"}
+[2026-12-30T04:56:08.158Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T04:56:08.158Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T04:56:08.187Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T04:56:09.638Z] INFO  Uploading image {"name":"style_anchor_13b7487a.jpg"}
+[2026-12-30T04:56:17.683Z] INFO  Image attached {"name":"style_anchor_13b7487a.jpg"}
+[2026-12-30T04:56:18.009Z] INFO  Found prompt input on page 
+[2026-12-30T04:56:19.296Z] INFO  Prompt filled {"promptLength":662}
+[2026-12-30T04:56:19.296Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T04:56:19.490Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-56-19-297Z_pre-generate-verification.png"}
+[2026-12-30T04:56:19.660Z] INFO  Screenshot saved {"name":"reference-ids-missing","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-56-19-504Z_reference-ids-missing.png"}
+[2026-12-30T04:56:19.660Z] ERROR Job failed {"jobId":"24a81418","type":"image_generation","error":"Could not read the ids of all reference images (2/1). Generation aborted before clicking Generate — no credits used."}
+[2026-12-30T04:56:19.826Z] INFO  Screenshot saved {"name":"generate-image-error","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-56-19-660Z_generate-image-error.png"}
+[2026-12-30T04:57:09.677Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T04:57:09.949Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T04:57:09.957Z] INFO  Job created {"jobId":"4375d675","type":"image_generation"}
+[2026-12-30T04:57:09.957Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T04:57:09.957Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T04:57:10.007Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T04:57:10.832Z] INFO  Found prompt input on page 
+[2026-12-30T04:57:12.191Z] INFO  Prompt filled {"promptLength":769}
+[2026-12-30T04:57:12.192Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T04:57:12.551Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-57-12-193Z_pre-generate-verification.png"}
+[2026-12-30T04:57:12.952Z] INFO  Screenshot saved {"name":"reference-ids-missing","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-57-12-591Z_reference-ids-missing.png"}
+[2026-12-30T04:57:12.953Z] ERROR Job failed {"jobId":"4375d675","type":"image_generation","error":"Could not read the ids of all reference images (1/0). Generation aborted before clicking Generate — no credits used."}
+[2026-12-30T04:57:13.250Z] INFO  Screenshot saved {"name":"generate-image-error","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-57-12-953Z_generate-image-error.png"}
+[2026-12-30T04:57:45.303Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T04:57:45.533Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T04:57:45.545Z] INFO  Job created {"jobId":"9367e5ef","type":"image_generation"}
+[2026-12-30T04:57:45.546Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T04:57:45.546Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T04:57:45.600Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T04:57:45.936Z] INFO  Found prompt input on page 
+[2026-12-30T04:57:47.266Z] INFO  Prompt filled {"promptLength":769}
+[2026-12-30T04:57:47.266Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T04:57:47.513Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-57-47-267Z_pre-generate-verification.png"}
+[2026-12-30T04:57:47.765Z] INFO  Screenshot saved {"name":"reference-ids-missing","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-57-47-543Z_reference-ids-missing.png"}
+[2026-12-30T04:57:47.765Z] ERROR Job failed {"jobId":"9367e5ef","type":"image_generation","error":"Could not read the ids of all reference images (1/0). Generation aborted before clicking Generate — no credits used."}
+[2026-12-30T04:57:47.977Z] INFO  Screenshot saved {"name":"generate-image-error","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-57-47-766Z_generate-image-error.png"}
+[2026-12-30T04:58:02.552Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T04:58:02.748Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T04:58:02.780Z] INFO  Job created {"jobId":"52a1d7fd","type":"image_generation"}
+[2026-12-30T04:58:02.781Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T04:58:02.782Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T04:58:02.851Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T04:58:02.871Z] INFO  Found prompt input on page 
+[2026-12-30T04:58:04.187Z] INFO  Prompt filled {"promptLength":769}
+[2026-12-30T04:58:04.188Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T04:58:04.391Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-58-04-188Z_pre-generate-verification.png"}
+[2026-12-30T04:58:04.401Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T04:58:04.531Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T04:58:09.709Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T04:58:09.709Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T04:58:40.152Z] INFO  Still waiting for images... {"elapsed":30443,"found":0}
+[2026-12-30T04:58:40.558Z] INFO  Screenshot saved {"name":"gen-wait-30s","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-58-40-153Z_gen-wait-30s.png"}
+[2026-12-30T04:59:10.867Z] INFO  Still waiting for images... {"elapsed":61158,"found":0}
+[2026-12-30T04:59:11.181Z] INFO  Screenshot saved {"name":"gen-wait-61s","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-59-10-870Z_gen-wait-61s.png"}
+[2026-12-30T04:59:41.466Z] INFO  Still waiting for images... {"elapsed":91757,"found":0}
+[2026-12-30T04:59:41.681Z] INFO  Screenshot saved {"name":"gen-wait-92s","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-59-41-467Z_gen-wait-92s.png"}
+[2026-12-30T04:59:55.988Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T04:59:56.143Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T04:59:56.151Z] INFO  Job created {"jobId":"75e67399","type":"image_generation"}
+[2026-12-30T04:59:56.152Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T04:59:56.152Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T04:59:56.202Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T04:59:56.214Z] INFO  Found prompt input on page 
+[2026-12-30T04:59:57.529Z] INFO  Prompt filled {"promptLength":745}
+[2026-12-30T04:59:57.529Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T04:59:57.753Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T04-59-57-530Z_pre-generate-verification.png"}
+[2026-12-30T04:59:57.772Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T04:59:57.892Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T05:00:03.019Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T05:00:03.019Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T05:00:10.458Z] INFO  Screenshot saved {"name":"no-images-detected","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-00-10-113Z_no-images-detected.png"}
+[2026-12-30T05:00:10.458Z] ERROR Job failed {"jobId":"52a1d7fd","type":"image_generation","error":"Generation completed but no images were detected in the DOM. Check the Flow project content library."}
+[2026-12-30T05:00:10.692Z] INFO  Screenshot saved {"name":"generate-image-error","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-00-10-459Z_generate-image-error.png"}
+[2026-12-30T05:00:29.425Z] INFO  Generated images detected in DOM {"count":1}
+[2026-12-30T05:00:29.425Z] INFO  Downloading generated images {"count":1}
+[2026-12-30T05:00:29.570Z] INFO  Image downloaded {"uuid":"c83f960a-84a6-47b6-89ff-43c3fb76a12e","size":938305,"path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_r0kgplo2\\flow_c83f960a_75e67399.jpg"}
+[2026-12-30T05:01:17.839Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T05:01:18.188Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T05:01:18.196Z] INFO  Job created {"jobId":"2b1e0fd9","type":"image_generation"}
+[2026-12-30T05:01:18.197Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T05:01:18.197Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T05:01:18.246Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T05:01:18.260Z] INFO  Found prompt input on page 
+[2026-12-30T05:01:19.908Z] INFO  Prompt filled {"promptLength":705}
+[2026-12-30T05:01:19.909Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T05:01:20.246Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-01-19-909Z_pre-generate-verification.png"}
+[2026-12-30T05:01:20.295Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T05:01:20.524Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T05:01:25.832Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T05:01:25.832Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T05:01:52.110Z] INFO  Generated images detected in DOM {"count":1}
+[2026-12-30T05:01:52.110Z] INFO  Downloading generated images {"count":1}
+[2026-12-30T05:01:52.286Z] INFO  Image downloaded {"uuid":"13461c68-ebbd-4d20-b87b-4e43e7432a6d","size":890334,"path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_44dikm6v\\flow_13461c68_2b1e0fd9.jpg"}
+[2026-12-30T05:02:35.734Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T05:02:36.755Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T05:02:36.765Z] INFO  Job created {"jobId":"5e752fd2","type":"image_generation"}
+[2026-12-30T05:02:36.766Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T05:02:36.766Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T05:02:36.857Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T05:02:36.940Z] INFO  Found prompt input on page 
+[2026-12-30T05:02:38.424Z] INFO  Prompt filled {"promptLength":709}
+[2026-12-30T05:02:38.425Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T05:02:38.723Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-02-38-426Z_pre-generate-verification.png"}
+[2026-12-30T05:02:38.740Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T05:02:38.924Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T05:02:44.107Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T05:02:44.108Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T05:03:14.464Z] INFO  Generated images detected in DOM {"count":1}
+[2026-12-30T05:03:14.464Z] INFO  Downloading generated images {"count":1}
+[2026-12-30T05:03:14.647Z] INFO  Image downloaded {"uuid":"1c097268-8efb-4bac-b469-75ccb7021ef8","size":793272,"path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_5ekhxiv0\\flow_1c097268_5e752fd2.jpg"}
+[2026-12-30T05:04:26.660Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T05:04:26.797Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T05:04:26.806Z] INFO  Job created {"jobId":"8afb4d6b","type":"image_generation"}
+[2026-12-30T05:04:26.806Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T05:04:26.806Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T05:04:26.898Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T05:04:26.929Z] INFO  Found prompt input on page 
+[2026-12-30T05:04:28.233Z] INFO  Prompt filled {"promptLength":694}
+[2026-12-30T05:04:28.233Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T05:04:28.426Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-04-28-234Z_pre-generate-verification.png"}
+[2026-12-30T05:04:28.439Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T05:04:28.582Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T05:04:33.694Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T05:04:33.695Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T05:05:03.899Z] INFO  Still waiting for images... {"elapsed":30204,"found":0}
+[2026-12-30T05:05:04.075Z] INFO  Screenshot saved {"name":"gen-wait-30s","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-05-03-899Z_gen-wait-30s.png"}
+[2026-12-30T05:05:18.210Z] INFO  Generated images detected in DOM {"count":1}
+[2026-12-30T05:05:18.210Z] INFO  Downloading generated images {"count":1}
+[2026-12-30T05:05:18.324Z] INFO  Image downloaded {"uuid":"bbc68071-8f15-4f87-bd69-2e9d605233ac","size":778888,"path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_2erm0zx1\\flow_bbc68071_8afb4d6b.jpg"}
+[2026-12-30T05:06:30.354Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T05:06:30.490Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T05:06:30.495Z] INFO  Job created {"jobId":"1878f9aa","type":"image_generation"}
+[2026-12-30T05:06:30.496Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T05:06:30.496Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T05:06:30.530Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T05:06:30.543Z] INFO  Found prompt input on page 
+[2026-12-30T05:06:31.923Z] INFO  Prompt filled {"promptLength":758}
+[2026-12-30T05:06:31.923Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T05:06:32.127Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-06-31-924Z_pre-generate-verification.png"}
+[2026-12-30T05:06:32.143Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T05:06:32.271Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T05:06:37.390Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T05:06:37.390Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T05:07:03.601Z] INFO  Generated images detected in DOM {"count":1}
+[2026-12-30T05:07:03.601Z] INFO  Downloading generated images {"count":1}
+[2026-12-30T05:07:03.719Z] INFO  Image downloaded {"uuid":"c437ada0-1913-4584-9ff4-8f7ddee356a1","size":815269,"path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_stz4qcn6\\flow_c437ada0_1878f9aa.jpg"}
+[2026-12-30T05:07:48.601Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T05:07:48.852Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T05:07:48.856Z] INFO  Job created {"jobId":"1caac8de","type":"image_generation"}
+[2026-12-30T05:07:48.857Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T05:07:48.857Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T05:07:48.893Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T05:07:48.906Z] INFO  Found prompt input on page 
+[2026-12-30T05:07:50.212Z] INFO  Prompt filled {"promptLength":784}
+[2026-12-30T05:07:50.212Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T05:07:50.452Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-07-50-213Z_pre-generate-verification.png"}
+[2026-12-30T05:07:50.472Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T05:07:50.680Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T05:07:55.833Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T05:07:55.834Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T05:08:24.033Z] INFO  Generated images detected in DOM {"count":1}
+[2026-12-30T05:08:24.033Z] INFO  Downloading generated images {"count":1}
+[2026-12-30T05:08:24.149Z] INFO  Image downloaded {"uuid":"d854c9b1-d3fb-4b15-b381-2cbbfc8bc9d9","size":801514,"path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_ty6zznqj\\flow_d854c9b1_1caac8de.jpg"}
+[2026-12-30T05:09:23.009Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T05:09:23.111Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T05:09:23.117Z] INFO  Job created {"jobId":"8fa8fcc8","type":"image_generation"}
+[2026-12-30T05:09:23.117Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T05:09:23.117Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T05:09:23.149Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T05:09:23.158Z] INFO  Found prompt input on page 
+[2026-12-30T05:09:24.456Z] INFO  Prompt filled {"promptLength":695}
+[2026-12-30T05:09:24.456Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T05:09:24.641Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-09-24-457Z_pre-generate-verification.png"}
+[2026-12-30T05:09:24.653Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T05:09:24.780Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T05:09:29.881Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T05:09:29.882Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T05:10:00.093Z] INFO  Generated images detected in DOM {"count":1}
+[2026-12-30T05:10:00.094Z] INFO  Downloading generated images {"count":1}
+[2026-12-30T05:10:00.228Z] INFO  Image downloaded {"uuid":"450e6b98-d8b7-4e4b-a76c-96b49b0dd3d8","size":864189,"path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_8z5ler9d\\flow_450e6b98_8fa8fcc8.jpg"}
+[2026-12-30T05:11:09.402Z] INFO  Launching Chrome via direct+CDP method (anti-detection) {"profileSource":"C:\\Users\\duynn\\AppData\\Local\\Microsoft\\Edge\\User Data\\Profile 15"}
+[2026-12-30T05:11:09.577Z] INFO  Found existing Chrome instance, reusing 
+[2026-12-30T05:11:09.590Z] INFO  Job created {"jobId":"f94ce86c","type":"image_generation"}
+[2026-12-30T05:11:09.590Z] INFO  Already in a project — reusing {"url":"https://flow.google.com/project/2f2b9226-fd58-45ae-83e3-1a827d3eccad/chat/1f4e478a-a849-4e0a-9381-62177b369fa6"}
+[2026-12-30T05:11:09.590Z] INFO  Using model {"model":"Nano Banana 3"}
+[2026-12-30T05:11:09.781Z] INFO  Agent-only composer — model, ratio and count go in the request 
+[2026-12-30T05:11:09.881Z] INFO  Found prompt input on page 
+[2026-12-30T05:11:11.334Z] INFO  Prompt filled {"promptLength":796}
+[2026-12-30T05:11:11.334Z] INFO  ⚠️ auto_confirm=true — vérifications de sécurité avant clic Generate 
+[2026-12-30T05:11:11.536Z] INFO  Screenshot saved {"name":"pre-generate-verification","path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_runtime\\screenshots-debug\\2026-12-30T05-11-11-335Z_pre-generate-verification.png"}
+[2026-12-30T05:11:11.553Z] INFO  ⚠️⚠️⚠️ Cliquant Generate — des crédits vont être consommés 
+[2026-12-30T05:11:11.699Z] INFO  Checking for Agent confirmation dialog (5s window)... 
+[2026-12-30T05:11:16.855Z] INFO  Generation flow {"mode":"direct"}
+[2026-12-30T05:11:16.856Z] INFO  Waiting for generated images... {"expected":1}
+[2026-12-30T05:11:47.290Z] INFO  Generated images detected in DOM {"count":1}
+[2026-12-30T05:11:47.290Z] INFO  Downloading generated images {"count":1}
+[2026-12-30T05:11:47.665Z] INFO  Image downloaded {"uuid":"88987d2c-f40f-4ac4-9654-635a7cc8a28a","size":885915,"path":"D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_7yvhg98q\\flow_88987d2c_f94ce86c.jpg"}

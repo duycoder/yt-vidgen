@@ -1,0 +1,13 @@
+file 'orig00.mp4'
+duration 10.416666667
+file 'fixed0.mp4'
+duration 31.250000000
+file 'orig02.mp4'
+duration 31.250000000
+file 'fixed1.mp4'
+duration 20.833333333
+file 'orig04.mp4'
+duration 145.833333333
+file 'fixed2.mp4'
+duration 13.208333333
+file 'endcard.mp4'

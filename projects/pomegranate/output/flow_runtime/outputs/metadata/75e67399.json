@@ -1,0 +1,16 @@
+{
+  "type": "image",
+  "model": "Nano Banana 3",
+  "ratio": "16:9",
+  "auto_confirm": true,
+  "quantity": 1,
+  "reference_images": [],
+  "prompt": "A precise 2 by 2 storyboard grid of FOUR different equal size full bleed horizontal oil paintings, edge to edge touching at exact center, each quadrant a complete 16:9 scene. No margins, dividers, captions, lettering or frames. Match our previous Pre-Raphaelite oil painting technique and Greek characters, Persephone chestnut waves ivory gown gold laurel, Hades black beard burgundy mantle, Demeter mature blue veil. Depict only subjects listed, in reading order upper left, upper right, lower left, lower right: pomegranate blossoms and fruit on tree; sliced fruit with many chambers white membranes; ancient Greek potter pressing red clay into a round mold; Greek woman offering a small clay pomegranate before statue of Demeter in sanctuary.",
+  "files": [
+    "D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_r0kgplo2\\flow_c83f960a_75e67399.jpg"
+  ],
+  "jobId": "75e67399",
+  "imageUuids": [
+    "c83f960a-84a6-47b6-89ff-43c3fb76a12e"
+  ]
+}

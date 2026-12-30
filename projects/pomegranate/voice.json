@@ -1,0 +1,15 @@
+{
+  "voice": "am_onyx",
+  "voice2": "",
+  "mix": 0.3,
+  "lang": "en-us",
+  "speed": 0.94,
+  "sentence_pause": 0.34,
+  "clause_pause": 0.19,
+  "pause_scale": 0.72,
+  "pad_start": 0.3,
+  "pad_end": 0.6,
+  "loudness": -16,
+  "lexicon": "",
+  "delivery": "story"
+}

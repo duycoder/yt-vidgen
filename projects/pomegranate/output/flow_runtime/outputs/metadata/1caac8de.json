@@ -1,0 +1,16 @@
+{
+  "type": "image",
+  "model": "Nano Banana 3",
+  "ratio": "16:9",
+  "auto_confirm": true,
+  "quantity": 1,
+  "reference_images": [],
+  "prompt": "A precise 2 by 2 storyboard grid of FOUR different equal size full bleed horizontal oil paintings, edge to edge touching at exact center, each quadrant a complete 16:9 scene. No margins, dividers, captions, lettering or frames. Match our previous Pre-Raphaelite oil painting technique and Greek characters, Persephone chestnut waves ivory gown gold laurel, Hades black beard burgundy mantle, Demeter mature blue veil. Depict only subjects listed, in reading order upper left, upper right, lower left, lower right: closeup mature Demeter blue veil concerned face centered frontal lips closed; closeup Persephone chestnut hair ivory dress looking directly ahead centered mouth closed neutral soft light; hands mother and daughter clasped; spring meadow surrounding sanctuary of Eleusis.",
+  "files": [
+    "D:\\Vibes\\MMO\\YT\\vidgen\\projects\\pomegranate\\output\\flow_ty6zznqj\\flow_d854c9b1_1caac8de.jpg"
+  ],
+  "jobId": "1caac8de",
+  "imageUuids": [
+    "d854c9b1-d3fb-4b15-b381-2cbbfc8bc9d9"
+  ]
+}
