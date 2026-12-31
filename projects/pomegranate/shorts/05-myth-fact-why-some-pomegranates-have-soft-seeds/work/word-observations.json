@@ -1,0 +1,554 @@
+[
+  [
+    {
+      "text": "Myth:",
+      "start": 0.25,
+      "end": 0.642
+    },
+    {
+      "text": "if",
+      "start": 0.642,
+      "end": 0.793
+    },
+    {
+      "text": "a",
+      "start": 0.793,
+      "end": 0.944
+    },
+    {
+      "text": "pomegranate",
+      "start": 0.944,
+      "end": 1.773
+    },
+    {
+      "text": "has",
+      "start": 1.773,
+      "end": 1.999
+    },
+    {
+      "text": "hard,",
+      "start": 1.999,
+      "end": 2.391
+    },
+    {
+      "text": "crunchy",
+      "start": 2.391,
+      "end": 2.919
+    },
+    {
+      "text": "seeds,",
+      "start": 2.919,
+      "end": 3.386
+    },
+    {
+      "text": "it",
+      "start": 3.386,
+      "end": 3.537
+    },
+    {
+      "text": "was",
+      "start": 3.537,
+      "end": 3.763
+    },
+    {
+      "text": "picked",
+      "start": 3.763,
+      "end": 4.216
+    },
+    {
+      "text": "too",
+      "start": 4.216,
+      "end": 4.442
+    },
+    {
+      "text": "early.",
+      "start": 4.442,
+      "end": 5.007
+    }
+  ],
+  [
+    {
+      "text": "Fact:",
+      "start": 5.307,
+      "end": 5.675
+    },
+    {
+      "text": "seed",
+      "start": 5.675,
+      "end": 5.957
+    },
+    {
+      "text": "crunch",
+      "start": 5.957,
+      "end": 6.381
+    },
+    {
+      "text": "has",
+      "start": 6.381,
+      "end": 6.593
+    },
+    {
+      "text": "almost",
+      "start": 6.593,
+      "end": 7.017
+    },
+    {
+      "text": "nothing",
+      "start": 7.017,
+      "end": 7.511
+    },
+    {
+      "text": "to",
+      "start": 7.511,
+      "end": 7.653
+    },
+    {
+      "text": "do",
+      "start": 7.653,
+      "end": 7.794
+    },
+    {
+      "text": "with",
+      "start": 7.794,
+      "end": 8.076
+    },
+    {
+      "text": "ripeness",
+      "start": 8.076,
+      "end": 8.641
+    },
+    {
+      "text": "\u2014",
+      "start": 8.641,
+      "end": 8.959
+    },
+    {
+      "text": "it",
+      "start": 8.959,
+      "end": 9.101
+    },
+    {
+      "text": "comes",
+      "start": 9.101,
+      "end": 9.454
+    },
+    {
+      "text": "down",
+      "start": 9.454,
+      "end": 9.736
+    },
+    {
+      "text": "to",
+      "start": 9.736,
+      "end": 9.878
+    },
+    {
+      "text": "genetics.",
+      "start": 9.878,
+      "end": 10.619
+    }
+  ],
+  [
+    {
+      "text": "Each",
+      "start": 10.919,
+      "end": 11.193
+    },
+    {
+      "text": "ruby",
+      "start": 11.193,
+      "end": 11.466
+    },
+    {
+      "text": "bead",
+      "start": 11.466,
+      "end": 11.739
+    },
+    {
+      "text": "has",
+      "start": 11.739,
+      "end": 11.944
+    },
+    {
+      "text": "a",
+      "start": 11.944,
+      "end": 12.08
+    },
+    {
+      "text": "juicy",
+      "start": 12.08,
+      "end": 12.422
+    },
+    {
+      "text": "outer",
+      "start": 12.422,
+      "end": 12.763
+    },
+    {
+      "text": "coat",
+      "start": 12.763,
+      "end": 13.037
+    },
+    {
+      "text": "called",
+      "start": 13.037,
+      "end": 13.446
+    },
+    {
+      "text": "a",
+      "start": 13.446,
+      "end": 13.583
+    },
+    {
+      "text": "sarcotesta,",
+      "start": 13.583,
+      "end": 14.348
+    },
+    {
+      "text": "wrapped",
+      "start": 14.348,
+      "end": 14.826
+    },
+    {
+      "text": "around",
+      "start": 14.826,
+      "end": 15.236
+    },
+    {
+      "text": "a",
+      "start": 15.236,
+      "end": 15.372
+    },
+    {
+      "text": "firmer",
+      "start": 15.372,
+      "end": 15.782
+    },
+    {
+      "text": "woody",
+      "start": 15.782,
+      "end": 16.124
+    },
+    {
+      "text": "inner",
+      "start": 16.124,
+      "end": 16.465
+    },
+    {
+      "text": "seed",
+      "start": 16.465,
+      "end": 16.738
+    },
+    {
+      "text": "coat",
+      "start": 16.738,
+      "end": 17.011
+    },
+    {
+      "text": "strengthened",
+      "start": 17.011,
+      "end": 17.831
+    },
+    {
+      "text": "with",
+      "start": 17.831,
+      "end": 18.104
+    },
+    {
+      "text": "lignin.",
+      "start": 18.104,
+      "end": 18.685
+    }
+  ],
+  [
+    {
+      "text": "Growers",
+      "start": 18.985,
+      "end": 19.488
+    },
+    {
+      "text": "have",
+      "start": 19.488,
+      "end": 19.775
+    },
+    {
+      "text": "bred",
+      "start": 19.775,
+      "end": 20.063
+    },
+    {
+      "text": "huge",
+      "start": 20.063,
+      "end": 20.35
+    },
+    {
+      "text": "differences:",
+      "start": 20.35,
+      "end": 21.227
+    },
+    {
+      "text": "California's",
+      "start": 21.227,
+      "end": 22.018
+    },
+    {
+      "text": "Wonderful",
+      "start": 22.018,
+      "end": 22.665
+    },
+    {
+      "text": "has",
+      "start": 22.665,
+      "end": 22.88
+    },
+    {
+      "text": "crisp",
+      "start": 22.88,
+      "end": 23.24
+    },
+    {
+      "text": "tart",
+      "start": 23.24,
+      "end": 23.527
+    },
+    {
+      "text": "juice",
+      "start": 23.527,
+      "end": 23.886
+    },
+    {
+      "text": "and",
+      "start": 23.886,
+      "end": 24.102
+    },
+    {
+      "text": "firmer",
+      "start": 24.102,
+      "end": 24.533
+    },
+    {
+      "text": "cores,",
+      "start": 24.533,
+      "end": 24.979
+    },
+    {
+      "text": "while",
+      "start": 24.979,
+      "end": 25.338
+    },
+    {
+      "text": "Spain's",
+      "start": 25.338,
+      "end": 25.769
+    },
+    {
+      "text": "Mollar",
+      "start": 25.769,
+      "end": 26.201
+    },
+    {
+      "text": "de",
+      "start": 26.201,
+      "end": 26.344
+    },
+    {
+      "text": "Elche",
+      "start": 26.344,
+      "end": 26.704
+    },
+    {
+      "text": "stays",
+      "start": 26.704,
+      "end": 27.063
+    },
+    {
+      "text": "pale,",
+      "start": 27.063,
+      "end": 27.437
+    },
+    {
+      "text": "sweet,",
+      "start": 27.437,
+      "end": 27.883
+    },
+    {
+      "text": "and",
+      "start": 27.883,
+      "end": 28.098
+    },
+    {
+      "text": "remarkably",
+      "start": 28.098,
+      "end": 28.817
+    },
+    {
+      "text": "soft-seeded.",
+      "start": 28.817,
+      "end": 29.715
+    }
+  ],
+  [
+    {
+      "text": "And",
+      "start": 30.015,
+      "end": 30.237
+    },
+    {
+      "text": "Parfianka,",
+      "start": 30.237,
+      "end": 30.989
+    },
+    {
+      "text": "bred",
+      "start": 30.989,
+      "end": 31.284
+    },
+    {
+      "text": "in",
+      "start": 31.284,
+      "end": 31.432
+    },
+    {
+      "text": "Turkmenistan,",
+      "start": 31.432,
+      "end": 32.405
+    },
+    {
+      "text": "balances",
+      "start": 32.405,
+      "end": 32.995
+    },
+    {
+      "text": "bright",
+      "start": 32.995,
+      "end": 33.438
+    },
+    {
+      "text": "ruby",
+      "start": 33.438,
+      "end": 33.733
+    },
+    {
+      "text": "sweetness",
+      "start": 33.733,
+      "end": 34.397
+    },
+    {
+      "text": "with",
+      "start": 34.397,
+      "end": 34.692
+    },
+    {
+      "text": "a",
+      "start": 34.692,
+      "end": 34.84
+    },
+    {
+      "text": "gentle,",
+      "start": 34.84,
+      "end": 35.371
+    },
+    {
+      "text": "easy-to-chew",
+      "start": 35.371,
+      "end": 36.108
+    },
+    {
+      "text": "crunch.",
+      "start": 36.108,
+      "end": 36.735
+    }
+  ],
+  [
+    {
+      "text": "So",
+      "start": 37.035,
+      "end": 37.169
+    },
+    {
+      "text": "if",
+      "start": 37.169,
+      "end": 37.303
+    },
+    {
+      "text": "you",
+      "start": 37.303,
+      "end": 37.504
+    },
+    {
+      "text": "hate",
+      "start": 37.504,
+      "end": 37.771
+    },
+    {
+      "text": "woody",
+      "start": 37.771,
+      "end": 38.105
+    },
+    {
+      "text": "seeds,",
+      "start": 38.105,
+      "end": 38.52
+    },
+    {
+      "text": "don't",
+      "start": 38.52,
+      "end": 38.788
+    },
+    {
+      "text": "wait",
+      "start": 38.788,
+      "end": 39.055
+    },
+    {
+      "text": "\u2014",
+      "start": 39.055,
+      "end": 39.356
+    },
+    {
+      "text": "switch",
+      "start": 39.356,
+      "end": 39.757
+    },
+    {
+      "text": "varieties.",
+      "start": 39.757,
+      "end": 40.527
+    },
+    {
+      "text": "The",
+      "start": 40.527,
+      "end": 40.727
+    },
+    {
+      "text": "full",
+      "start": 40.727,
+      "end": 40.995
+    },
+    {
+      "text": "story",
+      "start": 40.995,
+      "end": 41.329
+    },
+    {
+      "text": "is",
+      "start": 41.329,
+      "end": 41.463
+    },
+    {
+      "text": "on",
+      "start": 41.463,
+      "end": 41.597
+    },
+    {
+      "text": "the",
+      "start": 41.597,
+      "end": 41.797
+    },
+    {
+      "text": "channel.",
+      "start": 41.797,
+      "end": 42.433
+    }
+  ]
+]

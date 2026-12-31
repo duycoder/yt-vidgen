@@ -1,0 +1,38 @@
+[
+  {
+    "scene": 1,
+    "start": 0.25,
+    "end": 5.413,
+    "voice": "Myth: leave a sour pomegranate on your counter for a week and it will finish ripening."
+  },
+  {
+    "scene": 2,
+    "start": 5.713,
+    "end": 12.923,
+    "voice": "Fact: pomegranates are non-climacteric \u2014 unlike a banana or a pear, they gain zero extra sugar once picked."
+  },
+  {
+    "scene": 3,
+    "start": 13.223,
+    "end": 20.839,
+    "voice": "That means growers have to wait until the rounded sides flatten slightly and juice tests reach fifteen to seventeen degrees Brix."
+  },
+  {
+    "scene": 4,
+    "start": 21.139,
+    "end": 28.798,
+    "voice": "Wait too long, though, and dry late-summer soil hit by sudden rain swells the juicy seeds faster than the tough skin can stretch."
+  },
+  {
+    "scene": 5,
+    "start": 29.098,
+    "end": 35.775,
+    "voice": "At the market, pick fruit that feels heavy for its size with flat-sided curves \u2014 that's as sweet as it will ever get."
+  },
+  {
+    "scene": 6,
+    "start": 36.075,
+    "end": 40.961,
+    "voice": "Now you know what to look for next time you shop. The full story is on the channel."
+  }
+]

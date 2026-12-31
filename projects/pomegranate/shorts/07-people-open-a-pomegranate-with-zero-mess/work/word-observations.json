@@ -1,0 +1,634 @@
+[
+  [
+    {
+      "text": "If",
+      "start": 0.25,
+      "end": 0.39
+    },
+    {
+      "text": "opening",
+      "start": 0.39,
+      "end": 0.879
+    },
+    {
+      "text": "a",
+      "start": 0.879,
+      "end": 1.018
+    },
+    {
+      "text": "pomegranate",
+      "start": 1.018,
+      "end": 1.787
+    },
+    {
+      "text": "sprays",
+      "start": 1.787,
+      "end": 2.206
+    },
+    {
+      "text": "red",
+      "start": 2.206,
+      "end": 2.416
+    },
+    {
+      "text": "juice",
+      "start": 2.416,
+      "end": 2.765
+    },
+    {
+      "text": "across",
+      "start": 2.765,
+      "end": 3.184
+    },
+    {
+      "text": "your",
+      "start": 3.184,
+      "end": 3.463
+    },
+    {
+      "text": "kitchen,",
+      "start": 3.463,
+      "end": 4.036
+    },
+    {
+      "text": "you're",
+      "start": 4.036,
+      "end": 4.386
+    },
+    {
+      "text": "cutting",
+      "start": 4.386,
+      "end": 4.875
+    },
+    {
+      "text": "against",
+      "start": 4.875,
+      "end": 5.364
+    },
+    {
+      "text": "its",
+      "start": 5.364,
+      "end": 5.573
+    },
+    {
+      "text": "architecture.",
+      "start": 5.573,
+      "end": 6.586
+    }
+  ],
+  [
+    {
+      "text": "First,",
+      "start": 6.886,
+      "end": 7.32
+    },
+    {
+      "text": "look",
+      "start": 7.32,
+      "end": 7.6
+    },
+    {
+      "text": "around",
+      "start": 7.6,
+      "end": 8.021
+    },
+    {
+      "text": "the",
+      "start": 8.021,
+      "end": 8.231
+    },
+    {
+      "text": "crown",
+      "start": 8.231,
+      "end": 8.581
+    },
+    {
+      "text": "\u2014",
+      "start": 8.581,
+      "end": 8.896
+    },
+    {
+      "text": "subtle",
+      "start": 8.896,
+      "end": 9.316
+    },
+    {
+      "text": "outer",
+      "start": 9.316,
+      "end": 9.667
+    },
+    {
+      "text": "ridges",
+      "start": 9.667,
+      "end": 10.087
+    },
+    {
+      "text": "line",
+      "start": 10.087,
+      "end": 10.367
+    },
+    {
+      "text": "up",
+      "start": 10.367,
+      "end": 10.507
+    },
+    {
+      "text": "directly",
+      "start": 10.507,
+      "end": 11.068
+    },
+    {
+      "text": "over",
+      "start": 11.068,
+      "end": 11.348
+    },
+    {
+      "text": "the",
+      "start": 11.348,
+      "end": 11.558
+    },
+    {
+      "text": "pale",
+      "start": 11.558,
+      "end": 11.838
+    },
+    {
+      "text": "white",
+      "start": 11.838,
+      "end": 12.188
+    },
+    {
+      "text": "membranes",
+      "start": 12.188,
+      "end": 12.819
+    },
+    {
+      "text": "inside.",
+      "start": 12.819,
+      "end": 13.414
+    }
+  ],
+  [
+    {
+      "text": "Lift",
+      "start": 13.714,
+      "end": 13.987
+    },
+    {
+      "text": "a",
+      "start": 13.987,
+      "end": 14.123
+    },
+    {
+      "text": "shallow",
+      "start": 14.123,
+      "end": 14.6
+    },
+    {
+      "text": "circle",
+      "start": 14.6,
+      "end": 15.009
+    },
+    {
+      "text": "around",
+      "start": 15.009,
+      "end": 15.418
+    },
+    {
+      "text": "the",
+      "start": 15.418,
+      "end": 15.623
+    },
+    {
+      "text": "crown,",
+      "start": 15.623,
+      "end": 16.046
+    },
+    {
+      "text": "slice",
+      "start": 16.046,
+      "end": 16.387
+    },
+    {
+      "text": "only",
+      "start": 16.387,
+      "end": 16.659
+    },
+    {
+      "text": "through",
+      "start": 16.659,
+      "end": 17.136
+    },
+    {
+      "text": "the",
+      "start": 17.136,
+      "end": 17.341
+    },
+    {
+      "text": "leathery",
+      "start": 17.341,
+      "end": 17.886
+    },
+    {
+      "text": "rind",
+      "start": 17.886,
+      "end": 18.159
+    },
+    {
+      "text": "down",
+      "start": 18.159,
+      "end": 18.432
+    },
+    {
+      "text": "each",
+      "start": 18.432,
+      "end": 18.705
+    },
+    {
+      "text": "ridge,",
+      "start": 18.705,
+      "end": 19.127
+    },
+    {
+      "text": "and",
+      "start": 19.127,
+      "end": 19.332
+    },
+    {
+      "text": "pry",
+      "start": 19.332,
+      "end": 19.536
+    },
+    {
+      "text": "the",
+      "start": 19.536,
+      "end": 19.741
+    },
+    {
+      "text": "wedges",
+      "start": 19.741,
+      "end": 20.15
+    },
+    {
+      "text": "apart",
+      "start": 20.15,
+      "end": 20.491
+    },
+    {
+      "text": "like",
+      "start": 20.491,
+      "end": 20.763
+    },
+    {
+      "text": "a",
+      "start": 20.763,
+      "end": 20.9
+    },
+    {
+      "text": "flower.",
+      "start": 20.9,
+      "end": 21.479
+    }
+  ],
+  [
+    {
+      "text": "Drop",
+      "start": 21.779,
+      "end": 22.066
+    },
+    {
+      "text": "the",
+      "start": 22.066,
+      "end": 22.281
+    },
+    {
+      "text": "loosened",
+      "start": 22.281,
+      "end": 22.854
+    },
+    {
+      "text": "beads",
+      "start": 22.854,
+      "end": 23.212
+    },
+    {
+      "text": "into",
+      "start": 23.212,
+      "end": 23.499
+    },
+    {
+      "text": "cold",
+      "start": 23.499,
+      "end": 23.785
+    },
+    {
+      "text": "water:",
+      "start": 23.785,
+      "end": 24.23
+    },
+    {
+      "text": "airy",
+      "start": 24.23,
+      "end": 24.516
+    },
+    {
+      "text": "white",
+      "start": 24.516,
+      "end": 24.874
+    },
+    {
+      "text": "pith",
+      "start": 24.874,
+      "end": 25.161
+    },
+    {
+      "text": "floats",
+      "start": 25.161,
+      "end": 25.591
+    },
+    {
+      "text": "to",
+      "start": 25.591,
+      "end": 25.734
+    },
+    {
+      "text": "the",
+      "start": 25.734,
+      "end": 25.949
+    },
+    {
+      "text": "top",
+      "start": 25.949,
+      "end": 26.164
+    },
+    {
+      "text": "while",
+      "start": 26.164,
+      "end": 26.522
+    },
+    {
+      "text": "dense,",
+      "start": 26.522,
+      "end": 26.966
+    },
+    {
+      "text": "juicy",
+      "start": 26.966,
+      "end": 27.325
+    },
+    {
+      "text": "seeds",
+      "start": 27.325,
+      "end": 27.683
+    },
+    {
+      "text": "sink",
+      "start": 27.683,
+      "end": 27.969
+    },
+    {
+      "text": "cleanly",
+      "start": 27.969,
+      "end": 28.471
+    },
+    {
+      "text": "to",
+      "start": 28.471,
+      "end": 28.614
+    },
+    {
+      "text": "the",
+      "start": 28.614,
+      "end": 28.829
+    },
+    {
+      "text": "bottom.",
+      "start": 28.829,
+      "end": 29.438
+    }
+  ],
+  [
+    {
+      "text": "Skim",
+      "start": 29.738,
+      "end": 29.998
+    },
+    {
+      "text": "the",
+      "start": 29.998,
+      "end": 30.193
+    },
+    {
+      "text": "pith",
+      "start": 30.193,
+      "end": 30.452
+    },
+    {
+      "text": "away,",
+      "start": 30.452,
+      "end": 30.79
+    },
+    {
+      "text": "drain",
+      "start": 30.79,
+      "end": 31.115
+    },
+    {
+      "text": "through",
+      "start": 31.115,
+      "end": 31.569
+    },
+    {
+      "text": "a",
+      "start": 31.569,
+      "end": 31.699
+    },
+    {
+      "text": "sieve,",
+      "start": 31.699,
+      "end": 32.102
+    },
+    {
+      "text": "and",
+      "start": 32.102,
+      "end": 32.296
+    },
+    {
+      "text": "you",
+      "start": 32.296,
+      "end": 32.491
+    },
+    {
+      "text": "have",
+      "start": 32.491,
+      "end": 32.751
+    },
+    {
+      "text": "bright",
+      "start": 32.751,
+      "end": 33.141
+    },
+    {
+      "text": "ruby",
+      "start": 33.141,
+      "end": 33.4
+    },
+    {
+      "text": "beads",
+      "start": 33.4,
+      "end": 33.725
+    },
+    {
+      "text": "\u2014",
+      "start": 33.725,
+      "end": 34.017
+    },
+    {
+      "text": "or",
+      "start": 34.017,
+      "end": 34.147
+    },
+    {
+      "text": "simmer",
+      "start": 34.147,
+      "end": 34.537
+    },
+    {
+      "text": "four",
+      "start": 34.537,
+      "end": 34.796
+    },
+    {
+      "text": "cups",
+      "start": 34.796,
+      "end": 35.056
+    },
+    {
+      "text": "of",
+      "start": 35.056,
+      "end": 35.186
+    },
+    {
+      "text": "strained",
+      "start": 35.186,
+      "end": 35.705
+    },
+    {
+      "text": "juice",
+      "start": 35.705,
+      "end": 36.03
+    },
+    {
+      "text": "down",
+      "start": 36.03,
+      "end": 36.29
+    },
+    {
+      "text": "into",
+      "start": 36.29,
+      "end": 36.55
+    },
+    {
+      "text": "glossy",
+      "start": 36.55,
+      "end": 36.939
+    },
+    {
+      "text": "pomegranate",
+      "start": 36.939,
+      "end": 37.654
+    },
+    {
+      "text": "molasses.",
+      "start": 37.654,
+      "end": 38.335
+    }
+  ],
+  [
+    {
+      "text": "Zero",
+      "start": 38.635,
+      "end": 38.93
+    },
+    {
+      "text": "stained",
+      "start": 38.93,
+      "end": 39.446
+    },
+    {
+      "text": "countertops,",
+      "start": 39.446,
+      "end": 40.346
+    },
+    {
+      "text": "and",
+      "start": 40.346,
+      "end": 40.567
+    },
+    {
+      "text": "every",
+      "start": 40.567,
+      "end": 40.936
+    },
+    {
+      "text": "drop",
+      "start": 40.936,
+      "end": 41.231
+    },
+    {
+      "text": "stays",
+      "start": 41.231,
+      "end": 41.599
+    },
+    {
+      "text": "inside",
+      "start": 41.599,
+      "end": 42.042
+    },
+    {
+      "text": "the",
+      "start": 42.042,
+      "end": 42.263
+    },
+    {
+      "text": "bead.",
+      "start": 42.263,
+      "end": 42.742
+    },
+    {
+      "text": "The",
+      "start": 42.742,
+      "end": 42.963
+    },
+    {
+      "text": "full",
+      "start": 42.963,
+      "end": 43.258
+    },
+    {
+      "text": "story",
+      "start": 43.258,
+      "end": 43.627
+    },
+    {
+      "text": "is",
+      "start": 43.627,
+      "end": 43.774
+    },
+    {
+      "text": "on",
+      "start": 43.774,
+      "end": 43.922
+    },
+    {
+      "text": "the",
+      "start": 43.922,
+      "end": 44.143
+    },
+    {
+      "text": "channel.",
+      "start": 44.143,
+      "end": 44.843
+    }
+  ]
+]

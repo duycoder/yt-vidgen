@@ -1,0 +1,47 @@
+{
+  "id": "01-did-you-know-king-tuts-silver-pomegranate",
+  "style": "did-you-know",
+  "title": "Why Was a Silver Pomegranate Found in King Tut’s Tomb?",
+  "music": "Healing.mp3",
+  "caption": "In 1927, Howard Carter’s team catalogued Object 469 inside Tutankhamun’s tomb — a hammered silver vase shaped just like a pomegranate. Full 13-minute documentary on the channel!\n\nMusic: “Healing” by Kevin MacLeod (incompetech.com) CC BY 4.0.\n#pomegranate #kingtut #ancientegypt #foodhistory #shorts",
+  "sources": [
+    "Griffith Institute, University of Oxford — Tutankhamun Object 469 (JE 62192 / GEM 4939; height 13.4 cm, bowl 10.8 cm, neck 4.9 cm)",
+    "Howard Carter, The Tomb of Tut.ankh.Amen, vol. III, p. 130 & plate LXXIII A"
+  ],
+  "voice": "am_onyx",
+  "voice_name": "am_onyx",
+  "speed": 0.94,
+  "created": "2026-12-31 12:03",
+  "scenes": [
+    {
+      "voice": "Inside King Tutankhamun's tomb, archaeologists found something sitting on every modern grocery shelf.",
+      "text": "FOUND IN KING TUT'S TOMB",
+      "visual": "Valley of the Kings limestone hills near Luxor, Egypt"
+    },
+    {
+      "voice": "Catalogued in nineteen twenty-seven as Object four hundred and sixty-nine, it sat inside a small side room called the Annexe.",
+      "text": "CARTER OBJECT 469 · 1927",
+      "visual": "Tutankhamun's tomb chamber"
+    },
+    {
+      "voice": "It was a hammered silver vase shaped like a pomegranate — just thirteen point four centimeters tall, nearly the size of a real fruit.",
+      "text": "13.4 CM HAMMERED SILVER",
+      "visual": "Photorealistic reconstruction of Carter 469 hammered silver pomegranate vessel"
+    },
+    {
+      "voice": "Around the bowl, the silversmith chased a band of flowers and olive leaves, and flared the rim into a pointed crown.",
+      "text": "FLORAL BAND & STAR CROWN",
+      "visual": "Silverwork callouts showing Floral band and Crown"
+    },
+    {
+      "voice": "We can't prove what the vase held — yet that exact flared crown still tops every fresh pomegranate you buy today.",
+      "text": "3,300 YEARS · SAME OUTLINE",
+      "visual": "Side-by-side silver vessel and fresh ripe pomegranate"
+    },
+    {
+      "voice": "Next time you bring one home, check the crown. The full story is on the channel.",
+      "text": "CHECK THE CROWN AT HOME",
+      "visual": "Fresh pomegranate on sunlit wooden kitchen board"
+    }
+  ]
+}

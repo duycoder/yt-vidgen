@@ -1,0 +1,47 @@
+{
+  "id": "05-myth-fact-why-some-pomegranates-have-soft-seeds",
+  "style": "myth-fact",
+  "title": "Myth vs Fact: Why Some Pomegranates Have Soft Seeds",
+  "music": "Lasting Hope.mp3",
+  "caption": "Think crunchy pomegranate seeds mean the fruit wasn’t ripe? Ripeness has almost nothing to do with it — seed crunch is pure cultivar genetics. Full documentary on the channel!\n\nMusic: “Lasting Hope” by Kevin MacLeod (incompetech.com) CC BY 4.0.\n#pomegranate #mythvsfact #foodscience #cultivars #shorts",
+  "sources": [
+    "The Plant Journal (doi:10.1111/tpj.13625) — Pomegranate sarcotesta & lignified inner seed coat anatomy",
+    "Horticulturae 11(1):38 & UC Davis — Seed hardness variation across Wonderful, Mollar de Elche (DOP), and Parfianka"
+  ],
+  "voice": "am_onyx",
+  "voice_name": "am_onyx",
+  "speed": 0.94,
+  "created": "2026-12-31 12:04",
+  "scenes": [
+    {
+      "voice": "Myth: if a pomegranate has hard, crunchy seeds, it was picked too early.",
+      "text": "MYTH: CRUNCHY = UNRIPE?",
+      "visual": "Macro close-up of sparkling ruby pomegranate beads"
+    },
+    {
+      "voice": "Fact: seed crunch has almost nothing to do with ripeness — it comes down to genetics.",
+      "text": "FACT: IT'S PURE GENETICS",
+      "visual": "Opened pomegranate showing stacked chambers of ruby beads"
+    },
+    {
+      "voice": "Each ruby bead has a juicy outer coat called a sarcotesta, wrapped around a firmer woody inner seed coat strengthened with lignin.",
+      "text": "JUICY COAT + WOODY CORE",
+      "visual": "Close-up of translucent ruby sarcotesta surrounding inner seed"
+    },
+    {
+      "voice": "Growers have bred huge differences: California's Wonderful has crisp tart juice and firmer cores, while Spain's Mollar de Elche stays pale, sweet, and remarkably soft-seeded.",
+      "text": "WONDERFUL VS MOLLAR",
+      "visual": "Three-cultivar comparison card with US, Spain, and Turkmenistan flags"
+    },
+    {
+      "voice": "And Parfianka, bred in Turkmenistan, balances bright ruby sweetness with a gentle, easy-to-chew crunch.",
+      "text": "PARFIANKA · TENDER CRUNCH",
+      "visual": "Side-by-side Wonderful deep red vs pale blush Mollar de Elche"
+    },
+    {
+      "voice": "So if you hate woody seeds, don't wait — switch varieties. The full story is on the channel.",
+      "text": "SWITCH THE VARIETY",
+      "visual": "Bowl of fresh glossy ruby pomegranate seeds"
+    }
+  ]
+}

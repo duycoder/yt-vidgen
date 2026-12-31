@@ -1,0 +1,609 @@
+[
+  [
+    {
+      "text": "Myth:",
+      "start": 0.25,
+      "end": 0.609
+    },
+    {
+      "text": "leave",
+      "start": 0.609,
+      "end": 0.955
+    },
+    {
+      "text": "a",
+      "start": 0.955,
+      "end": 1.093
+    },
+    {
+      "text": "sour",
+      "start": 1.093,
+      "end": 1.37
+    },
+    {
+      "text": "pomegranate",
+      "start": 1.37,
+      "end": 2.13
+    },
+    {
+      "text": "on",
+      "start": 2.13,
+      "end": 2.268
+    },
+    {
+      "text": "your",
+      "start": 2.268,
+      "end": 2.545
+    },
+    {
+      "text": "counter",
+      "start": 2.545,
+      "end": 3.028
+    },
+    {
+      "text": "for",
+      "start": 3.028,
+      "end": 3.236
+    },
+    {
+      "text": "a",
+      "start": 3.236,
+      "end": 3.374
+    },
+    {
+      "text": "week",
+      "start": 3.374,
+      "end": 3.65
+    },
+    {
+      "text": "and",
+      "start": 3.65,
+      "end": 3.858
+    },
+    {
+      "text": "it",
+      "start": 3.858,
+      "end": 3.996
+    },
+    {
+      "text": "will",
+      "start": 3.996,
+      "end": 4.272
+    },
+    {
+      "text": "finish",
+      "start": 4.272,
+      "end": 4.687
+    },
+    {
+      "text": "ripening.",
+      "start": 4.687,
+      "end": 5.413
+    }
+  ],
+  [
+    {
+      "text": "Fact:",
+      "start": 5.713,
+      "end": 6.102
+    },
+    {
+      "text": "pomegranates",
+      "start": 6.102,
+      "end": 6.999
+    },
+    {
+      "text": "are",
+      "start": 6.999,
+      "end": 7.224
+    },
+    {
+      "text": "non-climacteric",
+      "start": 7.224,
+      "end": 8.271
+    },
+    {
+      "text": "\u2014",
+      "start": 8.271,
+      "end": 8.607
+    },
+    {
+      "text": "unlike",
+      "start": 8.607,
+      "end": 9.056
+    },
+    {
+      "text": "a",
+      "start": 9.056,
+      "end": 9.206
+    },
+    {
+      "text": "banana",
+      "start": 9.206,
+      "end": 9.655
+    },
+    {
+      "text": "or",
+      "start": 9.655,
+      "end": 9.804
+    },
+    {
+      "text": "a",
+      "start": 9.804,
+      "end": 9.954
+    },
+    {
+      "text": "pear,",
+      "start": 9.954,
+      "end": 10.343
+    },
+    {
+      "text": "they",
+      "start": 10.343,
+      "end": 10.642
+    },
+    {
+      "text": "gain",
+      "start": 10.642,
+      "end": 10.941
+    },
+    {
+      "text": "zero",
+      "start": 10.941,
+      "end": 11.24
+    },
+    {
+      "text": "extra",
+      "start": 11.24,
+      "end": 11.614
+    },
+    {
+      "text": "sugar",
+      "start": 11.614,
+      "end": 11.988
+    },
+    {
+      "text": "once",
+      "start": 11.988,
+      "end": 12.288
+    },
+    {
+      "text": "picked.",
+      "start": 12.288,
+      "end": 12.923
+    }
+  ],
+  [
+    {
+      "text": "That",
+      "start": 13.223,
+      "end": 13.499
+    },
+    {
+      "text": "means",
+      "start": 13.499,
+      "end": 13.844
+    },
+    {
+      "text": "growers",
+      "start": 13.844,
+      "end": 14.326
+    },
+    {
+      "text": "have",
+      "start": 14.326,
+      "end": 14.602
+    },
+    {
+      "text": "to",
+      "start": 14.602,
+      "end": 14.74
+    },
+    {
+      "text": "wait",
+      "start": 14.74,
+      "end": 15.015
+    },
+    {
+      "text": "until",
+      "start": 15.015,
+      "end": 15.36
+    },
+    {
+      "text": "the",
+      "start": 15.36,
+      "end": 15.567
+    },
+    {
+      "text": "rounded",
+      "start": 15.567,
+      "end": 16.049
+    },
+    {
+      "text": "sides",
+      "start": 16.049,
+      "end": 16.394
+    },
+    {
+      "text": "flatten",
+      "start": 16.394,
+      "end": 16.876
+    },
+    {
+      "text": "slightly",
+      "start": 16.876,
+      "end": 17.428
+    },
+    {
+      "text": "and",
+      "start": 17.428,
+      "end": 17.634
+    },
+    {
+      "text": "juice",
+      "start": 17.634,
+      "end": 17.979
+    },
+    {
+      "text": "tests",
+      "start": 17.979,
+      "end": 18.324
+    },
+    {
+      "text": "reach",
+      "start": 18.324,
+      "end": 18.668
+    },
+    {
+      "text": "fifteen",
+      "start": 18.668,
+      "end": 19.151
+    },
+    {
+      "text": "to",
+      "start": 19.151,
+      "end": 19.289
+    },
+    {
+      "text": "seventeen",
+      "start": 19.289,
+      "end": 19.909
+    },
+    {
+      "text": "degrees",
+      "start": 19.909,
+      "end": 20.391
+    },
+    {
+      "text": "Brix.",
+      "start": 20.391,
+      "end": 20.839
+    }
+  ],
+  [
+    {
+      "text": "Wait",
+      "start": 21.139,
+      "end": 21.423
+    },
+    {
+      "text": "too",
+      "start": 21.423,
+      "end": 21.636
+    },
+    {
+      "text": "long,",
+      "start": 21.636,
+      "end": 22.005
+    },
+    {
+      "text": "though,",
+      "start": 22.005,
+      "end": 22.516
+    },
+    {
+      "text": "and",
+      "start": 22.516,
+      "end": 22.729
+    },
+    {
+      "text": "dry",
+      "start": 22.729,
+      "end": 22.942
+    },
+    {
+      "text": "late-summer",
+      "start": 22.942,
+      "end": 23.652
+    },
+    {
+      "text": "soil",
+      "start": 23.652,
+      "end": 23.936
+    },
+    {
+      "text": "hit",
+      "start": 23.936,
+      "end": 24.149
+    },
+    {
+      "text": "by",
+      "start": 24.149,
+      "end": 24.291
+    },
+    {
+      "text": "sudden",
+      "start": 24.291,
+      "end": 24.717
+    },
+    {
+      "text": "rain",
+      "start": 24.717,
+      "end": 25.001
+    },
+    {
+      "text": "swells",
+      "start": 25.001,
+      "end": 25.426
+    },
+    {
+      "text": "the",
+      "start": 25.426,
+      "end": 25.639
+    },
+    {
+      "text": "juicy",
+      "start": 25.639,
+      "end": 25.994
+    },
+    {
+      "text": "seeds",
+      "start": 25.994,
+      "end": 26.349
+    },
+    {
+      "text": "faster",
+      "start": 26.349,
+      "end": 26.775
+    },
+    {
+      "text": "than",
+      "start": 26.775,
+      "end": 27.059
+    },
+    {
+      "text": "the",
+      "start": 27.059,
+      "end": 27.272
+    },
+    {
+      "text": "tough",
+      "start": 27.272,
+      "end": 27.627
+    },
+    {
+      "text": "skin",
+      "start": 27.627,
+      "end": 27.911
+    },
+    {
+      "text": "can",
+      "start": 27.911,
+      "end": 28.124
+    },
+    {
+      "text": "stretch.",
+      "start": 28.124,
+      "end": 28.798
+    }
+  ],
+  [
+    {
+      "text": "At",
+      "start": 29.098,
+      "end": 29.234
+    },
+    {
+      "text": "the",
+      "start": 29.234,
+      "end": 29.438
+    },
+    {
+      "text": "market,",
+      "start": 29.438,
+      "end": 29.928
+    },
+    {
+      "text": "pick",
+      "start": 29.928,
+      "end": 30.2
+    },
+    {
+      "text": "fruit",
+      "start": 30.2,
+      "end": 30.54
+    },
+    {
+      "text": "that",
+      "start": 30.54,
+      "end": 30.812
+    },
+    {
+      "text": "feels",
+      "start": 30.812,
+      "end": 31.152
+    },
+    {
+      "text": "heavy",
+      "start": 31.152,
+      "end": 31.492
+    },
+    {
+      "text": "for",
+      "start": 31.492,
+      "end": 31.695
+    },
+    {
+      "text": "its",
+      "start": 31.695,
+      "end": 31.899
+    },
+    {
+      "text": "size",
+      "start": 31.899,
+      "end": 32.171
+    },
+    {
+      "text": "with",
+      "start": 32.171,
+      "end": 32.443
+    },
+    {
+      "text": "flat-sided",
+      "start": 32.443,
+      "end": 33.055
+    },
+    {
+      "text": "curves",
+      "start": 33.055,
+      "end": 33.463
+    },
+    {
+      "text": "\u2014",
+      "start": 33.463,
+      "end": 33.769
+    },
+    {
+      "text": "that's",
+      "start": 33.769,
+      "end": 34.109
+    },
+    {
+      "text": "as",
+      "start": 34.109,
+      "end": 34.245
+    },
+    {
+      "text": "sweet",
+      "start": 34.245,
+      "end": 34.585
+    },
+    {
+      "text": "as",
+      "start": 34.585,
+      "end": 34.721
+    },
+    {
+      "text": "it",
+      "start": 34.721,
+      "end": 34.857
+    },
+    {
+      "text": "will",
+      "start": 34.857,
+      "end": 35.129
+    },
+    {
+      "text": "ever",
+      "start": 35.129,
+      "end": 35.401
+    },
+    {
+      "text": "get.",
+      "start": 35.401,
+      "end": 35.775
+    }
+  ],
+  [
+    {
+      "text": "Now",
+      "start": 36.075,
+      "end": 36.288
+    },
+    {
+      "text": "you",
+      "start": 36.288,
+      "end": 36.5
+    },
+    {
+      "text": "know",
+      "start": 36.5,
+      "end": 36.783
+    },
+    {
+      "text": "what",
+      "start": 36.783,
+      "end": 37.067
+    },
+    {
+      "text": "to",
+      "start": 37.067,
+      "end": 37.208
+    },
+    {
+      "text": "look",
+      "start": 37.208,
+      "end": 37.491
+    },
+    {
+      "text": "for",
+      "start": 37.491,
+      "end": 37.704
+    },
+    {
+      "text": "next",
+      "start": 37.704,
+      "end": 37.987
+    },
+    {
+      "text": "time",
+      "start": 37.987,
+      "end": 38.27
+    },
+    {
+      "text": "you",
+      "start": 38.27,
+      "end": 38.483
+    },
+    {
+      "text": "shop.",
+      "start": 38.483,
+      "end": 38.943
+    },
+    {
+      "text": "The",
+      "start": 38.943,
+      "end": 39.155
+    },
+    {
+      "text": "full",
+      "start": 39.155,
+      "end": 39.438
+    },
+    {
+      "text": "story",
+      "start": 39.438,
+      "end": 39.792
+    },
+    {
+      "text": "is",
+      "start": 39.792,
+      "end": 39.934
+    },
+    {
+      "text": "on",
+      "start": 39.934,
+      "end": 40.076
+    },
+    {
+      "text": "the",
+      "start": 40.076,
+      "end": 40.288
+    },
+    {
+      "text": "channel.",
+      "start": 40.288,
+      "end": 40.961
+    }
+  ]
+]

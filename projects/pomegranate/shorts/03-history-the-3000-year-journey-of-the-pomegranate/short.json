@@ -1,0 +1,48 @@
+{
+  "id": "03-history-the-3000-year-journey-of-the-pomegranate",
+  "style": "history",
+  "title": "How the Pomegranate Traveled 3,000 Years Across Three Continents",
+  "music": "Healing.mp3",
+  "caption": "From wild hillsides on the Iranian Plateau to Carthage, Han China, Mexico, and California — trace the pomegranate’s 3,000-year journey in 40 seconds. Full documentary on the channel!\n\nMusic: “Healing” by Kevin MacLeod (incompetech.com) CC BY 4.0.\n#pomegranate #history #silkroad #foodhistory #shorts",
+  "sources": [
+    "Archaeobotanical records of Punica granatum (Iranian Plateau / Caucasus origins; Early Bronze Age Jericho)",
+    "Al-Andalus & Roman etymology (malum punicum -> Punica granatum -> granada); Han dynasty China (anshiliu, ~2nd c. BCE)",
+    "UC ANR / UC Davis — Spanish introduction to Mexico (1500s), California missions (1769), and 'Wonderful' (1896)"
+  ],
+  "voice": "am_onyx",
+  "voice_name": "am_onyx",
+  "speed": 0.94,
+  "created": "2026-12-31 12:03",
+  "scenes": [
+    {
+      "voice": "Neither Egypt nor California is where the pomegranate began.",
+      "text": "WHERE IT REALLY BEGAN",
+      "visual": "Rocky sunlit pomegranate orchards in Arasbaran, Iran"
+    },
+    {
+      "voice": "Botanists trace wild pomegranates to highlands from the Iranian plateau and the Caucasus toward northern India, spreading west by five thousand years ago.",
+      "text": "IRANIAN PLATEAU · 3000 BCE",
+      "visual": "Animated Natural Earth II origins map with Bronze Age pack cart"
+    },
+    {
+      "voice": "Phoenician and Roman ships carried trees across the Mediterranean through Carthage — giving botany the name Punica granatum.",
+      "text": "CARTHAGE & AL-ANDALUS",
+      "visual": "Animated Mediterranean map with Phoenician sailing galley"
+    },
+    {
+      "voice": "Eastward along Central Asian oases, the fruit reached Han dynasty China around the second century BCE, named after ancient Parthia.",
+      "text": "SILK ROAD TO HAN CHINA",
+      "visual": "Animated Silk Road map with Bactrian camel"
+    },
+    {
+      "voice": "More than a thousand years later, Spanish ships brought cuttings to Mexico in the fifteen hundreds and California missions in seventeen sixty-nine.",
+      "text": "SPAIN TO CALIFORNIA · 1769",
+      "visual": "Animated Atlantic map with Spanish galleon and mission wagon"
+    },
+    {
+      "voice": "Three continents and three millennia, ending in your fruit bowl. The full story is on the channel.",
+      "text": "3,000 YEARS TO YOUR TABLE",
+      "visual": "Fresh pomegranates stacked at a local market"
+    }
+  ]
+}

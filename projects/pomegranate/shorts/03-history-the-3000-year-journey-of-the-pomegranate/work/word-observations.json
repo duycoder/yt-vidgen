@@ -1,0 +1,559 @@
+[
+  [
+    {
+      "text": "Neither",
+      "start": 0.25,
+      "end": 0.817
+    },
+    {
+      "text": "Egypt",
+      "start": 0.817,
+      "end": 1.221
+    },
+    {
+      "text": "nor",
+      "start": 1.221,
+      "end": 1.464
+    },
+    {
+      "text": "California",
+      "start": 1.464,
+      "end": 2.274
+    },
+    {
+      "text": "is",
+      "start": 2.274,
+      "end": 2.436
+    },
+    {
+      "text": "where",
+      "start": 2.436,
+      "end": 2.84
+    },
+    {
+      "text": "the",
+      "start": 2.84,
+      "end": 3.083
+    },
+    {
+      "text": "pomegranate",
+      "start": 3.083,
+      "end": 3.974
+    },
+    {
+      "text": "began.",
+      "start": 3.974,
+      "end": 4.581
+    }
+  ],
+  [
+    {
+      "text": "Botanists",
+      "start": 4.881,
+      "end": 5.527
+    },
+    {
+      "text": "trace",
+      "start": 5.527,
+      "end": 5.886
+    },
+    {
+      "text": "wild",
+      "start": 5.886,
+      "end": 6.173
+    },
+    {
+      "text": "pomegranates",
+      "start": 6.173,
+      "end": 7.035
+    },
+    {
+      "text": "to",
+      "start": 7.035,
+      "end": 7.178
+    },
+    {
+      "text": "highlands",
+      "start": 7.178,
+      "end": 7.825
+    },
+    {
+      "text": "from",
+      "start": 7.825,
+      "end": 8.112
+    },
+    {
+      "text": "the",
+      "start": 8.112,
+      "end": 8.327
+    },
+    {
+      "text": "Iranian",
+      "start": 8.327,
+      "end": 8.83
+    },
+    {
+      "text": "plateau",
+      "start": 8.83,
+      "end": 9.332
+    },
+    {
+      "text": "and",
+      "start": 9.332,
+      "end": 9.548
+    },
+    {
+      "text": "the",
+      "start": 9.548,
+      "end": 9.763
+    },
+    {
+      "text": "Caucasus",
+      "start": 9.763,
+      "end": 10.338
+    },
+    {
+      "text": "toward",
+      "start": 10.338,
+      "end": 10.768
+    },
+    {
+      "text": "northern",
+      "start": 10.768,
+      "end": 11.343
+    },
+    {
+      "text": "India,",
+      "start": 11.343,
+      "end": 11.788
+    },
+    {
+      "text": "spreading",
+      "start": 11.788,
+      "end": 12.434
+    },
+    {
+      "text": "west",
+      "start": 12.434,
+      "end": 12.722
+    },
+    {
+      "text": "by",
+      "start": 12.722,
+      "end": 12.865
+    },
+    {
+      "text": "five",
+      "start": 12.865,
+      "end": 13.152
+    },
+    {
+      "text": "thousand",
+      "start": 13.152,
+      "end": 13.727
+    },
+    {
+      "text": "years",
+      "start": 13.727,
+      "end": 14.086
+    },
+    {
+      "text": "ago.",
+      "start": 14.086,
+      "end": 14.481
+    }
+  ],
+  [
+    {
+      "text": "Phoenician",
+      "start": 14.781,
+      "end": 15.47
+    },
+    {
+      "text": "and",
+      "start": 15.47,
+      "end": 15.677
+    },
+    {
+      "text": "Roman",
+      "start": 15.677,
+      "end": 16.022
+    },
+    {
+      "text": "ships",
+      "start": 16.022,
+      "end": 16.367
+    },
+    {
+      "text": "carried",
+      "start": 16.367,
+      "end": 16.849
+    },
+    {
+      "text": "trees",
+      "start": 16.849,
+      "end": 17.194
+    },
+    {
+      "text": "across",
+      "start": 17.194,
+      "end": 17.608
+    },
+    {
+      "text": "the",
+      "start": 17.608,
+      "end": 17.815
+    },
+    {
+      "text": "Mediterranean",
+      "start": 17.815,
+      "end": 18.711
+    },
+    {
+      "text": "through",
+      "start": 18.711,
+      "end": 19.194
+    },
+    {
+      "text": "Carthage",
+      "start": 19.194,
+      "end": 19.745
+    },
+    {
+      "text": "\u2014",
+      "start": 19.745,
+      "end": 20.056
+    },
+    {
+      "text": "giving",
+      "start": 20.056,
+      "end": 20.469
+    },
+    {
+      "text": "botany",
+      "start": 20.469,
+      "end": 20.883
+    },
+    {
+      "text": "the",
+      "start": 20.883,
+      "end": 21.09
+    },
+    {
+      "text": "name",
+      "start": 21.09,
+      "end": 21.366
+    },
+    {
+      "text": "Punica",
+      "start": 21.366,
+      "end": 21.779
+    },
+    {
+      "text": "granatum.",
+      "start": 21.779,
+      "end": 22.503
+    }
+  ],
+  [
+    {
+      "text": "Eastward",
+      "start": 22.803,
+      "end": 23.409
+    },
+    {
+      "text": "along",
+      "start": 23.409,
+      "end": 23.787
+    },
+    {
+      "text": "Central",
+      "start": 23.787,
+      "end": 24.317
+    },
+    {
+      "text": "Asian",
+      "start": 24.317,
+      "end": 24.695
+    },
+    {
+      "text": "oases,",
+      "start": 24.695,
+      "end": 25.164
+    },
+    {
+      "text": "the",
+      "start": 25.164,
+      "end": 25.391
+    },
+    {
+      "text": "fruit",
+      "start": 25.391,
+      "end": 25.77
+    },
+    {
+      "text": "reached",
+      "start": 25.77,
+      "end": 26.299
+    },
+    {
+      "text": "Han",
+      "start": 26.299,
+      "end": 26.526
+    },
+    {
+      "text": "dynasty",
+      "start": 26.526,
+      "end": 27.056
+    },
+    {
+      "text": "China",
+      "start": 27.056,
+      "end": 27.434
+    },
+    {
+      "text": "around",
+      "start": 27.434,
+      "end": 27.888
+    },
+    {
+      "text": "the",
+      "start": 27.888,
+      "end": 28.115
+    },
+    {
+      "text": "second",
+      "start": 28.115,
+      "end": 28.569
+    },
+    {
+      "text": "century",
+      "start": 28.569,
+      "end": 29.099
+    },
+    {
+      "text": "BCE,",
+      "start": 29.099,
+      "end": 29.417
+    },
+    {
+      "text": "named",
+      "start": 29.417,
+      "end": 29.795
+    },
+    {
+      "text": "after",
+      "start": 29.795,
+      "end": 30.173
+    },
+    {
+      "text": "ancient",
+      "start": 30.173,
+      "end": 30.703
+    },
+    {
+      "text": "Parthia.",
+      "start": 30.703,
+      "end": 31.422
+    }
+  ],
+  [
+    {
+      "text": "More",
+      "start": 31.722,
+      "end": 31.985
+    },
+    {
+      "text": "than",
+      "start": 31.985,
+      "end": 32.247
+    },
+    {
+      "text": "a",
+      "start": 32.247,
+      "end": 32.379
+    },
+    {
+      "text": "thousand",
+      "start": 32.379,
+      "end": 32.904
+    },
+    {
+      "text": "years",
+      "start": 32.904,
+      "end": 33.232
+    },
+    {
+      "text": "later,",
+      "start": 33.232,
+      "end": 33.639
+    },
+    {
+      "text": "Spanish",
+      "start": 33.639,
+      "end": 34.099
+    },
+    {
+      "text": "ships",
+      "start": 34.099,
+      "end": 34.427
+    },
+    {
+      "text": "brought",
+      "start": 34.427,
+      "end": 34.887
+    },
+    {
+      "text": "cuttings",
+      "start": 34.887,
+      "end": 35.412
+    },
+    {
+      "text": "to",
+      "start": 35.412,
+      "end": 35.543
+    },
+    {
+      "text": "Mexico",
+      "start": 35.543,
+      "end": 35.937
+    },
+    {
+      "text": "in",
+      "start": 35.937,
+      "end": 36.068
+    },
+    {
+      "text": "the",
+      "start": 36.068,
+      "end": 36.265
+    },
+    {
+      "text": "fifteen",
+      "start": 36.265,
+      "end": 36.725
+    },
+    {
+      "text": "hundreds",
+      "start": 36.725,
+      "end": 37.25
+    },
+    {
+      "text": "and",
+      "start": 37.25,
+      "end": 37.447
+    },
+    {
+      "text": "California",
+      "start": 37.447,
+      "end": 38.104
+    },
+    {
+      "text": "missions",
+      "start": 38.104,
+      "end": 38.629
+    },
+    {
+      "text": "in",
+      "start": 38.629,
+      "end": 38.76
+    },
+    {
+      "text": "seventeen",
+      "start": 38.76,
+      "end": 39.351
+    },
+    {
+      "text": "sixty-nine.",
+      "start": 39.351,
+      "end": 40.106
+    }
+  ],
+  [
+    {
+      "text": "Three",
+      "start": 40.406,
+      "end": 40.737
+    },
+    {
+      "text": "continents",
+      "start": 40.737,
+      "end": 41.398
+    },
+    {
+      "text": "and",
+      "start": 41.398,
+      "end": 41.596
+    },
+    {
+      "text": "three",
+      "start": 41.596,
+      "end": 41.926
+    },
+    {
+      "text": "millennia,",
+      "start": 41.926,
+      "end": 42.601
+    },
+    {
+      "text": "ending",
+      "start": 42.601,
+      "end": 42.997
+    },
+    {
+      "text": "in",
+      "start": 42.997,
+      "end": 43.129
+    },
+    {
+      "text": "your",
+      "start": 43.129,
+      "end": 43.394
+    },
+    {
+      "text": "fruit",
+      "start": 43.394,
+      "end": 43.724
+    },
+    {
+      "text": "bowl.",
+      "start": 43.724,
+      "end": 44.154
+    },
+    {
+      "text": "The",
+      "start": 44.154,
+      "end": 44.352
+    },
+    {
+      "text": "full",
+      "start": 44.352,
+      "end": 44.617
+    },
+    {
+      "text": "story",
+      "start": 44.617,
+      "end": 44.947
+    },
+    {
+      "text": "is",
+      "start": 44.947,
+      "end": 45.08
+    },
+    {
+      "text": "on",
+      "start": 45.08,
+      "end": 45.212
+    },
+    {
+      "text": "the",
+      "start": 45.212,
+      "end": 45.41
+    },
+    {
+      "text": "channel.",
+      "start": 45.41,
+      "end": 46.038
+    }
+  ]
+]

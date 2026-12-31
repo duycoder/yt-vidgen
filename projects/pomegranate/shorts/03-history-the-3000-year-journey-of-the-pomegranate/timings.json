@@ -1,0 +1,38 @@
+[
+  {
+    "scene": 1,
+    "start": 0.25,
+    "end": 4.581,
+    "voice": "Neither Egypt nor California is where the pomegranate began."
+  },
+  {
+    "scene": 2,
+    "start": 4.881,
+    "end": 14.481,
+    "voice": "Botanists trace wild pomegranates to highlands from the Iranian plateau and the Caucasus toward northern India, spreading west by five thousand years ago."
+  },
+  {
+    "scene": 3,
+    "start": 14.781,
+    "end": 22.503,
+    "voice": "Phoenician and Roman ships carried trees across the Mediterranean through Carthage \u2014 giving botany the name Punica granatum."
+  },
+  {
+    "scene": 4,
+    "start": 22.803,
+    "end": 31.422,
+    "voice": "Eastward along Central Asian oases, the fruit reached Han dynasty China around the second century BCE, named after ancient Parthia."
+  },
+  {
+    "scene": 5,
+    "start": 31.722,
+    "end": 40.106,
+    "voice": "More than a thousand years later, Spanish ships brought cuttings to Mexico in the fifteen hundreds and California missions in seventeen sixty-nine."
+  },
+  {
+    "scene": 6,
+    "start": 40.406,
+    "end": 46.038,
+    "voice": "Three continents and three millennia, ending in your fruit bowl. The full story is on the channel."
+  }
+]

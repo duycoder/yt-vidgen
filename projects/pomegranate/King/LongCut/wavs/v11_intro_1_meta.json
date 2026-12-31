@@ -1,0 +1,8 @@
+{
+  "pause_sec": 1.0,
+  "take1_speech_start_in_wav": 0.27770833333333333,
+  "take1_speech_end_in_wav": 1.194625,
+  "take2_speech_start_in_wav": 2.194625,
+  "take2_speech_end_in_wav": 7.504333333333333,
+  "total_wav_sec": 8.418833333333334
+}

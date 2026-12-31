@@ -1,0 +1,594 @@
+[
+  [
+    {
+      "text": "More",
+      "start": 0.25,
+      "end": 0.519
+    },
+    {
+      "text": "than",
+      "start": 0.519,
+      "end": 0.789
+    },
+    {
+      "text": "three",
+      "start": 0.789,
+      "end": 1.125
+    },
+    {
+      "text": "thousand",
+      "start": 1.125,
+      "end": 1.664
+    },
+    {
+      "text": "years",
+      "start": 1.664,
+      "end": 2.001
+    },
+    {
+      "text": "ago,",
+      "start": 2.001,
+      "end": 2.283
+    },
+    {
+      "text": "a",
+      "start": 2.283,
+      "end": 2.418
+    },
+    {
+      "text": "merchant",
+      "start": 2.418,
+      "end": 2.957
+    },
+    {
+      "text": "ship",
+      "start": 2.957,
+      "end": 3.226
+    },
+    {
+      "text": "sank",
+      "start": 3.226,
+      "end": 3.495
+    },
+    {
+      "text": "off",
+      "start": 3.495,
+      "end": 3.697
+    },
+    {
+      "text": "the",
+      "start": 3.697,
+      "end": 3.899
+    },
+    {
+      "text": "rocky",
+      "start": 3.899,
+      "end": 4.236
+    },
+    {
+      "text": "coast",
+      "start": 4.236,
+      "end": 4.572
+    },
+    {
+      "text": "of",
+      "start": 4.572,
+      "end": 4.707
+    },
+    {
+      "text": "southern",
+      "start": 4.707,
+      "end": 5.246
+    },
+    {
+      "text": "Turkey.",
+      "start": 5.246,
+      "end": 5.818
+    }
+  ],
+  [
+    {
+      "text": "Starting",
+      "start": 6.118,
+      "end": 6.649
+    },
+    {
+      "text": "in",
+      "start": 6.649,
+      "end": 6.781
+    },
+    {
+      "text": "nineteen",
+      "start": 6.781,
+      "end": 7.312
+    },
+    {
+      "text": "eighty-four,",
+      "start": 7.312,
+      "end": 8.054
+    },
+    {
+      "text": "divers",
+      "start": 8.054,
+      "end": 8.452
+    },
+    {
+      "text": "spent",
+      "start": 8.452,
+      "end": 8.784
+    },
+    {
+      "text": "eleven",
+      "start": 8.784,
+      "end": 9.182
+    },
+    {
+      "text": "summers",
+      "start": 9.182,
+      "end": 9.646
+    },
+    {
+      "text": "mapping",
+      "start": 9.646,
+      "end": 10.11
+    },
+    {
+      "text": "the",
+      "start": 10.11,
+      "end": 10.309
+    },
+    {
+      "text": "wreck",
+      "start": 10.309,
+      "end": 10.641
+    },
+    {
+      "text": "forty-four",
+      "start": 10.641,
+      "end": 11.238
+    },
+    {
+      "text": "to",
+      "start": 11.238,
+      "end": 11.37
+    },
+    {
+      "text": "fifty-one",
+      "start": 11.37,
+      "end": 11.901
+    },
+    {
+      "text": "meters",
+      "start": 11.901,
+      "end": 12.299
+    },
+    {
+      "text": "down",
+      "start": 12.299,
+      "end": 12.564
+    },
+    {
+      "text": "on",
+      "start": 12.564,
+      "end": 12.697
+    },
+    {
+      "text": "a",
+      "start": 12.697,
+      "end": 12.829
+    },
+    {
+      "text": "steep",
+      "start": 12.829,
+      "end": 13.161
+    },
+    {
+      "text": "rocky",
+      "start": 13.161,
+      "end": 13.493
+    },
+    {
+      "text": "slope.",
+      "start": 13.493,
+      "end": 13.99
+    }
+  ],
+  [
+    {
+      "text": "Most",
+      "start": 14.29,
+      "end": 14.563
+    },
+    {
+      "text": "of",
+      "start": 14.563,
+      "end": 14.7
+    },
+    {
+      "text": "the",
+      "start": 14.7,
+      "end": 14.905
+    },
+    {
+      "text": "hull",
+      "start": 14.905,
+      "end": 15.178
+    },
+    {
+      "text": "held",
+      "start": 15.178,
+      "end": 15.452
+    },
+    {
+      "text": "raw",
+      "start": 15.452,
+      "end": 15.657
+    },
+    {
+      "text": "metal",
+      "start": 15.657,
+      "end": 15.999
+    },
+    {
+      "text": "\u2014",
+      "start": 15.999,
+      "end": 16.306
+    },
+    {
+      "text": "roughly",
+      "start": 16.306,
+      "end": 16.784
+    },
+    {
+      "text": "ten",
+      "start": 16.784,
+      "end": 16.99
+    },
+    {
+      "text": "tons",
+      "start": 16.99,
+      "end": 17.263
+    },
+    {
+      "text": "of",
+      "start": 17.263,
+      "end": 17.4
+    },
+    {
+      "text": "copper",
+      "start": 17.4,
+      "end": 17.81
+    },
+    {
+      "text": "cast",
+      "start": 17.81,
+      "end": 18.083
+    },
+    {
+      "text": "into",
+      "start": 18.083,
+      "end": 18.356
+    },
+    {
+      "text": "more",
+      "start": 18.356,
+      "end": 18.63
+    },
+    {
+      "text": "than",
+      "start": 18.63,
+      "end": 18.903
+    },
+    {
+      "text": "three",
+      "start": 18.903,
+      "end": 19.245
+    },
+    {
+      "text": "hundred",
+      "start": 19.245,
+      "end": 19.723
+    },
+    {
+      "text": "and",
+      "start": 19.723,
+      "end": 19.928
+    },
+    {
+      "text": "fifty",
+      "start": 19.928,
+      "end": 20.27
+    },
+    {
+      "text": "four-handled",
+      "start": 20.27,
+      "end": 21.022
+    },
+    {
+      "text": "oxhide",
+      "start": 21.022,
+      "end": 21.432
+    },
+    {
+      "text": "ingots.",
+      "start": 21.432,
+      "end": 22.013
+    }
+  ],
+  [
+    {
+      "text": "Tucked",
+      "start": 22.313,
+      "end": 22.761
+    },
+    {
+      "text": "among",
+      "start": 22.761,
+      "end": 23.134
+    },
+    {
+      "text": "the",
+      "start": 23.134,
+      "end": 23.358
+    },
+    {
+      "text": "cargo,",
+      "start": 23.358,
+      "end": 23.822
+    },
+    {
+      "text": "archaeobotanists",
+      "start": 23.822,
+      "end": 25.017
+    },
+    {
+      "text": "also",
+      "start": 25.017,
+      "end": 25.315
+    },
+    {
+      "text": "identified",
+      "start": 25.315,
+      "end": 26.062
+    },
+    {
+      "text": "almonds,",
+      "start": 26.062,
+      "end": 26.675
+    },
+    {
+      "text": "figs,",
+      "start": 26.675,
+      "end": 27.063
+    },
+    {
+      "text": "and",
+      "start": 27.063,
+      "end": 27.287
+    },
+    {
+      "text": "real",
+      "start": 27.287,
+      "end": 27.586
+    },
+    {
+      "text": "pomegranate",
+      "start": 27.586,
+      "end": 28.408
+    },
+    {
+      "text": "seeds",
+      "start": 28.408,
+      "end": 28.781
+    },
+    {
+      "text": "and",
+      "start": 28.781,
+      "end": 29.006
+    },
+    {
+      "text": "rind",
+      "start": 29.006,
+      "end": 29.304
+    },
+    {
+      "text": "fragments.",
+      "start": 29.304,
+      "end": 30.163
+    }
+  ],
+  [
+    {
+      "text": "It",
+      "start": 30.463,
+      "end": 30.598
+    },
+    {
+      "text": "doesn't",
+      "start": 30.598,
+      "end": 31.003
+    },
+    {
+      "text": "prove",
+      "start": 31.003,
+      "end": 31.341
+    },
+    {
+      "text": "a",
+      "start": 31.341,
+      "end": 31.476
+    },
+    {
+      "text": "route",
+      "start": 31.476,
+      "end": 31.813
+    },
+    {
+      "text": "to",
+      "start": 31.813,
+      "end": 31.948
+    },
+    {
+      "text": "Tutankhamun's",
+      "start": 31.948,
+      "end": 32.758
+    },
+    {
+      "text": "tomb",
+      "start": 32.758,
+      "end": 33.028
+    },
+    {
+      "text": "\u2014",
+      "start": 33.028,
+      "end": 33.332
+    },
+    {
+      "text": "it",
+      "start": 33.332,
+      "end": 33.467
+    },
+    {
+      "text": "proves",
+      "start": 33.467,
+      "end": 33.872
+    },
+    {
+      "text": "the",
+      "start": 33.872,
+      "end": 34.074
+    },
+    {
+      "text": "real",
+      "start": 34.074,
+      "end": 34.344
+    },
+    {
+      "text": "fruit",
+      "start": 34.344,
+      "end": 34.682
+    },
+    {
+      "text": "was",
+      "start": 34.682,
+      "end": 34.884
+    },
+    {
+      "text": "physically",
+      "start": 34.884,
+      "end": 35.559
+    },
+    {
+      "text": "sailing",
+      "start": 35.559,
+      "end": 36.031
+    },
+    {
+      "text": "the",
+      "start": 36.031,
+      "end": 36.234
+    },
+    {
+      "text": "Bronze",
+      "start": 36.234,
+      "end": 36.639
+    },
+    {
+      "text": "Age",
+      "start": 36.639,
+      "end": 36.841
+    },
+    {
+      "text": "Mediterranean.",
+      "start": 36.841,
+      "end": 37.887
+    }
+  ],
+  [
+    {
+      "text": "Its",
+      "start": 38.187,
+      "end": 38.391
+    },
+    {
+      "text": "tough",
+      "start": 38.391,
+      "end": 38.73
+    },
+    {
+      "text": "leathery",
+      "start": 38.73,
+      "end": 39.273
+    },
+    {
+      "text": "rind",
+      "start": 39.273,
+      "end": 39.544
+    },
+    {
+      "text": "worked",
+      "start": 39.544,
+      "end": 39.952
+    },
+    {
+      "text": "like",
+      "start": 39.952,
+      "end": 40.223
+    },
+    {
+      "text": "a",
+      "start": 40.223,
+      "end": 40.359
+    },
+    {
+      "text": "natural",
+      "start": 40.359,
+      "end": 40.834
+    },
+    {
+      "text": "shipping",
+      "start": 40.834,
+      "end": 41.377
+    },
+    {
+      "text": "crate.",
+      "start": 41.377,
+      "end": 41.885
+    },
+    {
+      "text": "The",
+      "start": 41.885,
+      "end": 42.089
+    },
+    {
+      "text": "full",
+      "start": 42.089,
+      "end": 42.36
+    },
+    {
+      "text": "story",
+      "start": 42.36,
+      "end": 42.7
+    },
+    {
+      "text": "is",
+      "start": 42.7,
+      "end": 42.835
+    },
+    {
+      "text": "on",
+      "start": 42.835,
+      "end": 42.971
+    },
+    {
+      "text": "the",
+      "start": 42.971,
+      "end": 43.175
+    },
+    {
+      "text": "channel.",
+      "start": 43.175,
+      "end": 43.819
+    }
+  ]
+]
